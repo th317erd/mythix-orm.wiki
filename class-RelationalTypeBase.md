@@ -1,0 +1,6 @@
+# class `RelationalTypeBase` extends `Type`
+
+
+
+
+

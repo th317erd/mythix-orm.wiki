@@ -1,0 +1,6 @@
+# class `ConnectionBase` extends `EventEmitter`
+
+
+
+
+
