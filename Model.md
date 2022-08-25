@@ -25,8 +25,8 @@ Mythix ORM.
 > it will simply be returned. Because Mythix ORM
 > has no globals, this is a design pattern to
 > supply a connection if you have one available,
-> or fallback to a "bound" connection if one can
-> be found.
+> or fallback to a "bound" connection (if one can
+> be found).
 >
 > **Arguments**:
 >   * `connection`?: [Connection](./ConnectionBase)
