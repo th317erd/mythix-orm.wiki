@@ -1,13 +1,13 @@
 # class `CacheKey`
 
-> Used as a unique key for cache.
-> Caches will generally be stored in
-> a Map, and since a Map's keys can
-> be any instance, we use a "CacheKey"
-> object on Models that will change
-> when they are dirty. This will allow
-> downstream libraries to use this "dirty"
-> key as a cache key.
+Used as a unique key for cache.
+Caches will generally be stored in
+a Map, and since a Map's keys can
+be any instance, we use a "CacheKey"
+object on Models that will change
+when they are dirty. This will allow
+downstream libraries to use this "dirty"
+key as a cache key.
 
 
 #### <a name="method-constructor"></a>method `CacheKey::constructor`(`number`: `number`)
