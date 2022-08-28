@@ -1,4 +1,5 @@
 * [Associations](./Associations)
+* [Certifications](./Certifications)
 * [Home](./Home)
 * [Query Engine](./QueryEngine)
 * [class CacheKey](./CacheKey)
