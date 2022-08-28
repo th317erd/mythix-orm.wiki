@@ -133,7 +133,7 @@ The base Model class for Mythix ORM.
 >   * `query`: [QueryEngine](./QueryEngine)
 >      > The query that you should add onto.
 >
-> **Return value**: class [QueryEngine](./QueryEngine)
+> **Return value**: [QueryEngine](./QueryEngine)
 
 
 <br>
