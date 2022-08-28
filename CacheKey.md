@@ -18,7 +18,7 @@ Used as a unique key for cache.
 >  every time a model's fields get dirty.
 >
 > **Arguments**:
->   * `number`: `number`
+>  * `number`: `number`
 >      > An incrementing number, or "version" for the CacheKey.
 >
 > **Return value**: `CacheKey`

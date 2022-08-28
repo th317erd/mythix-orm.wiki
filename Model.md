@@ -33,7 +33,7 @@ The base Model class for Mythix ORM.
 > See [static _getConnection](./Model#method-static-_getConnection).
 >
 > **Arguments**:
->   * `connection`?: [Connection](./ConnectionBase)
+>  * `connection`?: [Connection](./ConnectionBase)
 >      > An optional connection that can be provided.
 >      >      If provided, it will simply be returned.
 >      >      Otherwise, if not provided, or a falsy value,
@@ -68,7 +68,7 @@ The base Model class for Mythix ORM.
 >  be found).
 >
 > **Arguments**:
->   * `connection`?: [Connection](./ConnectionBase)
+>  * `connection`?: [Connection](./ConnectionBase)
 >      > An optional connection that can be provided.
 >      >      If provided, it will simply be returned.
 >      >      Otherwise, if not provided, or a falsy value,
@@ -92,7 +92,7 @@ The base Model class for Mythix ORM.
 >   a new class that inherited from `this` class.
 >
 > **Arguments**:
->   * `connection`?: [Connection](./ConnectionBase)
+>  * `connection`?: [Connection](./ConnectionBase)
 >      > The connection instance to bind to
 >      >      this model class.
 >
@@ -130,7 +130,7 @@ The base Model class for Mythix ORM.
 >    ```
 >
 > **Arguments**:
->   * `query`: [QueryEngine](./QueryEngine)
+>  * `query`: [QueryEngine](./QueryEngine)
 >      > The query that you should add onto.
 >
 > **Return value**: [QueryEngine](./QueryEngine)
@@ -152,7 +152,7 @@ The base Model class for Mythix ORM.
 >  model**.
 >
 > **Arguments**:
->   * `connection`?: [Connection](./ConnectionBase)
+>  * `connection`?: [Connection](./ConnectionBase)
 >      > An optional connection that can be provided.
 >      >      If provided, it will simply be returned.
 >      >      Otherwise, if not provided, or a falsy value,
@@ -168,7 +168,7 @@ The base Model class for Mythix ORM.
 > Return the foreign key relationships for the model.
 >
 > **Arguments**:
->   * `connection`?: [Connection](./ConnectionBase)
+>  * `connection`?: [Connection](./ConnectionBase)
 >      > An optional connection to pass through.
 >      >      This is needed if your models are not
 >      >      bound to a connection.
@@ -187,14 +187,14 @@ The base Model class for Mythix ORM.
 >  See [static getForeignKeyFieldsMap](./Model#method-static-getForeignKeyFieldsMap) for more information.
 >
 > **Arguments**:
->   * `connection`?: [Connection](./ConnectionBase)
+>  * `connection`?: [Connection](./ConnectionBase)
 >      > An optional connection to pass through.
 >      >      This is needed if your models are not
 >      >      bound to a connection.
->   * `modelName`: `string`
+>  * `modelName`: `string`
 >      > The model name for which you wish to fetch
 >      >      foreign key fields from.
->   * `fieldName`: `string`
+>  * `fieldName`: `string`
 >      > The field name for which you wish to fetch
 >      >      foreign key relational information about.
 >
@@ -211,11 +211,11 @@ The base Model class for Mythix ORM.
 >  foreign key fields specified on the model.
 >
 > **Arguments**:
->   * `connection`?: [Connection](./ConnectionBase)
+>  * `connection`?: [Connection](./ConnectionBase)
 >      > An optional connection to pass through.
 >      >      This is needed if your models are not
 >      >      bound to a connection.
->   * `modelName`: `string`
+>  * `modelName`: `string`
 >      > The model name for which you wish to fetch
 >      >      foreign key fields from.
 >
@@ -232,7 +232,7 @@ The base Model class for Mythix ORM.
 >  return the models name's.
 >
 > **Arguments**:
->   * `connection`?: [Connection](./ConnectionBase)
+>  * `connection`?: [Connection](./ConnectionBase)
 >      > An optional connection to pass through.
 >      >      This is needed if your models are not
 >      >      bound to a connection.
@@ -249,7 +249,7 @@ The base Model class for Mythix ORM.
 >  foreign key fields on this model.
 >
 > **Arguments**:
->   * `connection`?: [Connection](./ConnectionBase)
+>  * `connection`?: [Connection](./ConnectionBase)
 >      > An optional connection to pass through.
 >      >      This is needed if your models are not
 >      >      bound to a connection.
@@ -299,11 +299,11 @@ The base Model class for Mythix ORM.
 >  the query to the user to start interacting with.
 >
 > **Arguments**:
->   * `connection`?: [Connection](./ConnectionBase)
+>  * `connection`?: [Connection](./ConnectionBase)
 >      > An optional connection to pass through.
 >      >      This is needed if your models are not
 >      >      bound to a connection.
->   * `options`?: `object`
+>  * `options`?: `object`
 >      > Any extra options to pass to the [QueryEngine](./QueryEngine)
 >      >      constructor.
 >
@@ -324,7 +324,7 @@ The base Model class for Mythix ORM.
 >  generally be supplied by the connection.
 >
 > **Arguments**:
->   * `connection`?: [Connection](./ConnectionBase)
+>  * `connection`?: [Connection](./ConnectionBase)
 >      > An optional connection to pass through.
 >      >      This is needed if your models are not
 >      >      bound to a connection.
@@ -357,7 +357,7 @@ The base Model class for Mythix ORM.
 >  it to snake_case.
 >
 > **Arguments**:
->   * `connection`?: [Connection](./ConnectionBase)
+>  * `connection`?: [Connection](./ConnectionBase)
 >      > An optional connection to pass through.
 >      >      This is needed if your models are not
 >      >      bound to a connection.
@@ -376,11 +376,11 @@ The base Model class for Mythix ORM.
 >  so make sure you always call it first: `Model.where.unscoped()...`
 >
 > **Arguments**:
->   * `connection`?: [Connection](./ConnectionBase)
+>  * `connection`?: [Connection](./ConnectionBase)
 >      > An optional connection to pass through.
 >      >      This is needed if your models are not
 >      >      bound to a connection.
->   * `options`?: `object`
+>  * `options`?: `object`
 >      > Any extra options to pass to the [QueryEngine](./QueryEngine)
 >      >      constructor.
 >
@@ -394,11 +394,11 @@ The base Model class for Mythix ORM.
 >  pointed to by a foreign key field.
 >
 > **Arguments**:
->   * `connection`?: [Connection](./ConnectionBase)
+>  * `connection`?: [Connection](./ConnectionBase)
 >      > An optional connection to pass through.
 >      >      This is needed if your models are not
 >      >      bound to a connection.
->   * `modelName`: `string`
+>  * `modelName`: `string`
 >      > The model name for which you wish to fetch
 >      >      foreign key fields from.
 >
@@ -422,7 +422,7 @@ The base Model class for Mythix ORM.
 >  (`value.constructor._isMythixModel`).
 >
 > **Arguments**:
->   * `value`: `any`
+>  * `value`: `any`
 >      > Value to check.
 >
 > **Return value**: `boolean`
@@ -439,7 +439,7 @@ The base Model class for Mythix ORM.
 >  named `_isMythixModel` that is truthy.
 >
 > **Arguments**:
->   * `value`: `Function`
+>  * `value`: `Function`
 >      > Value to check.
 >
 > **Return value**: `boolean`
@@ -457,7 +457,7 @@ The base Model class for Mythix ORM.
 >  name alone will be returned as a string.
 >
 > **Arguments**:
->   * `showFields`?: `boolean`
+>  * `showFields`?: `boolean`
 >      > If `true`, then list the models fields.
 >
 > **Return value**: `string`
