@@ -104,6 +104,11 @@ The base Model class for Mythix ORM.
 >
 > **Return value**: Array<[Model](./Model)>
 >  > Return all models of this type from the database.
+>
+> **Notes**:
+>   * This will fetch ALL rows for the model. If this is not what you want,
+   then construct a query first, and call `all` from the query itself, i.e.
+   `User.where.firstName.EQ('Bob').all(options)`.
 
 
 <br>
@@ -228,6 +233,12 @@ The base Model class for Mythix ORM.
 >  >    If the `limit` argument is more than `1`, then an array
 >  >    of model instances will be returned, or an empty array if
 >  >    nothing is found.
+>
+> **Notes**:
+>   * This will fetch the first rows for the model, in database order.
+   If you wish to filter, and specify the order, then construct a
+   query first, and call the `first` method from the query itself, i.e.
+   `User.where.firstName.EQ('Bob').ORDER('+User:firstName').first(options)`
 
 
 <br>
@@ -865,6 +876,10 @@ The base Model class for Mythix ORM.
 >  >    nothing is found.
 >
 > **Notes**:
+>   * This will fetch the last rows for the model, in database order.
+   If you wish to filter, and specify the order, then construct a
+   query first, and call the `last` method from the query itself, i.e.
+   `User.where.firstName.EQ('Bob').ORDER('+User:firstName').last(options)`
 >   * This works by telling the underlying query generator to invert
    the specified ORDER of the query, and then it selects the first
    `limit` rows from the result.
@@ -931,6 +946,10 @@ The base Model class for Mythix ORM.
 >  >    be returned for the fields specified.
 >
 > **Notes**:
+>   * This will pluck across ALL rows for the model, in database order.
+   If you wish to filter and limit, and specify the order, then construct a
+   query first, and call the `pluck` method from the query itself, i.e.
+   `User.where.firstName.EQ('Bob').LIMIT(50).ORDER('+User:firstName').pluck([ 'User:firstName' ], options)`
 >   * In Mythix ORM you **never** specify a field via its `columnName`.
    You always use a field's defined `fieldName` to match against
    a field. Using a `columnName` simply won't work, unless `columnName`
