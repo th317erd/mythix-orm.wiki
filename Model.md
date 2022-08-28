@@ -84,6 +84,30 @@ The base Model class for Mythix ORM.
 
 <br>
 
+#### <a name="method-static-all"></a>static method `Model::all`(`options`?: `object`)
+> Fetch all models from the database for this model type.
+>
+> **Arguments**:
+>  * `options`?: `object`
+>      > An "options" object to pass off to the underlying [Connection](./ConnectionBase) methods.
+>      >      If a `connection` key is specified in this object, then that will be used
+>      >      as the connection for the operation. This can be important if for example
+>      >      you are calling this from a `transaction`, in which case you most certainly
+>      >      would want to provide the `connection` for the transaction.
+>      >      If a `stream: true` option is provided, then an async generator will be
+>      >      returned, allowing you to "stream" the rows from the database in batches.
+>      >      The default `batchSize` is `500`, but can be overridden by setting the `batchSize`
+>      >      option to some valid positive number, or `Infinity` to pull everything at once.
+>      >      If the `stream` option is not specified, or is `false`, then all rows will be
+>      >      fetched from the database in batches, collected into an array, and returned
+>      >      only once all rows have been fetched. This is the default behavior.
+>
+> **Return value**: Array<[Model](./Model)>
+>  > Return all models of this type from the database.
+
+
+<br>
+
 #### <a name="method-static-bindConnection"></a>static method `Model::bindConnection`(`connection`?: [Connection](./ConnectionBase))
 > A [Connection](./ConnectionBase) instance will call
 >  this method on a [Model](./Model) class to
@@ -101,6 +125,23 @@ The base Model class for Mythix ORM.
 >      >      this model class.
 >
 > **Return value**: class extends [Model](./Model)
+
+
+<br>
+
+#### <a name="method-static-count"></a>static method `Model::count`(`options`?: `object`)
+> Count the rows in the database for this model.
+>
+> **Arguments**:
+>  * `options`?: `object`
+>      > An "options" object to pass off to the underlying [Connection](./ConnectionBase) methods.
+>      >      If a `connection` key is specified in this object, then that will be used
+>      >      as the connection for the operation. This can be important if for example
+>      >      you are calling this from a `transaction`, in which case you most certainly
+>      >      would want to provide the `connection` for the transaction.
+>
+> **Return value**: `number`
+>  > Return the number of models stored in the database for this model type.
 
 
 <br>
@@ -163,6 +204,30 @@ The base Model class for Mythix ORM.
 >      > The query that you should add onto.
 >
 > **Return value**: [QueryEngine](./QueryEngine)
+
+
+<br>
+
+#### <a name="method-static-first"></a>static method `Model::first`(`limit`?: `number` = `1`, `options`?: `object`)
+> Get the first (limit) rows from the database for this model type.
+>
+> **Arguments**:
+>  * `limit`?: `number` *(Default: `1`)*
+>      > The number of model instances to fetch from the database.
+>  * `options`?: `object`
+>      > An "options" object to pass off to the underlying [Connection](./ConnectionBase) methods.
+>      >      If a `connection` key is specified in this object, then that will be used
+>      >      as the connection for the operation. This can be important if for example
+>      >      you are calling this from a `transaction`, in which case you most certainly
+>      >      would want to provide the `connection` for the transaction.
+>
+> **Return value**: [Model](./Model) | Array<[Model](./Model)>
+>  > Return `limit` models of this type from the database. If
+>  >    `limit` is `null`, `undefined`, or `1`, then a single model
+>  >    instance will be returned (or `undefined` if nothing is found).
+>  >    If the `limit` argument is more than `1`, then an array
+>  >    of model instances will be returned, or an empty array if
+>  >    nothing is found.
 
 
 <br>
@@ -778,6 +843,35 @@ The base Model class for Mythix ORM.
 
 <br>
 
+#### <a name="method-static-last"></a>static method `Model::last`(`limit`?: `number` = `1`, `options`?: `object`)
+> Get the last (limit) rows from the database for this model type.
+>
+> **Arguments**:
+>  * `limit`?: `number` *(Default: `1`)*
+>      > The number of model instances to fetch from the database.
+>  * `options`?: `object`
+>      > An "options" object to pass off to the underlying [Connection](./ConnectionBase) methods.
+>      >      If a `connection` key is specified in this object, then that will be used
+>      >      as the connection for the operation. This can be important if for example
+>      >      you are calling this from a `transaction`, in which case you most certainly
+>      >      would want to provide the `connection` for the transaction.
+>
+> **Return value**: [Model](./Model) | Array<[Model](./Model)>
+>  > Return `limit` models of this type from the database. If
+>  >    `limit` is `null`, `undefined`, or `1`, then a single model
+>  >    instance will be returned (or `undefined` if nothing is found).
+>  >    If the `limit` argument is more than `1`, then an array
+>  >    of model instances will be returned, or an empty array if
+>  >    nothing is found.
+>
+> **Notes**:
+>   * This works by telling the underlying query generator to invert
+   the specified ORDER of the query, and then it selects the first
+   `limit` rows from the result.
+
+
+<br>
+
 #### <a name="method-static-mergeFields"></a>static method `Model::mergeFields`(`mergeFields`?: Array<[Field](./Field)> | Set<[Field](./Field)> | Object<string, [Field](./Field)> | Map<string, [Field](./Field)>)
 > Merge specified fields into this model's fields.
 >  The `mergeFields` argument is optional. If not
@@ -811,6 +905,36 @@ The base Model class for Mythix ORM.
    you can also simply provide a raw object with the same shape, and
    it will be automatically converted to a [Field](./Field) instance
    for you.
+
+
+<br>
+
+#### <a name="method-static-pluck"></a>static method `Model::pluck`(`fields`?: `Array<string>`, `options`?: `object`)
+> Pluck specific fields (columns) from the database for this model type.
+>
+> **Arguments**:
+>  * `fields`?: `Array<string>`
+>      > An array of fully qualified field names to pluck from the underlying
+>      >      database table for this model. **Do not use column names here**... these
+>      >      must be fully qualified field names.
+>  * `options`?: `object`
+>      > An "options" object to pass off to the underlying [Connection](./ConnectionBase) methods.
+>      >      If a `connection` key is specified in this object, then that will be used
+>      >      as the connection for the operation. This can be important if for example
+>      >      you are calling this from a `transaction`, in which case you most certainly
+>      >      would want to provide the `connection` for the transaction.
+>
+> **Return value**: `Array<any>` | `Array<Array<any>>`
+>  > If only a single field is specified, then a flat array
+>  >    of values will be returned across all rows. If more than
+>  >    one field is specified, then an array of arrays (rows) will
+>  >    be returned for the fields specified.
+>
+> **Notes**:
+>   * In Mythix ORM you **never** specify a field via its `columnName`.
+   You always use a field's defined `fieldName` to match against
+   a field. Using a `columnName` simply won't work, unless `columnName`
+   and `fieldName` just happen to have the same value.
 
 
 <br>
