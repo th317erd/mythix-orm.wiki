@@ -101,7 +101,7 @@ The base Model class for Mythix ORM.
 
 <br>
 
-#### <a name="method-static-defaultScope"></a>static method `Model::defaultScope`(`connection`?: [Connection](./ConnectionBase))
+#### <a name="method-static-defaultScope"></a>static method `Model::defaultScope`(`query`: [QueryEngine](./QueryEngine))
 > One can apply a "default scope" to any model simply
 >  by providing this static method on the model. By
 >  default it will simply return the [QueryEngine](./QueryEngine)
@@ -130,10 +130,8 @@ The base Model class for Mythix ORM.
 >    ```
 >
 > **Arguments**:
->   * `connection`?: [Connection](./ConnectionBase)
->      > An optional connection to pass through.
->      >      This is needed if your models are not
->      >      bound to a connection.
+>   * `query`: [QueryEngine](./QueryEngine)
+>      > The query that you should add onto.
 >
 > **Return value**: class [QueryEngine](./QueryEngine)
 
