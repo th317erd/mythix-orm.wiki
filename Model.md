@@ -33,6 +33,82 @@ The base Model class for Mythix ORM.
 
 <br>
 
+#### <a name="method-_castFieldValue"></a>method `Model::_castFieldValue`(`field`: [Field](./Field), `value`: `any`)
+> This casts a field value to its type,
+>  by calling the field's `field.type.castValue`
+>  method for the type.
+>
+> **Arguments**:
+>  * `field`: [Field](./Field)
+>      > The field to use to cast the value. The `type` property
+>      >      on the field will be accessed, and the `type` properties
+>      >      `castValue` method will be called on the provided `value`
+>      >      argument.
+>  * `value`: `any`
+>      > The value to cast to the field's type. `null` is a valid
+>      >      value, and all `castValue` methods on types should properly
+>      >      handle it.
+>
+> **Return value**: `any`
+>  > The value provided, cast to the type of the field.
+
+
+<br>
+
+#### <a name="method-_constructField"></a>method `Model::_constructField`(`fieldName`, `field`)
+> This method simply creates the getters/setters
+>  for fields as defined by [_constructFields](./Model#method-_constructFields).
+>
+> **Arguments**:
+>  * `fieldName`
+>  * `field`
+
+
+<br>
+
+#### <a name="method-_constructFields"></a>method `Model::_constructFields`()
+> Construct the model's fields on the model instance.
+>  This method will iterate the `static Model.fields`
+>  fields for the model. For each field (except virtual
+>  fields), it will call `field.type.exposeToModel()`.
+>  If this method returns `true`, then the field will
+>  be added as a getter/setter to the model instance,
+>  with the name defined as the field's `fieldName`.
+>  For example, if a `User` model had a field named
+>  `fieldName: 'firstName'`, then the `firstName`
+>  property will be added to the model instance, as a
+>  getter/setter property on the instance. The getter/
+>  setter provide the functionality of sending data in
+>  and out of `get` and `set` methods on the field itself,
+>  and through each `field.type.castValue` method on set.
+>  The setter will also mark a field as dirty if it is set
+>  to a value that is different from the current value of
+>  the field. The [getDataValue](./Model#method-getDataValue) and
+>  [setDataValue](./Model#method-setDataValue) instance methods will bypass
+>  the getter/setter of each field, allowing direct access
+>  to the underlying attribute value.
+
+
+<br>
+
+#### <a name="method-_constructor"></a>method `Model::_constructor`(`data`?: `object`)
+> This is the final call the `constructor` makes
+>  before it finalizes instantiating the model.
+>  It calls [_constructFields](./Model#method-_constructFields) to
+>  construct the model's fields, and then it calls
+>  [_initializeModelData](./Model#method-_initializeModelData) to initialize
+>  the field values for the model.
+>
+> **Arguments**:
+>  * `data`?: `object`
+>      > Attributes provided to the model through
+>      >      the `constructor` call.
+>
+> **Return value**: ``undefined``
+
+
+<br>
+
 #### <a name="method-_getConnection"></a>method `Model::_getConnection`(`connection`?: [Connection](./ConnectionBase))
 > See [static _getConnection](./Model#method-static-_getConnection).
 >
@@ -56,6 +132,822 @@ The base Model class for Mythix ORM.
    a connection to your models. This will allow you to provide a
    connection directly when you create the model, which can make
    interacting with the model less tiresome. i.e. `new Model(null, { connection })`.
+
+
+<br>
+
+#### <a name="method-_getDirtyFields"></a>method `Model::_getDirtyFields`(`options`?: `object`)
+> Get the dirty fields of the model instance.
+>  The model instance property `Model.changes`
+>  calls this method to get the list of dirty
+>  fields for the model instance. Unlike
+>  `Model.changes`, which is a getter, you can
+>  pass `options` to this method, which can change
+>  its behavior. The `options` argument has the
+>  following shape:
+>  ```javascript
+>  {
+>    connection: <see>Connection</see>,
+>    update: boolean,
+>    insert: boolean,
+>    // ... any options you wish to pass to `connection.dirtyFieldHelper`
+>  }
+>  ```
+> 
+>  If this method is provided a [Connection](./ConnectionBase) via the
+>  `connection` options value, then it will assume it is being
+>  used in a connection method to fetch the dirty fields for
+>  a database operation (update, or insert). If it has a
+>  [Connection](./ConnectionBase) then it will behave a little differently.
+> 
+>  The first difference is that if a model field is not marked
+>  as dirty, then it will be passed through connection.dirtyFieldHelper.
+>  If this method returns any value other than `undefined`, then
+>  that value will be used as the "dirty" value for the field, and
+>  the field will be marked as dirty. This can be used when you
+>  want the connection itself to control the dirty state of a field.
+>  This is what is done with SQLite BigInt AUTOINCREMENT emulation.
+>  Any time an autoincrementing BigInt is being stored to a SQLite
+>  database with the `emulateBigIntAutoIncrement` option enabled,
+>  an internal counter for this field is incremented, and the field
+>  is automatically updated as "dirty" (on insert only, if the field
+>  has and `undefined` value).
+> 
+>  The next difference when using a `connection` in this method is
+>  that it will check if this is an "update" or an "insert" operation
+>  by checking the `update` and `insert` "option" keys respectively.
+>  If one of these is `true`, then it will invoke `defaultValue` property
+>  on the field, if said `defaultValue` has the `onUpdate`, or `onInsert`
+>  flags set to `true`. This can be used for example on `created_at`,
+>  and `updated_at` fields, which will only be marked dirty and given
+>  a value on an `insert` or `update` operation through the connection.
+> 
+>  Without a `connection` provided to this method, it will simply
+>  return the "change list" of all dirty fields on the model. The
+>  "change list" is an object, where each key is the name of the field,
+>  and each value is another object, with `previous` and `current` keys
+>  describe the change that took place to the field. For example:
+>  ```javascript
+>  DirtyFieldChangeList = {
+>    firstName: {
+>      previous: undefined,
+>      current: 'Bob',
+>    },
+>  }
+>  ```
+> 
+>  If no fields on the model are dirty, then an empty object
+>  will be returned. A field is considered "dirty" if its value
+>  is different from what it was when the model was first instantiated,
+>  or since the last time the [clearDirty](./Model#method-clearDirty) method was
+>  called.
+>
+> **Arguments**:
+>  * `options`?: `object`
+>      > Options to provide to the method.
+>
+> **Return value**: `DirtyFieldChangeList`
+>
+> **Notes**:
+>   * If this is an "update" or "insert" operation, as defined by
+   the `update` or `insert` "options", then the default value
+   for the field will be fetched via the QueryGenerator.getFieldDefaultValue
+   method through the provided `connection`.
+
+
+<br>
+
+#### <a name="method-_getFieldValue"></a>method `Model::_getFieldValue`(`fieldName`: `string`, `field`: [Field](./Field))
+> Get a field's value. Calling this is no different
+>  from accessing the field directly on the model instance
+>  itself. For example, `userInstance.firstName` is identical
+>  to calling `userInstance._getFieldValue('firstName', User.fields.firstName)`.
+> 
+>  This will call the `get` method defined on the field, if any is defined.
+>  If a `get` method is defined, then whatever value it returns will be
+>  the result of this method. If no `get` method is defined on the field,
+>  then `this.getDataValue(fieldName)` is called instead, and will provide
+>  the resulting return value for this method.
+>
+> **Arguments**:
+>  * `fieldName`: `string`
+>      > The name of the field whose value we wish to get.
+>  * `field`: [Field](./Field)
+>      > The field definition itself for the value we wish to get.
+>
+> **Return value**: `any`
+>
+> **Notes**:
+>   * Never call this method (or the model attribute by name), while
+   inside a field's `get` method. If you do, you will enter an
+   infinite recursive loop. Instead, call the provided `get`
+   method (as provided by the context), or call [getDataValue](./Model#method-getDataValue).
+>
+> **See also**: [Field](./Field)
+
+
+<br>
+
+#### <a name="method-_initializeFieldData"></a>method `Model::_initializeFieldData`(`fieldName`: `string`, `field`: [Field](./Field), `fieldValue`: `any`, `data`: `object`)
+> Set each field's initial value. Each field's value
+>  will first be fetched from the `data` argument
+>  given to the `constructor`--if any was given. After
+>  all field attributes have been set this way, then
+>  this method is called, being provided that value (if
+>  any) via the `fieldValue` argument. If `fieldValue`
+>  is `undefined`, then call the `defaultValue` property
+>  of the field to get the field's initial value.
+>
+> **Arguments**:
+>  * `fieldName`: `string`
+>      > The name of the field we are initializing.
+>  * `field`: [Field](./Field)
+>      > The field definition itself for the field
+>      >      we are initializing.
+>  * `fieldValue`: `any`
+>      > The field value as provided by the `data`
+>      >      argument to the model `constructor`, if
+>      >      any was provided.
+>  * `data`: `object`
+>      > The `data` argument, as provided to the
+>      >      `constructor` of the model.
+
+
+<br>
+
+#### <a name="method-_initializeModelData"></a>method `Model::_initializeModelData`(`data`?: `object`)
+> Initialize the field value for each field/attribute.
+>  If no `data` argument is passed to the constructor,
+>  then each field will be initialized to its default
+>  value, as defined by the `defaultValue` property on
+>  each field. A `null` value is a valid value, and
+>  though it will still be piped through each field's
+>  `field.type.castValue` method, it will discount the
+>  need to call `defaultValue` on the field.
+>  This method calls [_initializeFieldData](./Model#method-_initializeFieldData)
+>  to actually set the value of each field. Field values
+>  are set from the provided `data` object to the `constructor`
+>  first, for all fields, before any `defaultValue` calls
+>  for any fields are attempted.
+>
+> **Arguments**:
+>  * `data`?: `object`
+>      > Attributes values for fields. Can be nothing, in which case
+>      >      the `defaultValue` property for each field will be used instead.
+>      >      `null` is a valid value, and if an attribute has a `null` value,
+>      >      it will not be given a default value from `defaultValue`.
+>
+> **Notes**:
+>   * All fields have already been constructed before this
+   method is called via [_constructFields](./Model#method-_constructFields).
+>   * Virtual fields are not constructed against the model instance,
+   however, field types *can* modify the instance, and some do.
+   For example, the `Types.Model` and `Types.Models` virtual field
+   types inject relational methods on the model.
+>   * Only concrete fields are considered "attributes" of the model,
+   and can have an initial value provided via the `data` argument
+   to the constructor, or via a `defaultValue` property on the field.
+
+
+<br>
+
+#### <a name="method-_setFieldValue"></a>method `Model::_setFieldValue`(`fieldName`: `string`, `field`: [Field](./Field))
+> Set a field's value. Calling this is no different
+>  from setting the field directly on the model instance
+>  itself. For example, `userInstance.firstName = 'Bob'` is identical
+>  to calling `userInstance._setFieldValue('firstName', User.fields.firstName, 'Bob')`.
+> 
+>  This will call the `set` method defined on the field, if any is defined.
+>  If a `set` method is defined, then it is entirely up to the `set` method
+>  to call `this.setDataValue` to set the field's value.
+>  If no `set` method is defined on the field, then `this.setDataValue(fieldName, value)`
+>  is called instead, and will set the value on the field.
+>
+> **Arguments**:
+>  * `fieldName`: `string`
+>      > The name of the field whose value we wish to get.
+>  * `field`: [Field](./Field)
+>      > The field definition itself for the value we wish to get.
+>
+> **Return value**: `undefined`
+>
+> **Notes**:
+>   * This method will mark the field as dirty if the value provided
+   differs from the current value the field has.
+>   * Never call this method (or set the model attribute by name), while
+   inside a field's `set` method. If you do, you will enter an
+   infinite recursive loop. Instead, call the provided `set`
+   method (as provided by the context), or call [setDataValue](./Model#method-setDataValue).
+>
+> **See also**: [Field](./Field)
+
+
+<br>
+
+#### <a name="method-clearDirty"></a>method `Model::clearDirty`(`fieldName`?: `string`)
+> Clear the dirty state of the model, or of a single field.
+>  If a `fieldName` argument is provided, then only the specified
+>  field's "dirty" status will be cleared. If no `fieldName`
+>  argument is provided, then all field's on the model will have
+>  their "dirty" status cleared, and the model will no longer be
+>  "dirty".
+> 
+>  The "dirty" status of a field is cleared by 1) setting the real
+>  underlying field value (this._fieldData) to the dirty field value,
+>  and 2) removing the entry in `this._dirtyFieldData` on the model for
+>  the field.
+>
+> **Arguments**:
+>  * `fieldName`?: `string`
+>      > If specified, clear only this field's "dirty" status.
+>      >      If not specified, clear all fields on the model, making
+>      >      the entire model no longer dirty.
+>
+> **Return value**: `boolean`
+
+
+<br>
+
+#### <a name="method-constructor"></a>method `Model::constructor`(`data`?: `object`, `options`?: `object`)
+> Construct a new [Model](./Model) instance.
+>
+> **Arguments**:
+>  * `data`?: `object`
+>      > Attributes to provide to the new model instance.
+>      >      The key names should be a `fieldName`, not a `columnName`.
+>      >      Any model attribute missing from `data`, or whose value is
+>      >      `undefined`, will be given a default value from the `defaultValue`,
+>      >      field property for the field. If the `defaultValue` for the
+>      >      field is marked as a "remote" value (a value provided by the database)
+>      >      or if `defaultValue` is *not* marked with the flag
+>      >      `FLAG_ON_INITIALIZE`, then the field will remain with
+>      >      a value of `undefined`, at least until the model is stored
+>      >      to the database. The default for all methods provided to the
+>      >      `defaultValue` key of the field is to have the `FLAG_ON_INITIALIZE`
+>      >      flag, so the value will be created on model instantiation.
+>      >      Some default value methods however, such as `AUTOINCREMENT`,
+>      >      do not have the `FLAG_ON_INITIALIZE` set, because the defaultValue
+>      >      is provided by the database.
+>      >      `null` is a valid value, and if provided for
+>      >      an attribute, then the `defaultValue` will not be used.
+>      >      Any attribute value provided will go through
+>      >      `field.type.castValue` from the field `type` property
+>      >      (this includes `null` values). Any attributes provided
+>      >      will immediately be marked as "dirty" as soon as the model
+>      >      is instantiated.
+>  * `options`?: `object`
+>      > Options for the model. The only property Mythix ORM
+>      >      will use is the `connection` key. If provided, it will set
+>      >      this as the `_connection` property on the instance. Otherwise,
+>      >      these options are intended to be used by you, the developer,
+>      >      to do with as you please on your models. They can be fetched
+>      >      from any model instance simply by calling [getOptions](./Model#method-getOptions).
+>
+> **Return value**: [Model](./Model)
+
+
+<br>
+
+#### <a name="method-destroy"></a>method `Model::destroy`(`options`?: `object`)
+> Destroy this model instance.
+> 
+>  Calling this method will destroy this model from the database.
+>  If the model is not persisted, then nothing will happen, and
+>  `0` will be returned. If the model is persisted, the result
+>  of [Connection](./ConnectionBase) is returned, which is the number
+>  of rows modified in the database, which in this case should always
+>  be `1`.
+> 
+>  If the model has no primary key field defined, then an
+>  exception will be thrown.
+>
+> **Arguments**:
+>  * `options`?: `object`
+>      > Options to pass to the underlying [QueryEngine](./QueryEngine)
+>      >      call. If a `connection` property is present on this options object,
+>      >      then it will be used as the connection for this operation.
+>
+> **Return value**: `number`
+>  > The number of rows modified in the database.
+>
+> **Notes**:
+>   * A primary key is required on the model for this method
+   to work. If you don't have a primary key defined, then
+   to will need to create your own "destroy" operation.
+
+
+<br>
+
+#### <a name="method-getAttributes"></a>method `Model::getAttributes`()
+> Get all the models current raw attributes.
+>  This will return an object, where each key
+>  is the `fieldName` of each non-virtual (concrete)
+>  field on the model, and each value is the "current"
+>  value of the field on the model. The "current"
+>  value for each field could either be a dirty field
+>  value, or a clean (or raw) field value.
+> 
+>  This method is nearly identical to [toJSON](./Model#method-toJSON)
+>  except that [toJSON](./Model#method-toJSON) always adds the primary
+>  key to the result first, which only matters for JavaScript
+>  engines that honor the insertion order of keys in native
+>  Objects, which is never guaranteed.
+>
+> **Return value**: `object`
+>  > All models attributes (field values).
+>
+> **Notes**:
+>   * Field's with `undefined` values will not be included in the
+   resulting object.
+
+
+<br>
+
+#### <a name="method-getDataValue"></a>method `Model::getDataValue`(`fieldName`: `string`)
+> Get the current value of any field on the model.
+>  The "current" value will be the dirty value if
+>  the field is dirty, or it will be the clean
+>  value of the field if the field isn't dirty.
+> 
+>  This method is a "raw" get of the field's value
+>  in that it won't call `get` on the field descriptor,
+>  if any is defined. Instead it will first attempt to
+>  fetch the current value of the field from `this._dirtyFieldData`,
+>  if there is an entry for the field in the `this._dirtyFieldData`
+>  property of the model instance. If there is no "dirty" entry for
+>  the field, then its "clean value" (or raw value) will be fetched
+>  from the underlying `this._fieldData` storage area for field values.
+>
+> **Arguments**:
+>  * `fieldName`: `string`
+>      > The name of the field whose value you wish to fetch.
+>
+> **Return value**: `any`
+
+
+<br>
+
+#### <a name="method-getDirtyFields"></a>method `Model::getDirtyFields`(`options`?: `object`)
+> Get the dirty field descriptors themselves
+>  for all fields that are dirty.
+> 
+>  Whereas [_getDirtyFields](./Model#method-_getDirtyFields) returns
+>  a "change list" of dirty fields, this method
+>  will return the field descriptors themselves.
+>  An array of [Field](./Field) will be returned
+>  for each dirty field, or an empty array if no
+>  fields are dirty.
+>
+> **Arguments**:
+>  * `options`?: `object`
+>      > If provided, this will be the "options" supplied to
+>      >      [_getDirtyFields](./Model#method-_getDirtyFields).
+>
+> **Return value**: Array<[Field](./Field)>
+>  > The dirty fields of the model.
+
+
+<br>
+
+#### <a name="method-getOptions"></a>method `Model::getOptions`()
+> Get the options provided to the model, if any.
+>  This will always return an object, even if no
+>  options were provided, in which case the object
+>  will simply be an empty object.
+>
+> **Return value**: `object`
+>  > Options object provided by the user to the model
+>  >    when the model was constructed.
+
+
+<br>
+
+#### <a name="method-hasValidPrimaryKey"></a>method `Model::hasValidPrimaryKey`()
+> Checks if the primary key's value is valid.
+>  Validity checks are handled by the field's `type`.
+>  When this method is called, the primary key
+>  field for the model is fetched, and if found,
+>  the `field.type.isValidValue` method will be called
+>  and provided with the current value of the
+>  primary key field.
+> 
+>  [Type](./Type)
+>  is commonly implemented to be a strict check
+>  against the type. `null` will generally
+>  return `false` for an `isValidValue` call, however
+>  implementation details are entirely left up to
+>  the `isValidValue` method defined on the type.
+>
+> **Return value**: `boolean`
+
+
+<br>
+
+#### <a name="method-isDirty"></a>method `Model::isDirty`(`fieldName`?: `string`)
+> Check if the model is dirty or not.
+>  If a `fieldName` is provided as an argument,
+>  it will only check if the specified field
+>  is dirty or not. If not provided, then the
+>  entire model will be considered "dirty" if
+>  one or more fields are marked as "dirty".
+>
+> **Arguments**:
+>  * `fieldName`?: `string`
+>      > If provided, check if this one field is dirty. If not
+>      >      provided, then check if any field on the model is dirty.
+>
+> **Return value**: `boolean`
+
+
+<br>
+
+#### <a name="method-isPersisted"></a>method `Model::isPersisted`()
+> Check if the model is persisted or not.
+>  This has nothing to do with the model's "dirty" state.
+>  if the model is dirty, then this will still report
+>  `true` if the model was initially loaded from the database.
+>
+> **Return value**: `boolean`
+>  > `true` if the model was loaded from the database,
+>  >    `false` otherwise.
+
+
+<br>
+
+#### <a name="method-onAfterCreate"></a>method `Model::onAfterCreate`(`context`: `object`)
+> After insert model hook.
+> 
+>  This method will be called on each model instance
+>  after it has been inserted into the database.
+>  This method is called **after** each model instance
+>  has been fully stored, marked as persisted, and marked
+>  as not dirty. If you set any model fields in this method,
+>  then the model will be marked as dirty, and will be
+>  re-saved at the end of the insert operation.
+>
+> **Arguments**:
+>  * `context`: `object`
+>      > A context object that is provided to all model hooks.
+>      >      The shape of this object is `{ connection, Model, options }`.
+>      >      It will contain the current `connection` for the operation
+>      >      (which might be a transaction connection), the `Model` for
+>      >      the operation, which is the "root model" of the operation,
+>      >      not necessarily "this" model (the model whose hook is being
+>      >      called), and the "options" defined for the current operation.
+>      >  eslint-disable-next-line no-unused-vars.
+>
+> **Notes**:
+>   * **Use care when updating model attributes in this method**.
+   At the end of each insert operation, the models just stored
+   are scanned to see if any of them are dirty. If they are dirty
+   they will be re-stored to the database using an update operation.
+   This can happen for example if foreign keys are in use. We might
+   not be able to update a foreign key field value until after the insert
+   operation is completed. When a foreign key value is updated
+   post-insert, then the model might again become dirty, and be
+   updated post-insert. Because of this, you should be careful
+   about making your model dirty in any "after" hooks, as you
+   might unintentionally incur the cost of a post-insert update.
+
+
+<br>
+
+#### <a name="method-onAfterSave"></a>method `Model::onAfterSave`(`context`: `object`)
+> After insert or update model hook.
+> 
+>  This method will be called on each model instance
+>  after it has been inserted or updated in the database.
+>  This method is called **after** each model instance
+>  has been fully stored, marked as persisted, and marked
+>  as not dirty. If this is an insert operation, and
+>  if you set any model fields in this method,
+>  then the model will be marked as dirty, and will be
+>  re-saved at the end of the insert operation.
+>
+> **Arguments**:
+>  * `context`: `object`
+>      > A context object that is provided to all model hooks.
+>      >      The shape of this object is `{ connection, Model, options }`.
+>      >      It will contain the current `connection` for the operation
+>      >      (which might be a transaction connection), the `Model` for
+>      >      the operation, which is the "root model" of the operation,
+>      >      not necessarily "this" model (the model whose hook is being
+>      >      called), and the "options" defined for the current operation.
+>      >  eslint-disable-next-line no-unused-vars.
+>
+> **Notes**:
+>   * **Use care when updating model attributes in this method**.
+   At the end of each insert operation, the models just stored
+   are scanned to see if any of them are dirty. If they are dirty
+   they will be re-stored to the database using an update operation.
+   This can happen for example if foreign keys are in use. We might
+   not be able to update a foreign key field value until after the insert
+   operation is completed. When a foreign key value is updated
+   post-insert, then the model might again become dirty, and be
+   updated post-insert. Because of this, you should be careful
+   about making your model dirty in any "after" hooks, as you
+   might unintentionally incur the cost of a post-insert update.
+
+
+<br>
+
+#### <a name="method-onAfterUpdate"></a>method `Model::onAfterUpdate`(`context`: `object`)
+> After update model hook.
+> 
+>  This method will be called on each model instance
+>  after it has been update in the database.
+>  This method is called **after** each model instance
+>  has been fully stored, marked as persisted, and marked
+>  as not dirty. Unlike an insert operation, update operations
+>  do not have a post-operation dirty model scan and re-update.
+>  You can safely update model attributes in this method without
+>  the worry of incurring the cost of an extra store operation.
+>  However, if you do set model attributes in this method, then
+>  the model will be marked dirty when the update operation is complete.
+>
+> **Arguments**:
+>  * `context`: `object`
+>      > A context object that is provided to all model hooks.
+>      >      The shape of this object is `{ connection, Model, options }`.
+>      >      It will contain the current `connection` for the operation
+>      >      (which might be a transaction connection), the `Model` for
+>      >      the operation, which is the "root model" of the operation,
+>      >      not necessarily "this" model (the model whose hook is being
+>      >      called), and the "options" defined for the current operation.
+>      >  eslint-disable-next-line no-unused-vars.
+
+
+<br>
+
+#### <a name="method-onBeforeCreate"></a>method `Model::onBeforeCreate`(`context`: `object`)
+> Before insert model hook.
+> 
+>  This method will be called on each model instance
+>  before it is inserted into the database. This method
+>  is called before dirty fields are calculated for
+>  the insert operation, so you can set field values
+>  here before insert, and they will be captured and
+>  inserted into the database.
+>
+> **Arguments**:
+>  * `context`: `object`
+>      > A context object that is provided to all model hooks.
+>      >      The shape of this object is `{ connection, Model, options }`.
+>      >      It will contain the current `connection` for the operation
+>      >      (which might be a transaction connection), the `Model` for
+>      >      the operation, which is the "root model" of the operation,
+>      >      not necessarily "this" model (the model whose hook is being
+>      >      called), and the "options" defined for the current operation.
+>      >  eslint-disable-next-line no-unused-vars.
+
+
+<br>
+
+#### <a name="method-onBeforeSave"></a>method `Model::onBeforeSave`(`context`: `object`)
+> Before save model hook.
+> 
+>  This method will be called on each model instance
+>  before it is inserted or updated in the database.
+>  This method is called before dirty fields are calculated
+>  for the insert or update operation, so you can set field
+>  values here before update, and they will be captured and
+>  updated in the database.
+>
+> **Arguments**:
+>  * `context`: `object`
+>      > A context object that is provided to all model hooks.
+>      >      The shape of this object is `{ connection, Model, options }`.
+>      >      It will contain the current `connection` for the operation
+>      >      (which might be a transaction connection), the `Model` for
+>      >      the operation, which is the "root model" of the operation,
+>      >      not necessarily "this" model (the model whose hook is being
+>      >      called), and the "options" defined for the current operation.
+>      >  eslint-disable-next-line no-unused-vars.
+>
+> **Notes**:
+>   * This is the final hook call before the insert or update
+   operation sends your data off to the database.
+
+
+<br>
+
+#### <a name="method-onBeforeUpdate"></a>method `Model::onBeforeUpdate`(`context`: `object`)
+> Before update model hook.
+> 
+>  This method will be called on each model instance
+>  before it is updated in the database. This method
+>  is called before dirty fields are calculated for
+>  the update operation, so you can set field values
+>  here before update, and they will be captured and
+>  updated in the database.
+>
+> **Arguments**:
+>  * `context`: `object`
+>      > A context object that is provided to all model hooks.
+>      >      The shape of this object is `{ connection, Model, options }`.
+>      >      It will contain the current `connection` for the operation
+>      >      (which might be a transaction connection), the `Model` for
+>      >      the operation, which is the "root model" of the operation,
+>      >      not necessarily "this" model (the model whose hook is being
+>      >      called), and the "options" defined for the current operation.
+>      >  eslint-disable-next-line no-unused-vars.
+
+
+<br>
+
+#### <a name="method-onValidate"></a>method `Model::onValidate`(`context`: `object`)
+> Validate all concrete fields on the model.
+>  This method is called before any "insert"
+>  or "update" operation happens for the model.
+>  It will iterate all the fields of the model,
+>  and call the `validate` method defined on
+>  each field descriptor ([Field](./Field)),
+>  if any is defined.
+>  Each `validate` method is asynchronous, so
+>  all promises will be collected from all `validate`
+>  method calls, and will be awaited upon via
+>  `await Promise.all(validatePromises);`.
+> 
+>  Model validation will fail if any `validate`
+>  method throws an exception.
+> 
+>  `onValidate` is called directly from [onBeforeSave](./Model#method-onBeforeSave),
+>  so make certain you call `super.onBeforeSave(...args)` if you
+>  overload `onBeforeSave`. If you don't, your validation hooks
+>  won't be called. This design was deliberate, so the developer
+>  could choose to bypass model validation on purpose simply
+>  by not calling `super.onBeforeSave(...args)` should they choose not to.
+> 
+>  Feel free to overload `onValidate` to provide your own implementation.
+>
+> **Arguments**:
+>  * `context`: `object`
+>      > A context object that is provided to all model hooks.
+>      >      The shape of this object is `{ connection, Model, options }`.
+>      >      It will contain the current `connection` for the operation
+>      >      (which might be a transaction connection), the `Model` for
+>      >      the operation, which is the "root model" of the operation,
+>      >      not necessarily "this" model (the model whose hook is being
+>      >      called), and the "options" defined for the current operation.
+>
+> **Return value**: `Array<any>`
+>  > Results of each `validate` call from each field. Will generally
+>  >    be `undefined` for each call. The validation for a field will
+>  >    only fail if an exception is thrown. `false` or `null` as a
+>  >    return value from a `validate` call is meaningless
+>  >    (unless you yourself wish to do something with it).
+>
+> **Notes**:
+>   * `validate` properties on fields **must** always be methods.
+   Unlike other ORMs, we don't allow a pattern, a RegExp, or
+   anything else. You must provide the implementation of each
+   `validate` method directly yourself (which could for example
+   use a RegExp to check the field's value).
+
+
+<br>
+
+#### <a name="method-reload"></a>method `Model::reload`(`options`?: `object`)
+> Reload the model in-place.
+> 
+>  This method will create a query selecting this model
+>  from the database by its primary key. It will then
+>  take the columns from the select operation, and will
+>  apply the values to the model's fields in-place.
+> 
+>  If a row is returned from the database, then the model's
+>  fields will be updated, `this.clearDirty()` will be
+>  called to clear the dirty status of the model, and
+>  finally the model will be marked as persisted.
+> 
+>  If no row is returned from the database, then this method
+>  will immediately return, and the model won't be updated.
+> 
+>  If the model has no primary key field defined, then an
+>  exception will be thrown.
+>
+> **Arguments**:
+>  * `options`?: `object`
+>      > Options to pass to the underlying [QueryEngine](./QueryEngine)
+>      >      call. If a `connection` property is present on this options object,
+>      >      then it will be used as the connection for this operation.
+>
+> **Return value**: `undefined`
+>
+> **Notes**:
+>   * A primary key is required on the model for this method
+   to work. If you don't have a primary key defined, then
+   to will need to create your own "reload" operation.
+
+
+<br>
+
+#### <a name="method-save"></a>method `Model::save`(`options`?: `object`)
+> Persist the model to the database.
+> 
+>  This method will either initiate an insert
+>  operation against the model (if `this.isPersisted()`
+>  returns `false`), or initiate an update operation (
+>  if `this.isPersisted()` returns `true`).
+> 
+>  This method will do nothing, and immediately return
+>  `false` if the model is not dirty. If you provide
+>  the option `force: true` as a property in the `options`
+>  argument, then all fields will forcefully be marked as
+>  dirty, using the current field's value as the "dirty"
+>  value for each field, and then the model will be either
+>  inserted or updated, based on the result from `isPersisted`.
+>  Using `force: true` will essentially send and insert or
+>  update operation through the connection that will update
+>  ALL columns for the model row in the database, regardless
+>  of if they were actually dirty or not.
+> 
+>  At the end of this method, assuming the operation was successful,
+>  `this.clearDirty()` will be called on the model instance to clear its
+>  dirty state, and then `true` will be returned, letting the caller
+>  know the operation completed successfully.
+>
+> **Arguments**:
+>  * `options`?: `object`
+>      > Options to pass to the underlying connection
+>      >      [Connection](./ConnectionBase) or [Connection](./ConnectionBase)
+>      >      call. If a `connection` property is present on this
+>      >      options object, then it will be used as the connection
+>      >      for this operation.
+>
+> **Return value**: `boolean`
+>  > `true` if the model was persisted through the database,
+>  >    or `false` otherwise. `false` doesn't mean there was an
+>  >    error. Errors will be thrown. `false` simply means that
+>  >    the model had no dirty fields, so it was never sent to
+>  >    the database.
+
+
+<br>
+
+#### <a name="method-setAttributes"></a>method `Model::setAttributes`(`attributes`: `object` | `Model`, `noPrimaryKey`: `boolean`)
+> Set attributes on the model via the provided object.
+>  The provided object should contain keys that are
+>  field names for each field you wish to set. The
+>  value of each key will be what is set onto the field.
+>  This method ignores virtual fields, so if any virtual
+>  field names are supplied, then will be silently skipped.
+>  This method is identical to calling `modelInstance[fieldName] = value`
+>  on every key in the object provided.
+>
+> **Arguments**:
+>  * `attributes`: `object` | `Model`
+>      > The attributes to set on the model. The keys
+>      >      of the model should be field names.
+>  * `noPrimaryKey`: `boolean`
+>      > If `true`, then the primary key of the model
+>      >      (if any is defined) will be skipped, and won't
+>      >      be set, even if the provided `attributes` argument
+>      >      contains a value for the primary key.
+>
+> **Return value**: `undefined`
+>
+> **Notes**:
+>   * Any `undefined` value in the provided object will be
+   ignored, and no update will occur for the field.
+>   * If a raw object instead of a model instance is provided,
+   then `hasOwnProperty` is called for each field name,
+   and if the provided object doesn't contain its "own"
+   property matching the field name, the field will be
+   silently skipped, and not set.
+
+
+<br>
+
+#### <a name="method-setDataValue"></a>method `Model::setDataValue`(`fieldName`: `string`, `value`: `any`)
+> Set the current value of any field on the model.
+>  The "current" value will be the dirty value if
+>  the field is dirty, or it will be the clean
+>  value of the field if the field isn't dirty.
+> 
+>  This method is a "raw" set of the field's value
+>  in that it won't call `set` on the field descriptor,
+>  if any is defined. Instead, it will mark the field as
+>  dirty by setting the value provided as an entry for
+>  the field in the `this._dirtyFieldData` property of
+>  the model instance. If the value set is equal to the
+>  "clean value" of the field, as found in `this._fieldData`,
+>  then the dirty entry for the field will be cleared (deleted)
+>  instead.
+>
+> **Arguments**:
+>  * `fieldName`: `string`
+>      > The name of the field whose value you wish to set.
+>  * `value`: `any`
+>      > Value to set the field to. The will be sent through
+>      >      `field.type.castValue` to cast the incoming value
+>      >      to the field's type.
+>
+> **Return value**: `undefined`
+>
+> **Notes**:
+>   * This method will always call [updateDirtyID](./Model#method-updateDirtyID),
+   invalidating all down-stream cache for this model instance.
 
 
 <br>
@@ -988,6 +1880,48 @@ The base Model class for Mythix ORM.
 >      > If `true`, then list the models fields.
 >
 > **Return value**: `string`
+
+
+<br>
+
+#### <a name="method-toJSON"></a>method `Model::toJSON`()
+> Return a raw Object of the model's attributes,
+>  ready to be passed through `JSON.stringify`. This
+>  method is nearly identical to [getAttributes](./Model#method-getAttributes)
+>  except that it always inserts the primary key of the model
+>  (if the model has one) first. The other difference
+>  between this method and [getAttributes](./Model#method-getAttributes)
+>  is that this method will call `field.type.serialize` on
+>  each field value.
+>
+> **Return value**: `object`
+>  > All model attributes, ready to be serialized.
+>
+> **See also**: [Type](./Type)
+
+
+<br>
+
+#### <a name="method-toString"></a>method `Model::toString`()
+> Get a string representation of this model.
+>
+> **Return value**: `string`
+>  > The model's name and attributes as a string.
+
+
+<br>
+
+#### <a name="method-updateDirtyID"></a>method `Model::updateDirtyID`()
+> Update the `this.dirtyID` cache key of the model.
+>  This is called any time a field is marked as "dirty" on the model.
+>  The `dirtyID` property of a model is an instance of
+>  a [CacheKey](./CacheKey) that is intended to be used for
+>  caching systems. The [CacheKey](./CacheKey) instance can
+>  be used for a key into a WeakMap, which can cache things.
+>  Because this is updated to a new instance of a [CacheKey](./CacheKey)
+>  any time *any* field on the model is marked as dirty,
+>  any cache for this model will be invalidated as soon
+>  as any field on the model is dirty.
 
 
 <br>
