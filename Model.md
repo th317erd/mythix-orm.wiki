@@ -15,8 +15,8 @@ The base Model class for Mythix ORM.
   * Many model methods have both static and instance
    methods of the same name that do the same thing.
    This is because it is common to access Model
-   methods directly on the model as well as an
-   instance. For example, [Model](./Model) is both
+   methods directly on the model class as well as an
+   instance. For example, [static getModelName](./Model#method-static-getModelName) is both
    a static method, and an instance method. Nearly all
    the methods listed here have both a `static` and
    and instance version. We are only listing the `static`
@@ -57,7 +57,7 @@ The base Model class for Mythix ORM.
 
 #### <a name="method-_constructField"></a>method `Model::_constructField`(`fieldName`, `field`)
 > This method simply creates the getters/setters
->  for fields as defined by [_constructFields](./Model#method-_constructFields).
+>  for fields as described by [_constructFields](./Model#method-_constructFields).
 >
 > **Arguments**:
 >  * `fieldName`
@@ -243,7 +243,7 @@ The base Model class for Mythix ORM.
    infinite recursive loop. Instead, call the provided `get`
    method (as provided by the context), or call [getDataValue](./Model#method-getDataValue).
 >
-> **See also**: [Field](./Field)
+> **See also**: 
 
 
 <br>
@@ -339,7 +339,7 @@ The base Model class for Mythix ORM.
    infinite recursive loop. Instead, call the provided `set`
    method (as provided by the context), or call [setDataValue](./Model#method-setDataValue).
 >
-> **See also**: [Field](./Field)
+> **See also**: 
 
 
 <br>
@@ -414,7 +414,7 @@ The base Model class for Mythix ORM.
 >  Calling this method will destroy this model from the database.
 >  If the model is not persisted, then nothing will happen, and
 >  `0` will be returned. If the model is persisted, the result
->  of [Connection](./ConnectionBase) is returned, which is the number
+>  of Connection.destroy is returned, which is the number
 >  of rows modified in the database, which in this case should always
 >  be `1`.
 > 
@@ -423,7 +423,7 @@ The base Model class for Mythix ORM.
 >
 > **Arguments**:
 >  * `options`?: `object`
->      > Options to pass to the underlying [QueryEngine](./QueryEngine)
+>      > Options to pass to the underlying QueryEngine.destroy
 >      >      call. If a `connection` property is present on this options object,
 >      >      then it will be used as the connection for this operation.
 >
@@ -433,7 +433,7 @@ The base Model class for Mythix ORM.
 > **Notes**:
 >   * A primary key is required on the model for this method
    to work. If you don't have a primary key defined, then
-   to will need to create your own "destroy" operation.
+   you will need to create your own "destroy" operation.
 
 
 <br>
@@ -451,7 +451,9 @@ The base Model class for Mythix ORM.
 >  except that [toJSON](./Model#method-toJSON) always adds the primary
 >  key to the result first, which only matters for JavaScript
 >  engines that honor the insertion order of keys in native
->  Objects, which is never guaranteed.
+>  Objects, which is never guaranteed. [toJSON](./Model#method-toJSON)
+>  also differs from this method by calling `field.type.serialize`
+>  for every attribute on the model.
 >
 > **Return value**: `object`
 >  > All models attributes (field values).
@@ -531,7 +533,7 @@ The base Model class for Mythix ORM.
 >  and provided with the current value of the
 >  primary key field.
 > 
->  [Type](./Type)
+>  Type.isValidValue
 >  is commonly implemented to be a strict check
 >  against the type. `null` will generally
 >  return `false` for an `isValidValue` call, however
@@ -828,7 +830,7 @@ The base Model class for Mythix ORM.
 >
 > **Arguments**:
 >  * `options`?: `object`
->      > Options to pass to the underlying [QueryEngine](./QueryEngine)
+>      > Options to pass to the underlying QueryEngine.first
 >      >      call. If a `connection` property is present on this options object,
 >      >      then it will be used as the connection for this operation.
 >
@@ -837,7 +839,7 @@ The base Model class for Mythix ORM.
 > **Notes**:
 >   * A primary key is required on the model for this method
    to work. If you don't have a primary key defined, then
-   to will need to create your own "reload" operation.
+   you will need to create your own "reload" operation.
 
 
 <br>
@@ -862,15 +864,16 @@ The base Model class for Mythix ORM.
 >  ALL columns for the model row in the database, regardless
 >  of if they were actually dirty or not.
 > 
->  At the end of this method, assuming the operation was successful,
+>  At the end of this method--assuming the operation was successful--
 >  `this.clearDirty()` will be called on the model instance to clear its
->  dirty state, and then `true` will be returned, letting the caller
+>  dirty state, and then the model will be marked as persisted.
+>  Finally, `true` will be returned, letting the caller
 >  know the operation completed successfully.
 >
 > **Arguments**:
 >  * `options`?: `object`
 >      > Options to pass to the underlying connection
->      >      [Connection](./ConnectionBase) or [Connection](./ConnectionBase)
+>      >      Connection.insert or Connection.update
 >      >      call. If a `connection` property is present on this
 >      >      options object, then it will be used as the connection
 >      >      for this operation.
@@ -1897,7 +1900,7 @@ The base Model class for Mythix ORM.
 > **Return value**: `object`
 >  > All model attributes, ready to be serialized.
 >
-> **See also**: [Type](./Type)
+> **See also**: 
 
 
 <br>
