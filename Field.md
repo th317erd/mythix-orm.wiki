@@ -98,6 +98,16 @@ Field class, that holds the properties
 
 <br>
 
+#### <a name="property-type"></a>property `Field::type`: `Type`
+> The type of the field. Can be either a virtual or concrete type.
+>      You can supply either a `Type` instance (`type: new Types.BigIntType()`),
+>      a `Type` class (`type: Types.BigIntType`), a type wrapper
+>      (`type: Types.BIGINT`), or a `Type` instance created through a type
+>      wrapper (`type: Types.BIGINT(8)`).
+
+
+<br>
+
 #### <a name="property-primaryKey"></a>property `Field::primaryKey`: `boolean` = `false`
 > If `true`, then this field will be the primary key of the model.
 >      It will also be marked as the primary key in the underlying database.

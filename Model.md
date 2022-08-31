@@ -247,7 +247,7 @@ The base Model class for Mythix ORM.
    infinite recursive loop. Instead, call the provided `get`
    method (as provided by the context), or call [Model.getDataValue](./Model#method-getDataValue).
 >
-> **See also**: Field.get
+> **See also**: [Field](./Field)
 
 
 <br>
@@ -343,7 +343,7 @@ The base Model class for Mythix ORM.
    infinite recursive loop. Instead, call the provided `set`
    method (as provided by the context), or call [Model.setDataValue](./Model#method-setDataValue).
 >
-> **See also**: Field.set
+> **See also**: [Field](./Field)
 
 
 <br>

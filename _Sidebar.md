@@ -17,6 +17,7 @@
   * property [dialect](./ConnectionBase#property-dialect)
 * [class Field](./Field)
   * property [_isMythixField](./Field#property-_isMythixField)
+  * property [type](./Field#property-type)
   * property [primaryKey](./Field#property-primaryKey)
   * property [fieldName](./Field#property-fieldName)
   * property [allowNull](./Field#property-allowNull)
