@@ -16,7 +16,7 @@ The base Model class for Mythix ORM.
    methods of the same name that do the same thing.
    This is because it is common to access Model
    methods directly on the model class as well as an
-   instance. For example, [static getModelName](./Model#method-static-getModelName) is both
+   instance. For example, [Model.static getModelName](./Model#method-static-getModelName) is both
    a static method, and an instance method. Nearly all
    the methods listed here have both a `static` and
    and instance version. We are only listing the `static`
@@ -27,7 +27,7 @@ The base Model class for Mythix ORM.
    unless you know exactly what you are doing.
    It also implies that there is another method
    that can and should be overloaded instead.
-#### <a name="property-_isMythixModel"></a>static property `Model::_isMythixModel`: `boolean` = `true`
+#### <a name="property-_isMythixModel"></a>static property `Model::_isMythixModel`: `boolean`
 > This property assists with type checking.
 
 
@@ -57,7 +57,7 @@ The base Model class for Mythix ORM.
 
 #### <a name="method-_constructField"></a>method `Model::_constructField`(`fieldName`, `field`)
 > This method simply creates the getters/setters
->  for fields as described by [_constructFields](./Model#method-_constructFields).
+>  for fields as described by [Model._constructFields](./Model#method-_constructFields).
 >
 > **Arguments**:
 >  * `fieldName`
@@ -83,8 +83,8 @@ The base Model class for Mythix ORM.
 >  and through each `field.type.castValue` method on set.
 >  The setter will also mark a field as dirty if it is set
 >  to a value that is different from the current value of
->  the field. The [getDataValue](./Model#method-getDataValue) and
->  [setDataValue](./Model#method-setDataValue) instance methods will bypass
+>  the field. The [Model.getDataValue](./Model#method-getDataValue) and
+>  [Model.setDataValue](./Model#method-setDataValue) instance methods will bypass
 >  the getter/setter of each field, allowing direct access
 >  to the underlying attribute value.
 
@@ -94,9 +94,9 @@ The base Model class for Mythix ORM.
 #### <a name="method-_constructor"></a>method `Model::_constructor`(`data`?: `object`)
 > This is the final call the `constructor` makes
 >  before it finalizes instantiating the model.
->  It calls [_constructFields](./Model#method-_constructFields) to
+>  It calls [Model._constructFields](./Model#method-_constructFields) to
 >  construct the model's fields, and then it calls
->  [_initializeModelData](./Model#method-_initializeModelData) to initialize
+>  [Model._initializeModelData](./Model#method-_initializeModelData) to initialize
 >  the field values for the model.
 >
 > **Arguments**:
@@ -110,7 +110,7 @@ The base Model class for Mythix ORM.
 <br>
 
 #### <a name="method-_getConnection"></a>method `Model::_getConnection`(`connection`?: [Connection](./ConnectionBase))
-> See [static _getConnection](./Model#method-static-_getConnection).
+> See [Model.static _getConnection](./Model#method-static-_getConnection).
 >
 > **Arguments**:
 >  * `connection`?: [Connection](./ConnectionBase)
@@ -119,13 +119,13 @@ The base Model class for Mythix ORM.
 >      >      Otherwise, if not provided, or a falsy value,
 >      >      then attempt to fallback to `modelInstance._connection`,
 >      >      if that also fails to find a connection, the finally
->      >      the method will call [static _getConnection](./Model#method-static-_getConnection)
+>      >      the method will call [Model.static _getConnection](./Model#method-static-_getConnection)
 >      >      to get the bound connection, if any is available.
 >
 > **Return value**: [Connection](./ConnectionBase)
 >
 > **Notes**:
->   * Pay attention that unlike [static _getConnection](./Model#method-static-_getConnection)
+>   * Pay attention that unlike [Model.static _getConnection](./Model#method-static-_getConnection)
    this checks the model's instance for `._connection` property. If that is
    a valid connection, then it will be returned before the bound
    connection. This is helpful when you have chosen not to bind
@@ -199,7 +199,7 @@ The base Model class for Mythix ORM.
 >  If no fields on the model are dirty, then an empty object
 >  will be returned. A field is considered "dirty" if its value
 >  is different from what it was when the model was first instantiated,
->  or since the last time the [clearDirty](./Model#method-clearDirty) method was
+>  or since the last time the [Model.clearDirty](./Model#method-clearDirty) method was
 >  called.
 >
 > **Arguments**:
@@ -241,9 +241,9 @@ The base Model class for Mythix ORM.
 >   * Never call this method (or the model attribute by name), while
    inside a field's `get` method. If you do, you will enter an
    infinite recursive loop. Instead, call the provided `get`
-   method (as provided by the context), or call [getDataValue](./Model#method-getDataValue).
+   method (as provided by the context), or call [Model.getDataValue](./Model#method-getDataValue).
 >
-> **See also**: 
+> **See also**: Field.get
 
 
 <br>
@@ -284,7 +284,7 @@ The base Model class for Mythix ORM.
 >  though it will still be piped through each field's
 >  `field.type.castValue` method, it will discount the
 >  need to call `defaultValue` on the field.
->  This method calls [_initializeFieldData](./Model#method-_initializeFieldData)
+>  This method calls [Model._initializeFieldData](./Model#method-_initializeFieldData)
 >  to actually set the value of each field. Field values
 >  are set from the provided `data` object to the `constructor`
 >  first, for all fields, before any `defaultValue` calls
@@ -299,7 +299,7 @@ The base Model class for Mythix ORM.
 >
 > **Notes**:
 >   * All fields have already been constructed before this
-   method is called via [_constructFields](./Model#method-_constructFields).
+   method is called via [Model._constructFields](./Model#method-_constructFields).
 >   * Virtual fields are not constructed against the model instance,
    however, field types *can* modify the instance, and some do.
    For example, the `Types.Model` and `Types.Models` virtual field
@@ -337,9 +337,9 @@ The base Model class for Mythix ORM.
 >   * Never call this method (or set the model attribute by name), while
    inside a field's `set` method. If you do, you will enter an
    infinite recursive loop. Instead, call the provided `set`
-   method (as provided by the context), or call [setDataValue](./Model#method-setDataValue).
+   method (as provided by the context), or call [Model.setDataValue](./Model#method-setDataValue).
 >
-> **See also**: 
+> **See also**: Field.set
 
 
 <br>
@@ -401,7 +401,7 @@ The base Model class for Mythix ORM.
 >      >      this as the `_connection` property on the instance. Otherwise,
 >      >      these options are intended to be used by you, the developer,
 >      >      to do with as you please on your models. They can be fetched
->      >      from any model instance simply by calling [getOptions](./Model#method-getOptions).
+>      >      from any model instance simply by calling [Model.getOptions](./Model#method-getOptions).
 >
 > **Return value**: [Model](./Model)
 
@@ -447,11 +447,11 @@ The base Model class for Mythix ORM.
 >  value for each field could either be a dirty field
 >  value, or a clean (or raw) field value.
 > 
->  This method is nearly identical to [toJSON](./Model#method-toJSON)
->  except that [toJSON](./Model#method-toJSON) always adds the primary
+>  This method is nearly identical to [Model.toJSON](./Model#method-toJSON)
+>  except that [Model.toJSON](./Model#method-toJSON) always adds the primary
 >  key to the result first, which only matters for JavaScript
 >  engines that honor the insertion order of keys in native
->  Objects, which is never guaranteed. [toJSON](./Model#method-toJSON)
+>  Objects, which is never guaranteed. [Model.toJSON](./Model#method-toJSON)
 >  also differs from this method by calling `field.type.serialize`
 >  for every attribute on the model.
 >
@@ -493,7 +493,7 @@ The base Model class for Mythix ORM.
 > Get the dirty field descriptors themselves
 >  for all fields that are dirty.
 > 
->  Whereas [_getDirtyFields](./Model#method-_getDirtyFields) returns
+>  Whereas [Model._getDirtyFields](./Model#method-_getDirtyFields) returns
 >  a "change list" of dirty fields, this method
 >  will return the field descriptors themselves.
 >  An array of [Field](./Field) will be returned
@@ -503,7 +503,7 @@ The base Model class for Mythix ORM.
 > **Arguments**:
 >  * `options`?: `object`
 >      > If provided, this will be the "options" supplied to
->      >      [_getDirtyFields](./Model#method-_getDirtyFields).
+>      >      [Model._getDirtyFields](./Model#method-_getDirtyFields).
 >
 > **Return value**: Array<[Field](./Field)>
 >  > The dirty fields of the model.
@@ -773,7 +773,7 @@ The base Model class for Mythix ORM.
 >  Model validation will fail if any `validate`
 >  method throws an exception.
 > 
->  `onValidate` is called directly from [onBeforeSave](./Model#method-onBeforeSave),
+>  `onValidate` is called directly from [Model.onBeforeSave](./Model#method-onBeforeSave),
 >  so make certain you call `super.onBeforeSave(...args)` if you
 >  overload `onBeforeSave`. If you don't, your validation hooks
 >  won't be called. This design was deliberate, so the developer
@@ -949,7 +949,7 @@ The base Model class for Mythix ORM.
 > **Return value**: `undefined`
 >
 > **Notes**:
->   * This method will always call [updateDirtyID](./Model#method-updateDirtyID),
+>   * This method will always call [Model.updateDirtyID](./Model#method-updateDirtyID),
    invalidating all down-stream cache for this model instance.
 
 
@@ -1074,7 +1074,7 @@ The base Model class for Mythix ORM.
 #### <a name="method-static-defaultScope"></a>static method `Model::defaultScope`(`query`: [QueryEngine](./QueryEngine))
 > One can apply a "default scope" to any model simply
 >  by providing this static method on the model. By
->  default it will simply return the [QueryEngine](./QueryEngine)
+>  default it will simply return the [derp](./QueryEngine)
 >  instance (a query) that it was provided.
 > 
 >  The way this works is simple. The caller provides the
@@ -1088,7 +1088,7 @@ The base Model class for Mythix ORM.
 >  provide a `static defaultScope` method on your model
 >  class that would modify the base query. See the following example:
 >
-> **Examples**:
+> **Example**:
 >  * ```typescript
 >    class User extends Model {
 >      static defaultScope(baseQuery) {
@@ -1286,7 +1286,7 @@ The base Model class for Mythix ORM.
 >  information. This will be what is stored in the
 >  relationship field map for the specified target
 >  field.
->  See [static getForeignKeyFieldsMap](./Model#method-static-getForeignKeyFieldsMap) for more information.
+>  See [Model.static getForeignKeyFieldsMap](./Model#method-static-getForeignKeyFieldsMap) for more information.
 >
 > **Arguments**:
 >  * `connection`?: [Connection](./ConnectionBase)
@@ -1395,7 +1395,7 @@ The base Model class for Mythix ORM.
 > **Notes**:
 >   * This will return the "plural" name of the model.
 >
-> **See also**: [static getSingularName](./Model#method-static-getSingularName)
+> **See also**: [Model.static getSingularName](./Model#method-static-getSingularName)
 
 
 <br>
@@ -1427,9 +1427,9 @@ The base Model class for Mythix ORM.
 > This method is called any time a `Model.where` or
 >  `Model.$` property is accessed. It returns a query,
 >  based off this model class (as the root model).
->  It will first call [static getUnscopedQueryEngine](./Model#method-static-getUnscopedQueryEngine)
+>  It will first call [Model.static getUnscopedQueryEngine](./Model#method-static-getUnscopedQueryEngine)
 >  to get the root query for the model, and then it will
->  call [static defaultScope](./Model#method-static-defaultScope) to apply any
+>  call [Model.static defaultScope](./Model#method-static-defaultScope) to apply any
 >  default scope to the root query. Finally, it will return
 >  the query to the user to start interacting with.
 >
@@ -1472,7 +1472,7 @@ The base Model class for Mythix ORM.
 #### <a name="method-static-getSingularName"></a>static method `Model::getSingularName`()
 > Get the singular model name for this model. By default
 >  this will be the name of the class itself, i.e.
->  `this.name`. You should probably overload [static getModelName](./Model#method-static-getModelName)
+>  `this.name`. You should probably overload [Model.static getModelName](./Model#method-static-getModelName)
 >  to provide your own model name, instead of overloading this method.
 >
 > **Return value**: `string`
@@ -1480,17 +1480,17 @@ The base Model class for Mythix ORM.
 >
 > **Notes**:
 >   * This will return the "singular" name of the model
-   which is the same as [static getModelName](./Model#method-static-getModelName).
->   * This method simply calls [static getModelName](./Model#method-static-getModelName)
+   which is the same as [Model.static getModelName](./Model#method-static-getModelName).
+>   * This method simply calls [Model.static getModelName](./Model#method-static-getModelName)
    to get the singular model name.
 >
-> **See also**: [static getPluralModelName](./Model#method-static-getPluralModelName), [static getModelName](./Model#method-static-getModelName)
+> **See also**: [Model.static getPluralModelName](./Model#method-static-getPluralModelName), [Model.static getModelName](./Model#method-static-getModelName)
 
 
 <br>
 
 #### <a name="method-static-getSortedFields"></a>static method `Model::getSortedFields`(`fieldNames`?: `Array<string>`)
-> This method is identical to [static getFields](./Model#method-static-getFields)
+> This method is identical to [Model.static getFields](./Model#method-static-getFields)
 >  except that it will always return an Array of fields, and the
 >  fields will always be sorted by their `fieldName`.
 >
@@ -1531,7 +1531,7 @@ The base Model class for Mythix ORM.
 #### <a name="method-static-getUnscopedQueryEngine"></a>static method `Model::getUnscopedQueryEngine`(`connection`?: [Connection](./ConnectionBase), `options`?: `object`)
 > This method is called any time a `query.unscoped()`
 >  call is made. It will return the query's "root class"
->  `where` with no [static defaultScope](./Model#method-static-defaultScope)
+>  `where` with no [Model.static defaultScope](./Model#method-static-defaultScope)
 >  scope applied. Calling "unscoped()" will reset the query,
 >  so make sure you always call it first: `Model.where.unscoped()...`
 >
@@ -1611,7 +1611,7 @@ The base Model class for Mythix ORM.
 
 #### <a name="method-static-initializeFields"></a>static method `Model::initializeFields`(`fields`: Array<[Field](./Field)> | Set<[Field](./Field)> | Object<string, [Field](./Field)> | Map<string, [Field](./Field)>)
 > Initialize all fields for the model. This will be called anytime
->  a [static getFields](./Model#method-static-getFields) call is made. However, it
+>  a [Model.static getFields](./Model#method-static-getFields) call is made. However, it
 >  caches its results, so it will immediately return if the model's
 >  fields have already been initialized.
 > 
@@ -1627,7 +1627,7 @@ The base Model class for Mythix ORM.
 > **Arguments**:
 >  * `fields`: Array<[Field](./Field)> | Set<[Field](./Field)> | Object<string, [Field](./Field)> | Map<string, [Field](./Field)>
 >      > A list of fields to work off of. When this method is
->      >      called by [static getFields](./Model#method-static-getFields), then
+>      >      called by [Model.static getFields](./Model#method-static-getFields), then
 >      >      this argument will be `static Model.fields`.
 >
 > **Return value**: Array<[Field](./Field)> | object<string, [Field](./Field)>
@@ -1662,7 +1662,7 @@ The base Model class for Mythix ORM.
 #### <a name="method-static-isModel"></a>static method `Model::isModel`(`value`: `any`)
 > Check to see if the provided value is
 >  an *instance* of a Mythix ORM [Model](./Model).
->  Unlike [static isModelClass](./Model#method-static-isModelClass), which
+>  Unlike [Model.static isModelClass](./Model#method-static-isModelClass), which
 >  checks if a *class* is a [Model](./Model), this will check
 >  to see if an *instance* is an instance of a
 >  Mythix ORM [Model](./Model). It will return
@@ -1890,17 +1890,17 @@ The base Model class for Mythix ORM.
 #### <a name="method-toJSON"></a>method `Model::toJSON`()
 > Return a raw Object of the model's attributes,
 >  ready to be passed through `JSON.stringify`. This
->  method is nearly identical to [getAttributes](./Model#method-getAttributes)
+>  method is nearly identical to [Model.getAttributes](./Model#method-getAttributes)
 >  except that it always inserts the primary key of the model
 >  (if the model has one) first. The other difference
->  between this method and [getAttributes](./Model#method-getAttributes)
+>  between this method and [Model.getAttributes](./Model#method-getAttributes)
 >  is that this method will call `field.type.serialize` on
 >  each field value.
 >
 > **Return value**: `object`
 >  > All model attributes, ready to be serialized.
 >
-> **See also**: 
+> **See also**: Type.serialize
 
 
 <br>
