@@ -15,7 +15,7 @@ Base type class for all other field types.
 
 <br>
 
-#### <a name="method-castToType"></a>method `Type::castToType`(`context`: `object`)
+#### <a name="method-castToType"></a>method `Type::castToType`(`context`: `CastToTypeContext`)
 > Cast a value to the underlying field type.
 > 
 >  This method is implemented differently for
@@ -23,21 +23,20 @@ Base type class for all other field types.
 >  value provided to the type. For many types,
 >  if a `null` or `undefined` value is provided,
 >  then that value will simply be returned.
-> 
->  The "context" argument passed to this method
->  has the following shape:
->  ```typescript
->  interface CastToTypeContext {
->    connection: Connection;  // The connection of the model.
->    Model: class Model;      // The parent Model class of the field.
->    self: Model;             // The model instance.
->    field: Field;            // The field descriptor that has this type.
->    value: any;              // The value that should be cast.
->  };
->  ```
+>
+> **Interface**:
+>  * ```typescript
+>    interface CastToTypeContext {
+>      connection: Connection;  // The connection of the model.
+>      field: Field;            // The field descriptor that has this type.
+>      Model: class Model;      // The parent Model class of the field.
+>      self: Model;             // The model instance.
+>      value: any;              // The value that should be cast.
+>    };
+>    ```
 >
 > **Arguments**:
->  * `context`: `object`
+>  * `context`: `CastToTypeContext`
 >      > The "context" passed to `castToType`. This contains
 >      >      all that any type should need to cast a value.
 >

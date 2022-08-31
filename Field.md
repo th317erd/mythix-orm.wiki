@@ -85,7 +85,7 @@ Field class, that holds the properties
  * ```typescript
    interface GetSetContext {
      field: Field;       // The field descriptor of this field.
-     fieldName: string;  // The field name of this field
+     fieldName: string;  // The field name of this field.
      get: Function;      // A method to fetch the current value of this field.
      self: Model;        // The model instance of this field value.
      set: Function;      // A method to set the current value of this field.

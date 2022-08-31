@@ -136,23 +136,14 @@ The base Model class for Mythix ORM.
 
 <br>
 
-#### <a name="method-_getDirtyFields"></a>method `Model::_getDirtyFields`(`options`?: `object`)
+#### <a name="method-_getDirtyFields"></a>method `Model::_getDirtyFields`(`options`?: `DirtyFieldOptions`)
 > Get the dirty fields of the model instance.
 >  The model instance property `Model.changes`
 >  calls this method to get the list of dirty
 >  fields for the model instance. Unlike
 >  `Model.changes`, which is a getter, you can
 >  pass `options` to this method, which can change
->  its behavior. The `options` argument has the
->  following shape:
->  ```javascript
->  {
->    connection: <see>Connection</see>,
->    update: boolean,
->    insert: boolean,
->    // ... any options you wish to pass to `connection.dirtyFieldHelper`
->  }
->  ```
+>  its behavior.
 > 
 >  If this method is provided a [Connection](./ConnectionBase) via the
 >  `connection` options value, then it will assume it is being
@@ -201,9 +192,22 @@ The base Model class for Mythix ORM.
 >  is different from what it was when the model was first instantiated,
 >  or since the last time the [Model.clearDirty](./Model#method-clearDirty) method was
 >  called.
+> 
+>  The `options` argument has the
+>  following shape:
+>
+> **Interface**:
+>  * ```typescript
+>    interface DirtyFieldOptions {
+>      connection: Connection; // The connection for this operation.
+>      update: boolean;        // If `true`, then this is an update operation.
+>      insert: boolean;        // If `true`, then this is an insert operation.
+>      // ... any options you wish to pass to `connection.dirtyFieldHelper`
+>    }
+>    ```
 >
 > **Arguments**:
->  * `options`?: `object`
+>  * `options`?: `DirtyFieldOptions`
 >      > Options to provide to the method.
 >
 > **Return value**: `DirtyFieldChangeList`
@@ -1705,32 +1709,29 @@ The base Model class for Mythix ORM.
 >  value from the provided `callback` will be pushed into an array
 >  just like `Array.prototype.map`. The `callback` provided, when called,
 >  will be provided a `context` object, as the single argument to
->  the callback. This context object has the following shape:
->  ```javascript
->  IterationContext = {
->    // The Field instance itself.
->    field,
->    // The name of the field.
->    fieldName,
->    // All the model's fields.
->    fields,
->    // The current index into the list of fields.
->    // This will be set even if the fields are
->    // `object` or `Map` types.
->    index,
->    // A method that when called will halt
->    // iteration and immediately return.
->    stop,
->    // A method that you can call to see
->    // if `stop` has been called... meaning the
->    // iteration process is about to halt.
->    isStopped,
->  }
->  ```
+>  the callback.
 > 
 >  At any time you can call the `stop` method provided via the context.
 >  When called, `iterateFields` will stop iterating, and immediately
 >  return an array of results returned by all calls to `callback`.
+> 
+>  The provided `context` object has the following shape:
+>
+> **Interface**:
+>  * ```typescript
+>    interface IterationContext {
+>      field: Field;           // The Field instance itself.
+>      fieldName: string;      // The name of the field.
+>      fields:                 // All the model's fields.
+>        Array<Field> |
+>        Set<Field> |
+>        Object<string, Field> |
+>         Map<string, Field>;
+>      index: string | number; // The current index into the list of fields.
+>      stop: Function;         // A method that when called will halt iteration.
+>      isStopped: Function;    // Call this method to see if iteration is about to be halted.
+>    }
+>    ```
 >
 > **Arguments**:
 >  * `callback`: `Function(context: IterationContext)`
