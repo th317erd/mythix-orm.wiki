@@ -174,7 +174,7 @@ Field class, that holds the properties
 >     Use the `get` method provided by the `context` argument to get the underlying
 >     field value, or use [Model.getDataValue](./Model#method-getDataValue) to get the underlying value.<br>
 >     *Note: The provided `get` method, and [Model.getDataValue](./Model#method-getDataValue) will bypass this method.*<br>
->     *Note: Do NOT get the field property directly on the model inside this method, or you will enter an infinite recursive loop.*.
+>     *Note: Do NOT get the field property directly on the model inside this method, or you will enter an infinite recursive loop.*
 
 
 <br>
@@ -185,7 +185,7 @@ Field class, that holds the properties
 >     the `context` argument, or it must call [Model.setDataValue](./Model#method-setDataValue)
 >     on the `self` model instance provided by the `context`.<br>
 >     *Note: The provided `set` method, and [Model.setDataValue](./Model#method-setDataValue) will bypass this method.*<br>
->     *Note: Do NOT set the field name directly on the model inside this method, or you will enter an infinite recursive loop.*.
+>     *Note: Do NOT set the field name directly on the model inside this method, or you will enter an infinite recursive loop.*
 
 
 <br>

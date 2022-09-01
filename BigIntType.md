@@ -121,6 +121,10 @@
 >  This method is called from [Model.toString](./Model#method-toString)
 >  when stringifying the model for representation.
 >
+> **Notes**:
+>   * This is also an instance method that can be called from
+   an instance of the type.
+>
 > **Return value**: `string`
 >  > Return the string value `'BIGINT'`
 
@@ -134,7 +138,10 @@
 >  will go through the connection to generate the type
 >  for the underlying database. If no connection is
 >  provided, then a "standard" SQL type will be returned
->  for this type instead.
+>  for this type instead. The "standard" type returned
+>  when no `connection` is provided is `'BIGINT'` or
+>  `'BIGINT(${this.length})'` if a `length` is provided to
+>  the type.
 >
 > **Arguments**:
 >  * `connection`?: [Connection](./ConnectionBase)

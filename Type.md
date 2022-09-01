@@ -4,13 +4,13 @@ Base type class for all other field types.
 
 
 #### <a name="property-_isMythixFieldType"></a>static property `Type::_isMythixFieldType`
-> .
+> 
 
 
 <br>
 
 #### <a name="property-clone"></a>static property `Type::clone`
-> .
+> 
 
 
 <br>

@@ -110,7 +110,16 @@ The base Model class for Mythix ORM.
 <br>
 
 #### <a name="method-_getConnection"></a>method `Model::_getConnection`(`connection`?: [Connection](./ConnectionBase))
-> See [Model.static _getConnection](./Model#method-static-_getConnection).
+> See [Model.static _getConnection](./Model#method-static-_getConnection)
+>
+> **Notes**:
+>   * Pay attention that unlike [Model.static _getConnection](./Model#method-static-_getConnection)
+   this checks the model's instance for `._connection` property. If that is
+   a valid connection, then it will be returned before the bound
+   connection. This is helpful when you have chosen not to bind
+   a connection to your models. This will allow you to provide a
+   connection directly when you create the model, which can make
+   interacting with the model less tiresome. i.e. `new Model(null, { connection })`.
 >
 > **Arguments**:
 >  * `connection`?: [Connection](./ConnectionBase)
@@ -123,15 +132,6 @@ The base Model class for Mythix ORM.
 >      >      to get the bound connection, if any is available.
 >
 > **Return value**: [Connection](./ConnectionBase)
->
-> **Notes**:
->   * Pay attention that unlike [Model.static _getConnection](./Model#method-static-_getConnection)
-   this checks the model's instance for `._connection` property. If that is
-   a valid connection, then it will be returned before the bound
-   connection. This is helpful when you have chosen not to bind
-   a connection to your models. This will allow you to provide a
-   connection directly when you create the model, which can make
-   interacting with the model less tiresome. i.e. `new Model(null, { connection })`.
 
 
 <br>
@@ -206,17 +206,17 @@ The base Model class for Mythix ORM.
 >    }
 >    ```
 >
-> **Arguments**:
->  * `options`?: `DirtyFieldOptions`
->      > Options to provide to the method.
->
-> **Return value**: `DirtyFieldChangeList`
->
 > **Notes**:
 >   * If this is an "update" or "insert" operation, as defined by
    the `update` or `insert` "options", then the default value
    for the field will be fetched via the QueryGenerator.getFieldDefaultValue
    method through the provided `connection`.
+>
+> **Arguments**:
+>  * `options`?: `DirtyFieldOptions`
+>      > Options to provide to the method.
+>
+> **Return value**: `DirtyFieldChangeList`
 
 
 <br>
@@ -233,6 +233,12 @@ The base Model class for Mythix ORM.
 >  then `this.getDataValue(fieldName)` is called instead, and will provide
 >  the resulting return value for this method.
 >
+> **Notes**:
+>   * Never call this method (or the model attribute by name), while
+   inside a field's `get` method. If you do, you will enter an
+   infinite recursive loop. Instead, call the provided `get`
+   method (as provided by the context), or call [Model.getDataValue](./Model#method-getDataValue).
+>
 > **Arguments**:
 >  * `fieldName`: `string`
 >      > The name of the field whose value we wish to get.
@@ -240,12 +246,6 @@ The base Model class for Mythix ORM.
 >      > The field definition itself for the value we wish to get.
 >
 > **Return value**: `any`
->
-> **Notes**:
->   * Never call this method (or the model attribute by name), while
-   inside a field's `get` method. If you do, you will enter an
-   infinite recursive loop. Instead, call the provided `get`
-   method (as provided by the context), or call [Model.getDataValue](./Model#method-getDataValue).
 >
 > **See also**: [Field](./Field)
 
@@ -294,13 +294,6 @@ The base Model class for Mythix ORM.
 >  first, for all fields, before any `defaultValue` calls
 >  for any fields are attempted.
 >
-> **Arguments**:
->  * `data`?: `object`
->      > Attributes values for fields. Can be nothing, in which case
->      >      the `defaultValue` property for each field will be used instead.
->      >      `null` is a valid value, and if an attribute has a `null` value,
->      >      it will not be given a default value from `defaultValue`.
->
 > **Notes**:
 >   * All fields have already been constructed before this
    method is called via [Model._constructFields](./Model#method-_constructFields).
@@ -311,6 +304,13 @@ The base Model class for Mythix ORM.
 >   * Only concrete fields are considered "attributes" of the model,
    and can have an initial value provided via the `data` argument
    to the constructor, or via a `defaultValue` property on the field.
+>
+> **Arguments**:
+>  * `data`?: `object`
+>      > Attributes values for fields. Can be nothing, in which case
+>      >      the `defaultValue` property for each field will be used instead.
+>      >      `null` is a valid value, and if an attribute has a `null` value,
+>      >      it will not be given a default value from `defaultValue`.
 
 
 <br>
@@ -327,14 +327,6 @@ The base Model class for Mythix ORM.
 >  If no `set` method is defined on the field, then `this.setDataValue(fieldName, value)`
 >  is called instead, and will set the value on the field.
 >
-> **Arguments**:
->  * `fieldName`: `string`
->      > The name of the field whose value we wish to get.
->  * `field`: [Field](./Field)
->      > The field definition itself for the value we wish to get.
->
-> **Return value**: `undefined`
->
 > **Notes**:
 >   * This method will mark the field as dirty if the value provided
    differs from the current value the field has.
@@ -342,6 +334,14 @@ The base Model class for Mythix ORM.
    inside a field's `set` method. If you do, you will enter an
    infinite recursive loop. Instead, call the provided `set`
    method (as provided by the context), or call [Model.setDataValue](./Model#method-setDataValue).
+>
+> **Arguments**:
+>  * `fieldName`: `string`
+>      > The name of the field whose value we wish to get.
+>  * `field`: [Field](./Field)
+>      > The field definition itself for the value we wish to get.
+>
+> **Return value**: `undefined`
 >
 > **See also**: [Field](./Field)
 
@@ -425,6 +425,11 @@ The base Model class for Mythix ORM.
 >  If the model has no primary key field defined, then an
 >  exception will be thrown.
 >
+> **Notes**:
+>   * A primary key is required on the model for this method
+   to work. If you don't have a primary key defined, then
+   you will need to create your own "destroy" operation.
+>
 > **Arguments**:
 >  * `options`?: `object`
 >      > Options to pass to the underlying QueryEngine.destroy
@@ -433,11 +438,6 @@ The base Model class for Mythix ORM.
 >
 > **Return value**: `number`
 >  > The number of rows modified in the database.
->
-> **Notes**:
->   * A primary key is required on the model for this method
-   to work. If you don't have a primary key defined, then
-   you will need to create your own "destroy" operation.
 
 
 <br>
@@ -459,12 +459,12 @@ The base Model class for Mythix ORM.
 >  also differs from this method by calling `field.type.serialize`
 >  for every attribute on the model.
 >
-> **Return value**: `object`
->  > All models attributes (field values).
->
 > **Notes**:
 >   * Field's with `undefined` values will not be included in the
    resulting object.
+>
+> **Return value**: `object`
+>  > All models attributes (field values).
 
 
 <br>
@@ -591,17 +591,6 @@ The base Model class for Mythix ORM.
 >  then the model will be marked as dirty, and will be
 >  re-saved at the end of the insert operation.
 >
-> **Arguments**:
->  * `context`: `object`
->      > A context object that is provided to all model hooks.
->      >      The shape of this object is `{ connection, Model, options }`.
->      >      It will contain the current `connection` for the operation
->      >      (which might be a transaction connection), the `Model` for
->      >      the operation, which is the "root model" of the operation,
->      >      not necessarily "this" model (the model whose hook is being
->      >      called), and the "options" defined for the current operation.
->      >  eslint-disable-next-line no-unused-vars.
->
 > **Notes**:
 >   * **Use care when updating model attributes in this method**.
    At the end of each insert operation, the models just stored
@@ -614,6 +603,17 @@ The base Model class for Mythix ORM.
    updated post-insert. Because of this, you should be careful
    about making your model dirty in any "after" hooks, as you
    might unintentionally incur the cost of a post-insert update.
+>
+> **Arguments**:
+>  * `context`: `object`
+>      > A context object that is provided to all model hooks.
+>      >      The shape of this object is `{ connection, Model, options }`.
+>      >      It will contain the current `connection` for the operation
+>      >      (which might be a transaction connection), the `Model` for
+>      >      the operation, which is the "root model" of the operation,
+>      >      not necessarily "this" model (the model whose hook is being
+>      >      called), and the "options" defined for the current operation.
+>      >  eslint-disable-next-line no-unused-vars.
 
 
 <br>
@@ -630,17 +630,6 @@ The base Model class for Mythix ORM.
 >  then the model will be marked as dirty, and will be
 >  re-saved at the end of the insert operation.
 >
-> **Arguments**:
->  * `context`: `object`
->      > A context object that is provided to all model hooks.
->      >      The shape of this object is `{ connection, Model, options }`.
->      >      It will contain the current `connection` for the operation
->      >      (which might be a transaction connection), the `Model` for
->      >      the operation, which is the "root model" of the operation,
->      >      not necessarily "this" model (the model whose hook is being
->      >      called), and the "options" defined for the current operation.
->      >  eslint-disable-next-line no-unused-vars.
->
 > **Notes**:
 >   * **Use care when updating model attributes in this method**.
    At the end of each insert operation, the models just stored
@@ -653,6 +642,17 @@ The base Model class for Mythix ORM.
    updated post-insert. Because of this, you should be careful
    about making your model dirty in any "after" hooks, as you
    might unintentionally incur the cost of a post-insert update.
+>
+> **Arguments**:
+>  * `context`: `object`
+>      > A context object that is provided to all model hooks.
+>      >      The shape of this object is `{ connection, Model, options }`.
+>      >      It will contain the current `connection` for the operation
+>      >      (which might be a transaction connection), the `Model` for
+>      >      the operation, which is the "root model" of the operation,
+>      >      not necessarily "this" model (the model whose hook is being
+>      >      called), and the "options" defined for the current operation.
+>      >  eslint-disable-next-line no-unused-vars.
 
 
 <br>
@@ -719,6 +719,10 @@ The base Model class for Mythix ORM.
 >  values here before update, and they will be captured and
 >  updated in the database.
 >
+> **Notes**:
+>   * This is the final hook call before the insert or update
+   operation sends your data off to the database.
+>
 > **Arguments**:
 >  * `context`: `object`
 >      > A context object that is provided to all model hooks.
@@ -729,10 +733,6 @@ The base Model class for Mythix ORM.
 >      >      not necessarily "this" model (the model whose hook is being
 >      >      called), and the "options" defined for the current operation.
 >      >  eslint-disable-next-line no-unused-vars.
->
-> **Notes**:
->   * This is the final hook call before the insert or update
-   operation sends your data off to the database.
 
 
 <br>
@@ -786,6 +786,13 @@ The base Model class for Mythix ORM.
 > 
 >  Feel free to overload `onValidate` to provide your own implementation.
 >
+> **Notes**:
+>   * `validate` properties on fields **must** always be methods.
+   Unlike other ORMs, we don't allow a pattern, a RegExp, or
+   anything else. You must provide the implementation of each
+   `validate` method directly yourself (which could for example
+   use a RegExp to check the field's value).
+>
 > **Arguments**:
 >  * `context`: `object`
 >      > A context object that is provided to all model hooks.
@@ -802,13 +809,6 @@ The base Model class for Mythix ORM.
 >  >    only fail if an exception is thrown. `false` or `null` as a
 >  >    return value from a `validate` call is meaningless
 >  >    (unless you yourself wish to do something with it).
->
-> **Notes**:
->   * `validate` properties on fields **must** always be methods.
-   Unlike other ORMs, we don't allow a pattern, a RegExp, or
-   anything else. You must provide the implementation of each
-   `validate` method directly yourself (which could for example
-   use a RegExp to check the field's value).
 
 
 <br>
@@ -832,6 +832,11 @@ The base Model class for Mythix ORM.
 >  If the model has no primary key field defined, then an
 >  exception will be thrown.
 >
+> **Notes**:
+>   * A primary key is required on the model for this method
+   to work. If you don't have a primary key defined, then
+   you will need to create your own "reload" operation.
+>
 > **Arguments**:
 >  * `options`?: `object`
 >      > Options to pass to the underlying QueryEngine.first
@@ -839,11 +844,6 @@ The base Model class for Mythix ORM.
 >      >      then it will be used as the connection for this operation.
 >
 > **Return value**: `undefined`
->
-> **Notes**:
->   * A primary key is required on the model for this method
-   to work. If you don't have a primary key defined, then
-   you will need to create your own "reload" operation.
 
 
 <br>
@@ -902,6 +902,15 @@ The base Model class for Mythix ORM.
 >  This method is identical to calling `modelInstance[fieldName] = value`
 >  on every key in the object provided.
 >
+> **Notes**:
+>   * Any `undefined` value in the provided object will be
+   ignored, and no update will occur for the field.
+>   * If a raw object instead of a model instance is provided,
+   then `hasOwnProperty` is called for each field name,
+   and if the provided object doesn't contain its "own"
+   property matching the field name, the field will be
+   silently skipped, and not set.
+>
 > **Arguments**:
 >  * `attributes`: `object` | `Model`
 >      > The attributes to set on the model. The keys
@@ -913,15 +922,6 @@ The base Model class for Mythix ORM.
 >      >      contains a value for the primary key.
 >
 > **Return value**: `undefined`
->
-> **Notes**:
->   * Any `undefined` value in the provided object will be
-   ignored, and no update will occur for the field.
->   * If a raw object instead of a model instance is provided,
-   then `hasOwnProperty` is called for each field name,
-   and if the provided object doesn't contain its "own"
-   property matching the field name, the field will be
-   silently skipped, and not set.
 
 
 <br>
@@ -942,6 +942,10 @@ The base Model class for Mythix ORM.
 >  then the dirty entry for the field will be cleared (deleted)
 >  instead.
 >
+> **Notes**:
+>   * This method will always call [Model.updateDirtyID](./Model#method-updateDirtyID),
+   invalidating all down-stream cache for this model instance.
+>
 > **Arguments**:
 >  * `fieldName`: `string`
 >      > The name of the field whose value you wish to set.
@@ -951,10 +955,6 @@ The base Model class for Mythix ORM.
 >      >      to the field's type.
 >
 > **Return value**: `undefined`
->
-> **Notes**:
->   * This method will always call [Model.updateDirtyID](./Model#method-updateDirtyID),
-   invalidating all down-stream cache for this model instance.
 
 
 <br>
@@ -986,6 +986,11 @@ The base Model class for Mythix ORM.
 #### <a name="method-static-all"></a>static method `Model::all`(`options`?: `object`)
 > Fetch all models from the database for this model type.
 >
+> **Notes**:
+>   * This will fetch ALL rows for the model. If this is not what you want,
+   then construct a query first, and call `all` from the query itself, i.e.
+   `User.where.firstName.EQ('Bob').all(options)`.
+>
 > **Arguments**:
 >  * `options`?: `object`
 >      > An "options" object to pass off to the underlying [Connection](./ConnectionBase) methods.
@@ -1003,11 +1008,6 @@ The base Model class for Mythix ORM.
 >
 > **Return value**: Array<[Model](./Model)>
 >  > Return all models of this type from the database.
->
-> **Notes**:
->   * This will fetch ALL rows for the model. If this is not what you want,
-   then construct a query first, and call `all` from the query itself, i.e.
-   `User.where.firstName.EQ('Bob').all(options)`.
 
 
 <br>
@@ -1115,6 +1115,12 @@ The base Model class for Mythix ORM.
 #### <a name="method-static-first"></a>static method `Model::first`(`limit`?: `number` = `1`, `options`?: `object`)
 > Get the first (limit) rows from the database for this model type.
 >
+> **Notes**:
+>   * This will fetch the first rows for the model, in database order.
+   If you wish to filter, and specify the order, then construct a
+   query first, and call the `first` method from the query itself, i.e.
+   `User.where.firstName.EQ('Bob').ORDER('+User:firstName').first(options)`
+>
 > **Arguments**:
 >  * `limit`?: `number` *(Default: `1`)*
 >      > The number of model instances to fetch from the database.
@@ -1132,12 +1138,6 @@ The base Model class for Mythix ORM.
 >  >    If the `limit` argument is more than `1`, then an array
 >  >    of model instances will be returned, or an empty array if
 >  >    nothing is found.
->
-> **Notes**:
->   * This will fetch the first rows for the model, in database order.
-   If you wish to filter, and specify the order, then construct a
-   query first, and call the `first` method from the query itself, i.e.
-   `User.where.firstName.EQ('Bob').ORDER('+User:firstName').first(options)`
 
 
 <br>
@@ -1188,15 +1188,6 @@ The base Model class for Mythix ORM.
 >  argument is the current options for the specific
 >  query being operated on.
 >
-> **Arguments**:
->  * `options`
->
-> **Return value**: `Array<string>` | `null`
->  > An array of fully qualified field names to specify the ORDER.
->  >    Prefix a field name with `+` to specify ASCending order, i.e.
->  >    `[ "+User:id" ]`. Prefix the field name with `-` to specify
->  >    DESCending order, i.e. `[ "-User:id" ]`.
->
 > **Notes**:
 >   * Internally, Mythix ORM will call `this.connection.getDefaultOrder(options)`,
    which--if not overloaded--will simply call this method from the
@@ -1209,6 +1200,15 @@ The base Model class for Mythix ORM.
    field name* example would be simply `"id"`. Since this
    contains no model prefix, this is "short hand", and is
    **not** a fully qualified field name.
+>
+> **Arguments**:
+>  * `options`
+>
+> **Return value**: `Array<string>` | `null`
+>  > An array of fully qualified field names to specify the ORDER.
+>  >    Prefix a field name with `+` to specify ASCending order, i.e.
+>  >    `[ "+User:id" ]`. Prefix the field name with `-` to specify
+>  >    DESCending order, i.e. `[ "-User:id" ]`.
 
 
 <br>
@@ -1219,17 +1219,17 @@ The base Model class for Mythix ORM.
 >  be found on the model. This will find both concrete and
 >  virtual fields that are defined on the model.
 >
-> **Arguments**:
->  * `fieldName`: `string`
->      > The specified field name to find. This **is not** the `columnName` of the field.
->
-> **Return value**: [Field](./Field)
->
 > **Notes**:
 >   * In Mythix ORM you **never** specify a field via its `columnName`.
    You always use a field's defined `fieldName` to match against
    a field. Using a `columnName` simply won't work, unless `columnName`
    and `fieldName` just happen to have the same value.
+>
+> **Arguments**:
+>  * `fieldName`: `string`
+>      > The specified field name to find. This **is not** the `columnName` of the field.
+>
+> **Return value**: [Field](./Field)
 
 
 <br>
@@ -1245,14 +1245,6 @@ The base Model class for Mythix ORM.
 >  or an object of fields, keyed by field name (depending
 >  on how you defined your model fields).
 >
-> **Arguments**:
->  * `fieldNames`?: `Array<string>`
->      > An array of field names to fetch. If not
->      >      provided then all model fields will be returned,
->      >      including virtual fields.
->
-> **Return value**: Array<[Field](./Field)> | Object<string, [Field](./Field)>
->
 > **Notes**:
 >   * The first time this method is called the model's fields
    will be built, and possibly modified. All fields will be
@@ -1266,6 +1258,14 @@ The base Model class for Mythix ORM.
    You always use a field's defined `fieldName` to match against
    a field. Using a `columnName` simply won't work, unless `columnName`
    and `fieldName` just happen to have the same value.
+>
+> **Arguments**:
+>  * `fieldNames`?: `Array<string>`
+>      > An array of field names to fetch. If not
+>      >      provided then all model fields will be returned,
+>      >      including virtual fields.
+>
+> **Return value**: Array<[Field](./Field)> | Object<string, [Field](./Field)>
 
 
 <br>
@@ -1393,11 +1393,11 @@ The base Model class for Mythix ORM.
 >  library. Overload this method to provide your own plural
 >  name for the model.
 >
-> **Return value**: `string`
->  > The name the model in plural form.
->
 > **Notes**:
 >   * This will return the "plural" name of the model.
+>
+> **Return value**: `string`
+>  > The name the model in plural form.
 >
 > **See also**: [Model.static getSingularName](./Model#method-static-getSingularName)
 
@@ -1479,14 +1479,14 @@ The base Model class for Mythix ORM.
 >  `this.name`. You should probably overload [Model.static getModelName](./Model#method-static-getModelName)
 >  to provide your own model name, instead of overloading this method.
 >
-> **Return value**: `string`
->  > The name the model in singular form.
->
 > **Notes**:
 >   * This will return the "singular" name of the model
    which is the same as [Model.static getModelName](./Model#method-static-getModelName).
 >   * This method simply calls [Model.static getModelName](./Model#method-static-getModelName)
    to get the singular model name.
+>
+> **Return value**: `string`
+>  > The name the model in singular form.
 >
 > **See also**: [Model.static getPluralModelName](./Model#method-static-getPluralModelName), [Model.static getModelName](./Model#method-static-getModelName)
 
@@ -1498,6 +1498,12 @@ The base Model class for Mythix ORM.
 >  except that it will always return an Array of fields, and the
 >  fields will always be sorted by their `fieldName`.
 >
+> **Notes**:
+>   * In Mythix ORM you **never** specify a field via its `columnName`.
+   You always use a field's defined `fieldName` to match against
+   a field. Using a `columnName` simply won't work, unless `columnName`
+   and `fieldName` just happen to have the same value.
+>
 > **Arguments**:
 >  * `fieldNames`?: `Array<string>`
 >      > An array of field names to fetch. If not
@@ -1505,12 +1511,6 @@ The base Model class for Mythix ORM.
 >      >      including virtual fields.
 >
 > **Return value**: Array<[Field](./Field)>
->
-> **Notes**:
->   * In Mythix ORM you **never** specify a field via its `columnName`.
-   You always use a field's defined `fieldName` to match against
-   a field. Using a `columnName` simply won't work, unless `columnName`
-   and `fieldName` just happen to have the same value.
 
 
 <br>
@@ -1581,17 +1581,17 @@ The base Model class for Mythix ORM.
 >  If the specified field is found on the model, then
 >  return `true`, otherwise `false` will be returned.
 >
-> **Arguments**:
->  * `fieldName`: `string`
->      > The specified field name to find. This **is not** the `columnName` of the field.
->
-> **Return value**: `boolean`
->
 > **Notes**:
 >   * In Mythix ORM you **never** specify a field via its `columnName`.
    You always use a field's defined `fieldName` to match against
    a field. Using a `columnName` simply won't work, unless `columnName`
    and `fieldName` just happen to have the same value.
+>
+> **Arguments**:
+>  * `fieldName`: `string`
+>      > The specified field name to find. This **is not** the `columnName` of the field.
+>
+> **Return value**: `boolean`
 
 
 <br>
@@ -1628,6 +1628,10 @@ The base Model class for Mythix ORM.
 >  and `columnName` (the column name for the DB). `columnName`, if not
 >  provided, will simply become `fieldName`.
 >
+> **Notes**:
+>   * The cache for built fields is stored directly on the input `fields`
+   argument, under a non-enumerable `_mythixFieldsInitialized` cache key.
+>
 > **Arguments**:
 >  * `fields`: Array<[Field](./Field)> | Set<[Field](./Field)> | Object<string, [Field](./Field)> | Map<string, [Field](./Field)>
 >      > A list of fields to work off of. When this method is
@@ -1635,10 +1639,6 @@ The base Model class for Mythix ORM.
 >      >      this argument will be `static Model.fields`.
 >
 > **Return value**: Array<[Field](./Field)> | object<string, [Field](./Field)>
->
-> **Notes**:
->   * The cache for built fields is stored directly on the input `fields`
-   argument, under a non-enumerable `_mythixFieldsInitialized` cache key.
 
 
 <br>
@@ -1673,7 +1673,7 @@ The base Model class for Mythix ORM.
 >  `true` if the provided value is an `instanceof`
 >  [Model](./Model), or if the value's `constructor`
 >  property has a truthy `_isMythixModel` property
->  (`value.constructor._isMythixModel`).
+>  (`value.constructor._isMythixModel`)
 >
 > **Arguments**:
 >  * `value`: `any`
@@ -1753,6 +1753,15 @@ The base Model class for Mythix ORM.
 #### <a name="method-static-last"></a>static method `Model::last`(`limit`?: `number` = `1`, `options`?: `object`)
 > Get the last (limit) rows from the database for this model type.
 >
+> **Notes**:
+>   * This will fetch the last rows for the model, in database order.
+   If you wish to filter, and specify the order, then construct a
+   query first, and call the `last` method from the query itself, i.e.
+   `User.where.firstName.EQ('Bob').ORDER('+User:firstName').last(options)`
+>   * This works by telling the underlying query generator to invert
+   the specified ORDER of the query, and then it selects the first
+   `limit` rows from the result.
+>
 > **Arguments**:
 >  * `limit`?: `number` *(Default: `1`)*
 >      > The number of model instances to fetch from the database.
@@ -1770,15 +1779,6 @@ The base Model class for Mythix ORM.
 >  >    If the `limit` argument is more than `1`, then an array
 >  >    of model instances will be returned, or an empty array if
 >  >    nothing is found.
->
-> **Notes**:
->   * This will fetch the last rows for the model, in database order.
-   If you wish to filter, and specify the order, then construct a
-   query first, and call the `last` method from the query itself, i.e.
-   `User.where.firstName.EQ('Bob').ORDER('+User:firstName').last(options)`
->   * This works by telling the underlying query generator to invert
-   the specified ORDER of the query, and then it selects the first
-   `limit` rows from the result.
 
 
 <br>
@@ -1801,7 +1801,13 @@ The base Model class for Mythix ORM.
 >  must specify the `fieldName` of the field as the key.
 >  If the input is an Array type (Array<[Field](./Field)> | Set<[Field](./Field)>)
 >  then each field **must** contain a `fieldName` attribute, or
->  an exception will be thrown.</string,></string,>.
+>  an exception will be thrown.</string,></string,>
+>
+> **Notes**:
+>   * Anywhere you see [Field](./Field) as an input in this documentation,
+   you can also simply provide a raw object with the same shape, and
+   it will be automatically converted to a [Field](./Field) instance
+   for you.
 >
 > **Arguments**:
 >  * `mergeFields`?: Array<[Field](./Field)> | Set<[Field](./Field)> | Object<string, [Field](./Field)> | Map<string, [Field](./Field)>
@@ -1810,18 +1816,22 @@ The base Model class for Mythix ORM.
 >      >      as well as all fields will be cloned.
 >
 > **Return value**: Array<[Field](./Field)> | object<string, [Field](./Field)>
->
-> **Notes**:
->   * Anywhere you see [Field](./Field) as an input in this documentation,
-   you can also simply provide a raw object with the same shape, and
-   it will be automatically converted to a [Field](./Field) instance
-   for you.
 
 
 <br>
 
 #### <a name="method-static-pluck"></a>static method `Model::pluck`(`fields`?: `Array<string>`, `options`?: `object`)
 > Pluck specific fields (columns) from the database for this model type.
+>
+> **Notes**:
+>   * This will pluck across ALL rows for the model, in database order.
+   If you wish to filter and limit, and specify the order, then construct a
+   query first, and call the `pluck` method from the query itself, i.e.
+   `User.where.firstName.EQ('Bob').LIMIT(50).ORDER('+User:firstName').pluck([ 'User:firstName' ], options)`
+>   * In Mythix ORM you **never** specify a field via its `columnName`.
+   You always use a field's defined `fieldName` to match against
+   a field. Using a `columnName` simply won't work, unless `columnName`
+   and `fieldName` just happen to have the same value.
 >
 > **Arguments**:
 >  * `fields`?: `Array<string>`
@@ -1840,16 +1850,6 @@ The base Model class for Mythix ORM.
 >  >    of values will be returned across all rows. If more than
 >  >    one field is specified, then an array of arrays (rows) will
 >  >    be returned for the fields specified.
->
-> **Notes**:
->   * This will pluck across ALL rows for the model, in database order.
-   If you wish to filter and limit, and specify the order, then construct a
-   query first, and call the `pluck` method from the query itself, i.e.
-   `User.where.firstName.EQ('Bob').LIMIT(50).ORDER('+User:firstName').pluck([ 'User:firstName' ], options)`
->   * In Mythix ORM you **never** specify a field via its `columnName`.
-   You always use a field's defined `fieldName` to match against
-   a field. Using a `columnName` simply won't work, unless `columnName`
-   and `fieldName` just happen to have the same value.
 
 
 <br>
