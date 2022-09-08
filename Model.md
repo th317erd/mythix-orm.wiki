@@ -23,10 +23,10 @@ The base Model class for Mythix ORM.
    unless you know exactly what you are doing.
    It also implies that there is another method
    that can and should be overloaded instead.
-#### <a name="method-_castFieldValue"></a>method `Model::_castFieldValue`(`field`: [Field](./Field), `value`: `any`): `any`
-> This casts a field value to its type,
->  by calling the field's `field.type.castValue`
->  method for the type.
+#### **<a name="method-_castFieldValue"></a>method `Model::_castFieldValue`(`field`: [Field](./Field), `value`: `any`): `any`**
+This casts a field value to its type,
+ by calling the field's `field.type.castValue`
+ method for the type.
 >
 > **Arguments**:
 >  * `field`: [Field](./Field)
@@ -45,9 +45,9 @@ The base Model class for Mythix ORM.
 
 <br>
 
-#### <a name="method-_constructField"></a>method `Model::_constructField`(`fieldName`, `field`)
-> This method simply creates the getters/setters
->  for fields as described by [Model._constructFields](./Model#method-_constructFields).
+#### **<a name="method-_constructField"></a>method `Model::_constructField`(`fieldName`, `field`)**
+This method simply creates the getters/setters
+ for fields as described by [Model._constructFields](./Model#method-_constructFields).
 >
 > **Arguments**:
 >  * `fieldName`
@@ -56,38 +56,38 @@ The base Model class for Mythix ORM.
 
 <br>
 
-#### <a name="method-_constructFields"></a>method `Model::_constructFields`()
-> Construct the model's fields on the model instance.
->  This method will iterate the `static Model.fields`
->  fields for the model. For each field (except virtual
->  fields), it will call `field.type.exposeToModel()`.
->  If this method returns `true`, then the field will
->  be added as a getter/setter to the model instance,
->  with the name defined as the field's `fieldName`.
->  For example, if a `User` model had a field named
->  `fieldName: 'firstName'`, then the `firstName`
->  property will be added to the model instance, as a
->  getter/setter property on the instance. The getter/
->  setter provide the functionality of sending data in
->  and out of `get` and `set` methods on the field itself,
->  and through each `field.type.castValue` method on set.
->  The setter will also mark a field as dirty if it is set
->  to a value that is different from the current value of
->  the field. The [Model.getDataValue](./Model#method-getDataValue) and
->  [Model.setDataValue](./Model#method-setDataValue) instance methods will bypass
->  the getter/setter of each field, allowing direct access
->  to the underlying attribute value.
+#### **<a name="method-_constructFields"></a>method `Model::_constructFields`()**
+Construct the model's fields on the model instance.
+ This method will iterate the `static Model.fields`
+ fields for the model. For each field (except virtual
+ fields), it will call `field.type.exposeToModel()`.
+ If this method returns `true`, then the field will
+ be added as a getter/setter to the model instance,
+ with the name defined as the field's `fieldName`.
+ For example, if a `User` model had a field named
+ `fieldName: 'firstName'`, then the `firstName`
+ property will be added to the model instance, as a
+ getter/setter property on the instance. The getter/
+ setter provide the functionality of sending data in
+ and out of `get` and `set` methods on the field itself,
+ and through each `field.type.castValue` method on set.
+ The setter will also mark a field as dirty if it is set
+ to a value that is different from the current value of
+ the field. The [Model.getDataValue](./Model#method-getDataValue) and
+ [Model.setDataValue](./Model#method-setDataValue) instance methods will bypass
+ the getter/setter of each field, allowing direct access
+ to the underlying attribute value.
 
 
 <br>
 
-#### <a name="method-_constructor"></a>method `Model::_constructor`(`data`?: `object`): ``undefined``
-> This is the final call the `constructor` makes
->  before it finalizes instantiating the model.
->  It calls [Model._constructFields](./Model#method-_constructFields) to
->  construct the model's fields, and then it calls
->  [Model._initializeModelData](./Model#method-_initializeModelData) to initialize
->  the field values for the model.
+#### **<a name="method-_constructor"></a>method `Model::_constructor`(`data`?: `object`): ``undefined``**
+This is the final call the `constructor` makes
+ before it finalizes instantiating the model.
+ It calls [Model._constructFields](./Model#method-_constructFields) to
+ construct the model's fields, and then it calls
+ [Model._initializeModelData](./Model#method-_initializeModelData) to initialize
+ the field values for the model.
 >
 > **Arguments**:
 >  * `data`?: `object`
@@ -99,8 +99,8 @@ The base Model class for Mythix ORM.
 
 <br>
 
-#### <a name="method-_getConnection"></a>method `Model::_getConnection`(`connection`?: [Connection](./ConnectionBase)): [Connection](./ConnectionBase)
-> See [Model.static _getConnection](./Model#method-static-_getConnection)
+#### **<a name="method-_getConnection"></a>method `Model::_getConnection`(`connection`?: [Connection](./ConnectionBase)): [Connection](./ConnectionBase)**
+See [Model.static _getConnection](./Model#method-static-_getConnection)
 >
 > **Notes**:
 >   * Pay attention that unlike [Model.static _getConnection](./Model#method-static-_getConnection)
@@ -126,65 +126,65 @@ The base Model class for Mythix ORM.
 
 <br>
 
-#### <a name="method-_getDirtyFields"></a>method `Model::_getDirtyFields`(`options`?: `DirtyFieldOptions`): `DirtyFieldChangeList`
-> Get the dirty fields of the model instance.
->  The model instance property `Model.changes`
->  calls this method to get the list of dirty
->  fields for the model instance. Unlike
->  `Model.changes`, which is a getter, you can
->  pass `options` to this method, which can change
->  its behavior.
-> 
->  If this method is provided a [Connection](./ConnectionBase) via the
->  `connection` options value, then it will assume it is being
->  used in a connection method to fetch the dirty fields for
->  a database operation (update, or insert). If it has a
->  [Connection](./ConnectionBase) then it will behave a little differently.
-> 
->  The first difference is that if a model field is not marked
->  as dirty, then it will be passed through connection.dirtyFieldHelper.
->  If this method returns any value other than `undefined`, then
->  that value will be used as the "dirty" value for the field, and
->  the field will be marked as dirty. This can be used when you
->  want the connection itself to control the dirty state of a field.
->  This is what is done with SQLite BigInt AUTOINCREMENT emulation.
->  Any time an autoincrementing BigInt is being stored to a SQLite
->  database with the `emulateBigIntAutoIncrement` option enabled,
->  an internal counter for this field is incremented, and the field
->  is automatically updated as "dirty" (on insert only, if the field
->  has and `undefined` value).
-> 
->  The next difference when using a `connection` in this method is
->  that it will check if this is an "update" or an "insert" operation
->  by checking the `update` and `insert` "option" keys respectively.
->  If one of these is `true`, then it will invoke `defaultValue` property
->  on the field, if said `defaultValue` has the `onUpdate`, or `onInsert`
->  flags set to `true`. This can be used for example on `created_at`,
->  and `updated_at` fields, which will only be marked dirty and given
->  a value on an `insert` or `update` operation through the connection.
-> 
->  Without a `connection` provided to this method, it will simply
->  return the "change list" of all dirty fields on the model. The
->  "change list" is an object, where each key is the name of the field,
->  and each value is another object, with `previous` and `current` keys
->  describe the change that took place to the field. For example:
->  ```javascript
->  DirtyFieldChangeList = {
->    firstName: {
->      previous: undefined,
->      current: 'Bob',
->    },
->  }
->  ```
-> 
->  If no fields on the model are dirty, then an empty object
->  will be returned. A field is considered "dirty" if its value
->  is different from what it was when the model was first instantiated,
->  or since the last time the [Model.clearDirty](./Model#method-clearDirty) method was
->  called.
-> 
->  The `options` argument has the
->  following shape:
+#### **<a name="method-_getDirtyFields"></a>method `Model::_getDirtyFields`(`options`?: `DirtyFieldOptions`): `DirtyFieldChangeList`**
+Get the dirty fields of the model instance.
+ The model instance property `Model.changes`
+ calls this method to get the list of dirty
+ fields for the model instance. Unlike
+ `Model.changes`, which is a getter, you can
+ pass `options` to this method, which can change
+ its behavior.
+
+ If this method is provided a [Connection](./ConnectionBase) via the
+ `connection` options value, then it will assume it is being
+ used in a connection method to fetch the dirty fields for
+ a database operation (update, or insert). If it has a
+ [Connection](./ConnectionBase) then it will behave a little differently.
+
+ The first difference is that if a model field is not marked
+ as dirty, then it will be passed through connection.dirtyFieldHelper.
+ If this method returns any value other than `undefined`, then
+ that value will be used as the "dirty" value for the field, and
+ the field will be marked as dirty. This can be used when you
+ want the connection itself to control the dirty state of a field.
+ This is what is done with SQLite BigInt AUTOINCREMENT emulation.
+ Any time an autoincrementing BigInt is being stored to a SQLite
+ database with the `emulateBigIntAutoIncrement` option enabled,
+ an internal counter for this field is incremented, and the field
+ is automatically updated as "dirty" (on insert only, if the field
+ has and `undefined` value).
+
+ The next difference when using a `connection` in this method is
+ that it will check if this is an "update" or an "insert" operation
+ by checking the `update` and `insert` "option" keys respectively.
+ If one of these is `true`, then it will invoke `defaultValue` property
+ on the field, if said `defaultValue` has the `onUpdate`, or `onInsert`
+ flags set to `true`. This can be used for example on `created_at`,
+ and `updated_at` fields, which will only be marked dirty and given
+ a value on an `insert` or `update` operation through the connection.
+
+ Without a `connection` provided to this method, it will simply
+ return the "change list" of all dirty fields on the model. The
+ "change list" is an object, where each key is the name of the field,
+ and each value is another object, with `previous` and `current` keys
+ describe the change that took place to the field. For example:
+ ```javascript
+ DirtyFieldChangeList = {
+   firstName: {
+     previous: undefined,
+     current: 'Bob',
+   },
+ }
+ ```
+
+ If no fields on the model are dirty, then an empty object
+ will be returned. A field is considered "dirty" if its value
+ is different from what it was when the model was first instantiated,
+ or since the last time the [Model.clearDirty](./Model#method-clearDirty) method was
+ called.
+
+ The `options` argument has the
+ following shape:
 >
 > **Interface**:
 >  * ```typescript
@@ -211,17 +211,17 @@ The base Model class for Mythix ORM.
 
 <br>
 
-#### <a name="method-_getFieldValue"></a>method `Model::_getFieldValue`(`fieldName`: `string`, `field`: [Field](./Field)): `any`
-> Get a field's value. Calling this is no different
->  from accessing the field directly on the model instance
->  itself. For example, `userInstance.firstName` is identical
->  to calling `userInstance._getFieldValue('firstName', User.fields.firstName)`.
-> 
->  This will call the `get` method defined on the field, if any is defined.
->  If a `get` method is defined, then whatever value it returns will be
->  the result of this method. If no `get` method is defined on the field,
->  then `this.getDataValue(fieldName)` is called instead, and will provide
->  the resulting return value for this method.
+#### **<a name="method-_getFieldValue"></a>method `Model::_getFieldValue`(`fieldName`: `string`, `field`: [Field](./Field)): `any`**
+Get a field's value. Calling this is no different
+ from accessing the field directly on the model instance
+ itself. For example, `userInstance.firstName` is identical
+ to calling `userInstance._getFieldValue('firstName', User.fields.firstName)`.
+
+ This will call the `get` method defined on the field, if any is defined.
+ If a `get` method is defined, then whatever value it returns will be
+ the result of this method. If no `get` method is defined on the field,
+ then `this.getDataValue(fieldName)` is called instead, and will provide
+ the resulting return value for this method.
 >
 > **Notes**:
 >   * Never call this method (or the model attribute by name), while
@@ -242,15 +242,15 @@ The base Model class for Mythix ORM.
 
 <br>
 
-#### <a name="method-_initializeFieldData"></a>method `Model::_initializeFieldData`(`fieldName`: `string`, `field`: [Field](./Field), `fieldValue`: `any`, `data`: `object`)
-> Set each field's initial value. Each field's value
->  will first be fetched from the `data` argument
->  given to the `constructor`--if any was given. After
->  all field attributes have been set this way, then
->  this method is called, being provided that value (if
->  any) via the `fieldValue` argument. If `fieldValue`
->  is `undefined`, then call the `defaultValue` property
->  of the field to get the field's initial value.
+#### **<a name="method-_initializeFieldData"></a>method `Model::_initializeFieldData`(`fieldName`: `string`, `field`: [Field](./Field), `fieldValue`: `any`, `data`: `object`)**
+Set each field's initial value. Each field's value
+ will first be fetched from the `data` argument
+ given to the `constructor`--if any was given. After
+ all field attributes have been set this way, then
+ this method is called, being provided that value (if
+ any) via the `fieldValue` argument. If `fieldValue`
+ is `undefined`, then call the `defaultValue` property
+ of the field to get the field's initial value.
 >
 > **Arguments**:
 >  * `fieldName`: `string`
@@ -269,20 +269,20 @@ The base Model class for Mythix ORM.
 
 <br>
 
-#### <a name="method-_initializeModelData"></a>method `Model::_initializeModelData`(`data`?: `object`)
-> Initialize the field value for each field/attribute.
->  If no `data` argument is passed to the constructor,
->  then each field will be initialized to its default
->  value, as defined by the `defaultValue` property on
->  each field. A `null` value is a valid value, and
->  though it will still be piped through each field's
->  `field.type.castValue` method, it will discount the
->  need to call `defaultValue` on the field.
->  This method calls [Model._initializeFieldData](./Model#method-_initializeFieldData)
->  to actually set the value of each field. Field values
->  are set from the provided `data` object to the `constructor`
->  first, for all fields, before any `defaultValue` calls
->  for any fields are attempted.
+#### **<a name="method-_initializeModelData"></a>method `Model::_initializeModelData`(`data`?: `object`)**
+Initialize the field value for each field/attribute.
+ If no `data` argument is passed to the constructor,
+ then each field will be initialized to its default
+ value, as defined by the `defaultValue` property on
+ each field. A `null` value is a valid value, and
+ though it will still be piped through each field's
+ `field.type.castValue` method, it will discount the
+ need to call `defaultValue` on the field.
+ This method calls [Model._initializeFieldData](./Model#method-_initializeFieldData)
+ to actually set the value of each field. Field values
+ are set from the provided `data` object to the `constructor`
+ first, for all fields, before any `defaultValue` calls
+ for any fields are attempted.
 >
 > **Notes**:
 >   * All fields have already been constructed before this
@@ -305,17 +305,17 @@ The base Model class for Mythix ORM.
 
 <br>
 
-#### <a name="method-_setFieldValue"></a>method `Model::_setFieldValue`(`fieldName`: `string`, `field`: [Field](./Field)): `undefined`
-> Set a field's value. Calling this is no different
->  from setting the field directly on the model instance
->  itself. For example, `userInstance.firstName = 'Bob'` is identical
->  to calling `userInstance._setFieldValue('firstName', User.fields.firstName, 'Bob')`.
-> 
->  This will call the `set` method defined on the field, if any is defined.
->  If a `set` method is defined, then it is entirely up to the `set` method
->  to call `this.setDataValue` to set the field's value.
->  If no `set` method is defined on the field, then `this.setDataValue(fieldName, value)`
->  is called instead, and will set the value on the field.
+#### **<a name="method-_setFieldValue"></a>method `Model::_setFieldValue`(`fieldName`: `string`, `field`: [Field](./Field)): `undefined`**
+Set a field's value. Calling this is no different
+ from setting the field directly on the model instance
+ itself. For example, `userInstance.firstName = 'Bob'` is identical
+ to calling `userInstance._setFieldValue('firstName', User.fields.firstName, 'Bob')`.
+
+ This will call the `set` method defined on the field, if any is defined.
+ If a `set` method is defined, then it is entirely up to the `set` method
+ to call `this.setDataValue` to set the field's value.
+ If no `set` method is defined on the field, then `this.setDataValue(fieldName, value)`
+ is called instead, and will set the value on the field.
 >
 > **Notes**:
 >   * This method will mark the field as dirty if the value provided
@@ -338,18 +338,18 @@ The base Model class for Mythix ORM.
 
 <br>
 
-#### <a name="method-clearDirty"></a>method `Model::clearDirty`(`fieldName`?: `string`): `boolean`
-> Clear the dirty state of the model, or of a single field.
->  If a `fieldName` argument is provided, then only the specified
->  field's "dirty" status will be cleared. If no `fieldName`
->  argument is provided, then all field's on the model will have
->  their "dirty" status cleared, and the model will no longer be
->  "dirty".
-> 
->  The "dirty" status of a field is cleared by 1) setting the real
->  underlying field value (this._fieldData) to the dirty field value,
->  and 2) removing the entry in `this._dirtyFieldData` on the model for
->  the field.
+#### **<a name="method-clearDirty"></a>method `Model::clearDirty`(`fieldName`?: `string`): `boolean`**
+Clear the dirty state of the model, or of a single field.
+ If a `fieldName` argument is provided, then only the specified
+ field's "dirty" status will be cleared. If no `fieldName`
+ argument is provided, then all field's on the model will have
+ their "dirty" status cleared, and the model will no longer be
+ "dirty".
+
+ The "dirty" status of a field is cleared by 1) setting the real
+ underlying field value (this._fieldData) to the dirty field value,
+ and 2) removing the entry in `this._dirtyFieldData` on the model for
+ the field.
 >
 > **Arguments**:
 >  * `fieldName`?: `string`
@@ -362,8 +362,8 @@ The base Model class for Mythix ORM.
 
 <br>
 
-#### <a name="method-constructor"></a>method `Model::constructor`(`data`?: `object`, `options`?: `object`): [Model](./Model)
-> Construct a new [Model](./Model) instance.
+#### **<a name="method-constructor"></a>method `Model::constructor`(`data`?: `object`, `options`?: `object`): [Model](./Model)**
+Construct a new [Model](./Model) instance.
 >
 > **Arguments**:
 >  * `data`?: `object`
@@ -402,18 +402,18 @@ The base Model class for Mythix ORM.
 
 <br>
 
-#### <a name="method-destroy"></a>method `Model::destroy`(`options`?: `object`): `number`
-> Destroy this model instance.
-> 
->  Calling this method will destroy this model from the database.
->  If the model is not persisted, then nothing will happen, and
->  `0` will be returned. If the model is persisted, the result
->  of Connection.destroy is returned, which is the number
->  of rows modified in the database, which in this case should always
->  be `1`.
-> 
->  If the model has no primary key field defined, then an
->  exception will be thrown.
+#### **<a name="method-destroy"></a>method `Model::destroy`(`options`?: `object`): `number`**
+Destroy this model instance.
+
+ Calling this method will destroy this model from the database.
+ If the model is not persisted, then nothing will happen, and
+ `0` will be returned. If the model is persisted, the result
+ of Connection.destroy is returned, which is the number
+ of rows modified in the database, which in this case should always
+ be `1`.
+
+ If the model has no primary key field defined, then an
+ exception will be thrown.
 >
 > **Notes**:
 >   * A primary key is required on the model for this method
@@ -432,22 +432,22 @@ The base Model class for Mythix ORM.
 
 <br>
 
-#### <a name="method-getAttributes"></a>method `Model::getAttributes`(): `object`
-> Get all the models current raw attributes.
->  This will return an object, where each key
->  is the `fieldName` of each non-virtual (concrete)
->  field on the model, and each value is the "current"
->  value of the field on the model. The "current"
->  value for each field could either be a dirty field
->  value, or a clean (or raw) field value.
-> 
->  This method is nearly identical to [Model.toJSON](./Model#method-toJSON)
->  except that [Model.toJSON](./Model#method-toJSON) always adds the primary
->  key to the result first, which only matters for JavaScript
->  engines that honor the insertion order of keys in native
->  Objects, which is never guaranteed. [Model.toJSON](./Model#method-toJSON)
->  also differs from this method by calling `field.type.serialize`
->  for every attribute on the model.
+#### **<a name="method-getAttributes"></a>method `Model::getAttributes`(): `object`**
+Get all the models current raw attributes.
+ This will return an object, where each key
+ is the `fieldName` of each non-virtual (concrete)
+ field on the model, and each value is the "current"
+ value of the field on the model. The "current"
+ value for each field could either be a dirty field
+ value, or a clean (or raw) field value.
+
+ This method is nearly identical to [Model.toJSON](./Model#method-toJSON)
+ except that [Model.toJSON](./Model#method-toJSON) always adds the primary
+ key to the result first, which only matters for JavaScript
+ engines that honor the insertion order of keys in native
+ Objects, which is never guaranteed. [Model.toJSON](./Model#method-toJSON)
+ also differs from this method by calling `field.type.serialize`
+ for every attribute on the model.
 >
 > **Notes**:
 >   * Field's with `undefined` values will not be included in the
@@ -459,20 +459,20 @@ The base Model class for Mythix ORM.
 
 <br>
 
-#### <a name="method-getDataValue"></a>method `Model::getDataValue`(`fieldName`: `string`): `any`
-> Get the current value of any field on the model.
->  The "current" value will be the dirty value if
->  the field is dirty, or it will be the clean
->  value of the field if the field isn't dirty.
-> 
->  This method is a "raw" get of the field's value
->  in that it won't call `get` on the field descriptor,
->  if any is defined. Instead it will first attempt to
->  fetch the current value of the field from `this._dirtyFieldData`,
->  if there is an entry for the field in the `this._dirtyFieldData`
->  property of the model instance. If there is no "dirty" entry for
->  the field, then its "clean value" (or raw value) will be fetched
->  from the underlying `this._fieldData` storage area for field values.
+#### **<a name="method-getDataValue"></a>method `Model::getDataValue`(`fieldName`: `string`): `any`**
+Get the current value of any field on the model.
+ The "current" value will be the dirty value if
+ the field is dirty, or it will be the clean
+ value of the field if the field isn't dirty.
+
+ This method is a "raw" get of the field's value
+ in that it won't call `get` on the field descriptor,
+ if any is defined. Instead it will first attempt to
+ fetch the current value of the field from `this._dirtyFieldData`,
+ if there is an entry for the field in the `this._dirtyFieldData`
+ property of the model instance. If there is no "dirty" entry for
+ the field, then its "clean value" (or raw value) will be fetched
+ from the underlying `this._fieldData` storage area for field values.
 >
 > **Arguments**:
 >  * `fieldName`: `string`
@@ -483,16 +483,16 @@ The base Model class for Mythix ORM.
 
 <br>
 
-#### <a name="method-getDirtyFields"></a>method `Model::getDirtyFields`(`options`?: `object`): Array<[Field](./Field)>
-> Get the dirty field descriptors themselves
->  for all fields that are dirty.
-> 
->  Whereas [Model._getDirtyFields](./Model#method-_getDirtyFields) returns
->  a "change list" of dirty fields, this method
->  will return the field descriptors themselves.
->  An array of [Field](./Field) will be returned
->  for each dirty field, or an empty array if no
->  fields are dirty.
+#### **<a name="method-getDirtyFields"></a>method `Model::getDirtyFields`(`options`?: `object`): Array<[Field](./Field)>**
+Get the dirty field descriptors themselves
+ for all fields that are dirty.
+
+ Whereas [Model._getDirtyFields](./Model#method-_getDirtyFields) returns
+ a "change list" of dirty fields, this method
+ will return the field descriptors themselves.
+ An array of [Field](./Field) will be returned
+ for each dirty field, or an empty array if no
+ fields are dirty.
 >
 > **Arguments**:
 >  * `options`?: `object`
@@ -505,11 +505,11 @@ The base Model class for Mythix ORM.
 
 <br>
 
-#### <a name="method-getOptions"></a>method `Model::getOptions`(): `object`
-> Get the options provided to the model, if any.
->  This will always return an object, even if no
->  options were provided, in which case the object
->  will simply be an empty object.
+#### **<a name="method-getOptions"></a>method `Model::getOptions`(): `object`**
+Get the options provided to the model, if any.
+ This will always return an object, even if no
+ options were provided, in which case the object
+ will simply be an empty object.
 >
 > **Return value**: `object`
 >  > Options object provided by the user to the model
@@ -518,34 +518,34 @@ The base Model class for Mythix ORM.
 
 <br>
 
-#### <a name="method-hasValidPrimaryKey"></a>method `Model::hasValidPrimaryKey`(): `boolean`
-> Checks if the primary key's value is valid.
->  Validity checks are handled by the field's `type`.
->  When this method is called, the primary key
->  field for the model is fetched, and if found,
->  the `field.type.isValidValue` method will be called
->  and provided with the current value of the
->  primary key field.
-> 
->  Type.isValidValue
->  is commonly implemented to be a strict check
->  against the type. `null` will generally
->  return `false` for an `isValidValue` call, however
->  implementation details are entirely left up to
->  the `isValidValue` method defined on the type.
+#### **<a name="method-hasValidPrimaryKey"></a>method `Model::hasValidPrimaryKey`(): `boolean`**
+Checks if the primary key's value is valid.
+ Validity checks are handled by the field's `type`.
+ When this method is called, the primary key
+ field for the model is fetched, and if found,
+ the `field.type.isValidValue` method will be called
+ and provided with the current value of the
+ primary key field.
+
+ Type.isValidValue
+ is commonly implemented to be a strict check
+ against the type. `null` will generally
+ return `false` for an `isValidValue` call, however
+ implementation details are entirely left up to
+ the `isValidValue` method defined on the type.
 >
 > **Return value**: `boolean`
 
 
 <br>
 
-#### <a name="method-isDirty"></a>method `Model::isDirty`(`fieldName`?: `string`): `boolean`
-> Check if the model is dirty or not.
->  If a `fieldName` is provided as an argument,
->  it will only check if the specified field
->  is dirty or not. If not provided, then the
->  entire model will be considered "dirty" if
->  one or more fields are marked as "dirty".
+#### **<a name="method-isDirty"></a>method `Model::isDirty`(`fieldName`?: `string`): `boolean`**
+Check if the model is dirty or not.
+ If a `fieldName` is provided as an argument,
+ it will only check if the specified field
+ is dirty or not. If not provided, then the
+ entire model will be considered "dirty" if
+ one or more fields are marked as "dirty".
 >
 > **Arguments**:
 >  * `fieldName`?: `string`
@@ -557,11 +557,11 @@ The base Model class for Mythix ORM.
 
 <br>
 
-#### <a name="method-isPersisted"></a>method `Model::isPersisted`(): `boolean`
-> Check if the model is persisted or not.
->  This has nothing to do with the model's "dirty" state.
->  if the model is dirty, then this will still report
->  `true` if the model was initially loaded from the database.
+#### **<a name="method-isPersisted"></a>method `Model::isPersisted`(): `boolean`**
+Check if the model is persisted or not.
+ This has nothing to do with the model's "dirty" state.
+ if the model is dirty, then this will still report
+ `true` if the model was initially loaded from the database.
 >
 > **Return value**: `boolean`
 >  > `true` if the model was loaded from the database,
@@ -570,16 +570,16 @@ The base Model class for Mythix ORM.
 
 <br>
 
-#### <a name="method-onAfterCreate"></a>method `Model::onAfterCreate`(`context`: `object`)
-> After insert model hook.
-> 
->  This method will be called on each model instance
->  after it has been inserted into the database.
->  This method is called **after** each model instance
->  has been fully stored, marked as persisted, and marked
->  as not dirty. If you set any model fields in this method,
->  then the model will be marked as dirty, and will be
->  re-saved at the end of the insert operation.
+#### **<a name="method-onAfterCreate"></a>method `Model::onAfterCreate`(`context`: `object`)**
+After insert model hook.
+
+ This method will be called on each model instance
+ after it has been inserted into the database.
+ This method is called **after** each model instance
+ has been fully stored, marked as persisted, and marked
+ as not dirty. If you set any model fields in this method,
+ then the model will be marked as dirty, and will be
+ re-saved at the end of the insert operation.
 >
 > **Notes**:
 >   * **Use care when updating model attributes in this method**.
@@ -608,17 +608,17 @@ The base Model class for Mythix ORM.
 
 <br>
 
-#### <a name="method-onAfterSave"></a>method `Model::onAfterSave`(`context`: `object`)
-> After insert or update model hook.
-> 
->  This method will be called on each model instance
->  after it has been inserted or updated in the database.
->  This method is called **after** each model instance
->  has been fully stored, marked as persisted, and marked
->  as not dirty. If this is an insert operation, and
->  if you set any model fields in this method,
->  then the model will be marked as dirty, and will be
->  re-saved at the end of the insert operation.
+#### **<a name="method-onAfterSave"></a>method `Model::onAfterSave`(`context`: `object`)**
+After insert or update model hook.
+
+ This method will be called on each model instance
+ after it has been inserted or updated in the database.
+ This method is called **after** each model instance
+ has been fully stored, marked as persisted, and marked
+ as not dirty. If this is an insert operation, and
+ if you set any model fields in this method,
+ then the model will be marked as dirty, and will be
+ re-saved at the end of the insert operation.
 >
 > **Notes**:
 >   * **Use care when updating model attributes in this method**.
@@ -647,19 +647,19 @@ The base Model class for Mythix ORM.
 
 <br>
 
-#### <a name="method-onAfterUpdate"></a>method `Model::onAfterUpdate`(`context`: `object`)
-> After update model hook.
-> 
->  This method will be called on each model instance
->  after it has been update in the database.
->  This method is called **after** each model instance
->  has been fully stored, marked as persisted, and marked
->  as not dirty. Unlike an insert operation, update operations
->  do not have a post-operation dirty model scan and re-update.
->  You can safely update model attributes in this method without
->  the worry of incurring the cost of an extra store operation.
->  However, if you do set model attributes in this method, then
->  the model will be marked dirty when the update operation is complete.
+#### **<a name="method-onAfterUpdate"></a>method `Model::onAfterUpdate`(`context`: `object`)**
+After update model hook.
+
+ This method will be called on each model instance
+ after it has been update in the database.
+ This method is called **after** each model instance
+ has been fully stored, marked as persisted, and marked
+ as not dirty. Unlike an insert operation, update operations
+ do not have a post-operation dirty model scan and re-update.
+ You can safely update model attributes in this method without
+ the worry of incurring the cost of an extra store operation.
+ However, if you do set model attributes in this method, then
+ the model will be marked dirty when the update operation is complete.
 >
 > **Arguments**:
 >  * `context`: `object`
@@ -675,15 +675,15 @@ The base Model class for Mythix ORM.
 
 <br>
 
-#### <a name="method-onBeforeCreate"></a>method `Model::onBeforeCreate`(`context`: `object`)
-> Before insert model hook.
-> 
->  This method will be called on each model instance
->  before it is inserted into the database. This method
->  is called before dirty fields are calculated for
->  the insert operation, so you can set field values
->  here before insert, and they will be captured and
->  inserted into the database.
+#### **<a name="method-onBeforeCreate"></a>method `Model::onBeforeCreate`(`context`: `object`)**
+Before insert model hook.
+
+ This method will be called on each model instance
+ before it is inserted into the database. This method
+ is called before dirty fields are calculated for
+ the insert operation, so you can set field values
+ here before insert, and they will be captured and
+ inserted into the database.
 >
 > **Arguments**:
 >  * `context`: `object`
@@ -699,15 +699,15 @@ The base Model class for Mythix ORM.
 
 <br>
 
-#### <a name="method-onBeforeSave"></a>method `Model::onBeforeSave`(`context`: `object`)
-> Before save model hook.
-> 
->  This method will be called on each model instance
->  before it is inserted or updated in the database.
->  This method is called before dirty fields are calculated
->  for the insert or update operation, so you can set field
->  values here before update, and they will be captured and
->  updated in the database.
+#### **<a name="method-onBeforeSave"></a>method `Model::onBeforeSave`(`context`: `object`)**
+Before save model hook.
+
+ This method will be called on each model instance
+ before it is inserted or updated in the database.
+ This method is called before dirty fields are calculated
+ for the insert or update operation, so you can set field
+ values here before update, and they will be captured and
+ updated in the database.
 >
 > **Notes**:
 >   * This is the final hook call before the insert or update
@@ -727,15 +727,15 @@ The base Model class for Mythix ORM.
 
 <br>
 
-#### <a name="method-onBeforeUpdate"></a>method `Model::onBeforeUpdate`(`context`: `object`)
-> Before update model hook.
-> 
->  This method will be called on each model instance
->  before it is updated in the database. This method
->  is called before dirty fields are calculated for
->  the update operation, so you can set field values
->  here before update, and they will be captured and
->  updated in the database.
+#### **<a name="method-onBeforeUpdate"></a>method `Model::onBeforeUpdate`(`context`: `object`)**
+Before update model hook.
+
+ This method will be called on each model instance
+ before it is updated in the database. This method
+ is called before dirty fields are calculated for
+ the update operation, so you can set field values
+ here before update, and they will be captured and
+ updated in the database.
 >
 > **Arguments**:
 >  * `context`: `object`
@@ -751,30 +751,30 @@ The base Model class for Mythix ORM.
 
 <br>
 
-#### <a name="method-onValidate"></a>method `Model::onValidate`(`context`: `object`): `Array<any>`
-> Validate all concrete fields on the model.
->  This method is called before any "insert"
->  or "update" operation happens for the model.
->  It will iterate all the fields of the model,
->  and call the `validate` method defined on
->  each field descriptor ([Field](./Field)),
->  if any is defined.
->  Each `validate` method is asynchronous, so
->  all promises will be collected from all `validate`
->  method calls, and will be awaited upon via
->  `await Promise.all(validatePromises);`.
-> 
->  Model validation will fail if any `validate`
->  method throws an exception.
-> 
->  `onValidate` is called directly from [Model.onBeforeSave](./Model#method-onBeforeSave),
->  so make certain you call `super.onBeforeSave(...args)` if you
->  overload `onBeforeSave`. If you don't, your validation hooks
->  won't be called. This design was deliberate, so the developer
->  could choose to bypass model validation on purpose simply
->  by not calling `super.onBeforeSave(...args)` should they choose not to.
-> 
->  Feel free to overload `onValidate` to provide your own implementation.
+#### **<a name="method-onValidate"></a>method `Model::onValidate`(`context`: `object`): `Array<any>`**
+Validate all concrete fields on the model.
+ This method is called before any "insert"
+ or "update" operation happens for the model.
+ It will iterate all the fields of the model,
+ and call the `validate` method defined on
+ each field descriptor ([Field](./Field)),
+ if any is defined.
+ Each `validate` method is asynchronous, so
+ all promises will be collected from all `validate`
+ method calls, and will be awaited upon via
+ `await Promise.all(validatePromises);`.
+
+ Model validation will fail if any `validate`
+ method throws an exception.
+
+ `onValidate` is called directly from [Model.onBeforeSave](./Model#method-onBeforeSave),
+ so make certain you call `super.onBeforeSave(...args)` if you
+ overload `onBeforeSave`. If you don't, your validation hooks
+ won't be called. This design was deliberate, so the developer
+ could choose to bypass model validation on purpose simply
+ by not calling `super.onBeforeSave(...args)` should they choose not to.
+
+ Feel free to overload `onValidate` to provide your own implementation.
 >
 > **Notes**:
 >   * `validate` properties on fields **must** always be methods.
@@ -803,24 +803,24 @@ The base Model class for Mythix ORM.
 
 <br>
 
-#### <a name="method-reload"></a>method `Model::reload`(`options`?: `object`): `undefined`
-> Reload the model in-place.
-> 
->  This method will create a query selecting this model
->  from the database by its primary key. It will then
->  take the columns from the select operation, and will
->  apply the values to the model's fields in-place.
-> 
->  If a row is returned from the database, then the model's
->  fields will be updated, `this.clearDirty()` will be
->  called to clear the dirty status of the model, and
->  finally the model will be marked as persisted.
-> 
->  If no row is returned from the database, then this method
->  will immediately return, and the model won't be updated.
-> 
->  If the model has no primary key field defined, then an
->  exception will be thrown.
+#### **<a name="method-reload"></a>method `Model::reload`(`options`?: `object`): `undefined`**
+Reload the model in-place.
+
+ This method will create a query selecting this model
+ from the database by its primary key. It will then
+ take the columns from the select operation, and will
+ apply the values to the model's fields in-place.
+
+ If a row is returned from the database, then the model's
+ fields will be updated, `this.clearDirty()` will be
+ called to clear the dirty status of the model, and
+ finally the model will be marked as persisted.
+
+ If no row is returned from the database, then this method
+ will immediately return, and the model won't be updated.
+
+ If the model has no primary key field defined, then an
+ exception will be thrown.
 >
 > **Notes**:
 >   * A primary key is required on the model for this method
@@ -838,31 +838,31 @@ The base Model class for Mythix ORM.
 
 <br>
 
-#### <a name="method-save"></a>method `Model::save`(`options`?: `object`): `boolean`
-> Persist the model to the database.
-> 
->  This method will either initiate an insert
->  operation against the model (if `this.isPersisted()`
->  returns `false`), or initiate an update operation (
->  if `this.isPersisted()` returns `true`).
-> 
->  This method will do nothing, and immediately return
->  `false` if the model is not dirty. If you provide
->  the option `force: true` as a property in the `options`
->  argument, then all fields will forcefully be marked as
->  dirty, using the current field's value as the "dirty"
->  value for each field, and then the model will be either
->  inserted or updated, based on the result from `isPersisted`.
->  Using `force: true` will essentially send and insert or
->  update operation through the connection that will update
->  ALL columns for the model row in the database, regardless
->  of if they were actually dirty or not.
-> 
->  At the end of this method--assuming the operation was successful--
->  `this.clearDirty()` will be called on the model instance to clear its
->  dirty state, and then the model will be marked as persisted.
->  Finally, `true` will be returned, letting the caller
->  know the operation completed successfully.
+#### **<a name="method-save"></a>method `Model::save`(`options`?: `object`): `boolean`**
+Persist the model to the database.
+
+ This method will either initiate an insert
+ operation against the model (if `this.isPersisted()`
+ returns `false`), or initiate an update operation (
+ if `this.isPersisted()` returns `true`).
+
+ This method will do nothing, and immediately return
+ `false` if the model is not dirty. If you provide
+ the option `force: true` as a property in the `options`
+ argument, then all fields will forcefully be marked as
+ dirty, using the current field's value as the "dirty"
+ value for each field, and then the model will be either
+ inserted or updated, based on the result from `isPersisted`.
+ Using `force: true` will essentially send and insert or
+ update operation through the connection that will update
+ ALL columns for the model row in the database, regardless
+ of if they were actually dirty or not.
+
+ At the end of this method--assuming the operation was successful--
+ `this.clearDirty()` will be called on the model instance to clear its
+ dirty state, and then the model will be marked as persisted.
+ Finally, `true` will be returned, letting the caller
+ know the operation completed successfully.
 >
 > **Arguments**:
 >  * `options`?: `object`
@@ -882,15 +882,15 @@ The base Model class for Mythix ORM.
 
 <br>
 
-#### <a name="method-setAttributes"></a>method `Model::setAttributes`(`attributes`: `object` | `Model`, `noPrimaryKey`: `boolean`): `undefined`
-> Set attributes on the model via the provided object.
->  The provided object should contain keys that are
->  field names for each field you wish to set. The
->  value of each key will be what is set onto the field.
->  This method ignores virtual fields, so if any virtual
->  field names are supplied, then will be silently skipped.
->  This method is identical to calling `modelInstance[fieldName] = value`
->  on every key in the object provided.
+#### **<a name="method-setAttributes"></a>method `Model::setAttributes`(`attributes`: `object` | `Model`, `noPrimaryKey`: `boolean`): `undefined`**
+Set attributes on the model via the provided object.
+ The provided object should contain keys that are
+ field names for each field you wish to set. The
+ value of each key will be what is set onto the field.
+ This method ignores virtual fields, so if any virtual
+ field names are supplied, then will be silently skipped.
+ This method is identical to calling `modelInstance[fieldName] = value`
+ on every key in the object provided.
 >
 > **Notes**:
 >   * Any `undefined` value in the provided object will be
@@ -916,21 +916,21 @@ The base Model class for Mythix ORM.
 
 <br>
 
-#### <a name="method-setDataValue"></a>method `Model::setDataValue`(`fieldName`: `string`, `value`: `any`): `undefined`
-> Set the current value of any field on the model.
->  The "current" value will be the dirty value if
->  the field is dirty, or it will be the clean
->  value of the field if the field isn't dirty.
-> 
->  This method is a "raw" set of the field's value
->  in that it won't call `set` on the field descriptor,
->  if any is defined. Instead, it will mark the field as
->  dirty by setting the value provided as an entry for
->  the field in the `this._dirtyFieldData` property of
->  the model instance. If the value set is equal to the
->  "clean value" of the field, as found in `this._fieldData`,
->  then the dirty entry for the field will be cleared (deleted)
->  instead.
+#### **<a name="method-setDataValue"></a>method `Model::setDataValue`(`fieldName`: `string`, `value`: `any`): `undefined`**
+Set the current value of any field on the model.
+ The "current" value will be the dirty value if
+ the field is dirty, or it will be the clean
+ value of the field if the field isn't dirty.
+
+ This method is a "raw" set of the field's value
+ in that it won't call `set` on the field descriptor,
+ if any is defined. Instead, it will mark the field as
+ dirty by setting the value provided as an entry for
+ the field in the `this._dirtyFieldData` property of
+ the model instance. If the value set is equal to the
+ "clean value" of the field, as found in `this._fieldData`,
+ then the dirty entry for the field will be cleared (deleted)
+ instead.
 >
 > **Notes**:
 >   * This method will always call [Model.updateDirtyID](./Model#method-updateDirtyID),
@@ -949,16 +949,16 @@ The base Model class for Mythix ORM.
 
 <br>
 
-#### <a name="method-static-_getConnection"></a>static method `Model::_getConnection`(`connection`?: [Connection](./ConnectionBase)): [Connection](./ConnectionBase)
-> Get the underlying connection bound to
->  the model's class. Connection binding is
->  optional, so this method can also be provided
->  a connection. If a connection is provided, then
->  it will simply be returned. Because Mythix ORM
->  has no globals, this is a design pattern to
->  supply a connection if you have one available,
->  or fallback to a "bound" connection (if one can
->  be found).
+#### **<a name="method-static-_getConnection"></a>static method `Model::_getConnection`(`connection`?: [Connection](./ConnectionBase)): [Connection](./ConnectionBase)**
+Get the underlying connection bound to
+ the model's class. Connection binding is
+ optional, so this method can also be provided
+ a connection. If a connection is provided, then
+ it will simply be returned. Because Mythix ORM
+ has no globals, this is a design pattern to
+ supply a connection if you have one available,
+ or fallback to a "bound" connection (if one can
+ be found).
 >
 > **Arguments**:
 >  * `connection`?: [Connection](./ConnectionBase)
@@ -973,8 +973,8 @@ The base Model class for Mythix ORM.
 
 <br>
 
-#### <a name="method-static-all"></a>static method `Model::all`(`options`?: `object`): Array<[Model](./Model)>
-> Fetch all models from the database for this model type.
+#### **<a name="method-static-all"></a>static method `Model::all`(`options`?: `object`): Array<[Model](./Model)>**
+Fetch all models from the database for this model type.
 >
 > **Notes**:
 >   * This will fetch ALL rows for the model. If this is not what you want,
@@ -1002,16 +1002,16 @@ The base Model class for Mythix ORM.
 
 <br>
 
-#### <a name="method-static-bindConnection"></a>static method `Model::bindConnection`(`connection`?: [Connection](./ConnectionBase)): class extends [Model](./Model)
-> A [Connection](./ConnectionBase) instance will call
->  this method on a [Model](./Model) class to
->  bind the model to the connection. Overload
->  this to change the behavior of binding connections
->  to models. This method should return a model
->  class. The default behavior is to return
->  `this` class. However, you might return a
->   different class for example if you generated
->   a new class that inherited from `this` class.
+#### **<a name="method-static-bindConnection"></a>static method `Model::bindConnection`(`connection`?: [Connection](./ConnectionBase)): class extends [Model](./Model)**
+A [Connection](./ConnectionBase) instance will call
+ this method on a [Model](./Model) class to
+ bind the model to the connection. Overload
+ this to change the behavior of binding connections
+ to models. This method should return a model
+ class. The default behavior is to return
+ `this` class. However, you might return a
+  different class for example if you generated
+  a new class that inherited from `this` class.
 >
 > **Arguments**:
 >  * `connection`?: [Connection](./ConnectionBase)
@@ -1023,8 +1023,8 @@ The base Model class for Mythix ORM.
 
 <br>
 
-#### <a name="method-static-count"></a>static method `Model::count`(`options`?: `object`): `number`
-> Count the rows in the database for this model.
+#### **<a name="method-static-count"></a>static method `Model::count`(`options`?: `object`): `number`**
+Count the rows in the database for this model.
 >
 > **Arguments**:
 >  * `options`?: `object`
@@ -1040,14 +1040,14 @@ The base Model class for Mythix ORM.
 
 <br>
 
-#### <a name="method-static-create"></a>static method `Model::create`(`models`: Array<[Model](./Model)> | [Model](./Model) | `Array<object>` | `object`, `options`?: `object`): [Model](./Model)
-> Create (insert) new models into the database.
->  The `models` argument can be a single model instance,
->  a single object containing model attributes,
->  an array of model instances, or an array of
->  objects containing model attributes. This is
->  a "bulk" create method, though it can be used
->  to create a single model.
+#### **<a name="method-static-create"></a>static method `Model::create`(`models`: Array<[Model](./Model)> | [Model](./Model) | `Array<object>` | `object`, `options`?: `object`): [Model](./Model)**
+Create (insert) new models into the database.
+ The `models` argument can be a single model instance,
+ a single object containing model attributes,
+ an array of model instances, or an array of
+ objects containing model attributes. This is
+ a "bulk" create method, though it can be used
+ to create a single model.
 >
 > **Arguments**:
 >  * `models`: Array<[Model](./Model)> | [Model](./Model) | `Array<object>` | `object`
@@ -1065,13 +1065,13 @@ The base Model class for Mythix ORM.
 
 <br>
 
-#### <a name="method-static-defaultOrder"></a>static method `Model::defaultOrder`(`options`): `Array<string>` | `null`
-> Specify the default SELECT "ORDER" for the model.
->  This method will be called if no "ORDER" was specified
->  for any given query. This method should return an
->  Array of fully qualified field names. The `options`
->  argument is the current options for the specific
->  query being operated on.
+#### **<a name="method-static-defaultOrder"></a>static method `Model::defaultOrder`(`options`): `Array<string>` | `null`**
+Specify the default SELECT "ORDER" for the model.
+ This method will be called if no "ORDER" was specified
+ for any given query. This method should return an
+ Array of fully qualified field names. The `options`
+ argument is the current options for the specific
+ query being operated on.
 >
 > **Notes**:
 >   * Internally, Mythix ORM will call `this.connection.defaultOrder(options)`,
@@ -1098,22 +1098,22 @@ The base Model class for Mythix ORM.
 
 <br>
 
-#### <a name="method-static-defaultScope"></a>static method `Model::defaultScope`(`query`: [QueryEngine](./QueryEngine)): [QueryEngine](./QueryEngine)
-> One can apply a "default scope" to any model simply
->  by providing this static method on the model. By
->  default it will simply return the [derp](./QueryEngine)
->  instance (a query) that it was provided.
-> 
->  The way this works is simple. The caller provides the
->  query as the first and only argument. The user, by
->  overloading this method can then easily modify this
->  provided query, changing the "default scope" whenever
->  the model is used for queries. For example, let's say
->  you have a User model, and by default, you only want
->  to query against Users that have their `active` column
->  set to `true`. In order to do this, you could easily
->  provide a `static defaultScope` method on your model
->  class that would modify the base query. See the following example:
+#### **<a name="method-static-defaultScope"></a>static method `Model::defaultScope`(`query`: [QueryEngine](./QueryEngine)): [QueryEngine](./QueryEngine)**
+One can apply a "default scope" to any model simply
+ by providing this static method on the model. By
+ default it will simply return the [derp](./QueryEngine)
+ instance (a query) that it was provided.
+
+ The way this works is simple. The caller provides the
+ query as the first and only argument. The user, by
+ overloading this method can then easily modify this
+ provided query, changing the "default scope" whenever
+ the model is used for queries. For example, let's say
+ you have a User model, and by default, you only want
+ to query against Users that have their `active` column
+ set to `true`. In order to do this, you could easily
+ provide a `static defaultScope` method on your model
+ class that would modify the base query. See the following example:
 >
 > **Example**:
 >  * ```typescript
@@ -1135,8 +1135,8 @@ The base Model class for Mythix ORM.
 
 <br>
 
-#### <a name="method-static-first"></a>static method `Model::first`(`limit`?: `number` = `1`, `options`?: `object`): [Model](./Model) | Array<[Model](./Model)>
-> Get the first (limit) rows from the database for this model type.
+#### **<a name="method-static-first"></a>static method `Model::first`(`limit`?: `number` = `1`, `options`?: `object`): [Model](./Model) | Array<[Model](./Model)>**
+Get the first (limit) rows from the database for this model type.
 >
 > **Notes**:
 >   * This will fetch the first rows for the model, in database order.
@@ -1165,11 +1165,11 @@ The base Model class for Mythix ORM.
 
 <br>
 
-#### <a name="method-static-getConcreteFieldCount"></a>static method `Model::getConcreteFieldCount`(): `number`
-> Count the number of concrete fields on the model.
->  "concrete" fields are non-virtual fields that are
->  backed by the database. A `FOREIGN_KEY` field **is**
->  a concrete field, so `FOREIGN_KEY` fields will be counted.
+#### **<a name="method-static-getConcreteFieldCount"></a>static method `Model::getConcreteFieldCount`(): `number`**
+Count the number of concrete fields on the model.
+ "concrete" fields are non-virtual fields that are
+ backed by the database. A `FOREIGN_KEY` field **is**
+ a concrete field, so `FOREIGN_KEY` fields will be counted.
 >
 > **Return value**: `number`
 >  > The number of concrete fields the model has.
@@ -1177,18 +1177,18 @@ The base Model class for Mythix ORM.
 
 <br>
 
-#### <a name="method-static-getConnection"></a>static method `Model::getConnection`(`connection`?: [Connection](./ConnectionBase)): [Connection](./ConnectionBase)
-> Get the underlying connection bound to
->  the model's class. Connection binding is
->  optional, so this method can also be provided
->  a connection. If a connection is provided, then
->  it will simply be returned. Because Mythix ORM
->  has no globals, this is a design pattern to
->  supply a connection if you have one available,
->  or fallback to a "bound" connection (if one can
->  be found). This method should be overloaded if
->  you wish to provide your own model specific
->  connection.
+#### **<a name="method-static-getConnection"></a>static method `Model::getConnection`(`connection`?: [Connection](./ConnectionBase)): [Connection](./ConnectionBase)**
+Get the underlying connection bound to
+ the model's class. Connection binding is
+ optional, so this method can also be provided
+ a connection. If a connection is provided, then
+ it will simply be returned. Because Mythix ORM
+ has no globals, this is a design pattern to
+ supply a connection if you have one available,
+ or fallback to a "bound" connection (if one can
+ be found). This method should be overloaded if
+ you wish to provide your own model specific
+ connection.
 >
 > **Arguments**:
 >  * `connection`?: [Connection](./ConnectionBase)
@@ -1203,11 +1203,11 @@ The base Model class for Mythix ORM.
 
 <br>
 
-#### <a name="method-static-getField"></a>static method `Model::getField`(`fieldName`: `string`): [Field](./Field)
-> Get a specific model field by field name. This method
->  will return `undefined` if the specified field can not
->  be found on the model. This will find both concrete and
->  virtual fields that are defined on the model.
+#### **<a name="method-static-getField"></a>static method `Model::getField`(`fieldName`: `string`): [Field](./Field)**
+Get a specific model field by field name. This method
+ will return `undefined` if the specified field can not
+ be found on the model. This will find both concrete and
+ virtual fields that are defined on the model.
 >
 > **Notes**:
 >   * In Mythix ORM you **never** specify a field via its `columnName`.
@@ -1224,16 +1224,16 @@ The base Model class for Mythix ORM.
 
 <br>
 
-#### <a name="method-static-getFields"></a>static method `Model::getFields`(`fieldNames`?: `Array<string>`): Array<[Field](./Field)> | Object<string, [Field](./Field)>
-> Get the fields for this model. You can optionally
->  specify the `fieldNames` argument, which will cause
->  the method to return only the fields specified by name.
->  If the `fieldNames` argument is provided, then the
->  return value will always be an array of fields. If
->  the `fieldNames` argument is not provided, then
->  the return value could be either an Array of fields,
->  or an object of fields, keyed by field name (depending
->  on how you defined your model fields).
+#### **<a name="method-static-getFields"></a>static method `Model::getFields`(`fieldNames`?: `Array<string>`): Array<[Field](./Field)> | Object<string, [Field](./Field)>**
+Get the fields for this model. You can optionally
+ specify the `fieldNames` argument, which will cause
+ the method to return only the fields specified by name.
+ If the `fieldNames` argument is provided, then the
+ return value will always be an array of fields. If
+ the `fieldNames` argument is not provided, then
+ the return value could be either an Array of fields,
+ or an object of fields, keyed by field name (depending
+ on how you defined your model fields).
 >
 > **Notes**:
 >   * The first time this method is called the model's fields
@@ -1260,8 +1260,8 @@ The base Model class for Mythix ORM.
 
 <br>
 
-#### <a name="method-static-getForeignKeyFieldsMap"></a>static method `Model::getForeignKeyFieldsMap`(`connection`?: [Connection](./ConnectionBase)): `Map<string, array<object>>`
-> Return the foreign key relationships for the model.
+#### **<a name="method-static-getForeignKeyFieldsMap"></a>static method `Model::getForeignKeyFieldsMap`(`connection`?: [Connection](./ConnectionBase)): `Map<string, array<object>>`**
+Return the foreign key relationships for the model.
 >
 > **Arguments**:
 >  * `connection`?: [Connection](./ConnectionBase)
@@ -1275,12 +1275,12 @@ The base Model class for Mythix ORM.
 
 <br>
 
-#### <a name="method-static-getForeignKeysTargetField"></a>static method `Model::getForeignKeysTargetField`(`connection`?: [Connection](./ConnectionBase), `modelName`: `string`, `fieldName`: `string`): `object<{ targetFieldName, sourceFieldName }>`
-> Get a specific foreign key field's relationship
->  information. This will be what is stored in the
->  relationship field map for the specified target
->  field.
->  See [Model.static getForeignKeyFieldsMap](./Model#method-static-getForeignKeyFieldsMap) for more information.
+#### **<a name="method-static-getForeignKeysTargetField"></a>static method `Model::getForeignKeysTargetField`(`connection`?: [Connection](./ConnectionBase), `modelName`: `string`, `fieldName`: `string`): `object<{ targetFieldName, sourceFieldName }>`**
+Get a specific foreign key field's relationship
+ information. This will be what is stored in the
+ relationship field map for the specified target
+ field.
+ See [Model.static getForeignKeyFieldsMap](./Model#method-static-getForeignKeyFieldsMap) for more information.
 >
 > **Arguments**:
 >  * `connection`?: [Connection](./ConnectionBase)
@@ -1301,10 +1301,10 @@ The base Model class for Mythix ORM.
 
 <br>
 
-#### <a name="method-static-getForeignKeysTargetFieldNames"></a>static method `Model::getForeignKeysTargetFieldNames`(`connection`?: [Connection](./ConnectionBase), `modelName`: `string`): `Array<string>`
-> Return all the foreign key target field names.
->  This will return the target field names of all
->  foreign key fields specified on the model.
+#### **<a name="method-static-getForeignKeysTargetFieldNames"></a>static method `Model::getForeignKeysTargetFieldNames`(`connection`?: [Connection](./ConnectionBase), `modelName`: `string`): `Array<string>`**
+Return all the foreign key target field names.
+ This will return the target field names of all
+ foreign key fields specified on the model.
 >
 > **Arguments**:
 >  * `connection`?: [Connection](./ConnectionBase)
@@ -1321,11 +1321,11 @@ The base Model class for Mythix ORM.
 
 <br>
 
-#### <a name="method-static-getForeignKeysTargetModelNames"></a>static method `Model::getForeignKeysTargetModelNames`(`connection`?: [Connection](./ConnectionBase)): `Array<string>`
-> Return all the foreign key target model names. This will be
->  all models targeted by all foreign keys defined by
->  foreign key fields on this model. This will only
->  return the models name's.
+#### **<a name="method-static-getForeignKeysTargetModelNames"></a>static method `Model::getForeignKeysTargetModelNames`(`connection`?: [Connection](./ConnectionBase)): `Array<string>`**
+Return all the foreign key target model names. This will be
+ all models targeted by all foreign keys defined by
+ foreign key fields on this model. This will only
+ return the models name's.
 >
 > **Arguments**:
 >  * `connection`?: [Connection](./ConnectionBase)
@@ -1339,10 +1339,10 @@ The base Model class for Mythix ORM.
 
 <br>
 
-#### <a name="method-static-getForeignKeysTargetModels"></a>static method `Model::getForeignKeysTargetModels`(`connection`?: [Connection](./ConnectionBase)): `Map<string, Model>`
-> Return all the foreign key target models. This will be
->  all models targeted by all foreign keys defined by
->  foreign key fields on this model.
+#### **<a name="method-static-getForeignKeysTargetModels"></a>static method `Model::getForeignKeysTargetModels`(`connection`?: [Connection](./ConnectionBase)): `Map<string, Model>`**
+Return all the foreign key target models. This will be
+ all models targeted by all foreign keys defined by
+ foreign key fields on this model.
 >
 > **Arguments**:
 >  * `connection`?: [Connection](./ConnectionBase)
@@ -1356,19 +1356,19 @@ The base Model class for Mythix ORM.
 
 <br>
 
-#### <a name="method-static-getModel"></a>static method `Model::getModel`(): class [Model](./Model)
-> Get the Model class for this model.
+#### **<a name="method-static-getModel"></a>static method `Model::getModel`(): class [Model](./Model)**
+Get the Model class for this model.
 >
 > **Return value**: class [Model](./Model)
 
 
 <br>
 
-#### <a name="method-static-getModelName"></a>static method `Model::getModelName`(): `string`
-> Get the model name for this model. By default
->  this will be the name of the class itself, i.e.
->  `this.name`. Overload this method to provide your
->  own model name (singular name).
+#### **<a name="method-static-getModelName"></a>static method `Model::getModelName`(): `string`**
+Get the model name for this model. By default
+ this will be the name of the class itself, i.e.
+ `this.name`. Overload this method to provide your
+ own model name (singular name).
 >
 > **Return value**: `string`
 >  > The name the model.
@@ -1376,12 +1376,12 @@ The base Model class for Mythix ORM.
 
 <br>
 
-#### <a name="method-static-getPluralModelName"></a>static method `Model::getPluralModelName`(): `string`
-> Get the plural model name for this model. By default
->  this will be the singular name of the model, converted
->  to plural using the [Inflection](https://github.com/dreamerslab/node.inflection)
->  library. Overload this method to provide your own plural
->  name for the model.
+#### **<a name="method-static-getPluralModelName"></a>static method `Model::getPluralModelName`(): `string`**
+Get the plural model name for this model. By default
+ this will be the singular name of the model, converted
+ to plural using the [Inflection](https://github.com/dreamerslab/node.inflection)
+ library. Overload this method to provide your own plural
+ name for the model.
 >
 > **Notes**:
 >   * This will return the "plural" name of the model.
@@ -1394,38 +1394,38 @@ The base Model class for Mythix ORM.
 
 <br>
 
-#### <a name="method-static-getPrimaryKeyField"></a>static method `Model::getPrimaryKeyField`(): [Field](./Field)
-> Get the primary key field of the model, if any is defined.
->  If no primary key field is defined, then this will return
->  `undefined`. A primary key is specified per-model by using
->  `primaryKey: true` on one (and only one) of the model's fields.
+#### **<a name="method-static-getPrimaryKeyField"></a>static method `Model::getPrimaryKeyField`(): [Field](./Field)**
+Get the primary key field of the model, if any is defined.
+ If no primary key field is defined, then this will return
+ `undefined`. A primary key is specified per-model by using
+ `primaryKey: true` on one (and only one) of the model's fields.
 >
 > **Return value**: [Field](./Field)
 
 
 <br>
 
-#### <a name="method-static-getPrimaryKeyFieldName"></a>static method `Model::getPrimaryKeyFieldName`(): `string`
-> Get the *name* of the primary key field of the model,
->  if any is defined.
->  If no primary key field is defined, then this will return
->  `undefined`. A primary key is specified per-model by using
->  `primaryKey: true` on one (and only one) of the model's fields.
+#### **<a name="method-static-getPrimaryKeyFieldName"></a>static method `Model::getPrimaryKeyFieldName`(): `string`**
+Get the *name* of the primary key field of the model,
+ if any is defined.
+ If no primary key field is defined, then this will return
+ `undefined`. A primary key is specified per-model by using
+ `primaryKey: true` on one (and only one) of the model's fields.
 >
 > **Return value**: `string`
 
 
 <br>
 
-#### <a name="method-static-getQueryEngine"></a>static method `Model::getQueryEngine`(`connection`?: [Connection](./ConnectionBase), `options`?: `object`): [QueryEngine](./QueryEngine)
-> This method is called any time a `Model.where` or
->  `Model.$` property is accessed. It returns a query,
->  based off this model class (as the root model).
->  It will first call [Model.static getUnscopedQueryEngine](./Model#method-static-getUnscopedQueryEngine)
->  to get the root query for the model, and then it will
->  call [Model.static defaultScope](./Model#method-static-defaultScope) to apply any
->  default scope to the root query. Finally, it will return
->  the query to the user to start interacting with.
+#### **<a name="method-static-getQueryEngine"></a>static method `Model::getQueryEngine`(`connection`?: [Connection](./ConnectionBase), `options`?: `object`): [QueryEngine](./QueryEngine)**
+This method is called any time a `Model.where` or
+ `Model.$` property is accessed. It returns a query,
+ based off this model class (as the root model).
+ It will first call [Model.static getUnscopedQueryEngine](./Model#method-static-getUnscopedQueryEngine)
+ to get the root query for the model, and then it will
+ call [Model.static defaultScope](./Model#method-static-defaultScope) to apply any
+ default scope to the root query. Finally, it will return
+ the query to the user to start interacting with.
 >
 > **Arguments**:
 >  * `connection`?: [Connection](./ConnectionBase)
@@ -1441,16 +1441,16 @@ The base Model class for Mythix ORM.
 
 <br>
 
-#### <a name="method-static-getQueryEngineClass"></a>static method `Model::getQueryEngineClass`(`connection`?: [Connection](./ConnectionBase)): class [QueryEngine](./QueryEngine)
-> This method is called every time a `Model.where`
->  or `Model.$` property is accessed. It should return
->  a class that inherits from (or is) `QueryEngine`. By default,
->  it will call `this.getConnection().getQueryEngineClass()`
->  to get the query class defined in the connection
->  options. Though this can be overloaded per-model
->  (creating a different type of `QueryEngine` per-model),
->  the `QueryEngine` class to instantiate to use for queries will
->  generally be supplied by the connection.
+#### **<a name="method-static-getQueryEngineClass"></a>static method `Model::getQueryEngineClass`(`connection`?: [Connection](./ConnectionBase)): class [QueryEngine](./QueryEngine)**
+This method is called every time a `Model.where`
+ or `Model.$` property is accessed. It should return
+ a class that inherits from (or is) `QueryEngine`. By default,
+ it will call `this.getConnection().getQueryEngineClass()`
+ to get the query class defined in the connection
+ options. Though this can be overloaded per-model
+ (creating a different type of `QueryEngine` per-model),
+ the `QueryEngine` class to instantiate to use for queries will
+ generally be supplied by the connection.
 >
 > **Arguments**:
 >  * `connection`?: [Connection](./ConnectionBase)
@@ -1463,11 +1463,11 @@ The base Model class for Mythix ORM.
 
 <br>
 
-#### <a name="method-static-getSingularName"></a>static method `Model::getSingularName`(): `string`
-> Get the singular model name for this model. By default
->  this will be the name of the class itself, i.e.
->  `this.name`. You should probably overload [Model.static getModelName](./Model#method-static-getModelName)
->  to provide your own model name, instead of overloading this method.
+#### **<a name="method-static-getSingularName"></a>static method `Model::getSingularName`(): `string`**
+Get the singular model name for this model. By default
+ this will be the name of the class itself, i.e.
+ `this.name`. You should probably overload [Model.static getModelName](./Model#method-static-getModelName)
+ to provide your own model name, instead of overloading this method.
 >
 > **Notes**:
 >   * This will return the "singular" name of the model
@@ -1483,10 +1483,10 @@ The base Model class for Mythix ORM.
 
 <br>
 
-#### <a name="method-static-getSortedFields"></a>static method `Model::getSortedFields`(`fieldNames`?: `Array<string>`): Array<[Field](./Field)>
-> This method is identical to [Model.static getFields](./Model#method-static-getFields)
->  except that it will always return an Array of fields, and the
->  fields will always be sorted by their `fieldName`.
+#### **<a name="method-static-getSortedFields"></a>static method `Model::getSortedFields`(`fieldNames`?: `Array<string>`): Array<[Field](./Field)>**
+This method is identical to [Model.static getFields](./Model#method-static-getFields)
+ except that it will always return an Array of fields, and the
+ fields will always be sorted by their `fieldName`.
 >
 > **Notes**:
 >   * In Mythix ORM you **never** specify a field via its `columnName`.
@@ -1505,10 +1505,10 @@ The base Model class for Mythix ORM.
 
 <br>
 
-#### <a name="method-static-getTableName"></a>static method `Model::getTableName`(`connection`?: [Connection](./ConnectionBase)): `string`
-> Get the table name for this model. By default
->  Mythix ORM will take the model's name, and convert
->  it to snake_case.
+#### **<a name="method-static-getTableName"></a>static method `Model::getTableName`(`connection`?: [Connection](./ConnectionBase)): `string`**
+Get the table name for this model. By default
+ Mythix ORM will take the model's name, and convert
+ it to snake_case.
 >
 > **Arguments**:
 >  * `connection`?: [Connection](./ConnectionBase)
@@ -1522,12 +1522,12 @@ The base Model class for Mythix ORM.
 
 <br>
 
-#### <a name="method-static-getUnscopedQueryEngine"></a>static method `Model::getUnscopedQueryEngine`(`connection`?: [Connection](./ConnectionBase), `options`?: `object`): [QueryEngine](./QueryEngine)
-> This method is called any time a `query.unscoped()`
->  call is made. It will return the query's "root class"
->  `where` with no [Model.static defaultScope](./Model#method-static-defaultScope)
->  scope applied. Calling "unscoped()" will reset the query,
->  so make sure you always call it first: `Model.where.unscoped()...`
+#### **<a name="method-static-getUnscopedQueryEngine"></a>static method `Model::getUnscopedQueryEngine`(`connection`?: [Connection](./ConnectionBase), `options`?: `object`): [QueryEngine](./QueryEngine)**
+This method is called any time a `query.unscoped()`
+ call is made. It will return the query's "root class"
+ `where` with no [Model.static defaultScope](./Model#method-static-defaultScope)
+ scope applied. Calling "unscoped()" will reset the query,
+ so make sure you always call it first: `Model.where.unscoped()...`
 >
 > **Arguments**:
 >  * `connection`?: [Connection](./ConnectionBase)
@@ -1543,13 +1543,13 @@ The base Model class for Mythix ORM.
 
 <br>
 
-#### <a name="method-static-getWhereWithConnection"></a>static method `Model::getWhereWithConnection`(`options`?: ``object { connection: Connection }``): [QueryEngine](./QueryEngine)
-> This method is called anytime a `Model.where` or `Model.$`
->  attribute is accessed. It will provide the instantiated
->  [QueryEngine](./QueryEngine) with the connection specified (if any).
->  A connection can be specified for example by doing `Model.where(connection)`
->  or `Model.$(connection)`. This is generally only useful if you
->  have chosen not to bind your models to a connection.
+#### **<a name="method-static-getWhereWithConnection"></a>static method `Model::getWhereWithConnection`(`options`?: ``object { connection: Connection }``): [QueryEngine](./QueryEngine)**
+This method is called anytime a `Model.where` or `Model.$`
+ attribute is accessed. It will provide the instantiated
+ [QueryEngine](./QueryEngine) with the connection specified (if any).
+ A connection can be specified for example by doing `Model.where(connection)`
+ or `Model.$(connection)`. This is generally only useful if you
+ have chosen not to bind your models to a connection.
 >
 > **Arguments**:
 >  * `options`?: ``object { connection: Connection }``
@@ -1566,10 +1566,10 @@ The base Model class for Mythix ORM.
 
 <br>
 
-#### <a name="method-static-hasField"></a>static method `Model::hasField`(`fieldName`: `string`): `boolean`
-> Check if the model has the specified field by name.
->  If the specified field is found on the model, then
->  return `true`, otherwise `false` will be returned.
+#### **<a name="method-static-hasField"></a>static method `Model::hasField`(`fieldName`: `string`): `boolean`**
+Check if the model has the specified field by name.
+ If the specified field is found on the model, then
+ return `true`, otherwise `false` will be returned.
 >
 > **Notes**:
 >   * In Mythix ORM you **never** specify a field via its `columnName`.
@@ -1586,37 +1586,37 @@ The base Model class for Mythix ORM.
 
 <br>
 
-#### <a name="method-static-hasRemoteFieldValues"></a>static method `Model::hasRemoteFieldValues`(): `boolean`
-> Check if any of the model's fields have a "remote value"
->  as a `defaultValue`. A `defaultValue` method can itself
->  report that it is "remote", meaning it is a value provided
->  by the database itself. This method simply iterates all the
->  model's fields, and calls `field.type.isRemote()` on each field.
->  If `field.type.isRemote()` returns `true` for any field, then
->  this method will return `true`, otherwise it will return `false`.
->  Use this method to know if the model contains any fields whose
->  value is obtained directly from the database itself (i.e. primary key
->  date fields, etc...).
+#### **<a name="method-static-hasRemoteFieldValues"></a>static method `Model::hasRemoteFieldValues`(): `boolean`**
+Check if any of the model's fields have a "remote value"
+ as a `defaultValue`. A `defaultValue` method can itself
+ report that it is "remote", meaning it is a value provided
+ by the database itself. This method simply iterates all the
+ model's fields, and calls `field.type.isRemote()` on each field.
+ If `field.type.isRemote()` returns `true` for any field, then
+ this method will return `true`, otherwise it will return `false`.
+ Use this method to know if the model contains any fields whose
+ value is obtained directly from the database itself (i.e. primary key
+ date fields, etc...).
 >
 > **Return value**: `boolean`
 
 
 <br>
 
-#### <a name="method-static-initializeFields"></a>static method `Model::initializeFields`(`fields`: Array<[Field](./Field)> | Set<[Field](./Field)> | Object<string, [Field](./Field)> | Map<string, [Field](./Field)>): Array<[Field](./Field)> | object<string, [Field](./Field)>
-> Initialize all fields for the model. This will be called anytime
->  a [Model.static getFields](./Model#method-static-getFields) call is made. However, it
->  caches its results, so it will immediately return if the model's
->  fields have already been initialized.
-> 
->  This method does a number of things in the process of "initializing"
->  model fields. It first ensures that every field is an instance of
->  [Field](./Field). Second, it ensures that the [Type](./Type) of the
->  field is initialized (properly instantiated). Third, it ensures that
->  all required attributes of each field is present. Required attributes
->  are `Model` (the parent model), `fieldName` (the name of this field),
->  and `columnName` (the column name for the DB). `columnName`, if not
->  provided, will simply become `fieldName`.
+#### **<a name="method-static-initializeFields"></a>static method `Model::initializeFields`(`fields`: Array<[Field](./Field)> | Set<[Field](./Field)> | Object<string, [Field](./Field)> | Map<string, [Field](./Field)>): Array<[Field](./Field)> | object<string, [Field](./Field)>**
+Initialize all fields for the model. This will be called anytime
+ a [Model.static getFields](./Model#method-static-getFields) call is made. However, it
+ caches its results, so it will immediately return if the model's
+ fields have already been initialized.
+
+ This method does a number of things in the process of "initializing"
+ model fields. It first ensures that every field is an instance of
+ [Field](./Field). Second, it ensures that the [Type](./Type) of the
+ field is initialized (properly instantiated). Third, it ensures that
+ all required attributes of each field is present. Required attributes
+ are `Model` (the parent model), `fieldName` (the name of this field),
+ and `columnName` (the column name for the DB). `columnName`, if not
+ provided, will simply become `fieldName`.
 >
 > **Notes**:
 >   * The cache for built fields is stored directly on the input `fields`
@@ -1633,9 +1633,9 @@ The base Model class for Mythix ORM.
 
 <br>
 
-#### <a name="method-static-isForeignKeyTargetModel"></a>static method `Model::isForeignKeyTargetModel`(`connection`?: [Connection](./ConnectionBase), `modelName`: `string`): `boolean`
-> Check if the specified model is a model
->  pointed to by a foreign key field.
+#### **<a name="method-static-isForeignKeyTargetModel"></a>static method `Model::isForeignKeyTargetModel`(`connection`?: [Connection](./ConnectionBase), `modelName`: `string`): `boolean`**
+Check if the specified model is a model
+ pointed to by a foreign key field.
 >
 > **Arguments**:
 >  * `connection`?: [Connection](./ConnectionBase)
@@ -1653,17 +1653,17 @@ The base Model class for Mythix ORM.
 
 <br>
 
-#### <a name="method-static-isModel"></a>static method `Model::isModel`(`value`: `any`): `boolean`
-> Check to see if the provided value is
->  an *instance* of a Mythix ORM [Model](./Model).
->  Unlike [Model.static isModelClass](./Model#method-static-isModelClass), which
->  checks if a *class* is a [Model](./Model), this will check
->  to see if an *instance* is an instance of a
->  Mythix ORM [Model](./Model). It will return
->  `true` if the provided value is an `instanceof`
->  [Model](./Model), or if the value's `constructor`
->  property has a truthy `_isMythixModel` property
->  (`value.constructor._isMythixModel`)
+#### **<a name="method-static-isModel"></a>static method `Model::isModel`(`value`: `any`): `boolean`**
+Check to see if the provided value is
+ an *instance* of a Mythix ORM [Model](./Model).
+ Unlike [Model.static isModelClass](./Model#method-static-isModelClass), which
+ checks if a *class* is a [Model](./Model), this will check
+ to see if an *instance* is an instance of a
+ Mythix ORM [Model](./Model). It will return
+ `true` if the provided value is an `instanceof`
+ [Model](./Model), or if the value's `constructor`
+ property has a truthy `_isMythixModel` property
+ (`value.constructor._isMythixModel`)
 >
 > **Arguments**:
 >  * `value`: `any`
@@ -1674,13 +1674,13 @@ The base Model class for Mythix ORM.
 
 <br>
 
-#### <a name="method-static-isModelClass"></a>static method `Model::isModelClass`(`value`: `Function`): `boolean`
-> Use this method to check if a class
->  is a Mythix ORM model. It will return
->  `true` if the provided value is a class
->  that inherits from [Model](./Model), or
->  if the provided value has an attribute
->  named `_isMythixModel` that is truthy.
+#### **<a name="method-static-isModelClass"></a>static method `Model::isModelClass`(`value`: `Function`): `boolean`**
+Use this method to check if a class
+ is a Mythix ORM model. It will return
+ `true` if the provided value is a class
+ that inherits from [Model](./Model), or
+ if the provided value has an attribute
+ named `_isMythixModel` that is truthy.
 >
 > **Arguments**:
 >  * `value`: `Function`
@@ -1691,21 +1691,21 @@ The base Model class for Mythix ORM.
 
 <br>
 
-#### <a name="method-static-iterateFields"></a>static method `Model::iterateFields`(`callback`: `Function(context: IterationContext)`, `fields`?: Array<[Field](./Field)> | Set<[Field](./Field)> | Object<string, [Field](./Field)> | Map<string, [Field](./Field)> = `null`, `sorted`?: `boolean` = `false`): `Array<any>`
-> Iterate all model fields. This is a convenience method to
->  iterate `static Model.fields`, and is needed as the fields
->  of a model can be an `Array`, an `object`, a `Map`, or a `Set`.
->  This method works a lot like `Array.prototype.map`. Any return
->  value from the provided `callback` will be pushed into an array
->  just like `Array.prototype.map`. The `callback` provided, when called,
->  will be provided a `context` object, as the single argument to
->  the callback.
-> 
->  At any time you can call the `stop` method provided via the context.
->  When called, `iterateFields` will stop iterating, and immediately
->  return an array of results returned by all calls to `callback`.
-> 
->  The provided `context` object has the following shape:
+#### **<a name="method-static-iterateFields"></a>static method `Model::iterateFields`(`callback`: `Function(context: IterationContext)`, `fields`?: Array<[Field](./Field)> | Set<[Field](./Field)> | Object<string, [Field](./Field)> | Map<string, [Field](./Field)> = `null`, `sorted`?: `boolean` = `false`): `Array<any>`**
+Iterate all model fields. This is a convenience method to
+ iterate `static Model.fields`, and is needed as the fields
+ of a model can be an `Array`, an `object`, a `Map`, or a `Set`.
+ This method works a lot like `Array.prototype.map`. Any return
+ value from the provided `callback` will be pushed into an array
+ just like `Array.prototype.map`. The `callback` provided, when called,
+ will be provided a `context` object, as the single argument to
+ the callback.
+
+ At any time you can call the `stop` method provided via the context.
+ When called, `iterateFields` will stop iterating, and immediately
+ return an array of results returned by all calls to `callback`.
+
+ The provided `context` object has the following shape:
 >
 > **Interface**:
 >  * ```typescript
@@ -1740,8 +1740,8 @@ The base Model class for Mythix ORM.
 
 <br>
 
-#### <a name="method-static-last"></a>static method `Model::last`(`limit`?: `number` = `1`, `options`?: `object`): [Model](./Model) | Array<[Model](./Model)>
-> Get the last (limit) rows from the database for this model type.
+#### **<a name="method-static-last"></a>static method `Model::last`(`limit`?: `number` = `1`, `options`?: `object`): [Model](./Model) | Array<[Model](./Model)>**
+Get the last (limit) rows from the database for this model type.
 >
 > **Notes**:
 >   * This will fetch the last rows for the model, in database order.
@@ -1773,25 +1773,25 @@ The base Model class for Mythix ORM.
 
 <br>
 
-#### <a name="method-static-mergeFields"></a>static method `Model::mergeFields`(`mergeFields`?: Array<[Field](./Field)> | Set<[Field](./Field)> | Object<string, [Field](./Field)> | Map<string, [Field](./Field)>): Array<[Field](./Field)> | object<string, [Field](./Field)>
-> Merge specified fields into this model's fields.
->  The `mergeFields` argument is optional. If not
->  provided, then this method will simply clone
->  the model's fields. If specified, then the fields
->  provided will be merged into the existing fields.
->  Merging takes place based on each field's `fieldName`
->  attribute. The `mergeFields` argument can be an
->  `Array`, an `object`, a `Map`, or a `Set`. Fields
->  are matched based on `fieldName`, but when a match
->  is found, it is completely overridden by what is
->  found in the `mergeFields` argument. In short, the
->  list of fields itself is merged, but the fields themselves
->  are not merged (a shallow merge). All input objects that
->  have keys (Object<string, <see>Field> | Map<string, <see>Field>)
->  must specify the `fieldName` of the field as the key.
->  If the input is an Array type (Array<[Field](./Field)> | Set<[Field](./Field)>)
->  then each field **must** contain a `fieldName` attribute, or
->  an exception will be thrown.</string,></string,>
+#### **<a name="method-static-mergeFields"></a>static method `Model::mergeFields`(`mergeFields`?: Array<[Field](./Field)> | Set<[Field](./Field)> | Object<string, [Field](./Field)> | Map<string, [Field](./Field)>): Array<[Field](./Field)> | object<string, [Field](./Field)>**
+Merge specified fields into this model's fields.
+ The `mergeFields` argument is optional. If not
+ provided, then this method will simply clone
+ the model's fields. If specified, then the fields
+ provided will be merged into the existing fields.
+ Merging takes place based on each field's `fieldName`
+ attribute. The `mergeFields` argument can be an
+ `Array`, an `object`, a `Map`, or a `Set`. Fields
+ are matched based on `fieldName`, but when a match
+ is found, it is completely overridden by what is
+ found in the `mergeFields` argument. In short, the
+ list of fields itself is merged, but the fields themselves
+ are not merged (a shallow merge). All input objects that
+ have keys (Object<string, <see>Field> | Map<string, <see>Field>)
+ must specify the `fieldName` of the field as the key.
+ If the input is an Array type (Array<[Field](./Field)> | Set<[Field](./Field)>)
+ then each field **must** contain a `fieldName` attribute, or
+ an exception will be thrown.</string,></string,>
 >
 > **Notes**:
 >   * Anywhere you see [Field](./Field) as an input in this documentation,
@@ -1810,8 +1810,8 @@ The base Model class for Mythix ORM.
 
 <br>
 
-#### <a name="method-static-pluck"></a>static method `Model::pluck`(`fields`?: `Array<string>`, `options`?: `object`): `Array<any>` | `Array<Array<any>>`
-> Pluck specific fields (columns) from the database for this model type.
+#### **<a name="method-static-pluck"></a>static method `Model::pluck`(`fields`?: `Array<string>`, `options`?: `object`): `Array<any>` | `Array<Array<any>>`**
+Pluck specific fields (columns) from the database for this model type.
 >
 > **Notes**:
 >   * This will pluck across ALL rows for the model, in database order.
@@ -1844,13 +1844,13 @@ The base Model class for Mythix ORM.
 
 <br>
 
-#### <a name="method-static-primaryKeyHasRemoteValue"></a>static method `Model::primaryKeyHasRemoteValue`(): `boolean`
-> Check to see if the primary key field (if any is defined)
->  has a "remote" default value. For example, an autoincrementing
->  primary key field would return `true` from this method, because
->  an autoincrementing field value is retrieved directly from the
->  database. This could return `false`, if for example, you were
->  using UUIDs, or XIDs for your primary key.
+#### **<a name="method-static-primaryKeyHasRemoteValue"></a>static method `Model::primaryKeyHasRemoteValue`(): `boolean`**
+Check to see if the primary key field (if any is defined)
+ has a "remote" default value. For example, an autoincrementing
+ primary key field would return `true` from this method, because
+ an autoincrementing field value is retrieved directly from the
+ database. This could return `false`, if for example, you were
+ using UUIDs, or XIDs for your primary key.
 >
 > **Return value**: `boolean`
 >  > `true` if the primary key field of the model has a "remote"
@@ -1860,14 +1860,14 @@ The base Model class for Mythix ORM.
 
 <br>
 
-#### <a name="method-static-toString"></a>static method `Model::toString`(`showFields`?: `boolean`): `string`
-> Like everywhere in Javascript, we can
->  call `.toString()` to a get a string
->  representation of our [Model](./Model)
->  *class*. The optional `showFields` argument,
->  if true, will list the models fields as well.
->  Without the `showFields` argument, the model
->  name alone will be returned as a string.
+#### **<a name="method-static-toString"></a>static method `Model::toString`(`showFields`?: `boolean`): `string`**
+Like everywhere in Javascript, we can
+ call `.toString()` to a get a string
+ representation of our [Model](./Model)
+ *class*. The optional `showFields` argument,
+ if true, will list the models fields as well.
+ Without the `showFields` argument, the model
+ name alone will be returned as a string.
 >
 > **Arguments**:
 >  * `showFields`?: `boolean`
@@ -1878,15 +1878,15 @@ The base Model class for Mythix ORM.
 
 <br>
 
-#### <a name="method-toJSON"></a>method `Model::toJSON`(): `object`
-> Return a raw Object of the model's attributes,
->  ready to be passed through `JSON.stringify`. This
->  method is nearly identical to [Model.getAttributes](./Model#method-getAttributes)
->  except that it always inserts the primary key of the model
->  (if the model has one) first. The other difference
->  between this method and [Model.getAttributes](./Model#method-getAttributes)
->  is that this method will call `field.type.serialize` on
->  each field value.
+#### **<a name="method-toJSON"></a>method `Model::toJSON`(): `object`**
+Return a raw Object of the model's attributes,
+ ready to be passed through `JSON.stringify`. This
+ method is nearly identical to [Model.getAttributes](./Model#method-getAttributes)
+ except that it always inserts the primary key of the model
+ (if the model has one) first. The other difference
+ between this method and [Model.getAttributes](./Model#method-getAttributes)
+ is that this method will call `field.type.serialize` on
+ each field value.
 >
 > **Return value**: `object`
 >  > All model attributes, ready to be serialized.
@@ -1896,8 +1896,8 @@ The base Model class for Mythix ORM.
 
 <br>
 
-#### <a name="method-toString"></a>method `Model::toString`(): `string`
-> Get a string representation of this model.
+#### **<a name="method-toString"></a>method `Model::toString`(): `string`**
+Get a string representation of this model.
 >
 > **Return value**: `string`
 >  > The model's name and attributes as a string.
@@ -1905,17 +1905,17 @@ The base Model class for Mythix ORM.
 
 <br>
 
-#### <a name="method-updateDirtyID"></a>method `Model::updateDirtyID`()
-> Update the `this.dirtyID` cache key of the model.
->  This is called any time a field is marked as "dirty" on the model.
->  The `dirtyID` property of a model is an instance of
->  a [CacheKey](./CacheKey) that is intended to be used for
->  caching systems. The [CacheKey](./CacheKey) instance can
->  be used for a key into a WeakMap, which can cache things.
->  Because this is updated to a new instance of a [CacheKey](./CacheKey)
->  any time *any* field on the model is marked as dirty,
->  any cache for this model will be invalidated as soon
->  as any field on the model is dirty.
+#### **<a name="method-updateDirtyID"></a>method `Model::updateDirtyID`()**
+Update the `this.dirtyID` cache key of the model.
+ This is called any time a field is marked as "dirty" on the model.
+ The `dirtyID` property of a model is an instance of
+ a [CacheKey](./CacheKey) that is intended to be used for
+ caching systems. The [CacheKey](./CacheKey) instance can
+ be used for a key into a WeakMap, which can cache things.
+ Because this is updated to a new instance of a [CacheKey](./CacheKey)
+ any time *any* field on the model is marked as dirty,
+ any cache for this model will be invalidated as soon
+ as any field on the model is dirty.
 
 
 <br>

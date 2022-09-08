@@ -88,7 +88,7 @@ Field class, that holds the properties
      value: any;         // The current value of this field.
    }
    ```
-#### <a name="property-type"></a>property `Field::type`: `Type`
+#### **<a name="property-type"></a>property `Field::type`: `Type`**
 > The type of the field. Can be either a virtual or concrete type.
 >      You can supply either a `Type` instance (`type: new Types.BigIntType()`),
 >      a `Type` class (`type: Types.BigIntType`), a type wrapper
@@ -98,14 +98,14 @@ Field class, that holds the properties
 
 <br>
 
-#### <a name="property-primaryKey"></a>property `Field::primaryKey`: `boolean` = `false`
+#### **<a name="property-primaryKey"></a>property `Field::primaryKey`: `boolean` = `false`**
 > If `true`, then this field will be the primary key of the model.
 >      It will also be marked as the primary key in the underlying database.
 
 
 <br>
 
-#### <a name="property-fieldName"></a>property `Field::fieldName`: `string`
+#### **<a name="property-fieldName"></a>property `Field::fieldName`: `string`**
 > The name of this field. If not provided, this will
 >      be the key that defined the field. If your model
 >      fields are defined as an `Array` or `Set`, then this
@@ -120,7 +120,7 @@ Field class, that holds the properties
 
 <br>
 
-#### <a name="property-allowNull"></a>property `Field::allowNull`: `boolean` = `true`
+#### **<a name="property-allowNull"></a>property `Field::allowNull`: `boolean` = `true`**
 > If `true`, then this field is allowed to have a `NULL`
 >     value in the underlying database. If `false`, then this
 >     field must not have a `NULL` value in the underlying database.
@@ -131,20 +131,20 @@ Field class, that holds the properties
 
 <br>
 
-#### <a name="property-index"></a>property `Field::index`: `boolean` = `false`
+#### **<a name="property-index"></a>property `Field::index`: `boolean` = `false`**
 > If `true`, then this field will be indexed in the database.
 
 
 <br>
 
-#### <a name="property-unique"></a>property `Field::unique`: `boolean` = `false`
+#### **<a name="property-unique"></a>property `Field::unique`: `boolean` = `false`**
 > If `true`, then add a unique constraint to this field in
 >     the underlying database.
 
 
 <br>
 
-#### <a name="property-defaultValue"></a>property `Field::defaultValue`: `any | Function(context: DefaultValueContext)`
+#### **<a name="property-defaultValue"></a>property `Field::defaultValue`: `any | Function(context: DefaultValueContext)`**
 > Provide a default value for this field. `defaultValue` in
 >     Mythix ORM can be either a literal value, such as a `string`
 >     or a `number`, it can be `null`, or it can be a function. If
@@ -158,7 +158,7 @@ Field class, that holds the properties
 
 <br>
 
-#### <a name="property-get"></a>property `Field::get`: `Function(context: GetSetContext)`
+#### **<a name="property-get"></a>property `Field::get`: `Function(context: GetSetContext)`**
 > A "getter" for this field. If defined, this will be called any time
 >     the field is accessed. The return value will be the value of the field.
 >     Use the `get` method provided by the `context` argument to get the underlying
@@ -169,7 +169,7 @@ Field class, that holds the properties
 
 <br>
 
-#### <a name="property-set"></a>property `Field::set`: `Function(context: GetSetContext)`
+#### **<a name="property-set"></a>property `Field::set`: `Function(context: GetSetContext)`**
 > A "setter" for this field. If defined, this will be called any time
 >     the field is set. This field must call the `set` method provided by
 >     the `context` argument, or it must call [Model.setDataValue](./Model#method-setDataValue)
@@ -180,7 +180,7 @@ Field class, that holds the properties
 
 <br>
 
-#### <a name="property-validate"></a>property `Field::validate`: `async Function(value: any, context: { connection, Model, options })`
+#### **<a name="property-validate"></a>property `Field::validate`: `async Function(value: any, context: { connection, Model, options })`**
 > If this method is provided, then it will be called from [Model.onValidate](./Model#method-onValidate)
 >     immediately before an insert or update operation. The return value of this method
 >     is ignored by Mythix ORM (though if you want, you can do something with it if you
@@ -196,8 +196,8 @@ Field class, that holds the properties
 
 <br>
 
-#### <a name="method-clone"></a>method `Field::clone`(): [Field](./Field)
-> Clone this field instance.
+#### **<a name="method-clone"></a>method `Field::clone`(): [Field](./Field)**
+Clone this field instance.
 >
 > **Return value**: [Field](./Field)
 >  > This field, cloned into a new instance.
@@ -205,13 +205,13 @@ Field class, that holds the properties
 
 <br>
 
-#### <a name="method-constructor"></a>method `Field::constructor`(`fieldDescription`: `object` | [Field](./Field)): [Field](./Field)
-> Construct a Field.
-> 
->  This method will create a new instance of [Field](./Field).
->  The provided `fieldDefinition` argument is expected to
->  be another [Field](./Field), or an iterable object containing
->  the field attributes.
+#### **<a name="method-constructor"></a>method `Field::constructor`(`fieldDescription`: `object` | [Field](./Field)): [Field](./Field)**
+Construct a Field.
+
+ This method will create a new instance of [Field](./Field).
+ The provided `fieldDefinition` argument is expected to
+ be another [Field](./Field), or an iterable object containing
+ the field attributes.
 >
 > **Arguments**:
 >  * `fieldDescription`: `object` | [Field](./Field)
@@ -222,9 +222,9 @@ Field class, that holds the properties
 
 <br>
 
-#### <a name="method-setModel"></a>method `Field::setModel`(`Model`: class [Model](./Model)): `undefined`
-> Set the parent [Model](./Model) class
->  for this field.
+#### **<a name="method-setModel"></a>method `Field::setModel`(`Model`: class [Model](./Model)): `undefined`**
+Set the parent [Model](./Model) class
+ for this field.
 >
 > **Arguments**:
 >  * `Model`: class [Model](./Model)
@@ -235,19 +235,19 @@ Field class, that holds the properties
 
 <br>
 
-#### <a name="method-static-isField"></a>static method `Field::isField`(`value`: `any`): `boolean`
-> Check if the provided `value` is
->  a [Field](./Field) instance.
-> 
->  This will check if the provided value
->  is an `instanceof` [Field](./Field),
->  if it is this method will return `true`.
->  If that check fails, then it will see if
->  the provided value has a `value.constructor_isMythixField`
->  property that is `true`. If this is the
->  case, then this method will return `true`.
->  Finally, if all checks have failed, this
->  method will return false.
+#### **<a name="method-static-isField"></a>static method `Field::isField`(`value`: `any`): `boolean`**
+Check if the provided `value` is
+ a [Field](./Field) instance.
+
+ This will check if the provided value
+ is an `instanceof` [Field](./Field),
+ if it is this method will return `true`.
+ If that check fails, then it will see if
+ the provided value has a `value.constructor_isMythixField`
+ property that is `true`. If this is the
+ case, then this method will return `true`.
+ Finally, if all checks have failed, this
+ method will return false.
 >
 > **Arguments**:
 >  * `value`: `any`
@@ -261,19 +261,19 @@ Field class, that holds the properties
 
 <br>
 
-#### <a name="method-static-isFieldClass"></a>static method `Field::isFieldClass`(`value`: `any`): `boolean`
-> Check if the provided `value` is
->  a [Field](./Field) class.
-> 
->  This will check if the provided value's
->  `prototype` is an instance of [Field](./Field)
->  if it is, this method will return `true`.
->  If that check fails, then it will see if
->  the provided value has a `_isMythixField`
->  property that is `true`. If this is the
->  case, then this method will return `true`.
->  Finally, if all checks have failed, this
->  method will return false.
+#### **<a name="method-static-isFieldClass"></a>static method `Field::isFieldClass`(`value`: `any`): `boolean`**
+Check if the provided `value` is
+ a [Field](./Field) class.
+
+ This will check if the provided value's
+ `prototype` is an instance of [Field](./Field)
+ if it is, this method will return `true`.
+ If that check fails, then it will see if
+ the provided value has a `_isMythixField`
+ property that is `true`. If this is the
+ case, then this method will return `true`.
+ Finally, if all checks have failed, this
+ method will return false.
 >
 > **Arguments**:
 >  * `value`: `any`

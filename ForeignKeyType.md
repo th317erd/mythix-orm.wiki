@@ -41,15 +41,15 @@
      };
    }
    ```
-#### <a name="method-castToType"></a>method `ForeignKeyType::castToType`(`context`: [CastToTypeContext](./Type#method-castToType)): `any`
-> Cast provided value to underlying type.
-> 
->  This will cast the incoming value to the
->  underlying type of this field, which is
->  the type of the field that it targets.
-> 
->  See [Type.castToType](./Type#method-castToType) for a more
->  detailed description.
+#### **<a name="method-castToType"></a>method `ForeignKeyType::castToType`(`context`: [CastToTypeContext](./Type#method-castToType)): `any`**
+Cast provided value to underlying type.
+
+ This will cast the incoming value to the
+ underlying type of this field, which is
+ the type of the field that it targets.
+
+ See [Type.castToType](./Type#method-castToType) for a more
+ detailed description.
 >
 > **Arguments**:
 >  * `context`: [CastToTypeContext](./Type#method-castToType)
@@ -62,17 +62,17 @@
 
 <br>
 
-#### <a name="method-constructor"></a>method `ForeignKeyType::constructor`(`fullyQualifiedName`: `string` | `object`, `options`?: `object`): `ForeignKeyType`
-> Construct a new `ForeignKeyType` type.
-> 
->  This constructor has two call patterns.
->  First, it can be called the shorthand way
->  with a string (a fully qualified field name)
->  as the first argument, and the field `options`
->  as the second argument. Or, you can simply pass
->  a single `options` argument, that must contain
->  a `modelName` and `fieldName` property that are
->  strings.
+#### **<a name="method-constructor"></a>method `ForeignKeyType::constructor`(`fullyQualifiedName`: `string` | `object`, `options`?: `object`): `ForeignKeyType`**
+Construct a new `ForeignKeyType` type.
+
+ This constructor has two call patterns.
+ First, it can be called the shorthand way
+ with a string (a fully qualified field name)
+ as the first argument, and the field `options`
+ as the second argument. Or, you can simply pass
+ a single `options` argument, that must contain
+ a `modelName` and `fieldName` property that are
+ strings.
 >
 > **Interface**:
 >  * ```typescript
@@ -119,9 +119,9 @@
 
 <br>
 
-#### <a name="method-getOptions"></a>method `ForeignKeyType::getOptions`(): `object`
-> Get the options that were passed to the
->  `ForeignKeyType` on creation.
+#### **<a name="method-getOptions"></a>method `ForeignKeyType::getOptions`(): `object`**
+Get the options that were passed to the
+ `ForeignKeyType` on creation.
 >
 > **Return value**: `object`
 >  > The options object that was given to the field.
@@ -129,10 +129,10 @@
 
 <br>
 
-#### <a name="method-getTargetField"></a>method `ForeignKeyType::getTargetField`(`connection`?: [Connection](./ConnectionBase)): [Field](./Field)
-> Fetch the target field. You can always access
->  the owning model via the `field.Model` property
->  on the field.
+#### **<a name="method-getTargetField"></a>method `ForeignKeyType::getTargetField`(`connection`?: [Connection](./ConnectionBase)): [Field](./Field)**
+Fetch the target field. You can always access
+ the owning model via the `field.Model` property
+ on the field.
 >
 > **Notes**:
 >   * If this is called before any model has been initialized,
@@ -150,8 +150,8 @@
 
 <br>
 
-#### <a name="method-getTargetFieldName"></a>method `ForeignKeyType::getTargetFieldName`(`connection`?: [Connection](./ConnectionBase)): `string`
-> Fetch the target field's name.
+#### **<a name="method-getTargetFieldName"></a>method `ForeignKeyType::getTargetFieldName`(`connection`?: [Connection](./ConnectionBase)): `string`**
+Fetch the target field's name.
 >
 > **Notes**:
 >   * If this is called before any model has been initialized,
@@ -169,9 +169,9 @@
 
 <br>
 
-#### <a name="method-getTargetModel"></a>method `ForeignKeyType::getTargetModel`(`connection`?: [Connection](./ConnectionBase)): `ModelClass`
-> Fetch the target model, which is the model
->  owning the target field.
+#### **<a name="method-getTargetModel"></a>method `ForeignKeyType::getTargetModel`(`connection`?: [Connection](./ConnectionBase)): `ModelClass`**
+Fetch the target model, which is the model
+ owning the target field.
 >
 > **Notes**:
 >   * If this is called before any model has been initialized,
@@ -189,9 +189,9 @@
 
 <br>
 
-#### <a name="method-getTargetModelName"></a>method `ForeignKeyType::getTargetModelName`(`connection`?: [Connection](./ConnectionBase)): `string`
-> Fetch the name of target model, which is the model
->  owning the target field.
+#### **<a name="method-getTargetModelName"></a>method `ForeignKeyType::getTargetModelName`(`connection`?: [Connection](./ConnectionBase)): `string`**
+Fetch the name of target model, which is the model
+ owning the target field.
 >
 > **Notes**:
 >   * If this is called before any model has been initialized,
@@ -209,23 +209,23 @@
 
 <br>
 
-#### <a name="method-initialize"></a>method `ForeignKeyType::initialize`(`connection`: [Connection](./ConnectionBase), `self`: `Model`): `undefined`
-> Initialize a model instance against this type.
-> 
->  Initialize is called whenever a model instance is
->  created. Note that the type instance is shared
->  across all model instances. `initialize` is still
->  called for every model instance that is created however,
->  because the type class can modify the model it
->  exists on. For example, the `Model` and `Models` type
->  inject custom relational methods onto each model instance.
-> 
->  This specific `initialize` for the `ForeignKeyType`
->  only runs once however. The first owning model instance
->  that is created will call this method, and at that point
->  the target field will be looked up and found. After this
->  first lookup, the target field will be cached for all
->  future model instances of the same type.
+#### **<a name="method-initialize"></a>method `ForeignKeyType::initialize`(`connection`: [Connection](./ConnectionBase), `self`: `Model`): `undefined`**
+Initialize a model instance against this type.
+
+ Initialize is called whenever a model instance is
+ created. Note that the type instance is shared
+ across all model instances. `initialize` is still
+ called for every model instance that is created however,
+ because the type class can modify the model it
+ exists on. For example, the `Model` and `Models` type
+ inject custom relational methods onto each model instance.
+
+ This specific `initialize` for the `ForeignKeyType`
+ only runs once however. The first owning model instance
+ that is created will call this method, and at that point
+ the target field will be looked up and found. After this
+ first lookup, the target field will be cached for all
+ future model instances of the same type.
 >
 > **Arguments**:
 >  * `connection`: [Connection](./ConnectionBase)
@@ -238,13 +238,13 @@
 
 <br>
 
-#### <a name="method-isValidValue"></a>method `ForeignKeyType::isValidValue`(`value`: `any`): `boolean`
-> Check if the provided value is valid.
-> 
->  This will check if the provided value valid.
->  It does so by calling the `isValidValue` of
->  the type that it inherits from its target
->  field.
+#### **<a name="method-isValidValue"></a>method `ForeignKeyType::isValidValue`(`value`: `any`): `boolean`**
+Check if the provided value is valid.
+
+ This will check if the provided value valid.
+ It does so by calling the `isValidValue` of
+ the type that it inherits from its target
+ field.
 >
 > **Arguments**:
 >  * `value`: `any`
@@ -255,12 +255,12 @@
 
 <br>
 
-#### <a name="method-parseOptionsAndCheckForErrors"></a>method `ForeignKeyType::parseOptionsAndCheckForErrors`(`SourceModel`: `ModelClass`, `sourceField`, `connection`: [Connection](./ConnectionBase)): `{ Model: ModelClass, Field: Field }`
-> This is called when the field is first initialized on
->  any model instance. It will verify the options provided
->  to the field, and ensure that it can find the target
->  field requested. If it can't find the target field
->  requested for any reason, then it will throw an exception.
+#### **<a name="method-parseOptionsAndCheckForErrors"></a>method `ForeignKeyType::parseOptionsAndCheckForErrors`(`SourceModel`: `ModelClass`, `sourceField`, `connection`: [Connection](./ConnectionBase)): `{ Model: ModelClass, Field: Field }`**
+This is called when the field is first initialized on
+ any model instance. It will verify the options provided
+ to the field, and ensure that it can find the target
+ field requested. If it can't find the target field
+ requested for any reason, then it will throw an exception.
 >
 > **Arguments**:
 >  * `SourceModel`: `ModelClass`
@@ -277,11 +277,11 @@
 
 <br>
 
-#### <a name="method-static-getDisplayName"></a>static method `ForeignKeyType::getDisplayName`(): `string`
-> Get the "display" name for this type.
-> 
->  This method is called from [Model.toString](./Model#method-toString)
->  when stringifying the model for representation.
+#### **<a name="method-static-getDisplayName"></a>static method `ForeignKeyType::getDisplayName`(): `string`**
+Get the "display" name for this type.
+
+ This method is called from [Model.toString](./Model#method-toString)
+ when stringifying the model for representation.
 >
 > **Notes**:
 >   * This is also an instance method that can be called from
@@ -293,14 +293,14 @@
 
 <br>
 
-#### <a name="method-static-isForeignKey"></a>static method `ForeignKeyType::isForeignKey`(): `boolean`
-> Check if this is a foreign key type.
-> 
->  There are multiple different "type checking"
->  static methods that exist for all field types.
->  This is one of them. It checks if the type
->  class is a foreign key type. This returns
->  `true` for `FOREIGN_KEY`.
+#### **<a name="method-static-isForeignKey"></a>static method `ForeignKeyType::isForeignKey`(): `boolean`**
+Check if this is a foreign key type.
+
+ There are multiple different "type checking"
+ static methods that exist for all field types.
+ This is one of them. It checks if the type
+ class is a foreign key type. This returns
+ `true` for `FOREIGN_KEY`.
 >
 > **Return value**: `boolean`
 >  > Return `true`, as the `FOREIGN_KEY` type is a
@@ -309,15 +309,15 @@
 
 <br>
 
-#### <a name="method-toString"></a>method `ForeignKeyType::toString`(`connection`?: [Connection](./ConnectionBase)): `string`
-> Stringify the type itself. **This will be
->  the type of the target field**.
-> 
->  If a `connection` argument is provided, then this
->  will go through the connection to generate the type
->  for the underlying database. If no connection is
->  provided, then a "standard" SQL type will be returned
->  for target field type instead.
+#### **<a name="method-toString"></a>method `ForeignKeyType::toString`(`connection`?: [Connection](./ConnectionBase)): `string`**
+Stringify the type itself. **This will be
+ the type of the target field**.
+
+ If a `connection` argument is provided, then this
+ will go through the connection to generate the type
+ for the underlying database. If no connection is
+ provided, then a "standard" SQL type will be returned
+ for target field type instead.
 >
 > **Arguments**:
 >  * `connection`?: [Connection](./ConnectionBase)

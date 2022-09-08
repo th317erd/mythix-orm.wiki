@@ -20,18 +20,18 @@
      };
    }
    ```
-#### <a name="method-castToType"></a>method `BlobType::castToType`(`context`: [CastToTypeContext](./Type#method-castToType)): `Buffer` | `null` | `undefined`
-> Cast provided value to underlying type.
-> 
->  Unlike most type casters, this doesn't
->  do any casting. You must provide either
->  a `Buffer`, `null`, or `undefined` as
->  the value to your blob field. If any
->  other type of value is provided then
->  an exception will be thrown.
-> 
->  See [Type.castToType](./Type#method-castToType) for a more
->  detailed description.
+#### **<a name="method-castToType"></a>method `BlobType::castToType`(`context`: [CastToTypeContext](./Type#method-castToType)): `Buffer` | `null` | `undefined`**
+Cast provided value to underlying type.
+
+ Unlike most type casters, this doesn't
+ do any casting. You must provide either
+ a `Buffer`, `null`, or `undefined` as
+ the value to your blob field. If any
+ other type of value is provided then
+ an exception will be thrown.
+
+ See [Type.castToType](./Type#method-castToType) for a more
+ detailed description.
 >
 > **Arguments**:
 >  * `context`: [CastToTypeContext](./Type#method-castToType)
@@ -44,12 +44,12 @@
 
 <br>
 
-#### <a name="method-constructor"></a>method `BlobType::constructor`(`length`?: `number`): `BlobType`
-> Construct a new `BLOB` type.
-> 
->  The `length` argument is the number
->  of bytes to use in the database to
->  store the data.
+#### **<a name="method-constructor"></a>method `BlobType::constructor`(`length`?: `number`): `BlobType`**
+Construct a new `BLOB` type.
+
+ The `length` argument is the number
+ of bytes to use in the database to
+ store the data.
 >
 > **Arguments**:
 >  * `length`?: `number`
@@ -60,12 +60,12 @@
 
 <br>
 
-#### <a name="method-isValidValue"></a>method `BlobType::isValidValue`(`value`: `any`): `boolean`
-> Check if the provided value is valid.
-> 
->  This will check if the provided value is
->  a `Buffer`. If it is, it will return `true`,
->  otherwise it will return `false`.
+#### **<a name="method-isValidValue"></a>method `BlobType::isValidValue`(`value`: `any`): `boolean`**
+Check if the provided value is valid.
+
+ This will check if the provided value is
+ a `Buffer`. If it is, it will return `true`,
+ otherwise it will return `false`.
 >
 > **Arguments**:
 >  * `value`: `any`
@@ -76,11 +76,11 @@
 
 <br>
 
-#### <a name="method-static-getDisplayName"></a>static method `BlobType::getDisplayName`(): `string`
-> Get the "display" name for this type.
-> 
->  This method is called from [Model.toString](./Model#method-toString)
->  when stringifying the model for representation.
+#### **<a name="method-static-getDisplayName"></a>static method `BlobType::getDisplayName`(): `string`**
+Get the "display" name for this type.
+
+ This method is called from [Model.toString](./Model#method-toString)
+ when stringifying the model for representation.
 >
 > **Notes**:
 >   * This is also an instance method that can be called from
@@ -92,15 +92,15 @@
 
 <br>
 
-#### <a name="method-toString"></a>method `BlobType::toString`(`connection`?: [Connection](./ConnectionBase)): `string`
-> Stringify the type itself.
-> 
->  If a `connection` argument is provided, then this
->  will go through the connection to generate the type
->  for the underlying database. If no connection is
->  provided, then a "standard" SQL type will be returned
->  for this type instead. The "standard" type returned
->  when no `connection` is provided is `'BLOB'`.
+#### **<a name="method-toString"></a>method `BlobType::toString`(`connection`?: [Connection](./ConnectionBase)): `string`**
+Stringify the type itself.
+
+ If a `connection` argument is provided, then this
+ will go through the connection to generate the type
+ for the underlying database. If no connection is
+ provided, then a "standard" SQL type will be returned
+ for this type instead. The "standard" type returned
+ when no `connection` is provided is `'BLOB'`.
 >
 > **Arguments**:
 >  * `connection`?: [Connection](./ConnectionBase)

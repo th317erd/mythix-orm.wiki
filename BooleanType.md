@@ -14,21 +14,21 @@
      };
    }
    ```
-#### <a name="method-castToType"></a>method `BooleanType::castToType`(`context`: [CastToTypeContext](./Type#method-castToType)): `boolean` | `null` | `undefined`
-> Cast provided value to underlying type.
-> 
->  This will cast the incoming value to the
->  underlying type of this field, a `boolean`
->  primitive. It has some special edge-cases
->  to be aware of. If a string value matching
->  `'true'` or `'TRUE'` is given, then this
->  will result in `true`. If a value matching
->  `'false'` or `'FALSE'` is provided, then
->  the result will be `false`. Otherwise,
->  the result of `!!value` is returned.
-> 
->  See [Type.castToType](./Type#method-castToType) for a more
->  detailed description.
+#### **<a name="method-castToType"></a>method `BooleanType::castToType`(`context`: [CastToTypeContext](./Type#method-castToType)): `boolean` | `null` | `undefined`**
+Cast provided value to underlying type.
+
+ This will cast the incoming value to the
+ underlying type of this field, a `boolean`
+ primitive. It has some special edge-cases
+ to be aware of. If a string value matching
+ `'true'` or `'TRUE'` is given, then this
+ will result in `true`. If a value matching
+ `'false'` or `'FALSE'` is provided, then
+ the result will be `false`. Otherwise,
+ the result of `!!value` is returned.
+
+ See [Type.castToType](./Type#method-castToType) for a more
+ detailed description.
 >
 > **Arguments**:
 >  * `context`: [CastToTypeContext](./Type#method-castToType)
@@ -41,13 +41,13 @@
 
 <br>
 
-#### <a name="method-isValidValue"></a>method `BooleanType::isValidValue`(`value`: `any`): `boolean`
-> Check if the provided value is valid.
-> 
->  This will check if the provided value is
->  either `true` or `false` exactly, as a primitive.
->  If `typeof value === 'boolean'` then this method
->  will return `true`, otherwise it will return `false`.
+#### **<a name="method-isValidValue"></a>method `BooleanType::isValidValue`(`value`: `any`): `boolean`**
+Check if the provided value is valid.
+
+ This will check if the provided value is
+ either `true` or `false` exactly, as a primitive.
+ If `typeof value === 'boolean'` then this method
+ will return `true`, otherwise it will return `false`.
 >
 > **Arguments**:
 >  * `value`: `any`
@@ -58,11 +58,11 @@
 
 <br>
 
-#### <a name="method-static-getDisplayName"></a>static method `BooleanType::getDisplayName`(): `string`
-> Get the "display" name for this type.
-> 
->  This method is called from [Model.toString](./Model#method-toString)
->  when stringifying the model for representation.
+#### **<a name="method-static-getDisplayName"></a>static method `BooleanType::getDisplayName`(): `string`**
+Get the "display" name for this type.
+
+ This method is called from [Model.toString](./Model#method-toString)
+ when stringifying the model for representation.
 >
 > **Notes**:
 >   * This is also an instance method that can be called from
@@ -74,15 +74,15 @@
 
 <br>
 
-#### <a name="method-toString"></a>method `BooleanType::toString`(`connection`?: [Connection](./ConnectionBase)): `string`
-> Stringify the type itself.
-> 
->  If a `connection` argument is provided, then this
->  will go through the connection to generate the type
->  for the underlying database. If no connection is
->  provided, then a "standard" SQL type will be returned
->  for this type instead. The "standard" type returned
->  when no `connection` is provided is `'BOOLEAN'`.
+#### **<a name="method-toString"></a>method `BooleanType::toString`(`connection`?: [Connection](./ConnectionBase)): `string`**
+Stringify the type itself.
+
+ If a `connection` argument is provided, then this
+ will go through the connection to generate the type
+ for the underlying database. If no connection is
+ provided, then a "standard" SQL type will be returned
+ for this type instead. The "standard" type returned
+ when no `connection` is provided is `'BOOLEAN'`.
 >
 > **Arguments**:
 >  * `connection`?: [Connection](./ConnectionBase)

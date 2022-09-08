@@ -32,16 +32,16 @@
      };
    }
    ```
-#### <a name="method-castToType"></a>method `NumericType::castToType`(`context`: [CastToTypeContext](./Type#method-castToType)): `number` | `null` | `undefined`
-> Cast provided value to underlying type.
-> 
->  This will cast the incoming value to the
->  underlying type of this field, a `number`
->  primitive. A `null` or `undefined`
->  value will simply be returned.
-> 
->  See [Type.castToType](./Type#method-castToType) for a more
->  detailed description.
+#### **<a name="method-castToType"></a>method `NumericType::castToType`(`context`: [CastToTypeContext](./Type#method-castToType)): `number` | `null` | `undefined`**
+Cast provided value to underlying type.
+
+ This will cast the incoming value to the
+ underlying type of this field, a `number`
+ primitive. A `null` or `undefined`
+ value will simply be returned.
+
+ See [Type.castToType](./Type#method-castToType) for a more
+ detailed description.
 >
 > **Arguments**:
 >  * `context`: [CastToTypeContext](./Type#method-castToType)
@@ -54,15 +54,15 @@
 
 <br>
 
-#### <a name="method-constructor"></a>method `NumericType::constructor`(`precision`?: `number` = `20`, `scale`?: `number` = `6`): `NumericType`
-> Construct a new `NUMERIC` type.
-> 
->  The `precision` argument specifies the
->  total number of digits (including decimal places)
->  allowed for each number. The `scale` argument
->  specifies the number of digits allowed after the decimal
->  place. A `scale` of `0` is valid, meaning you want no
->  digits after the decimal point.
+#### **<a name="method-constructor"></a>method `NumericType::constructor`(`precision`?: `number` = `20`, `scale`?: `number` = `6`): `NumericType`**
+Construct a new `NUMERIC` type.
+
+ The `precision` argument specifies the
+ total number of digits (including decimal places)
+ allowed for each number. The `scale` argument
+ specifies the number of digits allowed after the decimal
+ place. A `scale` of `0` is valid, meaning you want no
+ digits after the decimal point.
 >
 > **Arguments**:
 >  * `precision`?: `number` *(Default: `20`)*
@@ -81,13 +81,13 @@
 
 <br>
 
-#### <a name="method-isValidValue"></a>method `NumericType::isValidValue`(`value`: `any`): `boolean`
-> Check if the provided value is valid.
-> 
->  This will check if the provided value is
->  a `number` instance, and if it is finite.
->  If both conditions are true, then it will
->  return `true`.
+#### **<a name="method-isValidValue"></a>method `NumericType::isValidValue`(`value`: `any`): `boolean`**
+Check if the provided value is valid.
+
+ This will check if the provided value is
+ a `number` instance, and if it is finite.
+ If both conditions are true, then it will
+ return `true`.
 >
 > **Arguments**:
 >  * `value`: `any`
@@ -98,11 +98,11 @@
 
 <br>
 
-#### <a name="method-static-getDisplayName"></a>static method `NumericType::getDisplayName`(): `string`
-> Get the "display" name for this type.
-> 
->  This method is called from [Model.toString](./Model#method-toString)
->  when stringifying the model for representation.
+#### **<a name="method-static-getDisplayName"></a>static method `NumericType::getDisplayName`(): `string`**
+Get the "display" name for this type.
+
+ This method is called from [Model.toString](./Model#method-toString)
+ when stringifying the model for representation.
 >
 > **Notes**:
 >   * This is also an instance method that can be called from
@@ -114,15 +114,15 @@
 
 <br>
 
-#### <a name="method-toString"></a>method `NumericType::toString`(`connection`?: [Connection](./ConnectionBase)): `string`
-> Stringify the type itself.
-> 
->  If a `connection` argument is provided, then this
->  will go through the connection to generate the type
->  for the underlying database. If no connection is
->  provided, then a "standard" SQL type will be returned
->  for this type instead. The "standard" type returned
->  when no `connection` is provided is `'NUMERIC'`.
+#### **<a name="method-toString"></a>method `NumericType::toString`(`connection`?: [Connection](./ConnectionBase)): `string`**
+Stringify the type itself.
+
+ If a `connection` argument is provided, then this
+ will go through the connection to generate the type
+ for the underlying database. If no connection is
+ provided, then a "standard" SQL type will be returned
+ for this type instead. The "standard" type returned
+ when no `connection` is provided is `'NUMERIC'`.
 >
 > **Arguments**:
 >  * `connection`?: [Connection](./ConnectionBase)

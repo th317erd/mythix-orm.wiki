@@ -15,19 +15,19 @@
      };
    }
    ```
-#### <a name="method-castToType"></a>method `CharType::castToType`(`context`: [CastToTypeContext](./Type#method-castToType)): `string` | `null` | `undefined`
-> Cast provided value to underlying type.
-> 
->  This will cast the incoming value to the
->  underlying type of this field, a `string`
->  primitive with a length of one character.
->  If the provided value is not a `string` or
->  a `String`, or if the string provided has
->  a character length greater than one, then
->  an exception will be thrown.
-> 
->  See [Type.castToType](./Type#method-castToType) for a more
->  detailed description.
+#### **<a name="method-castToType"></a>method `CharType::castToType`(`context`: [CastToTypeContext](./Type#method-castToType)): `string` | `null` | `undefined`**
+Cast provided value to underlying type.
+
+ This will cast the incoming value to the
+ underlying type of this field, a `string`
+ primitive with a length of one character.
+ If the provided value is not a `string` or
+ a `String`, or if the string provided has
+ a character length greater than one, then
+ an exception will be thrown.
+
+ See [Type.castToType](./Type#method-castToType) for a more
+ detailed description.
 >
 > **Arguments**:
 >  * `context`: [CastToTypeContext](./Type#method-castToType)
@@ -40,13 +40,13 @@
 
 <br>
 
-#### <a name="method-isValidValue"></a>method `CharType::isValidValue`(`value`: `any`): `boolean`
-> Check if the provided value is valid.
-> 
->  This will check if the provided value is
->  a `string` or a `String` with a length
->  of one character. If it is, then this will
->  return `true`, otherwise it will return `false`.
+#### **<a name="method-isValidValue"></a>method `CharType::isValidValue`(`value`: `any`): `boolean`**
+Check if the provided value is valid.
+
+ This will check if the provided value is
+ a `string` or a `String` with a length
+ of one character. If it is, then this will
+ return `true`, otherwise it will return `false`.
 >
 > **Arguments**:
 >  * `value`: `any`
@@ -57,11 +57,11 @@
 
 <br>
 
-#### <a name="method-static-getDisplayName"></a>static method `CharType::getDisplayName`(): `string`
-> Get the "display" name for this type.
-> 
->  This method is called from [Model.toString](./Model#method-toString)
->  when stringifying the model for representation.
+#### **<a name="method-static-getDisplayName"></a>static method `CharType::getDisplayName`(): `string`**
+Get the "display" name for this type.
+
+ This method is called from [Model.toString](./Model#method-toString)
+ when stringifying the model for representation.
 >
 > **Notes**:
 >   * This is also an instance method that can be called from
@@ -73,15 +73,15 @@
 
 <br>
 
-#### <a name="method-toString"></a>method `CharType::toString`(`connection`?: [Connection](./ConnectionBase)): `string`
-> Stringify the type itself.
-> 
->  If a `connection` argument is provided, then this
->  will go through the connection to generate the type
->  for the underlying database. If no connection is
->  provided, then a "standard" SQL type will be returned
->  for this type instead. The "standard" type returned
->  when no `connection` is provided is `'CHAR'`.
+#### **<a name="method-toString"></a>method `CharType::toString`(`connection`?: [Connection](./ConnectionBase)): `string`**
+Stringify the type itself.
+
+ If a `connection` argument is provided, then this
+ will go through the connection to generate the type
+ for the underlying database. If no connection is
+ provided, then a "standard" SQL type will be returned
+ for this type instead. The "standard" type returned
+ when no `connection` is provided is `'CHAR'`.
 >
 > **Arguments**:
 >  * `connection`?: [Connection](./ConnectionBase)

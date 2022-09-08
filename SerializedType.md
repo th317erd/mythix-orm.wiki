@@ -33,22 +33,22 @@ A field type that serializes and deserializes raw objects.
  serializing algorithm.
 
 
-#### <a name="method-castToType"></a>method `SerializedType::castToType`(`context`: [CastToTypeContext](./Type#method-castToType)): `any` | `null` | `undefined`
-> Cast provided value to underlying type.
-> 
->  This will cast the incoming value by calling
->  [SerializedType.deserialize](./SerializedType#method-deserialize) on the type with the provided
->  value. If [SerializedType.deserialize](./SerializedType#method-deserialize) detects that the type
->  is the same as the underlying storage type (i.e.
->  `STRING`), then it will deserialize and return the
->  value. However, if the provided value is not the
->  type of the underlying storage field type, and the
->  value is not `null` or `undefined`, then it will
->  be assumed to already be deserialized and will be
->  simply returned.
-> 
->  See [Type.castToType](./Type#method-castToType) for a more
->  detailed description.
+#### **<a name="method-castToType"></a>method `SerializedType::castToType`(`context`: [CastToTypeContext](./Type#method-castToType)): `any` | `null` | `undefined`**
+Cast provided value to underlying type.
+
+ This will cast the incoming value by calling
+ [SerializedType.deserialize](./SerializedType#method-deserialize) on the type with the provided
+ value. If [SerializedType.deserialize](./SerializedType#method-deserialize) detects that the type
+ is the same as the underlying storage type (i.e.
+ `STRING`), then it will deserialize and return the
+ value. However, if the provided value is not the
+ type of the underlying storage field type, and the
+ value is not `null` or `undefined`, then it will
+ be assumed to already be deserialized and will be
+ simply returned.
+
+ See [Type.castToType](./Type#method-castToType) for a more
+ detailed description.
 >
 > **Arguments**:
 >  * `context`: [CastToTypeContext](./Type#method-castToType)
@@ -63,8 +63,8 @@ A field type that serializes and deserializes raw objects.
 
 <br>
 
-#### <a name="method-constructor"></a>method `SerializedType::constructor`(`options`?: `Type` | `SerializedTypeOptions`): `SerializedType`
-> Construct a new instance of the `SerializedType` type.
+#### **<a name="method-constructor"></a>method `SerializedType::constructor`(`options`?: `Type` | `SerializedTypeOptions`): `SerializedType`**
+Construct a new instance of the `SerializedType` type.
 >
 > **Interfaces**:
 >  * ```typescript
@@ -123,25 +123,25 @@ A field type that serializes and deserializes raw objects.
 
 <br>
 
-#### <a name="method-deserialize"></a>method `SerializedType::deserialize`(`value`: `any`, `connection`?: [Connection](./ConnectionBase)): `any`
-> Deserialize the field's value, and
->  return the deserialized result.
-> 
->  This is called any time `castToType`
->  is called. If the value provided is
->  not the same type as the underlying
->  storage type (i.e. `STRING`), and the
->  value is also not `null` or `undefined`,
->  then the value is simply returned. This
->  is because it is assumed if the value
->  isn't of the same type as storage
->  (i.e. `string` type), then it is already
->  deserialized, so will simply be returned.
->  `null` and `undefined` are handed directly
->  off to the provided `serialize` and `deserialize`
->  methods, so make sure your serializer can
->  properly handle these values (even if that
->  means simply returning them).
+#### **<a name="method-deserialize"></a>method `SerializedType::deserialize`(`value`: `any`, `connection`?: [Connection](./ConnectionBase)): `any`**
+Deserialize the field's value, and
+ return the deserialized result.
+
+ This is called any time `castToType`
+ is called. If the value provided is
+ not the same type as the underlying
+ storage type (i.e. `STRING`), and the
+ value is also not `null` or `undefined`,
+ then the value is simply returned. This
+ is because it is assumed if the value
+ isn't of the same type as storage
+ (i.e. `string` type), then it is already
+ deserialized, so will simply be returned.
+ `null` and `undefined` are handed directly
+ off to the provided `serialize` and `deserialize`
+ methods, so make sure your serializer can
+ properly handle these values (even if that
+ means simply returning them).
 >
 > **Arguments**:
 >  * `value`: `any`
@@ -163,9 +163,9 @@ A field type that serializes and deserializes raw objects.
 
 <br>
 
-#### <a name="method-getOptions"></a>method `SerializedType::getOptions`(): `object`
-> Get the options passed to the field
->  when it was defined.
+#### **<a name="method-getOptions"></a>method `SerializedType::getOptions`(): `object`**
+Get the options passed to the field
+ when it was defined.
 >
 > **Return value**: `object`
 >  > The options object provided to the field.
@@ -173,9 +173,9 @@ A field type that serializes and deserializes raw objects.
 
 <br>
 
-#### <a name="method-initialize"></a>method `SerializedType::initialize`(`connection`, `self`)
-> Call initialize on the underling type
->  field.
+#### **<a name="method-initialize"></a>method `SerializedType::initialize`(`connection`, `self`)**
+Call initialize on the underling type
+ field.
 >
 > **Arguments**:
 >  * `connection`
@@ -186,15 +186,15 @@ A field type that serializes and deserializes raw objects.
 
 <br>
 
-#### <a name="method-isDirty"></a>method `SerializedType::isDirty`(`context`: `DirtyFieldValueContext`): `any`
-> Check if this field is dirty, including if
->  the object value stored on the field has changed
->  since the last persist.
-> 
->  This compares the current value of the field
->  to the last persisted value by serializing the
->  field's value and comparing it to the last serialized
->  value when the field was persisted/loaded.
+#### **<a name="method-isDirty"></a>method `SerializedType::isDirty`(`context`: `DirtyFieldValueContext`): `any`**
+Check if this field is dirty, including if
+ the object value stored on the field has changed
+ since the last persist.
+
+ This compares the current value of the field
+ to the last persisted value by serializing the
+ field's value and comparing it to the last serialized
+ value when the field was persisted/loaded.
 >
 > **Interface**:
 >  * ```typescript
@@ -229,10 +229,10 @@ A field type that serializes and deserializes raw objects.
 
 <br>
 
-#### <a name="method-isValidValue"></a>method `SerializedType::isValidValue`(): `boolean`
-> Validate the underlying field value.
->  For the `SerializedType` this simply
->  always returns `true`.
+#### **<a name="method-isValidValue"></a>method `SerializedType::isValidValue`(): `boolean`**
+Validate the underlying field value.
+ For the `SerializedType` this simply
+ always returns `true`.
 >
 > **Return value**: `boolean`
 >  > Always return `true`.
@@ -240,19 +240,19 @@ A field type that serializes and deserializes raw objects.
 
 <br>
 
-#### <a name="method-onSetFieldValue"></a>method `SerializedType::onSetFieldValue`(`context`: `SetFieldValueContext`): `undefined`
-> This is called whenever the model's field
->  owning this type is changed. This method
->  will update the "dirty" serialized cache
->  contained on the model for this type. This
->  is later used to see if the field value is
->  dirty because any of the internal data of
->  the field value has changed (via a serialize
->  call that compares the value to last serialize).
-> 
->  In short, this updates the last serialize cache
->  to compare it with a serialize on insert/update
->  to see if the serialized data is "dirty".
+#### **<a name="method-onSetFieldValue"></a>method `SerializedType::onSetFieldValue`(`context`: `SetFieldValueContext`): `undefined`**
+This is called whenever the model's field
+ owning this type is changed. This method
+ will update the "dirty" serialized cache
+ contained on the model for this type. This
+ is later used to see if the field value is
+ dirty because any of the internal data of
+ the field value has changed (via a serialize
+ call that compares the value to last serialize).
+
+ In short, this updates the last serialize cache
+ to compare it with a serialize on insert/update
+ to see if the serialized data is "dirty".
 >
 > **Interface**:
 >  * ```typescript
@@ -284,16 +284,16 @@ A field type that serializes and deserializes raw objects.
 
 <br>
 
-#### <a name="method-serialize"></a>method `SerializedType::serialize`(`value`: `any`, `connection`?: [Connection](./ConnectionBase)): `any`
-> Serialize the field's value, and
->  return the serialized result.
-> 
->  Note that if no `connection` is provided
->  the current field's value is simply returned.
->  This is because it is assumed that serializing
->  will only be happening when the database driver
->  connection requests it, otherwise you likely
->  just want the raw value of the field.
+#### **<a name="method-serialize"></a>method `SerializedType::serialize`(`value`: `any`, `connection`?: [Connection](./ConnectionBase)): `any`**
+Serialize the field's value, and
+ return the serialized result.
+
+ Note that if no `connection` is provided
+ the current field's value is simply returned.
+ This is because it is assumed that serializing
+ will only be happening when the database driver
+ connection requests it, otherwise you likely
+ just want the raw value of the field.
 >
 > **Arguments**:
 >  * `value`: `any`
@@ -311,11 +311,11 @@ A field type that serializes and deserializes raw objects.
 
 <br>
 
-#### <a name="method-static-getDisplayName"></a>static method `SerializedType::getDisplayName`(): `string`
-> Get the "display" name for this type.
-> 
->  This method is called from [Model.toString](./Model#method-toString)
->  when stringifying the model for representation.
+#### **<a name="method-static-getDisplayName"></a>static method `SerializedType::getDisplayName`(): `string`**
+Get the "display" name for this type.
+
+ This method is called from [Model.toString](./Model#method-toString)
+ when stringifying the model for representation.
 >
 > **Notes**:
 >   * This is also an instance method that can be called from
@@ -327,15 +327,15 @@ A field type that serializes and deserializes raw objects.
 
 <br>
 
-#### <a name="method-toString"></a>method `SerializedType::toString`(`connection`?: [Connection](./ConnectionBase)): `string`
-> Stringify the type itself. **This will be
->  the type of the underlying storage field**.
-> 
->  If a `connection` argument is provided, then this
->  will go through the connection to generate the type
->  for the underlying database. If no connection is
->  provided, then a "standard" SQL type will be returned
->  for underlying storage field type instead.
+#### **<a name="method-toString"></a>method `SerializedType::toString`(`connection`?: [Connection](./ConnectionBase)): `string`**
+Stringify the type itself. **This will be
+ the type of the underlying storage field**.
+
+ If a `connection` argument is provided, then this
+ will go through the connection to generate the type
+ for the underlying database. If no connection is
+ provided, then a "standard" SQL type will be returned
+ for underlying storage field type instead.
 >
 > **Arguments**:
 >  * `connection`?: [Connection](./ConnectionBase)

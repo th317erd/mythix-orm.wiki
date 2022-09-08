@@ -10,12 +10,12 @@ Used as a unique key for cache.
  key as a cache key.
 
 
-#### <a name="method-constructor"></a>method `CacheKey::constructor`(`number`: `number`): `CacheKey`
-> A "number" argument is provided here
->  as a way to get an "id" from a CacheKey.
->  Another way to view this "number" is
->  a cache version. This number is incremented
->  every time a model's fields get dirty.
+#### **<a name="method-constructor"></a>method `CacheKey::constructor`(`number`: `number`): `CacheKey`**
+A "number" argument is provided here
+ as a way to get an "id" from a CacheKey.
+ Another way to view this "number" is
+ a cache version. This number is incremented
+ every time a model's fields get dirty.
 >
 > **Arguments**:
 >  * `number`: `number`
@@ -26,9 +26,9 @@ Used as a unique key for cache.
 
 <br>
 
-#### <a name="method-valueOf"></a>method `CacheKey::valueOf`(): `number`
-> Return the "number" or "version"
->  of this CacheKey.
+#### **<a name="method-valueOf"></a>method `CacheKey::valueOf`(): `number`**
+Return the "number" or "version"
+ of this CacheKey.
 >
 > **Return value**: `number`
 

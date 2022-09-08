@@ -27,23 +27,23 @@
      };
    }
    ```
-#### <a name="property-Default"></a>property `IntegerType::Default`: `object` = `{ AUTO_INCREMENT }`
+#### **<a name="property-Default"></a>property `IntegerType::Default`: `object` = `{ AUTO_INCREMENT }`**
 > `AUTO_INCREMENT` is a method that can be used as the `defaultValue` of a [Field](./Field)
 >      to have this field auto-increment in the underlying database.
 
 
 <br>
 
-#### <a name="method-castToType"></a>method `IntegerType::castToType`(`context`: [CastToTypeContext](./Type#method-castToType)): `number` | `null` | `undefined`
-> Cast provided value to underlying type.
-> 
->  This will cast the incoming value to the
->  underlying type of this field, a `number`
->  primitive. A `null` or `undefined`
->  value will simply be returned.
-> 
->  See [Type.castToType](./Type#method-castToType) for a more
->  detailed description.
+#### **<a name="method-castToType"></a>method `IntegerType::castToType`(`context`: [CastToTypeContext](./Type#method-castToType)): `number` | `null` | `undefined`**
+Cast provided value to underlying type.
+
+ This will cast the incoming value to the
+ underlying type of this field, a `number`
+ primitive. A `null` or `undefined`
+ value will simply be returned.
+
+ See [Type.castToType](./Type#method-castToType) for a more
+ detailed description.
 >
 > **Arguments**:
 >  * `context`: [CastToTypeContext](./Type#method-castToType)
@@ -56,15 +56,15 @@
 
 <br>
 
-#### <a name="method-constructor"></a>method `IntegerType::constructor`(`length`?: `number`): `IntegerType`
-> Construct a new `BIGINT` type.
-> 
->  The `length` argument--as on all
->  integer types in Mythix ORM--specifies
->  the number of bytes to use for this type
->  in the database. Each underlying database
->  driver will interpret this value in a way that
->  makes sense to the database.
+#### **<a name="method-constructor"></a>method `IntegerType::constructor`(`length`?: `number`): `IntegerType`**
+Construct a new `BIGINT` type.
+
+ The `length` argument--as on all
+ integer types in Mythix ORM--specifies
+ the number of bytes to use for this type
+ in the database. Each underlying database
+ driver will interpret this value in a way that
+ makes sense to the database.
 >
 > **Arguments**:
 >  * `length`?: `number`
@@ -77,13 +77,13 @@
 
 <br>
 
-#### <a name="method-isValidValue"></a>method `IntegerType::isValidValue`(`value`: `any`): `boolean`
-> Check if the provided value is valid.
-> 
->  This will check if the provided value is
->  a `number` instance, and if it is finite.
->  If both conditions are true, then it will
->  return `true`.
+#### **<a name="method-isValidValue"></a>method `IntegerType::isValidValue`(`value`: `any`): `boolean`**
+Check if the provided value is valid.
+
+ This will check if the provided value is
+ a `number` instance, and if it is finite.
+ If both conditions are true, then it will
+ return `true`.
 >
 > **Arguments**:
 >  * `value`: `any`
@@ -94,11 +94,11 @@
 
 <br>
 
-#### <a name="method-static-getDisplayName"></a>static method `IntegerType::getDisplayName`(): `string`
-> Get the "display" name for this type.
-> 
->  This method is called from [Model.toString](./Model#method-toString)
->  when stringifying the model for representation.
+#### **<a name="method-static-getDisplayName"></a>static method `IntegerType::getDisplayName`(): `string`**
+Get the "display" name for this type.
+
+ This method is called from [Model.toString](./Model#method-toString)
+ when stringifying the model for representation.
 >
 > **Notes**:
 >   * This is also an instance method that can be called from
@@ -110,15 +110,15 @@
 
 <br>
 
-#### <a name="method-toString"></a>method `IntegerType::toString`(`connection`?: [Connection](./ConnectionBase)): `string`
-> Stringify the type itself.
-> 
->  If a `connection` argument is provided, then this
->  will go through the connection to generate the type
->  for the underlying database. If no connection is
->  provided, then a "standard" SQL type will be returned
->  for this type instead. The "standard" type returned
->  when no `connection` is provided is `'INTEGER'`.
+#### **<a name="method-toString"></a>method `IntegerType::toString`(`connection`?: [Connection](./ConnectionBase)): `string`**
+Stringify the type itself.
+
+ If a `connection` argument is provided, then this
+ will go through the connection to generate the type
+ for the underlying database. If no connection is
+ provided, then a "standard" SQL type will be returned
+ for this type instead. The "standard" type returned
+ when no `connection` is provided is `'INTEGER'`.
 >
 > **Arguments**:
 >  * `connection`?: [Connection](./ConnectionBase)

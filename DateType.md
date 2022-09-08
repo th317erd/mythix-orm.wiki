@@ -24,7 +24,7 @@
      };
    }
    ```
-#### <a name="property-Default"></a>property `DateType::Default`: `object` = `{ NOW }`
+#### **<a name="property-Default"></a>property `DateType::Default`: `object` = `{ NOW }`**
 > `NOW` is a method that can be used as the `defaultValue` of a [Field](./Field)
 >      to have this field use "NOW" time. There are a number of different ways
 >      to use this `defaultValue` method. If you use just `Types.DATE.Default.NOW`,
@@ -39,21 +39,21 @@
 
 <br>
 
-#### <a name="method-castToType"></a>method `DateType::castToType`(`context`: [CastToTypeContext](./Type#method-castToType)): `moment` | `null` | `undefined`
-> Cast provided value to underlying type.
-> 
->  This will cast the incoming value to the
->  underlying type of this field, a [moment](https://momentjs.com/docs/)
->  instance. If the provided value results in
->  an invalid date, then an exception will be thrown.
->  Once a valid [moment](https://momentjs.com/docs/) instance
->  is constructed from the value provided,
->  `dateTime.startOf('day')` is returned, forcing
->  this `DATE` type to zero its time (start at the
->  beginning of the date specified).
-> 
->  See [Type.castToType](./Type#method-castToType) for a more
->  detailed description.
+#### **<a name="method-castToType"></a>method `DateType::castToType`(`context`: [CastToTypeContext](./Type#method-castToType)): `moment` | `null` | `undefined`**
+Cast provided value to underlying type.
+
+ This will cast the incoming value to the
+ underlying type of this field, a [moment](https://momentjs.com/docs/)
+ instance. If the provided value results in
+ an invalid date, then an exception will be thrown.
+ Once a valid [moment](https://momentjs.com/docs/) instance
+ is constructed from the value provided,
+ `dateTime.startOf('day')` is returned, forcing
+ this `DATE` type to zero its time (start at the
+ beginning of the date specified).
+
+ See [Type.castToType](./Type#method-castToType) for a more
+ detailed description.
 >
 > **Arguments**:
 >  * `context`: [CastToTypeContext](./Type#method-castToType)
@@ -66,19 +66,19 @@
 
 <br>
 
-#### <a name="method-constructor"></a>method `DateType::constructor`(`format`?: `string`): `DateType`
-> Construct a new `DATE` type.
-> 
->  The `format` argument will specify the
->  date format for this field. See the
->  [moment](https://momentjs.com/docs/#/displaying/format/) docs
->  for a reference on this format.
-> 
->  This format **is not** the format that will be used
->  to store the `DATE` field in the database. Instead, this
->  is a client-side only format, to define how to parse
->  provided date strings, and to format on serialize
->  when calling [Model.toJSON](./Model#method-toJSON).
+#### **<a name="method-constructor"></a>method `DateType::constructor`(`format`?: `string`): `DateType`**
+Construct a new `DATE` type.
+
+ The `format` argument will specify the
+ date format for this field. See the
+ [moment](https://momentjs.com/docs/#/displaying/format/) docs
+ for a reference on this format.
+
+ This format **is not** the format that will be used
+ to store the `DATE` field in the database. Instead, this
+ is a client-side only format, to define how to parse
+ provided date strings, and to format on serialize
+ when calling [Model.toJSON](./Model#method-toJSON).
 >
 > **Arguments**:
 >  * `format`?: `string`
@@ -91,21 +91,21 @@
 
 <br>
 
-#### <a name="method-deserialize"></a>method `DateType::deserialize`(`value`: `string` | `moment` | `null` | `undefined`, `connection`?: [Connection](./ConnectionBase)): `moment`
-> Deserialize the field value.
-> 
->  This method is used to deserialize a provided
->  field value. If the value provided is a `moment`
->  instance, then simply return it. Otherwise,
->  if a string is provided, convert it to a `moment`
->  instance, using the `format` provided (if any).
-> 
->  The `connection` argument is not used by this
->  method, but is provided if the user wishes to
->  overload this method.
-> 
->  If `null` or `undefined` are provided as a value
->  then that value will simply be returned as-is.
+#### **<a name="method-deserialize"></a>method `DateType::deserialize`(`value`: `string` | `moment` | `null` | `undefined`, `connection`?: [Connection](./ConnectionBase)): `moment`**
+Deserialize the field value.
+
+ This method is used to deserialize a provided
+ field value. If the value provided is a `moment`
+ instance, then simply return it. Otherwise,
+ if a string is provided, convert it to a `moment`
+ instance, using the `format` provided (if any).
+
+ The `connection` argument is not used by this
+ method, but is provided if the user wishes to
+ overload this method.
+
+ If `null` or `undefined` are provided as a value
+ then that value will simply be returned as-is.
 >
 > **Notes**:
 >   * This method is called by `castToType` to cast
@@ -127,16 +127,16 @@
 
 <br>
 
-#### <a name="method-isValidValue"></a>method `DateType::isValidValue`(`value`: `any`): `boolean`
-> Check if the provided value is valid.
-> 
->  This will check if the provided value is
->  a valid date. It does so by calling
->  `moment(value).isValid()`. If this check
->  results in `true`, then this method will
->  return `true`, otherwise it will return `false`.
-> 
->  See the [moment](https://momentjs.com/docs/) library documentation for more information.
+#### **<a name="method-isValidValue"></a>method `DateType::isValidValue`(`value`: `any`): `boolean`**
+Check if the provided value is valid.
+
+ This will check if the provided value is
+ a valid date. It does so by calling
+ `moment(value).isValid()`. If this check
+ results in `true`, then this method will
+ return `true`, otherwise it will return `false`.
+
+ See the [moment](https://momentjs.com/docs/) library documentation for more information.
 >
 > **Arguments**:
 >  * `value`: `any`
@@ -147,21 +147,21 @@
 
 <br>
 
-#### <a name="method-serialize"></a>method `DateType::serialize`(`value`: `moment`, `connection`?: [Connection](./ConnectionBase)): `string` | `null` | `undefined`
-> Serialize the field value.
-> 
->  This will be called whenever the field's value
->  needs to be serialized. If a `connection` argument
->  is provided, then this method will assume that the
->  connection is serializing it for storage in the database.
->  In this case, connection.convertDateToDBTime is
->  called and provided the `value` for the connection to turn
->  the date into a proper value for the underlying database.
-> 
->  If no `connection` is provided, then the date will be serialized
->  according to the provided `format` specified by the user. If
->  no format was specified by the user, then it will be serialized
->  to [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format.
+#### **<a name="method-serialize"></a>method `DateType::serialize`(`value`: `moment`, `connection`?: [Connection](./ConnectionBase)): `string` | `null` | `undefined`**
+Serialize the field value.
+
+ This will be called whenever the field's value
+ needs to be serialized. If a `connection` argument
+ is provided, then this method will assume that the
+ connection is serializing it for storage in the database.
+ In this case, connection.convertDateToDBTime is
+ called and provided the `value` for the connection to turn
+ the date into a proper value for the underlying database.
+
+ If no `connection` is provided, then the date will be serialized
+ according to the provided `format` specified by the user. If
+ no format was specified by the user, then it will be serialized
+ to [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format.
 >
 > **Arguments**:
 >  * `value`: `moment`
@@ -176,11 +176,11 @@
 
 <br>
 
-#### <a name="method-static-getDisplayName"></a>static method `DateType::getDisplayName`(): `string`
-> Get the "display" name for this type.
-> 
->  This method is called from [Model.toString](./Model#method-toString)
->  when stringifying the model for representation.
+#### **<a name="method-static-getDisplayName"></a>static method `DateType::getDisplayName`(): `string`**
+Get the "display" name for this type.
+
+ This method is called from [Model.toString](./Model#method-toString)
+ when stringifying the model for representation.
 >
 > **Notes**:
 >   * This is also an instance method that can be called from
@@ -192,15 +192,15 @@
 
 <br>
 
-#### <a name="method-toString"></a>method `DateType::toString`(`connection`?: [Connection](./ConnectionBase)): `string`
-> Stringify the type itself.
-> 
->  If a `connection` argument is provided, then this
->  will go through the connection to generate the type
->  for the underlying database. If no connection is
->  provided, then a "standard" SQL type will be returned
->  for this type instead. The "standard" type returned
->  when no `connection` is provided is `'DATE'`.
+#### **<a name="method-toString"></a>method `DateType::toString`(`connection`?: [Connection](./ConnectionBase)): `string`**
+Stringify the type itself.
+
+ If a `connection` argument is provided, then this
+ will go through the connection to generate the type
+ for the underlying database. If no connection is
+ provided, then a "standard" SQL type will be returned
+ for this type instead. The "standard" type returned
+ when no `connection` is provided is `'DATE'`.
 >
 > **Arguments**:
 >  * `connection`?: [Connection](./ConnectionBase)

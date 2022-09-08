@@ -3,14 +3,14 @@
 Base type class for all other field types.
 
 
-#### <a name="method-castToType"></a>method `Type::castToType`(`context`: `CastToTypeContext`): `any`
-> Cast a value to the underlying field type.
-> 
->  This method is implemented differently for
->  every field type. Its job is to cast any
->  value provided to the type. For many types,
->  if a `null` or `undefined` value is provided,
->  then that value will simply be returned.
+#### **<a name="method-castToType"></a>method `Type::castToType`(`context`: `CastToTypeContext`): `any`**
+Cast a value to the underlying field type.
+
+ This method is implemented differently for
+ every field type. Its job is to cast any
+ value provided to the type. For many types,
+ if a `null` or `undefined` value is provided,
+ then that value will simply be returned.
 >
 > **Interface**:
 >  * ```typescript
@@ -33,16 +33,16 @@ Base type class for all other field types.
 
 <br>
 
-#### <a name="method-initialize"></a>method `Type::initialize`(`connection`: [Connection](./ConnectionBase), `self`: `Model`): `undefined`
-> Initialize a model instance against this type.
-> 
->  Initialize is called whenever a model instance is
->  created. Note that the type instance is shared
->  across all model instances. `initialize` is still
->  called for every model instance that is created however,
->  because the type class can modify the model it
->  exists on. For example, the `Model` and `Models` type
->  inject custom relational methods onto each model instance.
+#### **<a name="method-initialize"></a>method `Type::initialize`(`connection`: [Connection](./ConnectionBase), `self`: `Model`): `undefined`**
+Initialize a model instance against this type.
+
+ Initialize is called whenever a model instance is
+ created. Note that the type instance is shared
+ across all model instances. `initialize` is still
+ called for every model instance that is created however,
+ because the type class can modify the model it
+ exists on. For example, the `Model` and `Models` type
+ inject custom relational methods onto each model instance.
 >
 > **Arguments**:
 >  * `connection`: [Connection](./ConnectionBase)
@@ -56,18 +56,18 @@ Base type class for all other field types.
 
 <br>
 
-#### <a name="method-toConnectionType"></a>method `Type::toConnectionType`(`connection`: [Connection](./ConnectionBase), `options`?: `object`): `string`
-> Convert this type to the underlying type
->  of the database driver.
-> 
->  This is generally called by a `QueryGenerator`
->  instance to convert the field's type to the
->  underlying type of the database. If a `connection`
->  argument is provided, then it will proxy the
->  call to Connection.typeToString.
->  If no `connection` argument is provided, then
->  it will simply return the "common" SQL string
->  representation for this type.
+#### **<a name="method-toConnectionType"></a>method `Type::toConnectionType`(`connection`: [Connection](./ConnectionBase), `options`?: `object`): `string`**
+Convert this type to the underlying type
+ of the database driver.
+
+ This is generally called by a `QueryGenerator`
+ instance to convert the field's type to the
+ underlying type of the database. If a `connection`
+ argument is provided, then it will proxy the
+ call to Connection.typeToString.
+ If no `connection` argument is provided, then
+ it will simply return the "common" SQL string
+ representation for this type.
 >
 > **Arguments**:
 >  * `connection`: [Connection](./ConnectionBase)
