@@ -3,19 +3,7 @@
 Base type class for all other field types.
 
 
-#### <a name="property-_isMythixFieldType"></a>static property `Type::_isMythixFieldType`
-> 
-
-
-<br>
-
-#### <a name="property-clone"></a>static property `Type::clone`
-> 
-
-
-<br>
-
-#### <a name="method-castToType"></a>method `Type::castToType`(`context`: `CastToTypeContext`)
+#### <a name="method-castToType"></a>method `Type::castToType`(`context`: `CastToTypeContext`): `any`
 > Cast a value to the underlying field type.
 > 
 >  This method is implemented differently for
@@ -41,6 +29,60 @@ Base type class for all other field types.
 >      >      all that any type should need to cast a value.
 >
 > **Return value**: `any`
+
+
+<br>
+
+#### <a name="method-initialize"></a>method `Type::initialize`(`connection`: [Connection](./ConnectionBase), `self`: `Model`): `undefined`
+> Initialize a model instance against this type.
+> 
+>  Initialize is called whenever a model instance is
+>  created. Note that the type instance is shared
+>  across all model instances. `initialize` is still
+>  called for every model instance that is created however,
+>  because the type class can modify the model it
+>  exists on. For example, the `Model` and `Models` type
+>  inject custom relational methods onto each model instance.
+>
+> **Arguments**:
+>  * `connection`: [Connection](./ConnectionBase)
+>      > The database connection of the calling model instance.
+>  * `self`: `Model`
+>      > The actual model instance that is calling this method.
+>      >  eslint-disable-next-line no-unused-vars.
+>
+> **Return value**: `undefined`
+
+
+<br>
+
+#### <a name="method-toConnectionType"></a>method `Type::toConnectionType`(`connection`: [Connection](./ConnectionBase), `options`?: `object`): `string`
+> Convert this type to the underlying type
+>  of the database driver.
+> 
+>  This is generally called by a `QueryGenerator`
+>  instance to convert the field's type to the
+>  underlying type of the database. If a `connection`
+>  argument is provided, then it will proxy the
+>  call to Connection.typeToString.
+>  If no `connection` argument is provided, then
+>  it will simply return the "common" SQL string
+>  representation for this type.
+>
+> **Arguments**:
+>  * `connection`: [Connection](./ConnectionBase)
+>      > The database driver connection this type
+>      >      is being converted to.
+>  * `options`?: `object`
+>      > Any options to pass through with the type
+>      >      conversion. This options object will be
+>      >      passed to the Connection.typeToString
+>      >      call.
+>
+> **Return value**: `string`
+>  > A string type representing the underlying
+>  >    database driver type, or the "common" SQL
+>  >    type if not `connection` is provided.
 
 
 <br>

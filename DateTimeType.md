@@ -24,7 +24,7 @@
      };
    }
    ```
-#### <a name="property-Default"></a>static property `DateTimeType::Default`: `object` = `{ NOW }`
+#### <a name="property-Default"></a>property `DateTimeType::Default`: `object` = `{ NOW }`
 > `NOW` is a method that can be used as the `defaultValue` of a [Field](./Field)
 >      to have this field use "NOW" time. There are a number of different ways
 >      to use this `defaultValue` method. If you use just `Types.DATETIME.Default.NOW`,
@@ -39,7 +39,7 @@
 
 <br>
 
-#### <a name="method-castToType"></a>method `DateTimeType::castToType`(`context`: [CastToTypeContext](./Type#method-castToType))
+#### <a name="method-castToType"></a>method `DateTimeType::castToType`(`context`: [CastToTypeContext](./Type#method-castToType)): `moment` | `null` | `undefined`
 > Cast provided value to underlying type.
 > 
 >  This will cast the incoming value to the
@@ -61,7 +61,7 @@
 
 <br>
 
-#### <a name="method-constructor"></a>method `DateTimeType::constructor`(`format`?: `string`, `length`?: `number`)
+#### <a name="method-constructor"></a>method `DateTimeType::constructor`(`format`?: `string`, `length`?: `number`): `DateTimeType`
 > Construct a new `DATETIME` type.
 > 
 >  The `format` argument will specify the
@@ -92,7 +92,7 @@
 
 <br>
 
-#### <a name="method-deserialize"></a>method `DateTimeType::deserialize`(`value`: `string` | `moment` | `null` | `undefined`, `connection`?: [Connection](./ConnectionBase))
+#### <a name="method-deserialize"></a>method `DateTimeType::deserialize`(`value`: `string` | `moment` | `null` | `undefined`, `connection`?: [Connection](./ConnectionBase)): `moment`
 > Deserialize the field value.
 > 
 >  This method is used to deserialize a provided
@@ -128,7 +128,7 @@
 
 <br>
 
-#### <a name="method-isValidValue"></a>method `DateTimeType::isValidValue`(`value`: `any`)
+#### <a name="method-isValidValue"></a>method `DateTimeType::isValidValue`(`value`: `any`): `boolean`
 > Check if the provided value is valid.
 > 
 >  This will check if the provided value is
@@ -148,7 +148,7 @@
 
 <br>
 
-#### <a name="method-serialize"></a>method `DateTimeType::serialize`(`value`: `moment`, `connection`?: [Connection](./ConnectionBase))
+#### <a name="method-serialize"></a>method `DateTimeType::serialize`(`value`: `moment`, `connection`?: [Connection](./ConnectionBase)): `string` | `null` | `undefined`
 > Serialize the field value.
 > 
 >  This will be called whenever the field's value
@@ -177,7 +177,7 @@
 
 <br>
 
-#### <a name="method-static-getDisplayName"></a>static method `DateTimeType::getDisplayName`()
+#### <a name="method-static-getDisplayName"></a>static method `DateTimeType::getDisplayName`(): `string`
 > Get the "display" name for this type.
 > 
 >  This method is called from [Model.toString](./Model#method-toString)
@@ -193,7 +193,7 @@
 
 <br>
 
-#### <a name="method-toString"></a>method `DateTimeType::toString`(`connection`?: [Connection](./ConnectionBase))
+#### <a name="method-toString"></a>method `DateTimeType::toString`(`connection`?: [Connection](./ConnectionBase)): `string`
 > Stringify the type itself.
 > 
 >  If a `connection` argument is provided, then this
@@ -206,7 +206,7 @@
 > **Arguments**:
 >  * `connection`?: [Connection](./ConnectionBase)
 >      > An optional connection. If provided, send this
->      >      type through Type.toConnectionType
+>      >      type through [Type.toConnectionType](./Type#method-toConnectionType)
 >      >      to have the connection itself generate the underlying
 >      >      type for the database. If `connection` is not provided,
 >      >      then this will simply return a "standard" generic matching

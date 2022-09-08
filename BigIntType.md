@@ -37,14 +37,14 @@
    Mythix ORM supports emulation of BIGINT auto-incrementing
    IDs in its [mythix-orm-sqlite](https://www.npmjs.com/package/mythix-orm-sqlite)
    driver. You can read more about it in the documentation.
-#### <a name="property-Default"></a>static property `BigIntType::Default`: `object` = `{ AUTO_INCREMENT }`
+#### <a name="property-Default"></a>property `BigIntType::Default`: `object` = `{ AUTO_INCREMENT }`
 > `AUTO_INCREMENT` is a method that can be used as the `defaultValue` of a [Field](./Field)
 >      to have this field auto-increment in the underlying database.
 
 
 <br>
 
-#### <a name="method-castToType"></a>method `BigIntType::castToType`(`context`: [CastToTypeContext](./Type#method-castToType))
+#### <a name="method-castToType"></a>method `BigIntType::castToType`(`context`: [CastToTypeContext](./Type#method-castToType)): `number` | `BigInt` | `null` | `undefined`
 > Cast provided value to underlying type.
 > 
 >  This will cast the incoming value to the
@@ -67,7 +67,7 @@
 
 <br>
 
-#### <a name="method-constructor"></a>method `BigIntType::constructor`(`length`?: `number` = `8`, `options`?: `object`)
+#### <a name="method-constructor"></a>method `BigIntType::constructor`(`length`?: `number` = `8`, `options`?: `object`): `BigIntType`
 > Construct a new `BIGINT` type.
 > 
 >  The `length` argument--as on all
@@ -98,7 +98,7 @@
 
 <br>
 
-#### <a name="method-isValidValue"></a>method `BigIntType::isValidValue`(`value`: `any`)
+#### <a name="method-isValidValue"></a>method `BigIntType::isValidValue`(`value`: `any`): `boolean`
 > Check if the provided value is valid.
 > 
 >  This will check if the provided value is
@@ -115,7 +115,7 @@
 
 <br>
 
-#### <a name="method-static-getDisplayName"></a>static method `BigIntType::getDisplayName`()
+#### <a name="method-static-getDisplayName"></a>static method `BigIntType::getDisplayName`(): `string`
 > Get the "display" name for this type.
 > 
 >  This method is called from [Model.toString](./Model#method-toString)
@@ -131,7 +131,7 @@
 
 <br>
 
-#### <a name="method-toString"></a>method `BigIntType::toString`(`connection`?: [Connection](./ConnectionBase))
+#### <a name="method-toString"></a>method `BigIntType::toString`(`connection`?: [Connection](./ConnectionBase)): `string`
 > Stringify the type itself.
 > 
 >  If a `connection` argument is provided, then this
@@ -146,7 +146,7 @@
 > **Arguments**:
 >  * `connection`?: [Connection](./ConnectionBase)
 >      > An optional connection. If provided, send this
->      >      type through Type.toConnectionType
+>      >      type through [Type.toConnectionType](./Type#method-toConnectionType)
 >      >      to have the connection itself generate the underlying
 >      >      type for the database. If `connection` is not provided,
 >      >      then this will simply return a "standard" generic matching

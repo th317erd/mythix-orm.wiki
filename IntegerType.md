@@ -27,14 +27,14 @@
      };
    }
    ```
-#### <a name="property-Default"></a>static property `IntegerType::Default`: `object` = `{ AUTO_INCREMENT }`
+#### <a name="property-Default"></a>property `IntegerType::Default`: `object` = `{ AUTO_INCREMENT }`
 > `AUTO_INCREMENT` is a method that can be used as the `defaultValue` of a [Field](./Field)
 >      to have this field auto-increment in the underlying database.
 
 
 <br>
 
-#### <a name="method-castToType"></a>method `IntegerType::castToType`(`context`: [CastToTypeContext](./Type#method-castToType))
+#### <a name="method-castToType"></a>method `IntegerType::castToType`(`context`: [CastToTypeContext](./Type#method-castToType)): `number` | `null` | `undefined`
 > Cast provided value to underlying type.
 > 
 >  This will cast the incoming value to the
@@ -56,7 +56,7 @@
 
 <br>
 
-#### <a name="method-constructor"></a>method `IntegerType::constructor`(`length`?: `number`)
+#### <a name="method-constructor"></a>method `IntegerType::constructor`(`length`?: `number`): `IntegerType`
 > Construct a new `BIGINT` type.
 > 
 >  The `length` argument--as on all
@@ -77,7 +77,7 @@
 
 <br>
 
-#### <a name="method-isValidValue"></a>method `IntegerType::isValidValue`(`value`: `any`)
+#### <a name="method-isValidValue"></a>method `IntegerType::isValidValue`(`value`: `any`): `boolean`
 > Check if the provided value is valid.
 > 
 >  This will check if the provided value is
@@ -94,7 +94,7 @@
 
 <br>
 
-#### <a name="method-static-getDisplayName"></a>static method `IntegerType::getDisplayName`()
+#### <a name="method-static-getDisplayName"></a>static method `IntegerType::getDisplayName`(): `string`
 > Get the "display" name for this type.
 > 
 >  This method is called from [Model.toString](./Model#method-toString)
@@ -110,7 +110,7 @@
 
 <br>
 
-#### <a name="method-toString"></a>method `IntegerType::toString`(`connection`?: [Connection](./ConnectionBase))
+#### <a name="method-toString"></a>method `IntegerType::toString`(`connection`?: [Connection](./ConnectionBase)): `string`
 > Stringify the type itself.
 > 
 >  If a `connection` argument is provided, then this
@@ -123,7 +123,7 @@
 > **Arguments**:
 >  * `connection`?: [Connection](./ConnectionBase)
 >      > An optional connection. If provided, send this
->      >      type through Type.toConnectionType
+>      >      type through [Type.toConnectionType](./Type#method-toConnectionType)
 >      >      to have the connection itself generate the underlying
 >      >      type for the database. If `connection` is not provided,
 >      >      then this will simply return a "standard" generic matching

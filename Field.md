@@ -5,10 +5,6 @@ Field class, that holds the properties
  the model's fields.
 
 
-
-
-<br>
-
 **Example**:
  * ```typescript
    class User extends Model {
@@ -92,12 +88,6 @@ Field class, that holds the properties
      value: any;         // The current value of this field.
    }
    ```
-#### <a name="property-_isMythixField"></a>static property `Field::_isMythixField`
-> This helps with type checking.
-
-
-<br>
-
 #### <a name="property-type"></a>property `Field::type`: `Type`
 > The type of the field. Can be either a virtual or concrete type.
 >      You can supply either a `Type` instance (`type: new Types.BigIntType()`),
@@ -206,7 +196,7 @@ Field class, that holds the properties
 
 <br>
 
-#### <a name="method-clone"></a>method `Field::clone`()
+#### <a name="method-clone"></a>method `Field::clone`(): [Field](./Field)
 > Clone this field instance.
 >
 > **Return value**: [Field](./Field)
@@ -215,7 +205,7 @@ Field class, that holds the properties
 
 <br>
 
-#### <a name="method-constructor"></a>method `Field::constructor`(`fieldDescription`: `object` | [Field](./Field))
+#### <a name="method-constructor"></a>method `Field::constructor`(`fieldDescription`: `object` | [Field](./Field)): [Field](./Field)
 > Construct a Field.
 > 
 >  This method will create a new instance of [Field](./Field).
@@ -232,7 +222,7 @@ Field class, that holds the properties
 
 <br>
 
-#### <a name="method-setModel"></a>method `Field::setModel`(`Model`: class [Model](./Model))
+#### <a name="method-setModel"></a>method `Field::setModel`(`Model`: class [Model](./Model)): `undefined`
 > Set the parent [Model](./Model) class
 >  for this field.
 >
@@ -245,7 +235,7 @@ Field class, that holds the properties
 
 <br>
 
-#### <a name="method-static-isField"></a>static method `Field::isField`(`value`: `any`)
+#### <a name="method-static-isField"></a>static method `Field::isField`(`value`: `any`): `boolean`
 > Check if the provided `value` is
 >  a [Field](./Field) instance.
 > 
@@ -271,7 +261,7 @@ Field class, that holds the properties
 
 <br>
 
-#### <a name="method-static-isFieldClass"></a>static method `Field::isFieldClass`(`value`: `any`)
+#### <a name="method-static-isFieldClass"></a>static method `Field::isFieldClass`(`value`: `any`): `boolean`
 > Check if the provided `value` is
 >  a [Field](./Field) class.
 > 

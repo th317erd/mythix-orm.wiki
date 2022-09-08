@@ -20,7 +20,7 @@
      };
    }
    ```
-#### <a name="method-castToType"></a>method `BlobType::castToType`(`context`: [CastToTypeContext](./Type#method-castToType))
+#### <a name="method-castToType"></a>method `BlobType::castToType`(`context`: [CastToTypeContext](./Type#method-castToType)): `Buffer` | `null` | `undefined`
 > Cast provided value to underlying type.
 > 
 >  Unlike most type casters, this doesn't
@@ -44,7 +44,7 @@
 
 <br>
 
-#### <a name="method-constructor"></a>method `BlobType::constructor`(`length`?: `number`)
+#### <a name="method-constructor"></a>method `BlobType::constructor`(`length`?: `number`): `BlobType`
 > Construct a new `BLOB` type.
 > 
 >  The `length` argument is the number
@@ -60,7 +60,7 @@
 
 <br>
 
-#### <a name="method-isValidValue"></a>method `BlobType::isValidValue`(`value`: `any`)
+#### <a name="method-isValidValue"></a>method `BlobType::isValidValue`(`value`: `any`): `boolean`
 > Check if the provided value is valid.
 > 
 >  This will check if the provided value is
@@ -76,7 +76,7 @@
 
 <br>
 
-#### <a name="method-static-getDisplayName"></a>static method `BlobType::getDisplayName`()
+#### <a name="method-static-getDisplayName"></a>static method `BlobType::getDisplayName`(): `string`
 > Get the "display" name for this type.
 > 
 >  This method is called from [Model.toString](./Model#method-toString)
@@ -92,7 +92,7 @@
 
 <br>
 
-#### <a name="method-toString"></a>method `BlobType::toString`(`connection`?: [Connection](./ConnectionBase))
+#### <a name="method-toString"></a>method `BlobType::toString`(`connection`?: [Connection](./ConnectionBase)): `string`
 > Stringify the type itself.
 > 
 >  If a `connection` argument is provided, then this
@@ -105,7 +105,7 @@
 > **Arguments**:
 >  * `connection`?: [Connection](./ConnectionBase)
 >      > An optional connection. If provided, send this
->      >      type through Type.toConnectionType
+>      >      type through [Type.toConnectionType](./Type#method-toConnectionType)
 >      >      to have the connection itself generate the underlying
 >      >      type for the database. If `connection` is not provided,
 >      >      then this will simply return a "standard" generic matching
