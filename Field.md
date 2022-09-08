@@ -89,109 +89,109 @@ Field class, that holds the properties
    }
    ```
 #### **<a name="property-type"></a>property `Field::type`: `Type`**
-> The type of the field. Can be either a virtual or concrete type.
->      You can supply either a `Type` instance (`type: new Types.BigIntType()`),
->      a `Type` class (`type: Types.BigIntType`), a type wrapper
->      (`type: Types.BIGINT`), or a `Type` instance created through a type
->      wrapper (`type: Types.BIGINT(8)`).
+The type of the field. Can be either a virtual or concrete type.
+     You can supply either a `Type` instance (`type: new Types.BigIntType()`),
+     a `Type` class (`type: Types.BigIntType`), a type wrapper
+     (`type: Types.BIGINT`), or a `Type` instance created through a type
+     wrapper (`type: Types.BIGINT(8)`).
 
 
 <br>
 
 #### **<a name="property-primaryKey"></a>property `Field::primaryKey`: `boolean` = `false`**
-> If `true`, then this field will be the primary key of the model.
->      It will also be marked as the primary key in the underlying database.
+If `true`, then this field will be the primary key of the model.
+     It will also be marked as the primary key in the underlying database.
 
 
 <br>
 
 #### **<a name="property-fieldName"></a>property `Field::fieldName`: `string`**
-> The name of this field. If not provided, this will
->      be the key that defined the field. If your model
->      fields are defined as an `Array` or `Set`, then this
->      attribute is required, and must be supplied. If
->      your fields are defined as an `Object`, or a `Map`,
->      then if this attribute is not supplied, the key
->      will be used as the `fieldName` instead. The
->      `fieldName` always takes priority, so if you
->      have a key and a `fieldName`, then the field name
->      will take precedence over the key name.
+The name of this field. If not provided, this will
+     be the key that defined the field. If your model
+     fields are defined as an `Array` or `Set`, then this
+     attribute is required, and must be supplied. If
+     your fields are defined as an `Object`, or a `Map`,
+     then if this attribute is not supplied, the key
+     will be used as the `fieldName` instead. The
+     `fieldName` always takes priority, so if you
+     have a key and a `fieldName`, then the field name
+     will take precedence over the key name.
 
 
 <br>
 
 #### **<a name="property-allowNull"></a>property `Field::allowNull`: `boolean` = `true`**
-> If `true`, then this field is allowed to have a `NULL`
->     value in the underlying database. If `false`, then this
->     field must not have a `NULL` value in the underlying database.
->     This has no effect client-side in JavaScript. Even if `allowNull`
->     is `false`, the field property on your model may still have a
->     `null` value in JavaScript.
+If `true`, then this field is allowed to have a `NULL`
+    value in the underlying database. If `false`, then this
+    field must not have a `NULL` value in the underlying database.
+    This has no effect client-side in JavaScript. Even if `allowNull`
+    is `false`, the field property on your model may still have a
+    `null` value in JavaScript.
 
 
 <br>
 
 #### **<a name="property-index"></a>property `Field::index`: `boolean` = `false`**
-> If `true`, then this field will be indexed in the database.
+If `true`, then this field will be indexed in the database.
 
 
 <br>
 
 #### **<a name="property-unique"></a>property `Field::unique`: `boolean` = `false`**
-> If `true`, then add a unique constraint to this field in
->     the underlying database.
+If `true`, then add a unique constraint to this field in
+    the underlying database.
 
 
 <br>
 
 #### **<a name="property-defaultValue"></a>property `Field::defaultValue`: `any | Function(context: DefaultValueContext)`**
-> Provide a default value for this field. `defaultValue` in
->     Mythix ORM can be either a literal value, such as a `string`
->     or a `number`, it can be `null`, or it can be a function. If
->     it is a function, it will be called when the model is initialized
->     if no value for the field was provided to the model during instantiation.
->     As a method, it can have numerous different "flags" set on it, via
->     the DefaultHelpers.defaultValueFlags factory. Reference this
->     methods documentation for a better understanding of what default value
->     flags are, and what they do.
+Provide a default value for this field. `defaultValue` in
+    Mythix ORM can be either a literal value, such as a `string`
+    or a `number`, it can be `null`, or it can be a function. If
+    it is a function, it will be called when the model is initialized
+    if no value for the field was provided to the model during instantiation.
+    As a method, it can have numerous different "flags" set on it, via
+    the DefaultHelpers.defaultValueFlags factory. Reference this
+    methods documentation for a better understanding of what default value
+    flags are, and what they do.
 
 
 <br>
 
 #### **<a name="property-get"></a>property `Field::get`: `Function(context: GetSetContext)`**
-> A "getter" for this field. If defined, this will be called any time
->     the field is accessed. The return value will be the value of the field.
->     Use the `get` method provided by the `context` argument to get the underlying
->     field value, or use [Model.getDataValue](./Model#method-getDataValue) to get the underlying value.<br>
->     *Note: The provided `get` method, and [Model.getDataValue](./Model#method-getDataValue) will bypass this method.*<br>
->     *Note: Do NOT get the field property directly on the model inside this method, or you will enter an infinite recursive loop.*
+A "getter" for this field. If defined, this will be called any time
+    the field is accessed. The return value will be the value of the field.
+    Use the `get` method provided by the `context` argument to get the underlying
+    field value, or use [Model.getDataValue](./Model#method-getDataValue) to get the underlying value.<br>
+    *Note: The provided `get` method, and [Model.getDataValue](./Model#method-getDataValue) will bypass this method.*<br>
+    *Note: Do NOT get the field property directly on the model inside this method, or you will enter an infinite recursive loop.*
 
 
 <br>
 
 #### **<a name="property-set"></a>property `Field::set`: `Function(context: GetSetContext)`**
-> A "setter" for this field. If defined, this will be called any time
->     the field is set. This field must call the `set` method provided by
->     the `context` argument, or it must call [Model.setDataValue](./Model#method-setDataValue)
->     on the `self` model instance provided by the `context`.<br>
->     *Note: The provided `set` method, and [Model.setDataValue](./Model#method-setDataValue) will bypass this method.*<br>
->     *Note: Do NOT set the field name directly on the model inside this method, or you will enter an infinite recursive loop.*
+A "setter" for this field. If defined, this will be called any time
+    the field is set. This field must call the `set` method provided by
+    the `context` argument, or it must call [Model.setDataValue](./Model#method-setDataValue)
+    on the `self` model instance provided by the `context`.<br>
+    *Note: The provided `set` method, and [Model.setDataValue](./Model#method-setDataValue) will bypass this method.*<br>
+    *Note: Do NOT set the field name directly on the model inside this method, or you will enter an infinite recursive loop.*
 
 
 <br>
 
 #### **<a name="property-validate"></a>property `Field::validate`: `async Function(value: any, context: { connection, Model, options })`**
-> If this method is provided, then it will be called from [Model.onValidate](./Model#method-onValidate)
->     immediately before an insert or update operation. The return value of this method
->     is ignored by Mythix ORM (though if you want, you can do something with it if you
->     overload the `onValidate` method of the model). If validation fails, it is expected
->     that this method will throw an error. Notice that RegExp or pattern values are not
->     supported. `validate` MUST be a method. How you implement it is up to you.
->     The `value` argument is the current value of the field. The `context` argument
->     is provided by the underlying connection. The `Model` inside the context is the
->     model class of the current model that is being validated. The `options` inside
->     the context is simply an object containing the current options for the underlying
->     connection operation.
+If this method is provided, then it will be called from [Model.onValidate](./Model#method-onValidate)
+    immediately before an insert or update operation. The return value of this method
+    is ignored by Mythix ORM (though if you want, you can do something with it if you
+    overload the `onValidate` method of the model). If validation fails, it is expected
+    that this method will throw an error. Notice that RegExp or pattern values are not
+    supported. `validate` MUST be a method. How you implement it is up to you.
+    The `value` argument is the current value of the field. The `context` argument
+    is provided by the underlying connection. The `Model` inside the context is the
+    model class of the current model that is being validated. The `options` inside
+    the context is simply an object containing the current options for the underlying
+    connection operation.
 
 
 <br>

@@ -25,16 +25,16 @@
    }
    ```
 #### **<a name="property-Default"></a>property `DateType::Default`: `object` = `{ NOW }`**
-> `NOW` is a method that can be used as the `defaultValue` of a [Field](./Field)
->      to have this field use "NOW" time. There are a number of different ways
->      to use this `defaultValue` method. If you use just `Types.DATE.Default.NOW`,
->      then it will use the underlying databases 'NOW' function, setting the field
->      to remote database time. Available also are the following:<br>
->      1. `Types.DATE.Default.NOW` = Remote database 'NOW' time, set on insert only.<br>
->      2. `Types.DATE.Default.NOW.UPDATE` = Remote database 'NOW' time, set on insert and update.<br>
->      3. `Types.DATE.Default.NOW.LOCAL` = Local (client-side) 'NOW' time, set on insert only.<br>
->      4. `Types.DATE.Default.NOW.LOCAL.UPDATE` = Local (client-side) 'NOW' time, set on insert and update.<br>
->      *Note: It is highly recommended that you **do not** use `LOCAL` time unless you know exactly what you are doing, as clock-drift between machines may become an issue.*
+`NOW` is a method that can be used as the `defaultValue` of a [Field](./Field)
+     to have this field use "NOW" time. There are a number of different ways
+     to use this `defaultValue` method. If you use just `Types.DATE.Default.NOW`,
+     then it will use the underlying databases 'NOW' function, setting the field
+     to remote database time. Available also are the following:<br>
+     1. `Types.DATE.Default.NOW` = Remote database 'NOW' time, set on insert only.<br>
+     2. `Types.DATE.Default.NOW.UPDATE` = Remote database 'NOW' time, set on insert and update.<br>
+     3. `Types.DATE.Default.NOW.LOCAL` = Local (client-side) 'NOW' time, set on insert only.<br>
+     4. `Types.DATE.Default.NOW.LOCAL.UPDATE` = Local (client-side) 'NOW' time, set on insert and update.<br>
+     *Note: It is highly recommended that you **do not** use `LOCAL` time unless you know exactly what you are doing, as clock-drift between machines may become an issue.*
 
 
 <br>

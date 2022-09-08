@@ -38,8 +38,8 @@
    IDs in its [mythix-orm-sqlite](https://www.npmjs.com/package/mythix-orm-sqlite)
    driver. You can read more about it in the documentation.
 #### **<a name="property-Default"></a>property `BigIntType::Default`: `object` = `{ AUTO_INCREMENT }`**
-> `AUTO_INCREMENT` is a method that can be used as the `defaultValue` of a [Field](./Field)
->      to have this field auto-increment in the underlying database.
+`AUTO_INCREMENT` is a method that can be used as the `defaultValue` of a [Field](./Field)
+     to have this field auto-increment in the underlying database.
 
 
 <br>

@@ -28,8 +28,8 @@
    }
    ```
 #### **<a name="property-Default"></a>property `IntegerType::Default`: `object` = `{ AUTO_INCREMENT }`**
-> `AUTO_INCREMENT` is a method that can be used as the `defaultValue` of a [Field](./Field)
->      to have this field auto-increment in the underlying database.
+`AUTO_INCREMENT` is a method that can be used as the `defaultValue` of a [Field](./Field)
+     to have this field auto-increment in the underlying database.
 
 
 <br>
