@@ -24,6 +24,9 @@
      };
    }
    ```
+**Notes**:
+  * A `BigInt` timestamp is used to store the date
+   and time in the underlying database.
 #### **<a name="property-Default"></a>property `DateTimeType::Default`: `object` = `{ NOW }`**
 `NOW` is a method that can be used as the `defaultValue` of a [Field](./Field)
      to have this field use "NOW" time. There are a number of different ways
