@@ -25,7 +25,7 @@ A field type that serializes and deserializes raw objects.
  then the side-effect will be that this field may be serialized
  and stored more often than actually needed. This system was
  designed this way because it is likely better to get a false
- positive and save your data, then not check at all and lose data.
+ positive and save your data than to not check at all and lose data.
  If needed, you can always create your own child type of
  `SerializedType`, and overload the `isDirty` method, or provided
  an `isDirty` method to the field `options` to check
@@ -101,13 +101,13 @@ Construct a new instance of the `SerializedType` type.
 >      // commonly be a `STRING` of some larger size, but isn't
 >      // required to be. It can be any type that works for your
 >      // serializer and deserializer.
->      type: Type
+>      type: Type;
 > 
 >      // Provide your own method to detect
 >      // "dirtiness" of the field's value
 >      // See the "isDirty" method of this
 >      // class for more information.
->      isDirty?: (context: DirtyFieldValueContext) => any;
+>      isDirty?: (context: CheckDirtyContext) => any;
 >    }
 >    ```
 >
@@ -186,7 +186,7 @@ Call initialize on the underling type
 
 <br>
 
-#### **<a name="method-isDirty"></a>method `SerializedType::isDirty`(`context`: `DirtyFieldValueContext`): `any`**
+#### **<a name="method-isDirty"></a>method `SerializedType::isDirty`(`context`: `CheckDirtyContext`): `any`**
 Check if this field is dirty, including if
  the object value stored on the field has changed
  since the last persist.
@@ -198,7 +198,7 @@ Check if this field is dirty, including if
 >
 > **Interface**:
 >  * ```typescript
->    interface DirtyFieldValueContext {
+>    interface CheckDirtyContext {
 >      // The current field value to check.
 >      value: any;
 > 
@@ -219,7 +219,7 @@ Check if this field is dirty, including if
 >    ```
 >
 > **Arguments**:
->  * `context`: `DirtyFieldValueContext`
+>  * `context`: `CheckDirtyContext`
 >
 > **Return value**: `any`
 >  > If `undefined` is returned, then this field is not considered

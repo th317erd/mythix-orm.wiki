@@ -93,12 +93,12 @@ Construct a new `ForeignKeyType` type.
 > 
 >      // onDelete specifies what action to take when
 >      // a row in the target table is deleted.
->      onDelete: 'CASCADE' | 'SET NULL' | 'NO ACTION' | 'SET DEFAULT' | 'RESTRICT'
+>      onDelete?: 'CASCADE' | 'SET NULL' | 'NO ACTION' | 'SET DEFAULT' | 'RESTRICT'
 > 
 >      // onUpdate specifies what action to take when
->      // a row in the target table is updated (specifically
->      the target column).
->      onUpdate: 'CASCADE' | 'SET NULL' | 'NO ACTION' | 'SET DEFAULT' | 'RESTRICT'
+>      // a row in the target table is updated
+>      // (specifically the target column).
+>      onUpdate?: 'CASCADE' | 'SET NULL' | 'NO ACTION' | 'SET DEFAULT' | 'RESTRICT'
 >    }
 >    ```
 >

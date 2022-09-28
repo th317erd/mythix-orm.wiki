@@ -1302,8 +1302,8 @@ Get a specific foreign key field's relationship
 <br>
 
 #### **<a name="method-static-getForeignKeysTargetFieldNames"></a>static method `Model::getForeignKeysTargetFieldNames`(`connection`?: [Connection](./ConnectionBase), `modelName`: `string`): `Array<string>`**
-Return all the foreign key target field names.
- This will return the target field names of all
+Return all the foreign key target fields.
+ This will return the target fields of all
  foreign key fields specified on the model.
 >
 > **Arguments**:
@@ -1316,7 +1316,7 @@ Return all the foreign key target field names.
 >      >      foreign key fields from.
 >
 > **Return value**: `Array<string>`
->  > The format is `Array[] = modelName`
+>  > An array of all foreign key field info `Array<{ targetFieldName: string, sourceFieldName: string }>`
 
 
 <br>
@@ -1356,8 +1356,11 @@ Return all the foreign key target models. This will be
 
 <br>
 
-#### **<a name="method-static-getModel"></a>static method `Model::getModel`(): class [Model](./Model)**
+#### **<a name="method-static-getModel"></a>static method `Model::getModel`(`modelName`): class [Model](./Model)**
 Get the Model class for this model.
+>
+> **Arguments**:
+>  * `modelName`
 >
 > **Return value**: class [Model](./Model)
 
@@ -1906,9 +1909,9 @@ Get a string representation of this model.
 <br>
 
 #### **<a name="method-updateDirtyID"></a>method `Model::updateDirtyID`()**
-Update the `this.dirtyID` cache key of the model.
+Update the `this._dirtyID` cache key of the model.
  This is called any time a field is marked as "dirty" on the model.
- The `dirtyID` property of a model is an instance of
+ The `_dirtyID` property of a model is an instance of
  a [CacheKey](./CacheKey) that is intended to be used for
  caching systems. The [CacheKey](./CacheKey) instance can
  be used for a key into a WeakMap, which can cache things.

@@ -6,7 +6,7 @@
  in the underlying database.
 
  Client-side storage for this field will be backed by
- a [moment](https://momentjs.com/docs/) instance.
+ a Luxon [DateTime](https://moment.github.io/luxon/#/) instance.
 
  You can optionally provide a `format` argument when constructing
  this type. **This is a client-side format only**. It doesn't
@@ -19,7 +19,7 @@
  * ```typescript
    class Dates extends Model {
      static fields = {
-       date1: Types.DATE('YYYY-MM-DD'),
+       date1: Types.DATE('yyyy-MM-dd'),
        date2: new Types.DateType(),
      };
    }
@@ -39,14 +39,14 @@
 
 <br>
 
-#### **<a name="method-castToType"></a>method `DateType::castToType`(`context`: [CastToTypeContext](./Type#method-castToType)): `moment` | `null` | `undefined`**
+#### **<a name="method-castToType"></a>method `DateType::castToType`(`context`: [CastToTypeContext](./Type#method-castToType)): `DateTime` | `null` | `undefined`**
 Cast provided value to underlying type.
 
  This will cast the incoming value to the
- underlying type of this field, a [moment](https://momentjs.com/docs/)
+ underlying type of this field, a Luxon [DateTime](https://moment.github.io/luxon/#/)
  instance. If the provided value results in
  an invalid date, then an exception will be thrown.
- Once a valid [moment](https://momentjs.com/docs/) instance
+ Once a valid Luxon [DateTime](https://moment.github.io/luxon/#/) instance
  is constructed from the value provided,
  `dateTime.startOf('day')` is returned, forcing
  this `DATE` type to zero its time (start at the
@@ -58,7 +58,7 @@ Cast provided value to underlying type.
 > **Arguments**:
 >  * `context`: [CastToTypeContext](./Type#method-castToType)
 >
-> **Return value**: `moment` | `null` | `undefined`
+> **Return value**: `DateTime` | `null` | `undefined`
 >  > Return the incoming `value`, cast to this
 >  >    type. `null` and `undefined` are simply
 >  >    returned without casting.
@@ -70,8 +70,8 @@ Cast provided value to underlying type.
 Construct a new `DATE` type.
 
  The `format` argument will specify the
- date format for this field. See the
- [moment](https://momentjs.com/docs/#/displaying/format/) docs
+ date format for this field. See the Luxon
+ [DateTime](https://moment.github.io/luxon/#/formatting?id=table-of-tokens) docs
  for a reference on this format.
 
  This format **is not** the format that will be used
@@ -91,13 +91,13 @@ Construct a new `DATE` type.
 
 <br>
 
-#### **<a name="method-deserialize"></a>method `DateType::deserialize`(`value`: `string` | `moment` | `null` | `undefined`, `connection`?: [Connection](./ConnectionBase)): `moment`**
+#### **<a name="method-deserialize"></a>method `DateType::deserialize`(`value`: `DateTime` | `Date` | `string` | `number` | `BigInt` | `null` | `undefined`, `connection`?: [Connection](./ConnectionBase)): `DateTime`**
 Deserialize the field value.
 
  This method is used to deserialize a provided
- field value. If the value provided is a `moment`
+ field value. If the value provided is a `DateTime`
  instance, then simply return it. Otherwise,
- if a string is provided, convert it to a `moment`
+ if a string is provided, convert it to a `DateTime`
  instance, using the `format` provided (if any).
 
  The `connection` argument is not used by this
@@ -109,10 +109,10 @@ Deserialize the field value.
 >
 > **Notes**:
 >   * This method is called by `castToType` to cast
-   incoming values into `moment` instances.
+   incoming values into `DateTime` instances.
 >
 > **Arguments**:
->  * `value`: `string` | `moment` | `null` | `undefined`
+>  * `value`: `DateTime` | `Date` | `string` | `number` | `BigInt` | `null` | `undefined`
 >      > The value to deserialize.
 >  * `connection`?: [Connection](./ConnectionBase)
 >      > An optional connection that might be provided
@@ -122,7 +122,7 @@ Deserialize the field value.
 >      >      method.
 >      >  eslint-disable-next-line no-unused-vars.
 >
-> **Return value**: `moment`
+> **Return value**: `DateTime`
 
 
 <br>
@@ -132,11 +132,11 @@ Check if the provided value is valid.
 
  This will check if the provided value is
  a valid date. It does so by calling
- `moment(value).isValid()`. If this check
+ `DateTime.isValid`. If this check
  results in `true`, then this method will
  return `true`, otherwise it will return `false`.
 
- See the [moment](https://momentjs.com/docs/) library documentation for more information.
+ See the Luxon [DateTime](https://moment.github.io/luxon/#/) library documentation for more information.
 >
 > **Arguments**:
 >  * `value`: `any`
@@ -147,7 +147,7 @@ Check if the provided value is valid.
 
 <br>
 
-#### **<a name="method-serialize"></a>method `DateType::serialize`(`value`: `moment`, `connection`?: [Connection](./ConnectionBase)): `string` | `null` | `undefined`**
+#### **<a name="method-serialize"></a>method `DateType::serialize`(`value`: `DateTime`, `connection`?: [Connection](./ConnectionBase)): `string` | `null` | `undefined`**
 Serialize the field value.
 
  This will be called whenever the field's value
@@ -164,7 +164,7 @@ Serialize the field value.
  to [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format.
 >
 > **Arguments**:
->  * `value`: `moment`
+>  * `value`: `DateTime`
 >      > The date value to serialize.
 >  * `connection`?: [Connection](./ConnectionBase)
 >      > A connection instance, which if provided, will
@@ -200,7 +200,7 @@ Stringify the type itself.
  for the underlying database. If no connection is
  provided, then a "standard" SQL type will be returned
  for this type instead. The "standard" type returned
- when no `connection` is provided is `'DATE'`.
+ when no `connection` is provided is `'TIMESTAMP'`.
 >
 > **Arguments**:
 >  * `connection`?: [Connection](./ConnectionBase)
