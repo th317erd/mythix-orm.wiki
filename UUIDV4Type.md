@@ -14,7 +14,7 @@
  based on the length of a UUIDV4, plus the length of
  any prefix you provide.
 
- See the (uuid)[https://www.npmjs.com/package/uuid]
+ See the [uuid](https://www.npmjs.com/package/uuid)
  module to properly understand the options for this
  field type.
 
@@ -56,14 +56,14 @@ Cast provided value to underlying type.
  string primitive. A `null` or `undefined`
  value will simply be returned.
 
- The provided value will be given to (uuid.validate)[https://www.npmjs.com/package/uuid#uuidvalidatestr]
+ The provided value will be given to [uuid.validate](https://www.npmjs.com/package/uuid#uuidvalidatestr)
  to validate that it is a correct UUIDV4. If the provided value
  is not a valid UUIDV4, then this method will throw an exception.
 
  If your UUID is prefixed with the `prefix`
  option, then that will be stripped off first
  before the provided value is handed off to
- (uuid.validate)[https://www.npmjs.com/package/uuid#uuidvalidatestr]
+ [uuid.validate](https://www.npmjs.com/package/uuid#uuidvalidatestr)
  for validation. The prefix will be added back after validation.
 >
 > **Notes**:
@@ -88,10 +88,10 @@ Cast provided value to underlying type.
 #### **<a name="method-getArgsForUUID"></a>method `UUIDV4Type::getArgsForUUID`(`options`: `object`): `Array<any>`**
 This is an internal method that is used by the
  type. It prepares the arguments needed for the
- (uuid)[https://www.npmjs.com/package/uuid] module
+ [uuid](https://www.npmjs.com/package/uuid) module
  based on the options provided to the type when
  created. It will return arguments that can be
- properly passed to (uuid.v1)[https://www.npmjs.com/package/uuid#uuidv4options-buffer-offset].
+ properly passed to [uuid.v1](https://www.npmjs.com/package/uuid#uuidv4options-buffer-offset).
 >
 > **Arguments**:
 >  * `options`: `object`
@@ -138,7 +138,7 @@ Get the "display" name for this type.
 #### **<a name="method-validateOptions"></a>method `UUIDV4Type::validateOptions`(): `undefined`**
 This is an internal method that is used by the
  type. It validates the arguments that will be passed
- to the (uuid.v4)[https://www.npmjs.com/package/uuid#uuidv4options-buffer-offset] method.
+ to the [uuid.v4](https://www.npmjs.com/package/uuid#uuidv4options-buffer-offset) method.
  If incorrect options were provided to the type
  when the type was specified, then this will throw
  a validation exception.

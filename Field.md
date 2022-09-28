@@ -70,6 +70,7 @@ Field class, that holds the properties
  * ```typescript
    interface DefaultValueContext {
      _initial: boolean;        // If `true`, then this is the initial set of the field's value.
+     _static: boolean;         // If `true`, then this will be used in a "static" context, such as the `DEFAULT` of the DB.
      connection: Connection;   // The connection from the model.
      data: object | undefined; // All attributes provided to the model upon instantiation.
      field: Field;             // The field descriptor where this `defaultValue` is defined.
@@ -131,8 +132,19 @@ If `true`, then this field is allowed to have a `NULL`
 
 <br>
 
-#### **<a name="property-index"></a>property `Field::index`: `boolean` = `false`**
+#### **<a name="property-index"></a>property `Field::index`: `Array<boolean | string> | boolean` = `false`**
 If `true`, then this field will be indexed in the database.
+    If an array is provided, then it must be an array containing
+    other field names to combine with this field to create a combined
+    index. For example: `index: [ true, 'firstName', 'lastName', [ 'firstName', 'lastName' ] ]`
+
+
+<br>
+
+#### **<a name="property-would-create-four-indexes"></a>property `Field::would create four indexes`: ``true` means index this field, `firstName` would create`**
+the combination index `this_field_first_name`, `lastName` would create the
+    combination index `this_field_last_name`, and `[ 'firstName', 'lastName ]` would
+    create the combination index `this_field_first_name_last_name`.
 
 
 <br>

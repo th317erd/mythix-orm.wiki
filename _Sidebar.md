@@ -55,6 +55,7 @@
   * property [fieldName](./Field#property-fieldName)
   * property [allowNull](./Field#property-allowNull)
   * property [index](./Field#property-index)
+  * property [would create four indexes](./Field#property-would-create-four-indexes)
   * property [unique](./Field#property-unique)
   * property [defaultValue](./Field#property-defaultValue)
   * property [get](./Field#property-get)

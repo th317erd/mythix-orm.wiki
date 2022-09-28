@@ -13,7 +13,7 @@
  based on the length of an XID, plus the length of
  any prefix you provide.
 
- This type uses the (xid-js)[https://www.npmjs.com/package/xid-js]
+ This type uses the [xid-js](https://www.npmjs.com/package/xid-js)
  module to generate XIDs.
 
 
