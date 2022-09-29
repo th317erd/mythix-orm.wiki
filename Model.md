@@ -459,6 +459,41 @@ Get all the models current raw attributes.
 
 <br>
 
+#### **<a name="method-getConnection"></a>method `Model::getConnection`(`connection`?: [Connection](./ConnectionBase)): [Connection](./ConnectionBase)**
+Get the underlying connection bound to
+ the model's class. Connection binding is
+ optional, so this method can also be provided
+ a connection. If a connection is provided, then
+ it will simply be returned. Because Mythix ORM
+ has no globals, this is a design pattern to
+ supply a connection if you have one available,
+ or fallback to a "bound" connection (if one can
+ be found). This method should be overloaded if
+ you wish to provide your own model specific
+ connection.
+
+ This method will also search for a `modelInstance.connection`,
+ and return that connection if found.
+>
+> **Notes**:
+>   * `static getConnection` is simply a proxy for
+   `static _getConnection`, whereas this instance
+   method will also attempt to find a connection
+   on the model instance itself.
+>
+> **Arguments**:
+>  * `connection`?: [Connection](./ConnectionBase)
+>      > An optional connection that can be provided.
+>      >      If provided, it will simply be returned.
+>      >      Otherwise, if not provided, or a falsy value,
+>      >      then attempt to fallback to the bound connection,
+>      >      if any is available.
+>
+> **Return value**: [Connection](./ConnectionBase)
+
+
+<br>
+
 #### **<a name="method-getDataValue"></a>method `Model::getDataValue`(`fieldName`: `string`): `any`**
 Get the current value of any field on the model.
  The "current" value will be the dirty value if
@@ -970,13 +1005,13 @@ Get the underlying connection bound to
 >
 > **Notes**:
 >   * This is a low-level "global fallback" method. Any connection for a model
-   will first be searched by calling Model.getConnection,
+   will first be searched by calling [Model.getConnection](./Model#method-getConnection),
    which will call this static method if no connection can be found.
-   The Model.getConnection will also search the model instance
+   The [Model.getConnection](./Model#method-getConnection) will also search the model instance
    for a `connection` property, which can be supplied to any model when
    it is instantiated.
 >   * A provided `connection`, either via the model instance `model.connection`,
-   or via the provided `connection` argument to the Model.getConnection
+   or via the provided `connection` argument to the [Model.getConnection](./Model#method-getConnection)
    method (and eventually this method) will take priority over any `connection`
    provided by the "model context" from `AsyncLocalStorage`. This can be an important
    detail when using Connection.transaction or Connection.createContext,
@@ -1198,32 +1233,6 @@ Count the number of concrete fields on the model.
 >
 > **Return value**: `number`
 >  > The number of concrete fields the model has.
-
-
-<br>
-
-#### **<a name="method-static-getConnection"></a>static method `Model::getConnection`(`connection`?: [Connection](./ConnectionBase)): [Connection](./ConnectionBase)**
-Get the underlying connection bound to
- the model's class. Connection binding is
- optional, so this method can also be provided
- a connection. If a connection is provided, then
- it will simply be returned. Because Mythix ORM
- has no globals, this is a design pattern to
- supply a connection if you have one available,
- or fallback to a "bound" connection (if one can
- be found). This method should be overloaded if
- you wish to provide your own model specific
- connection.
->
-> **Arguments**:
->  * `connection`?: [Connection](./ConnectionBase)
->      > An optional connection that can be provided.
->      >      If provided, it will simply be returned.
->      >      Otherwise, if not provided, or a falsy value,
->      >      then attempt to fallback to the bound connection,
->      >      if any is available.
->
-> **Return value**: [Connection](./ConnectionBase)
 
 
 <br>

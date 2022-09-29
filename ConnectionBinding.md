@@ -20,11 +20,11 @@ Because of the issues connecting binding can cause, Mythix ORM allows the user t
 
 ...but, now where does Mythix ORM look to find a connection?
 
-By default, Mythix ORM will generally always call the model method Model.getConnection. This method will search for a connection in the following order, and will return the first valid connection found:
+By default, Mythix ORM will generally always call the model method [Model.getConnection](./Model#method-getConnection). This method will search for a connection in the following order, and will return the first valid connection found:
 
   1. The provided `connection` via the arguments to the call (if provided).
   2. The connection provided to the model instance itself (if any was provided) via `model.connection`. A connection can be provided to a model as the "options" when you create a model, i.e. `new MyModel(attributes, { connection })`.
-  3. Finally, if both of those fail, Model.getConnection will call [Model._getConnection](./Model#method-_getConnection) to attempt to find a connection that way.
+  3. Finally, if both of those fail, [Model.getConnection](./Model#method-getConnection) will call [Model._getConnection](./Model#method-_getConnection) to attempt to find a connection that way.
 
 [Model._getConnection](./Model#method-_getConnection) is a static per-model "global helper" method for finding the connection for a model. By default, it will search for a connection in the following order, and will return the first valid connection found:
 
