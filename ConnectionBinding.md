@@ -121,10 +121,6 @@ describe('MyModelTest', () => {
   let connection;
   let models;
 
-  // Hijack "it" and "fit" so that each test is
-  // wrapped in a `connection.createContext` call
-  const { it, fit } = createRunners(() => connection);
-
   beforeAll(async () => {
     // Bind the connection by subclassing your model
     class MyModel extends _MyModel {
@@ -161,12 +157,13 @@ describe('MyModelTest', () => {
     expect(myModel.someAttribute).toEqual('test');
   });
 });
-
 ```
+
+This example is incomplete, because in the real-world you would also need to provide this same test connection to your application code... but I will leave that challenge up to you to figure out 🙂.
 
 ## Connection binding solution #3
 
-The final solution is just to provide a truly global connection to your models. This might be a wee bit difficult to figure out, especially for unit testing, but can still be accomplished. To make this work, simply overwrite the `static _getConnection` method on all your models, and return the global connection. This is generally best done by providing a base model class that all your other models inherit from.
+Another solution is just to provide a truly global connection to your models. This might be a wee bit difficult to figure out, especially for unit testing, but can still be accomplished. To make this work, simply overwrite the `static _getConnection` method on all your models, and return the global connection. This is generally best done by providing a base model class that all your other models inherit from.
 
 For example:
 
@@ -188,7 +185,7 @@ Keep in mind the possible issues this might cause, especially when unit testing.
 
 ## Connection binding solution #4
 
-The most tedious solution to the connection binding problem is to simply always supply every model you create with a connection.
+The final and most tedious solution to the connection binding problem is to simply always supply every model you create with a connection.
 
 For example:
 
@@ -206,8 +203,8 @@ And you may be required to provided a connection in other circumstances as well.
 
 ## Final notes:
 
-  1. Generally, Mythix ORM will call Connection.getConnection first, before calling the lower-level Connection._getConnection if possible. This will allow the connection to be provided by the model instance itself.
-  2. When Connection.getConnection is not available (for example, in a context where there is no instance of a model), then Connection._getConnection will be called directly to fetch a connection.
+  1. Generally, Mythix ORM will call [Model.getConnection](./Model#method-getConnection) first (if possible), before calling the lower-level [Model._getConnection](./Model#method-_getConnection). This will allow the connection to be provided by the model instance itself.
+  2. When [Model.getConnection](./Model#method-getConnection) is not available (for example, in a context where there is no instance of a model), then [Model._getConnection](./Model#method-_getConnection) will be called directly to fetch a connection.
   3. The static property `_mythixBoundConnection` on a model class is where Mythix ORM will finally attempt to locate a connection.
   4. An [AsyncLocalStorage](https://nodejs.org/docs/latest-v16.x/api/async_context.html) context can always be used, anywhere in your code, to provide all code beneath a connection. This can be accomplished by calling Connection.createContext and providing it an async callback.
   5. Lastly, you can manually supply connections to your models when you create your models, and manually supply your connection elsewhere that it is needed, such as to queries.
