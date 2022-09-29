@@ -959,6 +959,30 @@ Get the underlying connection bound to
  supply a connection if you have one available,
  or fallback to a "bound" connection (if one can
  be found).
+
+ This method will return a connection in the following
+ order: 1) The provided `connection` argument, if supplied,
+ 2) The `connection` property on the "model context" from
+ Model.getModelContext from `AsyncLocalStorage`,
+ if one is available, and 3) Finally the bound connection, if
+ available, which is found by searching the `static Model._mythixBoundConnection`
+ property of the class.
+>
+> **Notes**:
+>   * This is a low-level "global fallback" method. Any connection for a model
+   will first be searched by calling Model.getConnection,
+   which will call this static method if no connection can be found.
+   The Model.getConnection will also search the model instance
+   for a `connection` property, which can be supplied to any model when
+   it is instantiated.
+>   * A provided `connection`, either via the model instance `model.connection`,
+   or via the provided `connection` argument to the Model.getConnection
+   method (and eventually this method) will take priority over any `connection`
+   provided by the "model context" from `AsyncLocalStorage`. This can be an important
+   detail when using Connection.transaction or Connection.createContext,
+   because if a connection is directly specified by the user, the transaction connection
+   **will not** take priority. So if you are using transactions or a connection context,
+   be careful how you directly specify connections.
 >
 > **Arguments**:
 >  * `connection`?: [Connection](./ConnectionBase)
@@ -1094,6 +1118,7 @@ Specify the default SELECT "ORDER" for the model.
 >  >    Prefix a field name with `+` to specify ASCending order, i.e.
 >  >    `[ "+User:id" ]`. Prefix the field name with `-` to specify
 >  >    DESCending order, i.e. `[ "-User:id" ]`.
+>  >  eslint-disable-next-line no-unused-vars.
 
 
 <br>
@@ -1199,6 +1224,33 @@ Get the underlying connection bound to
 >      >      if any is available.
 >
 > **Return value**: [Connection](./ConnectionBase)
+
+
+<br>
+
+#### **<a name="method-static-getContextValue"></a>static method `Model::getContextValue`(`key`: `any`, `defaultValue`?: `any`): `any`**
+Get a value from the `AsyncLocalStorage` context.
+
+ [AsyncLocalStorage](https://nodejs.org/docs/latest-v16.x/api/async_context.html)
+ is used primarily for two purposes: 1) to provide a connection to models, and 2) to
+ pass a transaction connection down through the call stack. However, it can
+ also be used for any "context" level values the user wishes to store.
+>
+> **Notes**:
+>   * An `AsyncLocalStorage` context might not exist when this call is made,
+   in which case this method will return `undefined`, or the `defaultValue`
+   if any was provided.
+>
+> **Arguments**:
+>  * `key`: `any`
+>      > The key for the value you wish to fetch.
+>      >      The underlying "context" provided by `AsyncLocalStorage`
+>      >      is a `Map`, so the "key" can be any value.
+>  * `defaultValue`?: `any`
+>      > The default value to return if there is no current `AsyncLocalStorage`
+>      >      context, or if the requested key is not found.
+>
+> **Return value**: `any`
 
 
 <br>
@@ -1363,6 +1415,38 @@ Get the Model class for this model.
 >  * `modelName`
 >
 > **Return value**: class [Model](./Model)
+
+
+<br>
+
+#### **<a name="method-static-getModelContext"></a>static method `Model::getModelContext`(): `object`**
+Get this Model class's "model context" from the `AsyncLocalStorage` context.
+
+ [AsyncLocalStorage](https://nodejs.org/docs/latest-v16.x/api/async_context.html)
+ is used primarily for two purposes: 1) to provide a connection to models, and 2) to
+ pass a transaction connection down through the call stack. However, it can
+ also be used for any "context" level values the user wishes to store.
+
+ When a Connection.createContext or Connection.transaction
+ call is made, a "model context" (that is just an Object instance) is created for each
+ model the connection is aware of, and the `connection` instance is added to this
+ context, allowing models to lookup the "context connection" when a call to
+ [Model._getConnection](./Model#method-_getConnection) is made. By default, these "model contexts"
+ that are stored inside the `AsyncLocalStorage` context only contain a "connection"
+ property. However, these model contexts were designed as Object instances so that
+ the user may also use them, or so they can be used for future features. Each model
+ also has its own "model context" so that if the application is using more than
+ one connection, then a different connection can be specified for each model and
+ stored in the same `AsyncLocalStorage` context.
+>
+> **Notes**:
+>   * An `AsyncLocalStorage` context might not exist when this call is made,
+   in which case this method will simply return an empty object.
+>
+> **Return value**: `object`
+>  > The model class's "model context" stored in `AsyncLocalStorage`.
+>  >    This will be an empty object if no `AsyncLocalStorage` context is
+>  >    available.
 
 
 <br>
@@ -1863,6 +1947,31 @@ Check to see if the primary key field (if any is defined)
 
 <br>
 
+#### **<a name="method-static-setContextValue"></a>static method `Model::setContextValue`(`key`: `any`, `value`: `any`): `any`**
+Set a value onto the `AsyncLocalStorage` context.
+
+ [AsyncLocalStorage](https://nodejs.org/docs/latest-v16.x/api/async_context.html)
+ is used primarily for two purposes: 1) to provide a connection to models, and 2) to
+ pass a transaction connection down through the call stack. However, it can
+ also be used for any "context" level values the user wishes to store.
+>
+> **Notes**:
+>   * An `AsyncLocalStorage` context might not exist when this call is made,
+   in which case this method will do nothing, and silently return.
+>
+> **Arguments**:
+>  * `key`: `any`
+>      > The key for the value you wish to set.
+>      >      The underlying "context" provided by `AsyncLocalStorage`
+>      >      is a `Map`, so the "key" can be any value.
+>  * `value`: `any`
+>      > The value to set to the specified key.
+>
+> **Return value**: `any`
+
+
+<br>
+
 #### **<a name="method-static-toString"></a>static method `Model::toString`(`showFields`?: `boolean`): `string`**
 Like everywhere in Javascript, we can
  call `.toString()` to a get a string
@@ -1877,6 +1986,46 @@ Like everywhere in Javascript, we can
 >      > If `true`, then list the models fields.
 >
 > **Return value**: `string`
+
+
+<br>
+
+#### **<a name="method-static-updateModelContext"></a>static method `Model::updateModelContext`(`value`: `object`): `undefined`**
+Update this Model class's "model context" from the `AsyncLocalStorage` context.
+
+ [AsyncLocalStorage](https://nodejs.org/docs/latest-v16.x/api/async_context.html)
+ is used primarily for two purposes: 1) to provide a connection to models, and 2) to
+ pass a transaction connection down through the call stack. However, it can
+ also be used for any "context" level values the user wishes to store.
+
+ When a Connection.createContext or Connection.transaction
+ call is made, a "model context" (that is just an Object instance) is created for each
+ model the connection is aware of, and the `connection` instance is added to this
+ context, allowing models to lookup the "context connection" when a call to
+ [Model._getConnection](./Model#method-_getConnection) is made. By default, these "model contexts"
+ that are stored inside the `AsyncLocalStorage` context only contain a "connection"
+ property. However, these model contexts were designed as Object instances so that
+ the user may also use them, or so they can be used for future features. Each model
+ also has its own "model context" so that if the application is using more than
+ one connection, then a different connection can be specified for each model and
+ stored in the same `AsyncLocalStorage` context.
+
+ This method allows you to update this "model context" for the model. The `value`
+ argument **must** be an Object instance. You can specify any properties you want.
+ Just be cautious if you set a `connection` property, as you might overwrite any
+ connection currently set on the context. Any properties you set here will be available
+ in any child function calls (inside this context scope), and can be accessed via a
+ call to Model.getModelContext.
+>
+> **Notes**:
+>   * An `AsyncLocalStorage` context might not exist when this call is made,
+   in which case this method will simply return an empty object.
+>
+> **Arguments**:
+>  * `value`: `object`
+>      > The new properties you wish to merge with the current "model context".
+>
+> **Return value**: `undefined`
 
 
 <br>
