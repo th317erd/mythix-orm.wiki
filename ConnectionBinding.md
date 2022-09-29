@@ -35,9 +35,9 @@ By default, Mythix ORM will generally always call the model method [Model.getCon
 
 ## Connection binding solution #1
 
-The best solution to connection binding issues, especially in unit tests, is to simply wrap your tests in a connection.createContext call. connection.createContext will create a connection context using [AsyncLocalStorage](https://nodejs.org/docs/latest-v16.x/api/async_context.html), that will be available for every method inside your callback to connection.createContext.
+The best solution to connection binding issues, especially in unit tests, is to simply wrap your tests in a Connection.createContext call. Connection.createContext will create a connection context using [AsyncLocalStorage](https://nodejs.org/docs/latest-v16.x/api/async_context.html), that will be available for every method inside your callback to Connection.createContext.
 
-Using this method, your unit test connection can opt-out of connection binding to the models by passing a `{ bindModels: false }` to your test connection. Then, when you wrap all your tests with a connection.createContext call, the connection will be provided to all models and all operations in your application that uses your models via the [AsyncLocalStorage](https://nodejs.org/docs/latest-v16.x/api/async_context.html) context.
+Using this method, your unit test connection can opt-out of connection binding to the models by passing a `{ bindModels: false }` to your test connection. Then, when you wrap all your tests with a Connection.createContext call, the connection will be provided to all models and all operations in your application that uses your models via the [AsyncLocalStorage](https://nodejs.org/docs/latest-v16.x/api/async_context.html) context.
 
 This can be fairly easily done in most test runners by simply hijacking the `it` or `test` methods. For example:
 
