@@ -1014,7 +1014,7 @@ Get the underlying connection bound to
    or via the provided `connection` argument to the [Model.getConnection](./Model#method-getConnection)
    method (and eventually this method) will take priority over any `connection`
    provided by the "model context" from `AsyncLocalStorage`. This can be an important
-   detail when using Connection.transaction or Connection.createContext,
+   detail when using Connection.transaction or [Connection.createContext](./ConnectionBase#method-createContext),
    because if a connection is directly specified by the user, the transaction connection
    **will not** take priority. So if you are using transactions or a connection context,
    be careful how you directly specify connections.
@@ -1436,7 +1436,7 @@ Get this Model class's "model context" from the `AsyncLocalStorage` context.
  pass a transaction connection down through the call stack. However, it can
  also be used for any "context" level values the user wishes to store.
 
- When a Connection.createContext or Connection.transaction
+ When a [Connection.createContext](./ConnectionBase#method-createContext) or Connection.transaction
  call is made, a "model context" (that is just an Object instance) is created for each
  model the connection is aware of, and the `connection` instance is added to this
  context, allowing models to lookup the "context connection" when a call to
@@ -1485,7 +1485,7 @@ Get the plural model name for this model. By default
 > **Return value**: `string`
 >  > The name the model in plural form.
 >
-> **See also**: [Model.static getSingularName](./Model#method-static-getSingularName)
+> **See also**: **static** [Model.getSingularName](./Model#method-static-getSingularName)
 
 
 <br>
@@ -1574,7 +1574,7 @@ Get the singular model name for this model. By default
 > **Return value**: `string`
 >  > The name the model in singular form.
 >
-> **See also**: [Model.static getPluralModelName](./Model#method-static-getPluralModelName), [Model.static getModelName](./Model#method-static-getModelName)
+> **See also**: **static** [Model.getPluralModelName](./Model#method-static-getPluralModelName), **static** [Model.getModelName](./Model#method-static-getModelName)
 
 
 <br>
@@ -2007,7 +2007,7 @@ Update this Model class's "model context" from the `AsyncLocalStorage` context.
  pass a transaction connection down through the call stack. However, it can
  also be used for any "context" level values the user wishes to store.
 
- When a Connection.createContext or Connection.transaction
+ When a [Connection.createContext](./ConnectionBase#method-createContext) or Connection.transaction
  call is made, a "model context" (that is just an Object instance) is created for each
  model the connection is aware of, and the `connection` instance is added to this
  context, allowing models to lookup the "context connection" when a call to

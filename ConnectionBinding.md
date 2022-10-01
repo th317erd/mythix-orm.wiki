@@ -35,9 +35,9 @@ By default, Mythix ORM will generally always call the model method [Model.getCon
 
 ## Connection binding solution #1
 
-The best solution to connection binding issues, especially in unit tests, is to simply wrap your tests in a Connection.createContext call. Connection.createContext will create a connection context using [AsyncLocalStorage](https://nodejs.org/docs/latest-v16.x/api/async_context.html), that will be available for every method inside your callback to Connection.createContext.
+The best solution to connection binding issues, especially in unit tests, is to simply wrap your tests in a [Connection.createContext](./ConnectionBase#method-createContext) call. [Connection.createContext](./ConnectionBase#method-createContext) will create a connection context using [AsyncLocalStorage](https://nodejs.org/docs/latest-v16.x/api/async_context.html), that will be available for every method inside your callback to [Connection.createContext](./ConnectionBase#method-createContext).
 
-Using this method, your unit test connection can opt-out of connection binding to the models by passing a `{ bindModels: false }` to your test connection. Then, when you wrap all your tests with a Connection.createContext call, the connection will be provided to all models and all operations in your application that uses your models via the [AsyncLocalStorage](https://nodejs.org/docs/latest-v16.x/api/async_context.html) context.
+Using this method, your unit test connection can opt-out of connection binding to the models by passing a `{ bindModels: false }` to your test connection. Then, when you wrap all your tests with a [Connection.createContext](./ConnectionBase#method-createContext) call, the connection will be provided to all models and all operations in your application that uses your models via the [AsyncLocalStorage](https://nodejs.org/docs/latest-v16.x/api/async_context.html) context.
 
 This can be fairly easily done in most test runners by simply hijacking the `it` or `test` methods. For example:
 
@@ -206,6 +206,6 @@ And you may be required to provided a connection in other circumstances as well.
   1. Generally, Mythix ORM will call [Model.getConnection](./Model#method-getConnection) first (if possible), before calling the lower-level [Model._getConnection](./Model#method-_getConnection). This will allow the connection to be provided by the model instance itself.
   2. When [Model.getConnection](./Model#method-getConnection) is not available (for example, in a context where there is no instance of a model), then [Model._getConnection](./Model#method-_getConnection) will be called directly to fetch a connection.
   3. The static property `_mythixBoundConnection` on a model class is where Mythix ORM will finally attempt to locate a connection.
-  4. An [AsyncLocalStorage](https://nodejs.org/docs/latest-v16.x/api/async_context.html) context can always be used, anywhere in your code, to provide all code beneath a connection. This can be accomplished by calling Connection.createContext and providing it an async callback.
+  4. An [AsyncLocalStorage](https://nodejs.org/docs/latest-v16.x/api/async_context.html) context can always be used, anywhere in your code, to provide all code beneath a connection. This can be accomplished by calling [Connection.createContext](./ConnectionBase#method-createContext) and providing it an async callback.
   5. Lastly, you can manually supply connections to your models when you create your models, and manually supply your connection elsewhere that it is needed, such as to queries.
   6. Relational fields, such as [ForeignKeyType](./ForeignKeyType), [ModelType](./ModelType), and [ModelsType](./ModelsType) require a connection, or things will explode. Most other model operations will attempt to do their best without a connection, but these field types will throw exceptions if no connection is available.
