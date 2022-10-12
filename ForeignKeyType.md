@@ -56,8 +56,8 @@ Cast provided value to underlying type.
 >
 > **Return value**: `any`
 >  > Return the incoming `value`, cast to this
->  >    type. `null` and `undefined` are simply
->  >    returned without casting.
+>  > type. `null` and `undefined` are simply
+>  > returned without casting.
 
 
 <br>
@@ -304,7 +304,7 @@ Check if this is a foreign key type.
 >
 > **Return value**: `boolean`
 >  > Return `true`, as the `FOREIGN_KEY` type is a
->  >    foreign key field.
+>  > foreign key field.
 
 
 <br>

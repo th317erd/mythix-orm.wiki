@@ -267,8 +267,8 @@ Check if the provided `value` is
 >
 > **Return value**: `boolean`
 >  > `true` if the provided value is a [Field](./Field)
->  >     instance, or inherits from [Field](./Field). `false`
->  >     otherwise.
+>  > instance, or inherits from [Field](./Field). `false`
+>  > otherwise.
 
 
 <br>
@@ -293,8 +293,8 @@ Check if the provided `value` is
 >
 > **Return value**: `boolean`
 >  > `true` if the provided value is a [Field](./Field)
->  >     class, or inherits from [Field](./Field). `false`
->  >     otherwise.
+>  > class, or inherits from [Field](./Field). `false`
+>  > otherwise.
 
 
 <br>

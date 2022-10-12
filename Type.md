@@ -64,7 +64,7 @@ Convert this type to the underlying type
  instance to convert the field's type to the
  underlying type of the database. If a `connection`
  argument is provided, then it will proxy the
- call to Connection.typeToString.
+ call to [Connection.typeToString](./ConnectionBase#method-typeToString).
  If no `connection` argument is provided, then
  it will simply return the "common" SQL string
  representation for this type.
@@ -76,13 +76,13 @@ Convert this type to the underlying type
 >  * `options`?: `object`
 >      > Any options to pass through with the type
 >      >      conversion. This options object will be
->      >      passed to the Connection.typeToString
+>      >      passed to the [Connection.typeToString](./ConnectionBase#method-typeToString)
 >      >      call.
 >
 > **Return value**: `string`
 >  > A string type representing the underlying
->  >    database driver type, or the "common" SQL
->  >    type if not `connection` is provided.
+>  > database driver type, or the "common" SQL
+>  > type if not `connection` is provided.
 
 
 <br>

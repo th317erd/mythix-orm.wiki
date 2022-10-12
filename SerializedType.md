@@ -55,10 +55,10 @@ Cast provided value to underlying type.
 >
 > **Return value**: `any` | `null` | `undefined`
 >  > Return the incoming `value`, cast to this
->  >    type (deserialized). `null` and `undefined` are simply
->  >    returned without casting by the default built-in JSON
->  >    deserializer... however, they may be treated differently
->  >    for other serializers.
+>  > type (deserialized). `null` and `undefined` are simply
+>  > returned without casting by the default built-in JSON
+>  > deserializer... however, they may be treated differently
+>  > for other serializers.
 
 
 <br>
@@ -155,10 +155,10 @@ Deserialize the field's value, and
 >
 > **Return value**: `any`
 >  > The underlying field's value. If the value
->  >    provided has a type that matches the underlying
->  >    storage type (i.e. typeof value === 'string' && internalType === 'STRING')
->  >    then the value will first be passed through the
->  >    provided `deserialize` method before it is returned.
+>  > provided has a type that matches the underlying
+>  > storage type (i.e. typeof value === 'string' && internalType === 'STRING')
+>  > then the value will first be passed through the
+>  > provided `deserialize` method before it is returned.
 
 
 <br>
@@ -223,8 +223,8 @@ Check if this field is dirty, including if
 >
 > **Return value**: `any`
 >  > If `undefined` is returned, then this field is not considered
->  >    dirty. If any other value is returned, then that will be used
->  >    as the "dirty" value for the field.
+>  > dirty. If any other value is returned, then that will be used
+>  > as the "dirty" value for the field.
 
 
 <br>
@@ -305,8 +305,8 @@ Serialize the field's value, and
 >
 > **Return value**: `any`
 >  > The underlying field's value if no `connection`
->  >    argument was provided, or the serialized result
->  >    if a `connection` argument was provided.
+>  > argument was provided, or the serialized result
+>  > if a `connection` argument was provided.
 
 
 <br>

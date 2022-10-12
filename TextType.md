@@ -42,8 +42,8 @@ Cast provided value to underlying type.
 >
 > **Return value**: `string` | `null` | `undefined`
 >  > Return the incoming `value`, cast to this
->  >    type. `null` and `undefined` are simply
->  >    returned without casting.
+>  > type. `null` and `undefined` are simply
+>  > returned without casting.
 
 
 <br>

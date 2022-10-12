@@ -548,7 +548,7 @@ Get the options provided to the model, if any.
 >
 > **Return value**: `object`
 >  > Options object provided by the user to the model
->  >    when the model was constructed.
+>  > when the model was constructed.
 
 
 <br>
@@ -600,7 +600,7 @@ Check if the model is persisted or not.
 >
 > **Return value**: `boolean`
 >  > `true` if the model was loaded from the database,
->  >    `false` otherwise.
+>  > `false` otherwise.
 
 
 <br>
@@ -830,10 +830,10 @@ Validate all concrete fields on the model.
 >
 > **Return value**: `Array<any>`
 >  > Results of each `validate` call from each field. Will generally
->  >    be `undefined` for each call. The validation for a field will
->  >    only fail if an exception is thrown. `false` or `null` as a
->  >    return value from a `validate` call is meaningless
->  >    (unless you yourself wish to do something with it).
+>  > be `undefined` for each call. The validation for a field will
+>  > only fail if an exception is thrown. `false` or `null` as a
+>  > return value from a `validate` call is meaningless
+>  > (unless you yourself wish to do something with it).
 
 
 <br>
@@ -909,10 +909,10 @@ Persist the model to the database.
 >
 > **Return value**: `boolean`
 >  > `true` if the model was persisted through the database,
->  >    or `false` otherwise. `false` doesn't mean there was an
->  >    error. Errors will be thrown. `false` simply means that
->  >    the model had no dirty fields, so it was never sent to
->  >    the database.
+>  > or `false` otherwise. `false` doesn't mean there was an
+>  > error. Errors will be thrown. `false` simply means that
+>  > the model had no dirty fields, so it was never sent to
+>  > the database.
 
 
 <br>
@@ -1150,10 +1150,10 @@ Specify the default SELECT "ORDER" for the model.
 >
 > **Return value**: `Array<string>` | `null`
 >  > An array of fully qualified field names to specify the ORDER.
->  >    Prefix a field name with `+` to specify ASCending order, i.e.
->  >    `[ "+User:id" ]`. Prefix the field name with `-` to specify
->  >    DESCending order, i.e. `[ "-User:id" ]`.
->  >  eslint-disable-next-line no-unused-vars.
+>  > Prefix a field name with `+` to specify ASCending order, i.e.
+>  > `[ "+User:id" ]`. Prefix the field name with `-` to specify
+>  > DESCending order, i.e. `[ "-User:id" ]`.
+>  > eslint-disable-next-line no-unused-vars.
 
 
 <br>
@@ -1216,11 +1216,11 @@ Get the first (limit) rows from the database for this model type.
 >
 > **Return value**: [Model](./Model) | Array<[Model](./Model)>
 >  > Return `limit` models of this type from the database. If
->  >    `limit` is `null`, `undefined`, or `1`, then a single model
->  >    instance will be returned (or `undefined` if nothing is found).
->  >    If the `limit` argument is more than `1`, then an array
->  >    of model instances will be returned, or an empty array if
->  >    nothing is found.
+>  > `limit` is `null`, `undefined`, or `1`, then a single model
+>  > instance will be returned (or `undefined` if nothing is found).
+>  > If the `limit` argument is more than `1`, then an array
+>  > of model instances will be returned, or an empty array if
+>  > nothing is found.
 
 
 <br>
@@ -1357,7 +1357,7 @@ Get a specific foreign key field's relationship
 >
 > **Return value**: `object<{ targetFieldName, sourceFieldName }>`
 >  > This will be the relationship info for this foreign key field
->  >    which will be an object of the shape `{ targetFieldName, sourceFieldName }`.
+>  > which will be an object of the shape `{ targetFieldName, sourceFieldName }`.
 
 
 <br>
@@ -1454,8 +1454,8 @@ Get this Model class's "model context" from the `AsyncLocalStorage` context.
 >
 > **Return value**: `object`
 >  > The model class's "model context" stored in `AsyncLocalStorage`.
->  >    This will be an empty object if no `AsyncLocalStorage` context is
->  >    available.
+>  > This will be an empty object if no `AsyncLocalStorage` context is
+>  > available.
 
 
 <br>
@@ -1657,7 +1657,7 @@ This method is called anytime a `Model.where` or `Model.$`
 >
 > **Return value**: [QueryEngine](./QueryEngine)
 >  > A [QueryEngine](./QueryEngine) instance (a query) for
->  >    this model.
+>  > this model.
 
 
 <br>
@@ -1744,7 +1744,7 @@ Check if the specified model is a model
 >
 > **Return value**: `boolean`
 >  > `true` if the specified `modelName` model is pointed
->  >    to by one of the foreign key fields, `false` otherwise.
+>  > to by one of the foreign key fields, `false` otherwise.
 
 
 <br>
@@ -1860,11 +1860,11 @@ Get the last (limit) rows from the database for this model type.
 >
 > **Return value**: [Model](./Model) | Array<[Model](./Model)>
 >  > Return `limit` models of this type from the database. If
->  >    `limit` is `null`, `undefined`, or `1`, then a single model
->  >    instance will be returned (or `undefined` if nothing is found).
->  >    If the `limit` argument is more than `1`, then an array
->  >    of model instances will be returned, or an empty array if
->  >    nothing is found.
+>  > `limit` is `null`, `undefined`, or `1`, then a single model
+>  > instance will be returned (or `undefined` if nothing is found).
+>  > If the `limit` argument is more than `1`, then an array
+>  > of model instances will be returned, or an empty array if
+>  > nothing is found.
 
 
 <br>
@@ -1933,9 +1933,9 @@ Pluck specific fields (columns) from the database for this model type.
 >
 > **Return value**: `Array<any>` | `Array<Array<any>>`
 >  > If only a single field is specified, then a flat array
->  >    of values will be returned across all rows. If more than
->  >    one field is specified, then an array of arrays (rows) will
->  >    be returned for the fields specified.
+>  > of values will be returned across all rows. If more than
+>  > one field is specified, then an array of arrays (rows) will
+>  > be returned for the fields specified.
 
 
 <br>
@@ -1950,8 +1950,8 @@ Check to see if the primary key field (if any is defined)
 >
 > **Return value**: `boolean`
 >  > `true` if the primary key field of the model has a "remote"
->  >    `defaultValue`, `false` otherwise. Remoteness is checked
->  >    via `this.getPrimaryKeyField().type.isRemote()`.
+>  > `defaultValue`, `false` otherwise. Remoteness is checked
+>  > via `this.getPrimaryKeyField().type.isRemote()`.
 
 
 <br>

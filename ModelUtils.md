@@ -23,7 +23,7 @@ Parse a fully qualified field name.
  in many places without further support being added. This feature
  was left in-place for now, because it will likely be expanded upon
  in the future.
- Because if this "field nesting", instead of just one field name being
+ Because of this "field nesting", instead of just one field name being
  returned, an array of field names is *always* returned. Generally,
  to get the field name you are looking for you would just get the first
  index (`fieldNames[0]`) on the returned object.
@@ -40,11 +40,11 @@ Parse a fully qualified field name.
 >
 > **Return value**: `object`
 >  > An object with the shape `{ modelName: string | undefined; fieldNames: Array<string> }`.
->  >    The `modelName` property will contain the name of the model for the field, if it is known,
->  >    which will only be the case for a fully qualified name (i.e. `'User:email'`), or a
->  >    model name alone (i.e. `'User'`). `fieldNames` will always be an array of field names
->  >    parsed, which will generally only be one. It can be empty if no field name was provided,
->  >    for example if only a model name was provided (i.e. `'User'`).</string>
+>  > The `modelName` property will contain the name of the model for the field, if it is known,
+>  > which will only be the case for a fully qualified name (i.e. `'User:email'`), or a
+>  > model name alone (i.e. `'User'`). `fieldNames` will always be an array of field names
+>  > parsed, which will generally only be one. It can be empty if no field name was provided,
+>  > for example if only a model name was provided (i.e. `'User'`).</string>
 
 
 <br>
