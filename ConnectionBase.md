@@ -309,7 +309,7 @@ Low-level database method for escaping an identifier.
 
  It works by first stripping all quotes (single `'`, double `"`, and backtick `` ` ``)
  from the provided `value`. After this, it will split on the period (dot) character
- `.`, and then will map each resulting part through (sqlstring)[https://www.npmjs.com/package/sqlstring]
+ `.`, and then will map each resulting part through [sqlstring](https://www.npmjs.com/package/sqlstring)
  `escapeId` method, finally re-joining the parts with a period `.` character.
 
  The extra processing is to allow for already escaped identifiers to not be double-escaped.
