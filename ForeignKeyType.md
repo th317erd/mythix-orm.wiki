@@ -8,7 +8,7 @@
  type of integer.
 
  Foreign keys are one of the ways Mythix ORM knows that models
- are related, along with the `Model` and `Models` virtual types.
+ are related, along with the [ModelType](./ModelType) and [ModelsType](./ModelsType) virtual types.
  The "target" field must be a fully qualified field name. A
  fully qualified field name is a name that is also prefixed by
  the model that owns it. For example, `'User:firstName'` would
@@ -217,7 +217,7 @@ Initialize a model instance against this type.
  across all model instances. `initialize` is still
  called for every model instance that is created however,
  because the type class can modify the model it
- exists on. For example, the `Model` and `Models` type
+ exists on. For example, the [ModelType](./ModelType) and [ModelsType](./ModelsType) types
  inject custom relational methods onto each model instance.
 
  This specific `initialize` for the `ForeignKeyType`

@@ -41,7 +41,7 @@ Initialize a model instance against this type.
  across all model instances. `initialize` is still
  called for every model instance that is created however,
  because the type class can modify the model it
- exists on. For example, the `Model` and `Models` type
+ exists on. For example, the [ModelType](./ModelType) and [ModelsType](./ModelsType) types
  inject custom relational methods onto each model instance.
 >
 > **Arguments**:

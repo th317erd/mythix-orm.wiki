@@ -272,7 +272,7 @@ Convert the provided [DistinctLiteral](./DistinctLiteral) to a string
 #### **<a name="method-_escape"></a>method `ConnectionBase::_escape`(`value`: `any`): `string`**
 The low-level DB interface for escaping a
  value. By default this function uses the
- (sqlstring)[https://www.npmjs.com/package/sqlstring]
+ [sqlstring](https://www.npmjs.com/package/sqlstring)
  module to escape values. However, the `escape`
  method for whatever database the connection is
  using should be used instead of this. This is
