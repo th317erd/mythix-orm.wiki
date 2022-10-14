@@ -909,15 +909,12 @@ Create a connection context to serve all code
 
 <br>
 
-#### **<a name="method-createTable"></a>method `ConnectionBase::createTable`(`Model`: class [Model](./Model), `options`?: `object`)**
+#### **<a name="method-createTable"></a>method `ConnectionBase::createTable`(`Model`: class [Model](./Model), `options`?: `object`): `any`**
 Create a table/bucket using the provided model class.
 
  The provided `options` are database specific,
  but might contain things like `ifExists`, for
  example.
-
- Return; any
-   A connection specific return value for the operation.
 >
 > **Arguments**:
 >  * `Model`: class [Model](./Model)
@@ -931,6 +928,9 @@ Create a table/bucket using the provided model class.
 >      > Database specific operations for creating the table/bucket. Please
 >      >      refer to the documentation of the driver you are using for further
 >      >      information.
+>
+> **Return value**: `any`
+>  > A connection specific return value for the operation.
 
 
 <br>
