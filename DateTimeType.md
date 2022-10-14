@@ -124,7 +124,6 @@ Deserialize the field value.
 >      >      This method does nothing with the `connection`. It is
 >      >      simply provided for if the user wishes to overload this
 >      >      method.
->      >  eslint-disable-next-line no-unused-vars.
 >
 > **Return value**: `DateTime`
 

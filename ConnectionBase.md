@@ -97,7 +97,6 @@ Convert a "BIGINT" field type to a type
 > **Arguments**:
 >  * `type`: [Type](./Type)
 >      > The field type to convert to use in the underlying database.
->      >  eslint-disable-next-line no-unused-vars.
 >
 > **Return value**: `string`
 >  > The field type needed by the underlying database driver.
@@ -115,7 +114,6 @@ Convert a "BLOB" field type to a type
 > **Arguments**:
 >  * `type`: [Type](./Type)
 >      > The field type to convert to use in the underlying database.
->      >  eslint-disable-next-line no-unused-vars.
 >
 > **Return value**: `string`
 >  > The field type needed by the underlying database driver.
@@ -133,7 +131,6 @@ Convert a "BOOLEAN" field type to a type
 > **Arguments**:
 >  * `type`: [Type](./Type)
 >      > The field type to convert to use in the underlying database.
->      >  eslint-disable-next-line no-unused-vars.
 >
 > **Return value**: `string`
 >  > The field type needed by the underlying database driver.
@@ -151,7 +148,6 @@ Convert a "CHAR" field type to a type
 > **Arguments**:
 >  * `type`: [Type](./Type)
 >      > The field type to convert to use in the underlying database.
->      >  eslint-disable-next-line no-unused-vars.
 >
 > **Return value**: `string`
 >  > The field type needed by the underlying database driver.
@@ -206,7 +202,6 @@ Convert a "DATETIME" field type to a type
 > **Arguments**:
 >  * `type`: [Type](./Type)
 >      > The field type to convert to use in the underlying database.
->      >  eslint-disable-next-line no-unused-vars.
 >
 > **Return value**: `string`
 >  > The field type needed by the underlying database driver.
@@ -230,7 +225,6 @@ Convert a "DATE" field type to a type
 > **Arguments**:
 >  * `type`: [Type](./Type)
 >      > The field type to convert to use in the underlying database.
->      >  eslint-disable-next-line no-unused-vars.
 >
 > **Return value**: `string`
 >  > The field type needed by the underlying database driver.
@@ -365,7 +359,6 @@ Convert a "INTEGER" field type to a type
 > **Arguments**:
 >  * `type`: [Type](./Type)
 >      > The field type to convert to use in the underlying database.
->      >  eslint-disable-next-line no-unused-vars.
 >
 > **Return value**: `string`
 >  > The field type needed by the underlying database driver.
@@ -446,7 +439,6 @@ Convert a "NUMERIC" field type to a type
 > **Arguments**:
 >  * `type`: [Type](./Type)
 >      > The field type to convert to use in the underlying database.
->      >  eslint-disable-next-line no-unused-vars.
 >
 > **Return value**: `string`
 >  > The field type needed by the underlying database driver.
@@ -464,7 +456,6 @@ Convert a "REAL" field type to a type
 > **Arguments**:
 >  * `type`: [Type](./Type)
 >      > The field type to convert to use in the underlying database.
->      >  eslint-disable-next-line no-unused-vars.
 >
 > **Return value**: `string`
 >  > The field type needed by the underlying database driver.
@@ -482,7 +473,6 @@ Convert a "STRING" field type to a type
 > **Arguments**:
 >  * `type`: [Type](./Type)
 >      > The field type to convert to use in the underlying database.
->      >  eslint-disable-next-line no-unused-vars.
 >
 > **Return value**: `string`
 >  > The field type needed by the underlying database driver.
@@ -531,7 +521,6 @@ Convert a "TEXT" field type to a type
 > **Arguments**:
 >  * `type`: [Type](./Type)
 >      > The field type to convert to use in the underlying database.
->      >  eslint-disable-next-line no-unused-vars.
 >
 > **Return value**: `string`
 >  > The field type needed by the underlying database driver.
@@ -549,7 +538,6 @@ Convert a "UUIDV1" field type to a type
 > **Arguments**:
 >  * `type`: [Type](./Type)
 >      > The field type to convert to use in the underlying database.
->      >  eslint-disable-next-line no-unused-vars.
 >
 > **Return value**: `string`
 >  > The field type needed by the underlying database driver.
@@ -567,7 +555,6 @@ Convert a "UUIDV3" field type to a type
 > **Arguments**:
 >  * `type`: [Type](./Type)
 >      > The field type to convert to use in the underlying database.
->      >  eslint-disable-next-line no-unused-vars.
 >
 > **Return value**: `string`
 >  > The field type needed by the underlying database driver.
@@ -585,7 +572,6 @@ Convert a "UUIDV4" field type to a type
 > **Arguments**:
 >  * `type`: [Type](./Type)
 >      > The field type to convert to use in the underlying database.
->      >  eslint-disable-next-line no-unused-vars.
 >
 > **Return value**: `string`
 >  > The field type needed by the underlying database driver.
@@ -603,7 +589,6 @@ Convert a "UUIDV5" field type to a type
 > **Arguments**:
 >  * `type`: [Type](./Type)
 >      > The field type to convert to use in the underlying database.
->      >  eslint-disable-next-line no-unused-vars.
 >
 > **Return value**: `string`
 >  > The field type needed by the underlying database driver.
@@ -621,10 +606,132 @@ Convert a "XID" field type to a type
 > **Arguments**:
 >  * `type`: [Type](./Type)
 >      > The field type to convert to use in the underlying database.
->      >  eslint-disable-next-line no-unused-vars.
 >
 > **Return value**: `string`
 >  > The field type needed by the underlying database driver.
+
+
+<br>
+
+#### **<a name="method-addColumn"></a>method `ConnectionBase::addColumn`(`Field`: [Field](./Field), `options`?: `object`): `Promise<void>`**
+Add the column/field specified to the database.
+
+ The table/bucket to add the field to is fetched from the
+ `Model` property on the supplied field.
+>
+> **Arguments**:
+>  * `Field`: [Field](./Field)
+>      > The new field to add to the underlying database.
+>  * `options`?: `object`
+>      > Operation specific options. These will change depending on the database
+>      >      driver you are using. Please refer to the documentation for your specific
+>      >      driver for more information.
+>
+> **Return value**: `Promise<void>`
+
+
+<br>
+
+#### **<a name="method-addIndex"></a>method `ConnectionBase::addIndex`(`Model`: class [Model](./Model), `indexFields`: `Array<string>`, `options`?: `object`): `Promise<void>`**
+Create an index (or combo index) in the database.
+
+ This will create a new index for the field(s) specified.
+ The `indexFields` argument must be an array of field names
+ as strings. It can contain more than one field. If it does
+ contain more than one field, then a combo index will be created
+ for all specified fields (if the database you are using supports
+ combined indexes).
+
+ All the provided field names must exist on the provided `Model`.
+ If they don't, then an exception will be thrown. The field names
+ can be fully qualified, but they don't need to be. If they are
+ fully qualified, then they must all still be owned by the provided
+ `Model`. You can not for example use a fully qualified field name
+ from another model.
+
+ Combo indexes are created by combining two or more fields to create
+ the index. For example, you could create a combo index for Users
+ like `[ 'firstName', 'lastName', 'email' ]` if it is common for your
+ application to query on all three of these fields at once.
+
+ If you just want to index a single column/field, simply provide only
+ one field name, i.e. `[ 'firstName' ]`.
+>
+> **Arguments**:
+>  * `Model`: class [Model](./Model)
+>      > The model that owns the specified fields.
+>  * `indexFields`: `Array<string>`
+>      > The field names to use to create the index. One field name
+>      >      is valid if you only wish to index a single field. These are
+>      >      used to generate the index name, along with which fields to
+>      >      index.
+>  * `options`?: `object`
+>      > Operation specific options. These will change depending on the database
+>      >      driver you are using. Please refer to the documentation for your specific
+>      >      driver for more information.
+>
+> **Return value**: `Promise<void>`
+
+
+<br>
+
+#### **<a name="method-alterColumn"></a>method `ConnectionBase::alterColumn`(`Field`: [Field](./Field), `NewField`: [Field](./Field) | `object`, `options`?: `object`): `Promise<void>`**
+Alter the specified column/field in the database.
+
+ This will take the two fields, `Field` and `NewField`,
+ and will compare them. It will generate multiple alter
+ table statements internally, and will alter the column/field
+ based on the differences it detects between the two fields.
+
+ If `NewField` is provided as a raw object, then it will be
+ converted into a [Field](./Field).
+
+ This method will check for the following differences between
+ the two fields, in this order:
+ 1. `allowNull`
+ 2. `type`
+ 3. `defaultValue`
+ 4. `primaryKey`
+ 5. `unique`
+ 6. `index` (will calculate index differences, and do the minimum work required)
+ 7. `columnName`
+>
+> **Arguments**:
+>  * `Field`: [Field](./Field)
+>      > The current column/field (as it is in the database) that we are changing.
+>  * `NewField`: [Field](./Field) | `object`
+>      > The new field properties to compare. Only the provided properties will be compared.
+>      >      For example, if you only supply a `defaultValue` property, then only that will be
+>      >      altered (if it differs from `Field`).
+>  * `options`?: `object`
+>      > Operation specific options. These will change depending on the database
+>      >      driver you are using. Please refer to the documentation for your specific
+>      >      driver for more information.
+>
+> **Return value**: `Promise<void>`
+
+
+<br>
+
+#### **<a name="method-alterTable"></a>method `ConnectionBase::alterTable`(`Model`: class [Model](./Model), `newAttributes`: `object`): `Promise<void>`**
+Alter a table/bucket based on the provided attributes for
+ the model.
+
+ For SQL based drivers this might run a statement like the following
+ `ALTER TABLE "users" RENAME TO "old_users";`
+
+ Please refer to the documentation of the database driver
+ you are using for more information.
+>
+> **Arguments**:
+>  * `Model`: class [Model](./Model)
+>      > The model to alter. This is used to alter the underlying
+>      >      table/bucket in the database.
+>  * `newAttributes`: `object`
+>      > The attributes to alter. Please refer to the documentation
+>      >      of the database driver you are using for more information.
+>
+> **Return value**: `Promise<void>`
 
 
 <br>
@@ -661,7 +768,7 @@ This builds a "connection context" to provide to
 #### **<a name="method-bulkModelOperation"></a>method `ConnectionBase::bulkModelOperation`(`Model`: class [Model](./Model), `models`: `Array<Model>`, `options`?: `object`, `beforeCallback`?: (Model: typeof [Model](./Model), batchModelInstances: Array<Model>, options: object, queryGenerator: [QueryGenerator](./QueryGeneratorBase)) => Promise<void>, `callback`: (Model: typeof [Model](./Model), preparedModels: [PreparedModels](./ConnectionBase#method-prepareAllModelsForOperation), options: object, queryGenerator: [QueryGenerator](./QueryGeneratorBase)) => Promise<void>, `afterCallback`?: (Model: typeof [Model](./Model), models: Array<Model>, options: object, queryGenerator: [QueryGenerator](./QueryGeneratorBase)) => Promise<void>, `afterOperationCallback`?: (Model: typeof [Model](./Model), dirtyModels: Set<Model>, options: object, queryGenerator: [QueryGenerator](./QueryGeneratorBase)) => Promise<void>): `Array<Model>`**
 This is a low-level "helper" method that is used by all
  "bulk operations", such as `insert`, `upsert`, `update`,
- or `destroyAll`. It prepares all provided models for operation,
+ or `destroyModels`. It prepares all provided models for operation,
  splits out sub-models provided, skips already persisted models,
  and also calls the model hooks `onBeforeSave`, `onAfterSave`, etc...
  This method will also always operate in batches, as defined by the
@@ -798,6 +905,282 @@ Create a connection context to serve all code
 >
 > **Return value**: `any`
 >  > The return value of the given `callback`.
+
+
+<br>
+
+#### **<a name="method-createTable"></a>method `ConnectionBase::createTable`(`Model`: class [Model](./Model), `options`?: `object`)**
+Create a table/bucket using the provided model class.
+
+ The provided `options` are database specific,
+ but might contain things like `ifExists`, for
+ example.
+
+ Return; any
+   A connection specific return value for the operation.
+>
+> **Arguments**:
+>  * `Model`: class [Model](./Model)
+>      > The model class used to create the table/bucket. The [Model.getTableName](./Model#method-static-getTableName)
+>      >      method will be called to get the table/bucket name to create. Then
+>      >      the `static fields` property on the model class is used to create the
+>      >      columns/fields for the table/bucket. Only "concrete" fields are created
+>      >      in the underlying database. Any "virtual" or "relational" fields will
+>      >      be skipped.
+>  * `options`?: `object`
+>      > Database specific operations for creating the table/bucket. Please
+>      >      refer to the documentation of the driver you are using for further
+>      >      information.
+
+
+<br>
+
+#### **<a name="method-createTables"></a>method `ConnectionBase::createTables`(`Models`: Array<class [Model](./Model)>, `options`?: `object`): `any`**
+Create all specified tables/buckets in the database.
+
+ This uses the provided `Models` classes to
+ create the tables/buckets specified.
+
+ The `options` argument is database specific,
+ but might contain options such as `ifNotExists`,
+ for example.
+
+ The model classes provided are first sorted in
+ "creation order" using the Utils.sortModelNamesByCreationOrder
+ method, and then the tables/buckets are created in the
+ that order. This is to ensure that any foreign key
+ constraints in play will play nicely with the operation
+ and not throw errors.
+
+ This method simply calls [ConnectionBase.createTable](./ConnectionBase#method-createTable) for every
+ model provided--after sorting the models based on their
+ foreign keys.
+>
+> **Arguments**:
+>  * `Models`: Array<class [Model](./Model)>
+>      > The model classes used to create the tables/buckets. The [Model.getTableName](./Model#method-static-getTableName)
+>      >      method will be called for each model to get the table/bucket name to create. Then
+>      >      the `static fields` property on each model class is used to create the
+>      >      columns/fields for the table/bucket. Only "concrete" fields are created
+>      >      in the underlying database. Any "virtual" or "relational" fields will
+>      >      be skipped.
+>  * `options`?: `object`
+>      > Database specific operations for dropping the table/bucket. Please
+>      >      refer to the documentation of the driver you are using for further
+>      >      information.
+>
+> **Return value**: `any`
+>  > A database specific return value for the create tables
+>  > operation.
+
+
+<br>
+
+#### **<a name="method-destroy"></a>method `ConnectionBase::destroy`(`queryOrModel`: class [Model](./Model) | [QueryEngine](./QueryEngine), `modelsOrOptions`: `Array<Model>` | `Model` | `object`, `options`?: `object` | `undefined`): `Promise<Array<Models>` | `Model` | `number>`**
+Destroy multiple models by query, or by the
+ provided models themselves. If models are provided,
+ then each model must have a valid primary key field,
+ or an exception will be thrown.
+
+ If models are provided as the second argument, then
+ it is required that the first argument be a [Model](./Model)
+ class. In this case, this method simply calls
+ [ConnectionBase.destroyModels](./ConnectionBase#method-destroyModels) to complete the operation.
+
+ If the first argument is a [QueryEngine](./QueryEngine) instance,
+ then rows will be deleted from the database using the provided query.
+ In this case, it is expected that the second argument
+ will be the "options" for this operation instead of an array of models.
+>
+> **Arguments**:
+>  * `queryOrModel`: class [Model](./Model) | [QueryEngine](./QueryEngine)
+>      > A [QueryEngine](./QueryEngine) instance to specify which models to
+>      >      delete via a query, or a [Model](./Model) class if models are
+>      >      being provided to be deleted.
+>  * `modelsOrOptions`: `Array<Model>` | `Model` | `object`
+>      > If a [QueryEngine](./QueryEngine) instance is provided as the first argument
+>      >      then this is expected to be the "options" for the operation. If however
+>      >      a [Model](./Model) class is provided as the first argument, then this
+>      >      should be a [Model](./Model) instance, or an array of [Model](./Model) instances.
+>  * `options`?: `object` | `undefined`
+>      > Most of these options are database/driver specific.
+>      >      The `batchSize` option is ignored if a [QueryEngine](./QueryEngine) instance is provided as the
+>      >      first argument to the call. If a [Model](./Model) class is provided as the first argument to
+>      >      the call, then this `options` object will be at argument index `1` instead (the second argument, `modelsOrOptions`).
+>      >      The following options are common across all database drivers
+>      >      (`skipHooks` is not supported in this context):
+>      > | Option | Type | Default Value | Description |
+>      > | ------------- | ---- | ------------- | ----------- |
+>      > | `batchSize` | `number` | `500` | The size of each batch during a multi-model destroy operation. |
+>
+> **Return value**: `Promise<Array<Models>` | `Model` | `number>`
+>  > Return the models deleted (if models were provided),
+>  > or the number of rows deleted (if a query was provided).
+
+
+<br>
+
+#### **<a name="method-destroyModels"></a>method `ConnectionBase::destroyModels`(`Model`: class [Model](./Model), `models`: `Array<Model | object>` | `object` | [Model](./Model), `options`?: `object`): `Promise<Array<Model>` | `Model>`**
+Destroy the provided models.
+
+ This method will bulk-iterate the specified
+ models and will destroy each one. A primary key field
+ is required for every model, or this method will throw
+ an exception.
+
+ The `skipHooks` option (see [ConnectionBase.runSaveHooks](./ConnectionBase#method-runSaveHooks)) won't
+ do anything here, because Mythix ORM doesn't have any `on*Destroy` hooks.
+ Mythix ORM doesn't have any destroy hooks for performance reasons.
+ However, the `batchSize` option is still useful for this method.
+>
+> **Notes**:
+>   * **WARNING!!!**: If you supply `null` or `undefined` as the `models`
+   argument then this method will silently return. If you also supply
+   the option `{ truncate: true }` then the entire table will be truncated.
+   This option is an "opt-in", to make sure you don't truncate an entire
+   table on accident.
+>   * Some databases (i.e. SQLite) don't support a `TRUNCATE` statement,
+   and so will deliberately call this method with `null` for the `models`
+   argument for `truncate` operations. When doing so they will also
+   deliberately supply the `{ truncate: true }` option.
+>
+> **Arguments**:
+>  * `Model`: class [Model](./Model)
+>      > The model class used for the operation. This defines what
+>      >      table/bucket to delete from.
+>  * `models`: `Array<Model | object>` | `object` | [Model](./Model)
+>      > The model(s) to delete from the database. If raw objects are provided,
+>      >      then they must contain a `primaryKey` for each model. If any of the
+>      >      models provided don't contain a `primaryKey` field, then an exception
+>      >      will be thrown. If you have a table/bucket that has no primary key column,
+>      >      then you will need to destroy rows manually yourself using a manual query
+>      >      with ConnectionBase.query, or by using the [ConnectionBase.destroy](./ConnectionBase#method-destroy) method.
+>  * `options`?: `object`
+>      > Most of these options are database/driver specific. However, the following
+>      >      options are common across all database drivers (`skipHooks` is not supported in this context):
+>      > | Option | Type | Default Value | Description |
+>      > | ------------- | ---- | ------------- | ----------- |
+>      > | `batchSize` | `number` | `500` | The size of each batch during a multi-model destroy operation. |
+>
+> **Return value**: `Promise<Array<Model>` | `Model>`
+>  > If you provide an array of models, then an array of models will be
+>  > returned. If you provide only a single model, then a single
+>  > model will be returned.
+
+
+<br>
+
+#### **<a name="method-dropColumn"></a>method `ConnectionBase::dropColumn`(`Field`: [Field](./Field), `options`?: `object`): `any`**
+Drop the specified column/field from the database.
+
+ The table/bucket to drop the field from is known
+ by the `Model` property (model class) on the field
+ itself.
+
+ The provided `options` are specific to the database
+ you are using.
+ Please refer to the documentation of the database driver
+ you are using for more information.
+>
+> **Arguments**:
+>  * `Field`: [Field](./Field)
+>      > The column/field to drop from the database.
+>  * `options`?: `object`
+>      > Database specific option for the operation. Please refer to the
+>      >    documentation of the database driver you are using for more information.
+>
+> **Return value**: `any`
+>  > A database specific return value for the operation completed.
+
+
+<br>
+
+#### **<a name="method-dropIndex"></a>method `ConnectionBase::dropIndex`(`Model`: class [Model](./Model), `indexFields`: `Array<string>`, `options`?: `object`): `Promise<void>`**
+Drop the index from the database based on the specified fields.
+
+ This is the exact inverse of [ConnectionBase.addIndex](./ConnectionBase#method-addIndex),
+ and it functions nearly identically, except that it will drop
+ the specified index instead of creating it.
+>
+> **Arguments**:
+>  * `Model`: class [Model](./Model)
+>      > The model that owns the specified fields.
+>  * `indexFields`: `Array<string>`
+>      > The field names to used to drop the index. These are used
+>      >      to generate the index name, which will then be dropped.
+>  * `options`?: `object`
+>      > Operation specific options. These will change depending on the database
+>      >      driver you are using. Please refer to the documentation for your specific
+>      >      driver for more information.
+>
+> **Return value**: `Promise<void>`
+
+
+<br>
+
+#### **<a name="method-dropTable"></a>method `ConnectionBase::dropTable`(`Model`: class [Model](./Model), `options`?: `object`): `any`**
+Drop a table/bucket from the database.
+
+ This uses the provided `Model` class to
+ find the table/bucket name to drop, and then
+ will drop it from the underlying database.
+
+ The `options` argument is database specific,
+ but might contain options such as `ifExists`,
+ or `cascade`, for example.
+>
+> **Arguments**:
+>  * `Model`: class [Model](./Model)
+>      > The model to drop from the database. The method [Model.getTableName](./Model#method-static-getTableName)
+>      >      is called on the model class to figure out what table/bucket to
+>      >      drop from the database.
+>  * `options`?: `object`
+>      > Database specific operations for dropping the table/bucket. Please
+>      >      refer to the documentation of the driver you are using for further
+>      >      information.
+>
+> **Return value**: `any`
+>  > A database specific return value for the drop table
+>  > operation.
+
+
+<br>
+
+#### **<a name="method-dropTables"></a>method `ConnectionBase::dropTables`(`Models`: Array<class [Model](./Model)>, `options`?: `object`): `any`**
+Drop all specified tables/buckets from the database.
+
+ This uses the provided `Models` classes to
+ find the table/bucket names to drop, and then
+ will drop all of them from the underlying database.
+
+ The `options` argument is database specific,
+ but might contain options such as `ifExists`,
+ or `cascade`, for example.
+
+ The model classes provided are first sorted in
+ "creation order" using the Utils.sortModelNamesByCreationOrder
+ method, and then the tables/buckets are dropped in the
+ reverse order. This is to ensure that any foreign key
+ constraints in play will play nicely with the operation
+ and not throw errors.
+
+ This method simply calls [ConnectionBase.dropTable](./ConnectionBase#method-dropTable) for every
+ model provided--after sorting the models based on their
+ foreign keys.
+>
+> **Arguments**:
+>  * `Models`: Array<class [Model](./Model)>
+>      > All the models to drop from the database. The method [Model.getTableName](./Model#method-static-getTableName)
+>      >      is called on each model class to figure out what table/bucket to
+>      >      drop from the database.
+>  * `options`?: `object`
+>      > Database specific operations for dropping the table/bucket. Please
+>      >      refer to the documentation of the driver you are using for further
+>      >      information.
+>
+> **Return value**: `any`
+>  > A database specific return value for the drop tables
+>  > operation.
 
 
 <br>
@@ -1142,6 +1525,78 @@ Get the [QueryGenerator](./QueryGeneratorBase) instance
 
 <br>
 
+#### **<a name="method-insert"></a>method `ConnectionBase::insert`(`Model`: class [Model](./Model), `models`: `Array<Model | object>` | `object` | [Model](./Model), `options`?: `object`): `Promise<Array<Model>` | `Model>`**
+Insert the specified models into the specified
+ table/bucket (based on the provided `Model`).
+
+ This will insert one or more models into the database.
+ Like nearly all such Mythix ORM methods, bulk operations are supported
+ out-of-the-box. You can provide a single model to `models`,
+ or you can provide an array of models.
+
+ The provided "models" can be either an object, an array of
+ objects, a model instance, or an array of model instances,
+ or a mix of both. Mythix ORM will ensure any provided raw
+ objects are first converted into model instances using the
+ provided `Model` before it inserts anything.
+
+ You can also supply "sub models", and those will also be
+ inserted in the correct order (and any foreign keys will
+ also be updated for you). For example, if you have a `User`
+ model that has a virtual `Type.Model` `primaryRole` field,
+ then you can supply a new `Role` model upon insertion and
+ Mythix ORM will handle this properly for you. For example:
+ `await connection.insert(User, new User({ primaryRole: new Role({ ... }) }))`.
+ This type of sub model save also works on through-tables.
+ If `primaryRole` was targeting a `Role` model, but through
+ another table(s), then Mythix ORM will also create the through-table
+ relationships (if it is able to).
+
+ This **will not work** for `Types.Models` (multi-relations).
+ Mythix ORM doesn't know what you intend for multi-relations
+ (overwrite the set? add to the set? what?) so it will deliberately
+ skip multi-relational fields. "sub models on insert" only work for
+ single-relation fields defined with `Types.Model`. For multi-relation
+ fields you must manually work through the relation yourself. For example,
+ if our user instead had a `Types.Models` `roles` field (plural), then you
+ would instead need to:
+>
+> **Example**:
+>  * ```typescript
+>    let user = await connection.insert(User, new User({ ... }));
+>    let role = await connection.insert(Role, { ... }); // model instance is not required
+>    await user.addToRoles(role);
+>    ```
+>
+> **Arguments**:
+>  * `Model`: class [Model](./Model)
+>      > The model class used for the operation. This defines what
+>      >      table/bucket to insert the specified models into.
+>  * `models`: `Array<Model | object>` | `object` | [Model](./Model)
+>      > The model(s) to insert into the database. If raw objects are provided,
+>      >      then the properties of each object must match the required attributes
+>      >      for the model class.
+>  * `options`?: `object`
+>      > Most of these options are database/driver specific. However, the following
+>      >      options are common across all database drivers:
+>      > | Option | Type | Default Value | Description |
+>      > | ------------- | ---- | ------------- | ----------- |
+>      > | `skipHooks` | `boolean` &#124; `object` | `undefined` | Skip specific hooks. See [ConnectionBase.runSaveHooks](./ConnectionBase#method-runSaveHooks) for more information. |
+>      > | `batchSize` | `number` | `500` | The size of each batch during a multi-model insert operation. |
+>
+> **Return value**: `Promise<Array<Model>` | `Model>`
+>  > If you provide an array of models, then an array of models will be
+>  > returned. If you provide only a single model, then a single
+>  > model will be returned. If you provided "sub models" then those
+>  > will be returned as "related models" on the primary model. For example,
+>  > using the above `User` example, the newly created `Role` model that was
+>  > stored for the `primaryRole` would be available on the returned `User`
+>  > model as `user.Roles[0]`, or you could also access it via the field you
+>  > set it on `user.primaryRole`.
+
+
+<br>
+
 #### **<a name="method-isLimitSupportedInContext"></a>method `ConnectionBase::isLimitSupportedInContext`(`options`: `object`): `boolean`**
 This method is called (and often provided)
  by the underlying database driver to see
@@ -1280,7 +1735,6 @@ Recursively prepare all models for a persisting operation
 >      >      connection needs them when overloading this model. These options come
 >      >      from the options provided to a database operation, such as the options
 >      >      provided to an `insert`, `upsert`, or `update` call.
->      >  eslint-disable-next-line no-unused-vars.
 >
 > **Return value**: `Map<string, Set<Model>>`
 >  > The models processed, and put into their own named `Set`. The keys for
@@ -1394,6 +1848,59 @@ Register multiple models at the same time.
 >  > The classes that are returned should be the classes that you use for this connection,
 >  > and will be the same classes returned by a call to [Connection.getModel](./ConnectionBase#method-getModel),
 >  > or [Connection.getModels](./ConnectionBase#method-getModels).
+
+
+<br>
+
+#### **<a name="method-runSaveHooks"></a>method `ConnectionBase::runSaveHooks`(`Model`: class [Model](./Model), `models`: Array<[Model](./Model)>, `operationHookName`: ``'onBeforeCreate'`` | ``'onBeforeUpdate'`` | ``'onAfterCreate'`` | ``'onAfterUpdate'``, `saveHookName`: ``'onBeforeSave'`` | ``'onAfterSave'``, `options`: `object`): `Promise<Array<any>>`**
+Run model hooks by name.
+
+ This method will run the hooks for a model instance.
+ `operationHookName` will be one of `onBeforeCreate`, `onBeforeUpdate`,
+ `onAfterCreate`, or `onAfterUpdate`.
+
+ `operationHookName` will be one of `onBeforeSave`, or `onAfterSave`.
+ The idea is that any of the `onBefore*` operations will always be
+ followed by an `onBeforeSave`, whereas the `onAfter*` operations
+ are all followed by an `onAfterSave`.
+>
+> **Notes**:
+>   * Hooks for models are run serially for a given model, but all model
+   hooks are run in parallel across all models.
+>   * The `onValidate` hook is called from the `onBeforeSave` hook itself.
+   This is so that the user can decide if model validations should be
+   ran or not (simply by calling `this.onValidate` themselves... or not).
+   **If you overload the `onBeforeSave` method, make certain you call
+   `super.onBeforeSave.apply(this, arguments)` (or `this.onValidate.apply(this, arguments)`
+   directly), because if you don't
+   your model validations will be skipped.**
+>
+> **Arguments**:
+>  * `Model`: class [Model](./Model)
+>      > The model class we are running hooks for. All `models` provided should
+>      >      be instances of this class.
+>  * `models`: Array<[Model](./Model)>
+>      > All model instances to run hooks on. These should all be instances of the
+>      >      provided `Model` class.
+>  * `operationHookName`: ``'onBeforeCreate'`` | ``'onBeforeUpdate'`` | ``'onAfterCreate'`` | ``'onAfterUpdate'``
+>      > The hook to call (if not skipped by the `skipHooks` option).
+>  * `saveHookName`: ``'onBeforeSave'`` | ``'onAfterSave'``
+>      > The name of the save hook to call after the operation hook
+>      >      has completed (if not skipped by the `skipHooks` option).
+>  * `options`: `object`
+>      > Options for the operation being completed. For example, if this is an
+>      >      `insert` operation, then these "options" will be the options for the
+>      >      `insert` operation. One other useful option that can be supplied here
+>      >      is the `skipHooks: boolean | { [key: 'onBeforeCreate' | 'onBeforeUpdate' | 'onAfterCreate' | 'onAfterUpdate' | 'onBeforeSave' | 'onAfterSave' ]: boolean; }` option.
+>      >      If this is `true`, then all hooks will be bypassed (not called).
+>      >      If this is an object, then each key should be a hook name, and if it has
+>      >      a `true` value, then that specific hook will be bypassed (not called).
+>      >      This allows the caller of an operation such as `insert`, or `update` to
+>      >      request that specific hooks not be called.
+>
+> **Return value**: `Promise<Array<any>>`
+>  > The result of all model hooks. Mythix ORM ignores the return value
+>  > from model hooks, but it collects them and returns them for the user.
 
 
 <br>
@@ -1640,7 +2147,7 @@ This will take something that can
 
  This is often internally called by methods of the connection
  on a given argument provided by the user, which could validly
- be either a model or a query. Connection.destroyAll
+ be either a model or a query. [Connection.destroyModels](./ConnectionBase#method-destroyModels)
  is one example of this.
 >
 > **Arguments**:
@@ -1670,6 +2177,136 @@ Convert any field type to the type needed for the underlying
 >
 > **Return value**: `string`
 >  > The field type needed by the underlying database driver.
+
+
+<br>
+
+#### **<a name="method-update"></a>method `ConnectionBase::update`(`Model`: class [Model](./Model), `models`: `Array<Model | object>` | `object` | [Model](./Model), `options`?: `object`): `Promise<Array<Model>` | `Model>`**
+Update the specified models in the database.
+
+ Many databases don't have good (or even decent) support
+ for bulk updates, so unfortunately this method is fairly
+ slow, and will usually make a query to the database for each
+ model updated.
+
+ If you want to update many models at the same time (using the same
+ attributes across all models), then consider using the [ConnectionBase.updateAll](./ConnectionBase#method-updateAll)
+ method instead.
+>
+> **Notes**:
+>   * Models will only be updated if they are dirty. Also, only the
+   dirty attributes for each model will be updated (some attributes
+   are always dirty, for example `updatedAt` fields are forced to
+   always be dirty based on the configuration of their `defaultValue`).
+>
+> **Arguments**:
+>  * `Model`: class [Model](./Model)
+>      > The model class used for the operation. This defines what
+>      >      table/bucket to update.
+>  * `models`: `Array<Model | object>` | `object` | [Model](./Model)
+>      > The model(s) to update in the database. If raw objects are provided,
+>      >      then the properties of each object must match the required attributes
+>      >      for the model class.
+>  * `options`?: `object`
+>      > Most of these options are database/driver specific. However, the following
+>      >      options are common across all database drivers:
+>      > | Option | Type | Default Value | Description |
+>      > | ------------- | ---- | ------------- | ----------- |
+>      > | `skipHooks` | `boolean` &#124; `object` | `undefined` | Skip specific hooks. See [ConnectionBase.runSaveHooks](./ConnectionBase#method-runSaveHooks) for more information. |
+>      > | `batchSize` | `number` | `500` | The size of each batch during a multi-model update operation. |
+>
+> **Return value**: `Promise<Array<Model>` | `Model>`
+>  > If you provide an array of models, then an array of models will be
+>  > returned. If you provide only a single model, then a single
+>  > model will be returned.
+
+
+<br>
+
+#### **<a name="method-updateAll"></a>method `ConnectionBase::updateAll`(`query`: [QueryEngine](./QueryEngine), `attributes`: `object` | `Model`, `options`?: `object`): `Promise<any>`**
+Update multiple models at the same time (bulk update).
+
+ This will update multiple models at the same time
+ using the provided `query` to select which models to update.
+ All matching rows will set the provided `attributes` upon them.
+
+ The provided `attributes` can be a model instance, or
+ a raw object. If a raw object is provided, then they
+ will be converted into a model instance using the provided
+ `Model` class. This also means that you can *only* bulk update
+ columns/fields that exist on the model itself (i.e. you might have
+ other columns in your table not related to this model, and
+ those can **not** be updated using this method).
+>
+> **Notes**:
+>   * As always with Mythix ORM, you will **never** supply
+   raw column names as the `attributes`. You must always
+   provide model field names in Mythix ORM.
+>   * This will be an update operation across all matching rows,
+   using the data provided. This method is really only useful
+   when you want to update multiple rows to the **same values**.
+   If you need to update each row to different values per-row,
+   then use the [ConnectionBase.update](./ConnectionBase#method-update) method instead.
+>
+> **Arguments**:
+>  * `query`: [QueryEngine](./QueryEngine)
+>      > The query used to select which models/rows to update.
+>      >      The "root model" of the query is the table/bucket that
+>      >      will be updated.
+>  * `attributes`: `object` | `Model`
+>      > The attributes to set across all updated rows.
+>  * `options`?: `object`
+>      > Operation specific options. These will change depending on the database
+>      >      driver you are using. Please refer to the documentation for your specific
+>      >      driver for more information.
+>
+> **Return value**: `Promise<any>`
+>  > A database specific result from the `UPDATE` statement.
+>  > In the future all "database specific" results will be
+>  > abstracted away. So in the future, this will likely return
+>  > the number of rows updated as a `number` (**HELP WANTED**).
+
+
+<br>
+
+#### **<a name="method-upsert"></a>method `ConnectionBase::upsert`(`Model`: class [Model](./Model), `models`: `Array<Model | object>` | `object` | [Model](./Model), `options`?: `object`): `Promise<Array<Model>` | `Model>`**
+Insert or update (upsert) models into the database.
+
+ This method is only supported by some databases. Database
+ drivers that don't support `upsert` natively may attempt to emulate
+ the operation (at the cost of speed).
+
+ This method should function identically to [ConnectionBase.insert](./ConnectionBase#method-insert),
+ with the exception that it should update rows that already exist in the database
+ instead of inserting new rows.
+>
+> **Arguments**:
+>  * `Model`: class [Model](./Model)
+>      > The model class used for the operation. This defines what
+>      >      table/bucket to insert the specified models into.
+>  * `models`: `Array<Model | object>` | `object` | [Model](./Model)
+>      > The model(s) to insert into the database. If raw objects are provided,
+>      >      then the properties of each object must match the required attributes
+>      >      for the model class.
+>  * `options`?: `object`
+>      > Most of these options are database/driver specific. However, the following
+>      >      options are common across all database drivers:
+>      > | Option | Type | Default Value | Description |
+>      > | ------------- | ---- | ------------- | ----------- |
+>      > | `skipHooks` | `boolean` &#124; `object` | `undefined` | Skip specific hooks. See [ConnectionBase.runSaveHooks](./ConnectionBase#method-runSaveHooks) for more information. |
+>      > | `batchSize` | `number` | `500` | The size of each batch during a multi-model upsert operation. |
+>
+> **Return value**: `Promise<Array<Model>` | `Model>`
+>  > If you provide an array of models, then an array of models will be
+>  > returned. If you provide only a single model, then a single
+>  > model will be returned. If you provided "sub models" then those
+>  > will be returned as "related models" on the primary model. For example,
+>  > using the above `User` example, the newly created `Role` model that was
+>  > stored for the `primaryRole` would be available on the returned `User`
+>  > model as `user.Roles[0]`, or you could also access it via the field you
+>  > set it on `user.primaryRole`.
+>
+> **See also**: [ConnectionBase.insert](./ConnectionBase#method-insert)
 
 
 <br>

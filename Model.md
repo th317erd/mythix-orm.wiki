@@ -408,7 +408,7 @@ Destroy this model instance.
  Calling this method will destroy this model from the database.
  If the model is not persisted, then nothing will happen, and
  `0` will be returned. If the model is persisted, the result
- of Connection.destroy is returned, which is the number
+ of [Connection.destroy](./ConnectionBase#method-destroy) is returned, which is the number
  of rows modified in the database, which in this case should always
  be `1`.
 
@@ -638,7 +638,6 @@ After insert model hook.
 >      >      the operation, which is the "root model" of the operation,
 >      >      not necessarily "this" model (the model whose hook is being
 >      >      called), and the "options" defined for the current operation.
->      >  eslint-disable-next-line no-unused-vars.
 
 
 <br>
@@ -677,7 +676,6 @@ After insert or update model hook.
 >      >      the operation, which is the "root model" of the operation,
 >      >      not necessarily "this" model (the model whose hook is being
 >      >      called), and the "options" defined for the current operation.
->      >  eslint-disable-next-line no-unused-vars.
 
 
 <br>
@@ -705,7 +703,6 @@ After update model hook.
 >      >      the operation, which is the "root model" of the operation,
 >      >      not necessarily "this" model (the model whose hook is being
 >      >      called), and the "options" defined for the current operation.
->      >  eslint-disable-next-line no-unused-vars.
 
 
 <br>
@@ -729,7 +726,6 @@ Before insert model hook.
 >      >      the operation, which is the "root model" of the operation,
 >      >      not necessarily "this" model (the model whose hook is being
 >      >      called), and the "options" defined for the current operation.
->      >  eslint-disable-next-line no-unused-vars.
 
 
 <br>
@@ -757,7 +753,6 @@ Before save model hook.
 >      >      the operation, which is the "root model" of the operation,
 >      >      not necessarily "this" model (the model whose hook is being
 >      >      called), and the "options" defined for the current operation.
->      >  eslint-disable-next-line no-unused-vars.
 
 
 <br>
@@ -781,7 +776,6 @@ Before update model hook.
 >      >      the operation, which is the "root model" of the operation,
 >      >      not necessarily "this" model (the model whose hook is being
 >      >      called), and the "options" defined for the current operation.
->      >  eslint-disable-next-line no-unused-vars.
 
 
 <br>
@@ -902,7 +896,7 @@ Persist the model to the database.
 > **Arguments**:
 >  * `options`?: `object`
 >      > Options to pass to the underlying connection
->      >      Connection.insert or Connection.update
+>      >      [Connection.insert](./ConnectionBase#method-insert) or [Connection.update](./ConnectionBase#method-update)
 >      >      call. If a `connection` property is present on this
 >      >      options object, then it will be used as the connection
 >      >      for this operation.
@@ -1010,8 +1004,7 @@ Get the underlying connection bound to
    The [Model.getConnection](./Model#method-getConnection) will also search the model instance
    for a `connection` property, which can be supplied to any model when
    it is instantiated.
->   * A provided `connection`, either via the model instance `model.connection`,
-   or via the provided `connection` argument to the [Model.getConnection](./Model#method-getConnection)
+>   * or via the provided `connection` argument to the [Model.getConnection](./Model#method-getConnection)
    method (and eventually this method) will take priority over any `connection`
    provided by the "model context" from `AsyncLocalStorage`. This can be an important
    detail when using Connection.transaction or [Connection.createContext](./ConnectionBase#method-createContext),
@@ -1153,7 +1146,6 @@ Specify the default SELECT "ORDER" for the model.
 >  > Prefix a field name with `+` to specify ASCending order, i.e.
 >  > `[ "+User:id" ]`. Prefix the field name with `-` to specify
 >  > DESCending order, i.e. `[ "-User:id" ]`.
->  > eslint-disable-next-line no-unused-vars.
 
 
 <br>
@@ -1812,7 +1804,6 @@ Iterate all model fields. This is a convenience method to
 >        Array<Field> |
 >        Set<Field> |
 >        Object<string, Field> |
->         Map<string, Field>;
 >      index: string | number; // The current index into the list of fields.
 >      stop: Function;         // A method that when called will halt iteration.
 >      isStopped: Function;    // Call this method to see if iteration is about to be halted.

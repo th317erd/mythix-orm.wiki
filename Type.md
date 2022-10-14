@@ -49,7 +49,6 @@ Initialize a model instance against this type.
 >      > The database connection of the calling model instance.
 >  * `self`: `Model`
 >      > The actual model instance that is calling this method.
->      >  eslint-disable-next-line no-unused-vars.
 >
 > **Return value**: `undefined`
 
