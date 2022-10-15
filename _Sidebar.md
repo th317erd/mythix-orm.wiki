@@ -2,6 +2,7 @@
 * [Certifications](./Certifications)
 * [Connection Binding](./ConnectionBinding)
 * [Home](./Home)
+* [Models](./Models)
 * [Query Engine](./QueryEngine)
 * [TypeScript](./TypeScript)
 * [namespace ModelUtils](./ModelUtils)
