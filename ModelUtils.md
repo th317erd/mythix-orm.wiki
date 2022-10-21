@@ -44,7 +44,7 @@ Parse a fully qualified field name.
 >  > which will only be the case for a fully qualified name (i.e. `'User:email'`), or a
 >  > model name alone (i.e. `'User'`). `fieldNames` will always be an array of field names
 >  > parsed, which will generally only be one. It can be empty if no field name was provided,
->  > for example if only a model name was provided (i.e. `'User'`).</string>
+>  > for example if only a model name was provided (i.e. `'User'`).
 
 
 <br>

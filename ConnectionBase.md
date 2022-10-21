@@ -675,6 +675,41 @@ Create an index (or combo index) in the database.
 
 <br>
 
+#### **<a name="method-aggregate"></a>method `ConnectionBase::aggregate`(`query`: [QueryEngine](./QueryEngine), `literal`: [LiteralBase](./LiteralBase), `options`?: `object`): `Promise<number>`**
+Aggregate data across rows.
+
+ Though this method can be called directly, it is generally called from
+ one of [ConnectionBase.average](./ConnectionBase#method-average), [ConnectionBase.sum](./ConnectionBase#method-sum),
+ [ConnectionBase.count](./ConnectionBase#method-count), [ConnectionBase.min](./ConnectionBase#method-min),
+ or [ConnectionBase.max](./ConnectionBase#method-max), or one of the other aggregate methods
+ provided by the connection.
+
+ It takes a `query` which is used to generate a query for the underlying
+ database, and sets the query `PROJECTION` to the aggregate `literal` provided.
+ For example, a `sum` method call would call this method with a `SumLiteral`,
+ which would change the `query` projection to the expanded result of the
+ `SumLiteral`, returning the "sum" of all column values targeted by the literal field.
+ The results will then be collected, and always returned as a `number` primitive
+ to the caller.
+>
+> **Arguments**:
+>  * `query`: [QueryEngine](./QueryEngine)
+>      > The query used to select which rows to aggregate across.
+>  * `literal`: [LiteralBase](./LiteralBase)
+>      > A literal, used as the aggregate function. For example, if a
+>      >      [CountLiteral](./CountLiteral) is provided, then the count of all rows
+>      >      matching the provided query will be the result.
+>  * `options`?: `object`
+>      > Operation specific options. These will change depending on the database
+>      >      driver you are using. Please refer to the documentation for your specific
+>      >      driver for more information.
+>
+> **Return value**: `Promise<number>`
+>  > The result of the aggregate operation, as a number.
+
+
+<br>
+
 #### **<a name="method-alterColumn"></a>method `ConnectionBase::alterColumn`(`Field`: [Field](./Field), `NewField`: [Field](./Field) | `object`, `options`?: `object`): `Promise<void>`**
 Alter the specified column/field in the database.
 
@@ -732,6 +767,29 @@ Alter a table/bucket based on the provided attributes for
 >      >      of the database driver you are using for more information.
 >
 > **Return value**: `Promise<void>`
+
+
+<br>
+
+#### **<a name="method-average"></a>method `ConnectionBase::average`(`query`: [QueryEngine](./QueryEngine), `field`: [Field](./Field) | `string`, `options`?: `object`): `Promise<number>`**
+Get the average for a single column, spanning all matching rows.
+
+ This will return the average of all values in a column,
+ across all matching rows, as a `number` primitive.
+>
+> **Arguments**:
+>  * `query`: [QueryEngine](./QueryEngine)
+>      > The query used to select which rows are used to calculate the average.
+>  * `field`: [Field](./Field) | `string`
+>      > A field instance, or a fully qualified field name, used as the target
+>      >      column in the underlying database to calculate an average across all matching values.
+>  * `options`?: `object`
+>      > Operation specific options. These will change depending on the database
+>      >      driver you are using. Please refer to the documentation for your specific
+>      >      driver for more information.
+>
+> **Return value**: `Promise<number>`
+>  > The average of all matching columns.
 
 
 <br>
@@ -881,6 +939,35 @@ Convert a given "time" type object to
 >  > Generally this will be a `bigint` type that is returned,
 >  > but may be something different depending on the field and
 >  > the database itself.
+
+
+<br>
+
+#### **<a name="method-count"></a>method `ConnectionBase::count`(`query`: [QueryEngine](./QueryEngine), `field`: [Field](./Field) | `string`, `options`?: `object`): `Promise<number>`**
+Get the number of rows matching the query.
+
+ This will return the number of rows matching
+ the provided query, as a `number` primitive.
+>
+> **Notes**:
+>   * In most databases, if the `field` argument is not
+   specified, then the count operation will be across
+   all table columns (`COUNT(*)`).
+>
+> **Arguments**:
+>  * `query`: [QueryEngine](./QueryEngine)
+>      > The query used to select which rows to count.
+>  * `field`: [Field](./Field) | `string`
+>      > A field instance, or a fully qualified field name, used as the target
+>      >      column in the underlying database to count the rows. If not specified,
+>      >      then most database drivers will count across all columns (i.e. `COUNT(*)`).
+>  * `options`?: `object`
+>      > Operation specific options. These will change depending on the database
+>      >      driver you are using. Please refer to the documentation for your specific
+>      >      driver for more information.
+>
+> **Return value**: `Promise<number>`
+>  > The count (number) of all rows matching the provided query.
 
 
 <br>
@@ -1054,7 +1141,7 @@ Destroy the provided models.
 >      >      models provided don't contain a `primaryKey` field, then an exception
 >      >      will be thrown. If you have a table/bucket that has no primary key column,
 >      >      then you will need to destroy rows manually yourself using a manual query
->      >      with ConnectionBase.query, or by using the [ConnectionBase.destroy](./ConnectionBase#method-destroy) method.
+>      >      with [ConnectionBase.query](./ConnectionBase#method-query), or by using the [ConnectionBase.destroy](./ConnectionBase#method-destroy) method.
 >  * `options`?: `object`
 >      > Most of these options are database/driver specific. However, the following
 >      >      options are common across all database drivers (`skipHooks` is not supported in this context):
@@ -1066,6 +1153,38 @@ Destroy the provided models.
 >  > If you provide an array of models, then an array of models will be
 >  > returned. If you provide only a single model, then a single
 >  > model will be returned.
+
+
+<br>
+
+#### **<a name="method-dirtyFieldHelper"></a>method `ConnectionBase::dirtyFieldHelper`(`context`: `DefaultValueContext`): `any`**
+A connection specific "helper" to force "dirty" fields
+ for all models.
+
+ This method, when present on a connection, will assist in
+ defining which fields are "dirty" for a model. It is used,
+ for example, by `Types.DATETIME.Defaults.NOW.UPDATED` default values.
+ In the case presented, DATETIME fields that should always be updated
+ are always marked dirty by this method, even though they might
+ not actually be "dirty" client-side.
+
+ If this method returns _any_ value other than `undefined`, then
+ the field being operated upon will be marked "dirty" with the value
+ returned, even if the field would otherwise not be marked "dirty".
+>
+> **Arguments**:
+>  * `context`: `DefaultValueContext`
+>      > See [Field](./Field) for documentation on the `DefaultValueContext` interface.
+>
+> **Return value**: `any`
+>  > If _any_ value is returned that is not `undefined`, then the field
+>  > will be marked "dirty" with the value returned. Return `undefined`
+>  > if you do not wish to mark a specific field as "dirty". Note however
+>  > that the field _might_ actually still be dirty because the user modified
+>  > the field, in which case this method will not even be called for that field.
+>  > In short, this method is only called for fields that are not already marked
+>  > as dirty, and will force a field to be marked dirty if any value other than
+>  > `undefined` is returned.
 
 
 <br>
@@ -1306,6 +1425,23 @@ This method is very similar to [ConnectionBase._escapeID](./ConnectionBase#metho
 
 <br>
 
+#### **<a name="method-exists"></a>method `ConnectionBase::exists`(`query`: [QueryEngine](./QueryEngine), `options`?: `object`): `boolean`**
+Check if any rows match the provided `query`.
+>
+> **Arguments**:
+>  * `query`: [QueryEngine](./QueryEngine)
+>      > The query used to select rows, to check if said rows exist in the database.
+>  * `options`?: `object`
+>      > Operation specific options. These will change depending on the database
+>      >      driver you are using. Please refer to the documentation for your specific
+>      >      driver for more information.
+>
+> **Return value**: `boolean`
+>  > `true` if one or more rows match the provided query, or `false` otherwise.
+
+
+<br>
+
 #### **<a name="method-findModelField"></a>method `ConnectionBase::findModelField`(`finder`: `Function`): `Field` | `undefined`**
 Find a specific field across all registered models.
 
@@ -1356,6 +1492,34 @@ Get a value from the `AsyncLocalStorage` context.
 
 <br>
 
+#### **<a name="method-getDefaultFieldValue"></a>method `ConnectionBase::getDefaultFieldValue`(`type`: [Type](./Type), `context`: `DefaultValueContext`): `any`**
+Translate the `defaultValue` as provided by each models field's
+ into a `DEFAULT` value for the underlying database.
+
+ For example, if you were to specify a `defaultValue` for one of your
+ models field's, such as `defaultValue: Types.INTEGER.Defaults.AUTOINCREMENT`,
+ then this method would return a database specific `autoincrement` default for
+ the column defined by your field. For date/time fields, this might be a database
+ specific `NOW()` default. For non-database specific "defaults", the default value
+ as defined by your `defaultValue` on your fields is simply returned.
+>
+> **Arguments**:
+>  * `type`: [Type](./Type)
+>      > The field's `type` instance, as defined by the field itself.
+>  * `context`: `DefaultValueContext`
+>      > A `DefaultValueContext` as is normally provided to all `defaultValue` methods
+>      >      defined on [fields](./Field). See the documentation for the `defaultValue`
+>      >      property of [Field](./Field) for more information.
+>
+> **Return value**: `any`
+>  > Your defined field's `defaultValue`, intercepted, and possibly translated to
+>  > a proper value for the underlying database. It is common for many database
+>  > drivers that only date/time and auto-increment default values are intercepted
+>  > and translated. Most other "default values" are simply returned.
+
+
+<br>
+
 #### **<a name="method-getDefaultOrder"></a>method `ConnectionBase::getDefaultOrder`(`Model`: class [Model](./Model), `options`: `object`): `Array<string>`**
 Get the default order for selecting rows
  from the database. This will call the
@@ -1402,7 +1566,7 @@ Get a field by its fully qualified name,
 #### **<a name="method-getLockMode"></a>method `ConnectionBase::getLockMode`(`options`: `any`): `object`**
 This method is an internal method that parses
  the "lock mode" options passed to a call to
- Connection.transaction.
+ [Connection.transaction](./ConnectionBase#method-transaction).
 
  These might be different depending on the connection driver
  you are using. Please refer to the documentation
@@ -1411,7 +1575,7 @@ This method is an internal method that parses
 > **Arguments**:
 >  * `options`: `any`
 >      > Possibly connection specific lock options for a
->      >      connection's Connection.transaction method.
+>      >      connection's [Connection.transaction](./ConnectionBase#method-transaction) method.
 >      >      Generally this will either be a `true` value, a Model name
 >      >      (for which table to lock), or a complete lock options object,
 >      >      which generally will look something like:
@@ -1671,6 +1835,52 @@ Convert the provided Literal to a string
 
 <br>
 
+#### **<a name="method-max"></a>method `ConnectionBase::max`(`query`: [QueryEngine](./QueryEngine), `field`: [Field](./Field) | `string`, `options`?: `object`): `Promise<number>`**
+Get the maximum value for a column, spanning all matching rows.
+
+ This will return the maximum of all values in a column,
+ across all matching rows, as a `number` primitive.
+>
+> **Arguments**:
+>  * `query`: [QueryEngine](./QueryEngine)
+>      > The query used to select which rows are used to calculate the maximum.
+>  * `field`: [Field](./Field) | `string`
+>      > A field instance, or a fully qualified field name, used as the target
+>      >      column in the underlying database to find the maximum across all matching values.
+>  * `options`?: `object`
+>      > Operation specific options. These will change depending on the database
+>      >      driver you are using. Please refer to the documentation for your specific
+>      >      driver for more information.
+>
+> **Return value**: `Promise<number>`
+>  > The maximum value found across all matching rows.
+
+
+<br>
+
+#### **<a name="method-min"></a>method `ConnectionBase::min`(`query`: [QueryEngine](./QueryEngine), `field`: [Field](./Field) | `string`, `options`?: `object`): `Promise<number>`**
+Get the minimum value for a column, spanning all matching rows.
+
+ This will return the minimum of all values in a column,
+ across all matching rows, as a `number` primitive.
+>
+> **Arguments**:
+>  * `query`: [QueryEngine](./QueryEngine)
+>      > The query used to select which rows are used to calculate the minimum.
+>  * `field`: [Field](./Field) | `string`
+>      > A field instance, or a fully qualified field name, used as the target
+>      >      column in the underlying database to find the minimum across all matching values.
+>  * `options`?: `object`
+>      > Operation specific options. These will change depending on the database
+>      >      driver you are using. Please refer to the documentation for your specific
+>      >      driver for more information.
+>
+> **Return value**: `Promise<number>`
+>  > The minimum value found across all matching rows.
+
+
+<br>
+
 #### **<a name="method-parseQualifiedName"></a>method `ConnectionBase::parseQualifiedName`(`fieldName`: `string`): `object`**
 This is simply a convenience method that
  calls [ModelUtils.parseQualifiedName](./ModelUtils#function-parseQualifiedName).
@@ -1684,6 +1894,58 @@ This is simply a convenience method that
 >  > The result. See [ModelUtils.parseQualifiedName](./ModelUtils#function-parseQualifiedName) for more information.
 >
 > **See also**: [ModelUtils.parseQualifiedName](./ModelUtils#function-parseQualifiedName)
+
+
+<br>
+
+#### **<a name="method-pluck"></a>method `ConnectionBase::pluck`(`query`: [QueryEngine](./QueryEngine), `fields`: [Field](./Field) | `string` | `Array<Field>` | `Array<string>`, `options`?: `object`): `Array<any>` | `Array<Array<any>>` | `Array<object>`**
+Pluck only specific columns/fields from the
+ underlying database, using the provided `query`.
+
+ This method will return only the specified `fields`
+ from the database--as raw values--from rows matched
+ on by the provided query.
+
+ This method is often much faster than a normal `select` operation,
+ in that only the data requested will be transmitted from the database,
+ and models won't be constructed and stitched together on load. Use this
+ when you just need an "array of values" across certain columns from a table.
+>
+> **Arguments**:
+>  * `query`: [QueryEngine](./QueryEngine)
+>      > The query used to select rows from which columns will be plucked.
+>  * `fields`: [Field](./Field) | `string` | `Array<Field>` | `Array<string>`
+>      > Which fields to "pluck" from the matching rows. If an array is provided (even if
+>      >      it only contains a single field), then an array of arrays will be returned
+>      >      as the result. If a single field is provided (not an array), then an array
+>      >      of raw plucked column values will be returned instead.
+>  * `options`?: `object`
+>      > Operation specified options. These might change based on the database driver you
+>      >      are using, so please refer to your specific database driver documentation. One
+>      >      option that is common across all drivers is the `mapToObjects` boolean option.
+>      >      If `true`, then each row in the returned array will be an object instead of
+>      >      raw column values, where the property of each "row object" will be the fully
+>      >      qualified names of each field provided as the `fields` argument.
+>
+> **Return value**: `Array<any>` | `Array<Array<any>>` | `Array<object>`
+>  > If the provided `fields` argument is an array of fields
+>  > (fully qualified field names, or [Field](./Field) instances),
+>  > then the result will be an array of arrays, where each item
+>  > in the top-level array is a "row", and each sub-array is the
+>  > values for the columns (fields) specified. If a single field
+>  > is specified, then an one dimensional array is returned, where
+>  > each item is the column value for each row fetched.
+>  > For example, if we call `pluck` like: `let result = await connection.pluck(User.where.firstName.EQ('Bob'), 'User:id')`
+>  > then the `result` would look like `[ 'USER_id_1`, `USER_id_2`, ... ]`
+>  > where each value in the array is a user id. If however we call pluck like:
+>  > `let result = await connection.pluck(User.where.firstName.EQ('Bob'), [ 'User:id', 'User:firstName' ])`
+>  > then the `result` would look like `[ [ 'USER_id_1', 'Bob' ], [ 'USER_id_2', 'Bob' ], ... ]`, because
+>  > the provided `fields` is an array, an array of field values will be returned from each row.
+>  > If the `option` `mapToObjects` is `true`, then an array of objects will be returned,
+>  > where each object is a "row", and each property one of the specified fields. Note that
+>  > the properties of each returned object will be the fully qualified field name of each field
+>  > specified. So, for example, specifying a pluck field of `User:id` means that each returned
+>  > object in the array will look like `[ { 'User:id': 'USER_id_1' }, { 'User:id': 'USER_id_2' }, ... ]`.
 
 
 <br>
@@ -1771,11 +2033,43 @@ This method will prepare all provided models for
 >      >      or `isInsertOperation` for other context-specific operations.
 >
 > **Return value**: `PreparedModels`
->  > Return an object with the shape `{ models: Array<model>, dirtyFields: Array<field>, dirtyModels: Array<model> }`
+>  > Return an object with the shape `{ models: Array<Model>, dirtyFields: Array<Field>, dirtyModels: Array<Model> }`
 >  > which is known to Mythix ORM as "prepared models". Mythix ORM can understand
 >  > "prepared models" verses simple "models" in most contexts. PreparedModels are often
 >  > passed around after first receiving models from the user, so as not to "prepare" them
->  > more than once.</model></field></model>
+>  > more than once.
+
+
+<br>
+
+#### **<a name="method-query"></a>method `ConnectionBase::query`(`sql`, `options`): `database specific`**
+"raw" database/driver specific query interface.
+
+ For SQL based databases, this would send a direct
+ query string to the database. For other drivers, the
+ arguments and operations that are executed might change.
+
+ Use this method to directly interact with the underlying
+ database, in its own native query language.
+
+ The arguments and return value from this method is database/driver
+ specific. Any `options` argument the database provides are also
+ specific to the underlying database driver. However, one option
+ is common across all drivers, and this is the `logger` option. If
+ set, it is expected to have a `log` method in the provided `logger`
+ object. Oftentimes, this will simply be `{ logger: console }`, but
+ you can provided any custom `logger` instance you want, as long as it
+ has a `log` method that can be called to log the results of the query.
+ Most drivers also support a `{ logger }` option as a connection option
+ when the connection is first instantiated, which will provided logging
+ to every query that goes through the connection.
+>
+> **Arguments**:
+>  * `sql`
+>  * `options`
+>
+> **Return value**: `database specific`
+>  > A database/driver specific return value, based on the query provided.
 
 
 <br>
@@ -1901,6 +2195,45 @@ Run model hooks by name.
 > **Return value**: `Promise<Array<any>>`
 >  > The result of all model hooks. Mythix ORM ignores the return value
 >  > from model hooks, but it collects them and returns them for the user.
+
+
+<br>
+
+#### **<a name="method-select"></a>method `ConnectionBase::select`(`query`: [QueryEngine](./QueryEngine), `options`?: `object`): `AsyncGenerator<Model>`**
+Select data from the underlying database.
+
+ To select data from the database you will use this method,
+ providing a `query` as a [QueryEngine](./QueryEngine) instance.
+ The provided query will be used to generate the underlying
+ request to the database, will collect the response, and return
+ the results to the caller.
+
+ This method is an async generator method, and is designed for
+ "streaming" results from the database, one "row" at a time. Many
+ methods that call this method (such as QueryEngine.all)
+ collect all the results from the async generator to return an array
+ of results to the caller. This is because it is often tedious to
+ collect the results yourself from the async generator, and often the
+ caller simply wants a small amount of data from the database.
+ However, if you intend to fetch large amounts of data from your database,
+ it is a good idea to call this method directly, and iterate the results
+ of the async generator manually. All methods that in-turn call this
+ method (such as QueryEngine.all) will generally have a
+ `{ stream: true }` option that can be provided, causing the method to
+ return the async generator, instead of the collected results.
+>
+> **Arguments**:
+>  * `query`: [QueryEngine](./QueryEngine)
+>      > The query to run against the underlying database. This is generated
+>      >      from a [QueryEngine](./QueryEngine) interface. The result of this [QueryEngine](./QueryEngine)
+>      >      instance will then be converted to a query, or generated code to
+>      >      interact with the underlying database.
+>  * `options`?: `object`
+>      > Operation specific options. These will change depending on the database
+>      >      driver you are using. Please refer to the documentation for your specific
+>      >      driver for more information.
+>
+> **Return value**: `AsyncGenerator<Model>`
 
 
 <br>
@@ -2130,6 +2463,29 @@ Stop (shutdown) this connection.
 
 <br>
 
+#### **<a name="method-sum"></a>method `ConnectionBase::sum`(`query`: [QueryEngine](./QueryEngine), `field`: [Field](./Field) | `string`, `options`?: `object`): `Promise<number>`**
+Get the sum of all values for a column, spanning all matching rows.
+
+ This will return the sum of all values in a column,
+ across all matching rows, as a `number` primitive.
+>
+> **Arguments**:
+>  * `query`: [QueryEngine](./QueryEngine)
+>      > The query used to select which rows are used to calculate the sum.
+>  * `field`: [Field](./Field) | `string`
+>      > A field instance, or a fully qualified field name, used as the target
+>      >      column in the underlying database to find the sum of all matching values.
+>  * `options`?: `object`
+>      > Operation specific options. These will change depending on the database
+>      >      driver you are using. Please refer to the documentation for your specific
+>      >      driver for more information.
+>
+> **Return value**: `Promise<number>`
+>  > The sum of all values found across all matching rows.
+
+
+<br>
+
 #### **<a name="method-toQueryEngine"></a>method `ConnectionBase::toQueryEngine`(`value`: `any`): [QueryEngine](./QueryEngine) | `undefined`**
 This will take something that can
  be turned into a query and turn it
@@ -2155,6 +2511,74 @@ This will take something that can
 >      > The value to attempt to turn into a [QueryEngine](./QueryEngine).
 >
 > **Return value**: [QueryEngine](./QueryEngine) | `undefined`
+
+
+<br>
+
+#### **<a name="method-transaction"></a>method `ConnectionBase::transaction`(`callback`: (connection: [Connection](./ConnectionBase)) => any, `options`?: `object`): `Promise<any>`**
+Initiate a transaction (or snapshot/sub-transaction)
+ if the database driver supports transactions.
+
+ This will initiate a transaction in the underlying database,
+ if the database supports it. For SQL type databases this would
+ be a `BEGIN/COMMIT/ROLLBACK` block. If this method is called
+ when a transaction is already in-progress, then a snapshot/sub-transaction
+ will be started instead.
+
+ This method will start a transaction in the underlying database,
+ and call the provided asynchronous callback. If the callback throws
+ an error, then the transaction (or snapshot) will be automatically
+ rolled-back. There is a single `connection` argument that will be
+ provided to the callback function when called. This `connection` argument
+ will be the transaction connection itself, which for many database drivers is simply
+ the same connection the transaction was started from. At a lower-level,
+ Mythix ORM  will use an [AsyncLocalStorage](https://nodejs.org/docs/latest-v16.x/api/async_context.html)
+ context to provide the transaction connection to all code executed inside
+ the callback, so the provided `connection` argument can generally be ignored.
+ However, if [AsyncLocalStorage](https://nodejs.org/docs/latest-v16.x/api/async_context.html) isn't
+ supported in your environment, or the specific driver you are using requires that you use
+ the supplied `connection` argument, then you must use the supplied `connection`
+ for all your operations, and provide it as the `{ connection }` option to all Mythix ORM
+ calls made inside the callback.
+>
+> **Arguments**:
+>  * `callback`: (connection: [Connection](./ConnectionBase)) => any
+>      > The async callback to call for the transaction operation. This should return as quickly as
+>      >      possible to avoid deadlocks in the underlying database. Whatever value this method
+>      >      returns will be the return value from the `transaction` call itself. If an exception is
+>      >      thrown in this method, then the transaction will be automatically rolled-back. If no
+>      >      exception is thrown from this method, then when done executing, a `COMMIT` will be sent
+>      >      to the underlying database automatically for you.
+>  * `options`?: `object`
+>      > Optional database specific options to supply for the transaction operation. There are two
+>      >      options that are supported across most database drivers, and those are `connection` and `lock`.
+>      >      The `connection` option supplies the the connection to initiate the transaction from, which for
+>      >      example might be another transaction connection (initiating a sub-transaction). If no `connection`
+>      >      option is supplied, then the `connection` this method was called from is used instead. The second
+>      >      common option is `lock`, which specifies how/if to lock the table for the transaction.
+>      >      See [ConnectionBase.getLockMode](./ConnectionBase#method-getLockMode) for your specific driver for more information on this `lock` option.
+>
+> **Return value**: `Promise<any>`
+>  > Return whatever return value is returned from the provided callback.
+
+
+<br>
+
+#### **<a name="method-truncate"></a>method `ConnectionBase::truncate`(`Model`: class [Model](./Model), `options`?: `object`): `Promise<void>`**
+Truncate (erase/clear) the entire table/bucket defined
+ by the provided `Model`. All rows/objects from the underlying
+ table/bucket will be destroyed, leaving you with an empty
+ table/bucket.
+>
+> **Arguments**:
+>  * `Model`: class [Model](./Model)
+>      > The model class that defines the underlying table/bucket to wipe clean/erase.
+>  * `options`?: `object`
+>      > Operation specific options. These will change depending on the database
+>      >      driver you are using. Please refer to the documentation for your specific
+>      >      driver for more information.
+>
+> **Return value**: `Promise<void>`
 
 
 <br>
