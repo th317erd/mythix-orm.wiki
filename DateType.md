@@ -156,7 +156,7 @@ Serialize the field value.
  needs to be serialized. If a `connection` argument
  is provided, then this method will assume that the
  connection is serializing it for storage in the database.
- In this case, connection.convertDateToDBTime is
+ In this case, [Connection.convertDateToDBTime](./ConnectionBase#method-convertDateToDBTime) is
  called and provided the `value` for the connection to turn
  the date into a proper value for the underlying database.
 
@@ -171,7 +171,7 @@ Serialize the field value.
 >  * `connection`?: [Connection](./ConnectionBase)
 >      > A connection instance, which if provided, will
 >      >      proxy serialization to the underlying database connection
->      >      via the connection.convertDateToDBTime method.
+>      >      via the [Connection.convertDateToDBTime](./ConnectionBase#method-convertDateToDBTime) method.
 >
 > **Return value**: `string` | `null` | `undefined`
 

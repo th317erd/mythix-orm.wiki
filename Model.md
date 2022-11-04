@@ -142,7 +142,7 @@ Get the dirty fields of the model instance.
  [Connection](./ConnectionBase) then it will behave a little differently.
 
  The first difference is that if a model field is not marked
- as dirty, then it will be passed through connection.dirtyFieldHelper.
+ as dirty, then it will be passed through [Connection.dirtyFieldHelper](./ConnectionBase#method-dirtyFieldHelper).
  If this method returns any value other than `undefined`, then
  that value will be used as the "dirty" value for the field, and
  the field will be marked as dirty. This can be used when you
