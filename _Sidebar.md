@@ -5,6 +5,7 @@
 * [Models](./Models)
 * [Query Engine](./QueryEngine)
 * [TypeScript](./TypeScript)
+* [Types Reference](./TypesReference)
 * [namespace ModelUtils](./ModelUtils)
   * function [parseQualifiedName](./ModelUtils#function-parseQualifiedName)
 * [class BigIntType](./BigIntType)
