@@ -1124,7 +1124,7 @@ Create (insert) new models into the database.
 #### **<a name="method-static-defaultScope"></a>static method `Model::defaultScope`(`query`: [QueryEngine](./QueryEngine)): [QueryEngine](./QueryEngine)**
 One can apply a "default scope" to any model simply
  by providing this static method on the model. By
- default it will simply return the [derp](./QueryEngine)
+ default it will simply return the [QueryEngine](./QueryEngine)
  instance (a query) that it was provided.
 
  The way this works is simple. The caller provides the
