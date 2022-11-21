@@ -1075,10 +1075,14 @@ A [Connection](./ConnectionBase) instance will call
 
 <br>
 
-#### **<a name="method-static-count"></a>static method `Model::count`(`options`?: `object`): `number`**
+#### **<a name="method-static-count"></a>static method `Model::count`(`field`?: `string` | `Field`, `options`?: `object`): `number`**
 Count the rows in the database for this model.
 >
 > **Arguments**:
+>  * `field`?: `string` | `Field`
+>      > A fully qualified field name, or a `Field` instance. If supplied, this is the
+>      >      column in the table that will be counted (i.e. `COUNT(column)`). If not supplied,
+>      >      then a `COUNT(*)` type operation will be carried out.
 >  * `options`?: `object`
 >      > An "options" object to pass off to the underlying [Connection](./ConnectionBase) methods.
 >      >      If a `connection` key is specified in this object, then that will be used
@@ -1160,7 +1164,9 @@ One can apply a "default scope" to any model simply
  query as the first and only argument. The user, by
  overloading this method can then easily modify this
  provided query, changing the "default scope" whenever
- the model is used for queries. For example, let's say
+ the model is used for queries. This can be used to set
+ a default order for a model, or to set default conditions
+ to apply to any query for the model. For example, let's say
  you have a User model, and by default, you only want
  to query against Users that have their `active` column
  set to `true`. In order to do this, you could easily
@@ -1173,7 +1179,7 @@ One can apply a "default scope" to any model simply
 >      static defaultScope(baseQuery) {
 >        // `baseQuery` is equal to `User.where`
 >        // without a default scope.
->        return baseQuery.active.EQ(true);
+>        return baseQuery.active.EQ(true).ORDER.ASC('User:createdAt');
 >      }
 >    }
 >    ```
