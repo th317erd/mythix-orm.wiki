@@ -144,7 +144,11 @@ A "getter" for this field. If defined, this will be called any time
 If `true`, then this field will be indexed in the database.
     If an array is provided, then it must be an array containing
     other field names to combine with this field to create a combined
-    index. For example: `index: [ true, 'firstName', 'lastName', [ 'firstName', 'lastName' ] ]`
+    index. For example: `index: [ true, 'firstName', 'lastName', [ 'firstName', 'lastName' ] ]` would create four indexes:
+    `true` means index this field, `firstName` would create
+    the combination index `this_field_first_name`, `lastName` would create the
+    combination index `this_field_last_name`, and `[ 'firstName', 'lastName ]` would
+    create the combination index `this_field_first_name_last_name`.
 
 
 <br>
@@ -196,14 +200,6 @@ If this method is provided, then it will be called from [Model.onValidate](./Mod
     model class of the current model that is being validated. The `options` inside
     the context is simply an object containing the current options for the underlying
     connection operation.
-
-
-<br>
-
-#### **<a name="property-would-create-four-indexes"></a>property `Field::would create four indexes`: ``true` means index this field, `firstName` would create`**
-the combination index `this_field_first_name`, `lastName` would create the
-    combination index `this_field_last_name`, and `[ 'firstName', 'lastName ]` would
-    create the combination index `this_field_first_name_last_name`.
 
 
 <br>

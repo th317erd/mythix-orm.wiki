@@ -162,7 +162,6 @@
   * property [type](./Field#property-type)
   * property [unique](./Field#property-unique)
   * property [validate](./Field#property-validate)
-  * property [would create four indexes](./Field#property-would-create-four-indexes)
   * method [clone](./Field#method-clone)
   * method [constructor](./Field#method-constructor)
   * method [setModel](./Field#method-setModel)
