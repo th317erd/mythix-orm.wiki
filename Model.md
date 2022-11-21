@@ -1121,39 +1121,6 @@ Create (insert) new models into the database.
 
 <br>
 
-#### **<a name="method-static-defaultOrder"></a>static method `Model::defaultOrder`(`options`): `Array<string>` | `null`**
-Specify the default SELECT "ORDER" for the model.
- This method will be called if no "ORDER" was specified
- for any given query. This method should return an
- Array of fully qualified field names. The `options`
- argument is the current options for the specific
- query being operated on.
->
-> **Notes**:
->   * Internally, Mythix ORM will call `this.connection.defaultOrder(options)`,
-   which--if not overloaded--will simply call this method from the
-   model itself.
->   * A "fully qualified field name" in Mythix ORM means
-   a full field definition, including the model name.
-   An example of a fully qualified field name might be
-   `"User:id"`. The model name is separated from the field
-   name by a colon `:`. A short hand, *not fully qualified
-   field name* example would be simply `"id"`. Since this
-   contains no model prefix, this is "short hand", and is
-   **not** a fully qualified field name.
->
-> **Arguments**:
->  * `options`
->
-> **Return value**: `Array<string>` | `null`
->  > An array of fully qualified field names to specify the ORDER.
->  > Prefix a field name with `+` to specify ASCending order, i.e.
->  > `[ "+User:id" ]`. Prefix the field name with `-` to specify
->  > DESCending order, i.e. `[ "-User:id" ]`.
-
-
-<br>
-
 #### **<a name="method-static-defaultScope"></a>static method `Model::defaultScope`(`query`: [QueryEngine](./QueryEngine)): [QueryEngine](./QueryEngine)**
 One can apply a "default scope" to any model simply
  by providing this static method on the model. By

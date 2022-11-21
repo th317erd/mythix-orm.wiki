@@ -1523,7 +1523,7 @@ Translate the `defaultValue` as provided by each models field's
 #### **<a name="method-getDefaultOrder"></a>method `ConnectionBase::getDefaultOrder`(`Model`: class [Model](./Model), `options`: `object`): `Array<string>`**
 Get the default order for selecting rows
  from the database. This will call the
- Model's [Model.defaultOrder](./Model#method-static-defaultOrder) method
+ Model's Model.defaultOrder method
  first to see if the model specifies a default order
  for itself. If it doesn't, then the connection
  driver itself might specify a default order for

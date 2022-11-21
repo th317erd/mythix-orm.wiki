@@ -226,7 +226,6 @@
   * method [static bindConnection](./Model#method-static-bindConnection)
   * method [static count](./Model#method-static-count)
   * method [static create](./Model#method-static-create)
-  * method [static defaultOrder](./Model#method-static-defaultOrder)
   * method [static defaultScope](./Model#method-static-defaultScope)
   * method [static first](./Model#method-static-first)
   * method [static getConcreteFieldCount](./Model#method-static-getConcreteFieldCount)
