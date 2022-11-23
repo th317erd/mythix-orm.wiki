@@ -39,7 +39,7 @@ Define an "average" literal for the underlying database.
    let literal2 = new SQLiteConnection.Literals.AverageLiteral('User:age');
    ```
 **See also**: [LiteralBase](./LiteralBase)
-#### **<a name="method-static-isAggregate"></a>static method `AverageLiteral::isAggregate`(): `boolean`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/literals/average-literal.js#L48)
+#### **<a name="method-static-isAggregate"></a>static method `AverageLiteral::isAggregate`(): `boolean`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/literals/average-literal.js#L49)
 Return `true`, letting the caller know that
  this is an "aggregating literal".
 >
@@ -49,7 +49,7 @@ Return `true`, letting the caller know that
 
 <br>
 
-#### **<a name="method-toString"></a>method `AverageLiteral::toString`(`connection`?: [Connection](./ConnectionBase), `options`?: `object`)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/literals/average-literal.js#L70)
+#### **<a name="method-toString"></a>method `AverageLiteral::toString`(`connection`?: [Connection](./ConnectionBase), `options`?: `object`)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/literals/average-literal.js#L71)
 Convert this literal to a string to be used in a database query.
 
  This method proxies the conversion of this literal to the connection

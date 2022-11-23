@@ -3,7 +3,7 @@
 Base type class for all other field types.
 
 
-#### **<a name="method-castToType"></a>method `Type::castToType`(`context`: `CastToTypeContext`): `any`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/type.js#L236)
+#### **<a name="method-castToType"></a>method `Type::castToType`(`context`: `CastToTypeContext`): `any`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/type.js#L237)
 Cast a value to the underlying field type.
 
  This method is implemented differently for
@@ -33,7 +33,7 @@ Cast a value to the underlying field type.
 
 <br>
 
-#### **<a name="method-initialize"></a>method `Type::initialize`(`connection`: [Connection](./ConnectionBase), `self`: `Model`): `undefined`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/type.js#L258)
+#### **<a name="method-initialize"></a>method `Type::initialize`(`connection`: [Connection](./ConnectionBase), `self`: `Model`): `undefined`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/type.js#L259)
 Initialize a model instance against this type.
 
  Initialize is called whenever a model instance is
@@ -55,7 +55,7 @@ Initialize a model instance against this type.
 
 <br>
 
-#### **<a name="method-toConnectionType"></a>method `Type::toConnectionType`(`connection`: [Connection](./ConnectionBase), `options`?: `object`): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/type.js#L301)
+#### **<a name="method-toConnectionType"></a>method `Type::toConnectionType`(`connection`: [Connection](./ConnectionBase), `options`?: `object`): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/type.js#L302)
 Convert this type to the underlying type
  of the database driver.
 

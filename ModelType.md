@@ -118,7 +118,7 @@ A "virtual" field `type` that defines a one to one
   * Behind the scenes the relationship methods provided always apply a `LIMIT(1)` to
    any query used. This is because this relationship type is singular, so it is expected
    that only a single model can ever be returned.
-#### **<a name="method-fieldNameToOperationName"></a>method `ModelType::fieldNameToOperationName`(`field`: [Field](./Field), `operation`: `string`, `rootMethod`: `boolean`): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/virtual/model-type.js#L269)
+#### **<a name="method-fieldNameToOperationName"></a>method `ModelType::fieldNameToOperationName`(`field`: [Field](./Field), `operation`: `string`, `rootMethod`: `boolean`): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/virtual/model-type.js#L270)
 Internal method used to generate injected method names.
 
  This method likely should never be called by the user.
@@ -140,7 +140,7 @@ Internal method used to generate injected method names.
 
 <br>
 
-#### **<a name="method-initialize"></a>method `ModelType::initialize`(`connection`: [Connection](./ConnectionBase), `self`: [Model](./Model))** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/virtual/model-type.js#L288)
+#### **<a name="method-initialize"></a>method `ModelType::initialize`(`connection`: [Connection](./ConnectionBase), `self`: [Model](./Model))** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/virtual/model-type.js#L289)
 Inject type methods into the model instance.
 
  The [Type.initialize](./Type#method-initialize) method is always called

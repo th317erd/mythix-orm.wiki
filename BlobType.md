@@ -21,7 +21,7 @@
    }
    ```
 **See also**: [Type](./Type)
-#### **<a name="method-castToType"></a>method `BlobType::castToType`(`context`: [CastToTypeContext](./Type#method-castToType)): `Buffer` | `null` | `undefined`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/blob-type.js#L78)
+#### **<a name="method-castToType"></a>method `BlobType::castToType`(`context`: [CastToTypeContext](./Type#method-castToType)): `Buffer` | `null` | `undefined`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/blob-type.js#L79)
 Cast provided value to underlying type.
 
  Unlike most type casters, this doesn't
@@ -45,7 +45,7 @@ Cast provided value to underlying type.
 
 <br>
 
-#### **<a name="method-constructor"></a>method `BlobType::constructor`(`length`?: `number`): `BlobType`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/blob-type.js#L53)
+#### **<a name="method-constructor"></a>method `BlobType::constructor`(`length`?: `number`): `BlobType`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/blob-type.js#L54)
 Construct a new `BLOB` type.
 
  The `length` argument is the number
@@ -61,7 +61,7 @@ Construct a new `BLOB` type.
 
 <br>
 
-#### **<a name="method-isValidValue"></a>method `BlobType::isValidValue`(`value`: `any`): `boolean`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/blob-type.js#L99)
+#### **<a name="method-isValidValue"></a>method `BlobType::isValidValue`(`value`: `any`): `boolean`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/blob-type.js#L100)
 Check if the provided value is valid.
 
  This will check if the provided value is
@@ -77,7 +77,7 @@ Check if the provided value is valid.
 
 <br>
 
-#### **<a name="method-static-getDisplayName"></a>static method `BlobType::getDisplayName`(): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/blob-type.js#L38)
+#### **<a name="method-static-getDisplayName"></a>static method `BlobType::getDisplayName`(): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/blob-type.js#L39)
 Get the "display" name for this type.
 
  This method is called from [Model.toString](./Model#method-toString)
@@ -93,7 +93,7 @@ Get the "display" name for this type.
 
 <br>
 
-#### **<a name="method-toString"></a>method `BlobType::toString`(`connection`?: [Connection](./ConnectionBase)): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/blob-type.js#L122)
+#### **<a name="method-toString"></a>method `BlobType::toString`(`connection`?: [Connection](./ConnectionBase)): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/blob-type.js#L123)
 Stringify the type itself.
 
  If a `connection` argument is provided, then this
