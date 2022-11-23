@@ -34,6 +34,7 @@
      };
    }
    ```
+**See also**: [Type](./Type)
 #### **<a name="property-Default"></a>property `XIDType::Default`: `object` = `{ XID }`**
 `XID` is a method that can be used as the `defaultValue` of a [Field](./Field)
      to have this field auto-generate XIDs for new models.
@@ -41,7 +42,7 @@
 
 <br>
 
-#### **<a name="method-castToType"></a>method `XIDType::castToType`(`context`: [CastToTypeContext](./Type#method-castToType)): `string` | `null` | `undefined`**
+#### **<a name="method-castToType"></a>method `XIDType::castToType`(`context`: [CastToTypeContext](./Type#method-castToType)): `string` | `null` | `undefined`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/xid-type.js#L102)
 Cast provided value to underlying type.
 
  This will cast the incoming value to the
@@ -76,7 +77,7 @@ Cast provided value to underlying type.
 
 <br>
 
-#### **<a name="method-isValidValue"></a>method `XIDType::isValidValue`(`value`: `any`): `boolean`**
+#### **<a name="method-isValidValue"></a>method `XIDType::isValidValue`(`value`: `any`): `boolean`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/xid-type.js#L123)
 Check if the provided value is valid.
 
  This will check if the provided value is
@@ -91,7 +92,7 @@ Check if the provided value is valid.
 
 <br>
 
-#### **<a name="method-static-getDisplayName"></a>static method `XIDType::getDisplayName`(): `string`**
+#### **<a name="method-static-getDisplayName"></a>static method `XIDType::getDisplayName`(): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/xid-type.js#L68)
 Get the "display" name for this type.
 
  This method is called from [Model.toString](./Model#method-toString)

@@ -15,7 +15,8 @@
      };
    }
    ```
-#### **<a name="method-castToType"></a>method `CharType::castToType`(`context`: [CastToTypeContext](./Type#method-castToType)): `string` | `null` | `undefined`**
+**See also**: [Type](./Type)
+#### **<a name="method-castToType"></a>method `CharType::castToType`(`context`: [CastToTypeContext](./Type#method-castToType)): `string` | `null` | `undefined`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/char-type.js#L56)
 Cast provided value to underlying type.
 
  This will cast the incoming value to the
@@ -40,7 +41,7 @@ Cast provided value to underlying type.
 
 <br>
 
-#### **<a name="method-isValidValue"></a>method `CharType::isValidValue`(`value`: `any`): `boolean`**
+#### **<a name="method-isValidValue"></a>method `CharType::isValidValue`(`value`: `any`): `boolean`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/char-type.js#L78)
 Check if the provided value is valid.
 
  This will check if the provided value is
@@ -57,7 +58,7 @@ Check if the provided value is valid.
 
 <br>
 
-#### **<a name="method-static-getDisplayName"></a>static method `CharType::getDisplayName`(): `string`**
+#### **<a name="method-static-getDisplayName"></a>static method `CharType::getDisplayName`(): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/char-type.js#L32)
 Get the "display" name for this type.
 
  This method is called from [Model.toString](./Model#method-toString)
@@ -73,7 +74,7 @@ Get the "display" name for this type.
 
 <br>
 
-#### **<a name="method-toString"></a>method `CharType::toString`(`connection`?: [Connection](./ConnectionBase)): `string`**
+#### **<a name="method-toString"></a>method `CharType::toString`(`connection`?: [Connection](./ConnectionBase)): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/char-type.js#L101)
 Stringify the type itself.
 
  If a `connection` argument is provided, then this

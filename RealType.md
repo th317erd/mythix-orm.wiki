@@ -31,7 +31,8 @@
      };
    }
    ```
-#### **<a name="method-castToType"></a>method `RealType::castToType`(`context`: [CastToTypeContext](./Type#method-castToType)): `number` | `null` | `undefined`**
+**See also**: [Type](./Type)
+#### **<a name="method-castToType"></a>method `RealType::castToType`(`context`: [CastToTypeContext](./Type#method-castToType)): `number` | `null` | `undefined`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/real-type.js#L98)
 Cast provided value to underlying type.
 
  This will cast the incoming value to the
@@ -53,7 +54,7 @@ Cast provided value to underlying type.
 
 <br>
 
-#### **<a name="method-constructor"></a>method `RealType::constructor`(`length`?: `number` = `4`, `scale`?: `number` = `6`): `RealType`**
+#### **<a name="method-constructor"></a>method `RealType::constructor`(`length`?: `number` = `4`, `scale`?: `number` = `6`): `RealType`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/real-type.js#L74)
 Construct a new `REAL` type.
 
  The `length` argument specifies the total number of
@@ -80,7 +81,7 @@ Construct a new `REAL` type.
 
 <br>
 
-#### **<a name="method-isValidValue"></a>method `RealType::isValidValue`(`value`: `any`): `boolean`**
+#### **<a name="method-isValidValue"></a>method `RealType::isValidValue`(`value`: `any`): `boolean`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/real-type.js#L121)
 Check if the provided value is valid.
 
  This will check if the provided value is
@@ -97,7 +98,7 @@ Check if the provided value is valid.
 
 <br>
 
-#### **<a name="method-static-getDisplayName"></a>static method `RealType::getDisplayName`(): `string`**
+#### **<a name="method-static-getDisplayName"></a>static method `RealType::getDisplayName`(): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/real-type.js#L48)
 Get the "display" name for this type.
 
  This method is called from [Model.toString](./Model#method-toString)
@@ -113,7 +114,7 @@ Get the "display" name for this type.
 
 <br>
 
-#### **<a name="method-toString"></a>method `RealType::toString`(`connection`?: [Connection](./ConnectionBase)): `string`**
+#### **<a name="method-toString"></a>method `RealType::toString`(`connection`?: [Connection](./ConnectionBase)): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/real-type.js#L144)
 Stringify the type itself.
 
  If a `connection` argument is provided, then this

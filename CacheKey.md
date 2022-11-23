@@ -10,7 +10,7 @@ Used as a unique key for cache.
  key as a cache key.
 
 
-#### **<a name="method-constructor"></a>method `CacheKey::constructor`(`number`: `number`): `CacheKey`**
+#### **<a name="method-constructor"></a>method `CacheKey::constructor`(`number`: `number`): `CacheKey`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L29)
 A "number" argument is provided here
  as a way to get an "id" from a CacheKey.
  Another way to view this "number" is
@@ -26,7 +26,7 @@ A "number" argument is provided here
 
 <br>
 
-#### **<a name="method-valueOf"></a>method `CacheKey::valueOf`(): `number`**
+#### **<a name="method-valueOf"></a>method `CacheKey::valueOf`(): `number`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L37)
 Return the "number" or "version"
  of this CacheKey.
 >
