@@ -15,7 +15,7 @@
  be a fully qualified field name, but `'firstName'` would not be.
 
  Client-side storage for this field will be backed by
- the same type as the field the foreign key targets.
+ the same type as the field the foreign key targets. [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/foreign-key-type.js#L47)
 
 
 **Example**:

@@ -15,7 +15,7 @@
  `{ strict: true }` argument to the constructor when
  defining the type, and in this case it will instead
  use JavaScript's [BigInt](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/BigInt)
- type to store this value client-side.
+ type to store this value client-side. [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/bigint-type.js#L49)
 
 
 **Example**:
@@ -38,7 +38,7 @@
    IDs in its [mythix-orm-sqlite](https://www.npmjs.com/package/mythix-orm-sqlite)
    driver. You can read more about it in the documentation.
 **See also**: [Type](./Type)
-#### **<a name="property-Default"></a>property `BigIntType::Default`: `object` = `{ AUTO_INCREMENT }`**
+#### **<a name="property-Default"></a>property `BigIntType::Default`: `object` = `{ AUTO_INCREMENT }`** 
 `AUTO_INCREMENT` is a method that can be used as the `defaultValue` of a [Field](./Field)
      to have this field auto-increment in the underlying database.
 

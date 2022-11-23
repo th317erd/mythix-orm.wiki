@@ -7,7 +7,7 @@ Used as a unique key for cache.
  object on Models that will change
  when they are dirty. This will allow
  downstream libraries to use this "dirty"
- key as a cache key.
+ key as a cache key. [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L19)
 
 
 #### **<a name="method-constructor"></a>method `CacheKey::constructor`(`number`: `number`): `CacheKey`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L29)

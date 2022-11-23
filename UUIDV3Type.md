@@ -16,7 +16,7 @@
 
  See the [uuid](https://www.npmjs.com/package/uuid)
  module to properly understand the options for this
- field type.
+ field type. [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/uuid-v3-type.js#L55)
 
 
 **Example**:
@@ -42,7 +42,7 @@
    }
    ```
 **See also**: [Type](./Type)
-#### **<a name="property-Default"></a>property `UUIDV3Type::Default`: `object` = `{ UUIDV3 }`**
+#### **<a name="property-Default"></a>property `UUIDV3Type::Default`: `object` = `{ UUIDV3 }`** 
 `UUIDV3` is a method that can be used as the `defaultValue` of a [Field](./Field)
      to have this field auto-generate UUIDs for new models.
 

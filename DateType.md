@@ -12,7 +12,7 @@
  this type. **This is a client-side format only**. It doesn't
  specify the format for storing the value in the database. Instead
  it is used to parse provided date strings, and when serializing the
- field (for example via [Model.toJSON](./Model#method-toJSON)).
+ field (for example via [Model.toJSON](./Model#method-toJSON)). [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/date-type.js#L49)
 
 
 **Example**:
@@ -28,7 +28,7 @@
   * A `BigInt` timestamp is used to store the date
    in the underlying database.
 **See also**: [Type](./Type)
-#### **<a name="property-Default"></a>property `DateType::Default`: `object` = `{ NOW }`**
+#### **<a name="property-Default"></a>property `DateType::Default`: `object` = `{ NOW }`** 
 `NOW` is a method that can be used as the `defaultValue` of a [Field](./Field)
      to have this field use "NOW" time. There are a number of different ways
      to use this `defaultValue` method. If you use just `Types.DATE.Default.NOW`,

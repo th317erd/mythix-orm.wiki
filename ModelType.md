@@ -47,7 +47,7 @@ A "virtual" field `type` that defines a one to one
  default implementations. For example, you could define a `getPrimaryRole` method on your model class,
  and from that call the "super" method simply by calling `this._getPrimaryRole`. This is required because
  with method injection `super` doesn't actually exist, because the method was injected, instead of being
- defined on the model class's prototype.
+ defined on the model class's prototype. [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/virtual/model-type.js#L247)
 
 
 **Example**:

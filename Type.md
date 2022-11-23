@@ -1,6 +1,6 @@
 # class `Type`
 
-Base type class for all other field types.
+Base type class for all other field types. [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/type.js#L6)
 
 
 #### **<a name="method-castToType"></a>method `Type::castToType`(`context`: `CastToTypeContext`): `any`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/type.js#L236)

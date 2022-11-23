@@ -6,7 +6,7 @@
  underlying database driver, usually a "VARCHAR" type.
 
  If no "length" is specified when you create the type,
- then a default length of `256` is assumed.
+ then a default length of `256` is assumed. [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/string-type.js#L26)
 
 
 **Example**:

@@ -14,7 +14,7 @@
  any prefix you provide.
 
  This type uses the [xid-js](https://www.npmjs.com/package/xid-js)
- module to generate XIDs.
+ module to generate XIDs. [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/xid-type.js#L46)
 
 
 **Example**:
@@ -35,7 +35,7 @@
    }
    ```
 **See also**: [Type](./Type)
-#### **<a name="property-Default"></a>property `XIDType::Default`: `object` = `{ XID }`**
+#### **<a name="property-Default"></a>property `XIDType::Default`: `object` = `{ XID }`** 
 `XID` is a method that can be used as the `defaultValue` of a [Field](./Field)
      to have this field auto-generate XIDs for new models.
 

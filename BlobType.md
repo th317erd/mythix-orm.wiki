@@ -8,7 +8,7 @@
  field will be a `Buffer` instance. If it isn't it
  will throw an error when `castToType` is called.
  `null` and `undefined` are also acceptable values
- for a BlobType field.
+ for a BlobType field. [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/blob-type.js#L26)
 
 
 **Example**:

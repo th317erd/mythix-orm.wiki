@@ -10,7 +10,7 @@
  used in the backing storage of the field value. Each database
  driver will interpret this `length` differently. For example,
  a MySQL driver may choose to use a `TINYINT`, `SMALLINT`, a
- `MEDIUMINT` based on the number of bytes specified.
+ `MEDIUMINT` based on the number of bytes specified. [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/integer-type.js#L38)
 
 
 **Example**:
@@ -28,7 +28,7 @@
    }
    ```
 **See also**: [Type](./Type)
-#### **<a name="property-Default"></a>property `IntegerType::Default`: `object` = `{ AUTO_INCREMENT }`**
+#### **<a name="property-Default"></a>property `IntegerType::Default`: `object` = `{ AUTO_INCREMENT }`** 
 `AUTO_INCREMENT` is a method that can be used as the `defaultValue` of a [Field](./Field)
      to have this field auto-increment in the underlying database.
 

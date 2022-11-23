@@ -30,7 +30,7 @@ A field type that serializes and deserializes raw objects.
  `SerializedType`, and overload the `isDirty` method, or provided
  an `isDirty` method to the field `options` to check
  for dirtiness yourself, based on what makes sense with your
- serializing algorithm.
+ serializing algorithm. [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/serialized-type.js#L38)
 
 
 **See also**: [Type](./Type)

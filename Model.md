@@ -4,7 +4,7 @@ The base Model class for Mythix ORM.
  Every Mythix ORM model should inherit
  from this class. This class provides
  support for all model operations in
- Mythix ORM.
+ Mythix ORM. [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L138)
 
 
 **Notes**:

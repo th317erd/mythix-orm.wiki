@@ -34,22 +34,22 @@ ConnectionBase is the base class that
  4. `disconnect` - Commonly fired when a connection is disconnected
 
  *This is just an example of common connection driver events.
- Please see documentation for your specific database connection for the proper events.*
+ Please see documentation for your specific database connection for the proper events.* [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L64)
 
 
-#### **<a name="property-_isMythixConnection"></a>static property `ConnectionBase::_isMythixConnection`: `boolean`**
+#### **<a name="property-_isMythixConnection"></a>static property `ConnectionBase::_isMythixConnection`: `boolean`** 
 Helper for type checking methods. Should always be `true`.
 
 
 <br>
 
-#### **<a name="property-dialect"></a>property `ConnectionBase::dialect`: `string`**
+#### **<a name="property-dialect"></a>property `ConnectionBase::dialect`: `string`** 
 The dialect of the database, i.e. `'sqlite'`, or `'postgresql'`.
 
 
 <br>
 
-#### **<a name="property-Literals"></a>static property `ConnectionBase::Literals`: `Literals`**
+#### **<a name="property-Literals"></a>static property `ConnectionBase::Literals`: `Literals`** 
 All default Mythix ORM literal classes,
      provided for convenient access.
 
