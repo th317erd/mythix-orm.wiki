@@ -45,7 +45,7 @@
 
 <br>
 
-#### **<a name="method-castToType"></a>method `BigIntType::castToType`(`context`: [CastToTypeContext](./Type#method-castToType)): `number` | `BigInt` | `null` | `undefined`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/bigint-type.js#L131)
+#### **<a name="method-castToType"></a>method `BigIntType::castToType`(`context`: [CastToTypeContext](./Type#method-castToType)): `number` | `BigInt` | `null` | `undefined`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/bigint-type.js#L130)
 Cast provided value to underlying type.
 
  This will cast the incoming value to the
@@ -68,7 +68,7 @@ Cast provided value to underlying type.
 
 <br>
 
-#### **<a name="method-constructor"></a>method `BigIntType::constructor`(`length`?: `number` = `8`, `options`?: `object`): `BigIntType`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/bigint-type.js#L96)
+#### **<a name="method-constructor"></a>method `BigIntType::constructor`(`length`?: `number` = `8`, `options`?: `object`): `BigIntType`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/bigint-type.js#L95)
 Construct a new `BIGINT` type.
 
  The `length` argument--as on all
@@ -99,7 +99,7 @@ Construct a new `BIGINT` type.
 
 <br>
 
-#### **<a name="method-isValidValue"></a>method `BigIntType::isValidValue`(`value`: `any`): `boolean`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/bigint-type.js#L154)
+#### **<a name="method-isValidValue"></a>method `BigIntType::isValidValue`(`value`: `any`): `boolean`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/bigint-type.js#L153)
 Check if the provided value is valid.
 
  This will check if the provided value is
@@ -116,7 +116,7 @@ Check if the provided value is valid.
 
 <br>
 
-#### **<a name="method-static-getDisplayName"></a>static method `BigIntType::getDisplayName`(): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/bigint-type.js#L66)
+#### **<a name="method-static-getDisplayName"></a>static method `BigIntType::getDisplayName`(): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/bigint-type.js#L65)
 Get the "display" name for this type.
 
  This method is called from [Model.toString](./Model#method-toString)
@@ -132,7 +132,7 @@ Get the "display" name for this type.
 
 <br>
 
-#### **<a name="method-toString"></a>method `BigIntType::toString`(`connection`?: [Connection](./ConnectionBase)): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/bigint-type.js#L179)
+#### **<a name="method-toString"></a>method `BigIntType::toString`(`connection`?: [Connection](./ConnectionBase)): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/bigint-type.js#L178)
 Stringify the type itself.
 
  If a `connection` argument is provided, then this

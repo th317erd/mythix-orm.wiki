@@ -35,7 +35,7 @@
 
 <br>
 
-#### **<a name="method-castToType"></a>method `IntegerType::castToType`(`context`: [CastToTypeContext](./Type#method-castToType)): `number` | `null` | `undefined`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/integer-type.js#L98)
+#### **<a name="method-castToType"></a>method `IntegerType::castToType`(`context`: [CastToTypeContext](./Type#method-castToType)): `number` | `null` | `undefined`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/integer-type.js#L97)
 Cast provided value to underlying type.
 
  This will cast the incoming value to the
@@ -57,7 +57,7 @@ Cast provided value to underlying type.
 
 <br>
 
-#### **<a name="method-constructor"></a>method `IntegerType::constructor`(`length`?: `number`): `IntegerType`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/integer-type.js#L75)
+#### **<a name="method-constructor"></a>method `IntegerType::constructor`(`length`?: `number`): `IntegerType`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/integer-type.js#L74)
 Construct a new `BIGINT` type.
 
  The `length` argument--as on all
@@ -78,7 +78,7 @@ Construct a new `BIGINT` type.
 
 <br>
 
-#### **<a name="method-isValidValue"></a>method `IntegerType::isValidValue`(`value`: `any`): `boolean`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/integer-type.js#L121)
+#### **<a name="method-isValidValue"></a>method `IntegerType::isValidValue`(`value`: `any`): `boolean`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/integer-type.js#L120)
 Check if the provided value is valid.
 
  This will check if the provided value is
@@ -95,7 +95,7 @@ Check if the provided value is valid.
 
 <br>
 
-#### **<a name="method-static-getDisplayName"></a>static method `IntegerType::getDisplayName`(): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/integer-type.js#L55)
+#### **<a name="method-static-getDisplayName"></a>static method `IntegerType::getDisplayName`(): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/integer-type.js#L54)
 Get the "display" name for this type.
 
  This method is called from [Model.toString](./Model#method-toString)
@@ -111,7 +111,7 @@ Get the "display" name for this type.
 
 <br>
 
-#### **<a name="method-toString"></a>method `IntegerType::toString`(`connection`?: [Connection](./ConnectionBase)): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/integer-type.js#L144)
+#### **<a name="method-toString"></a>method `IntegerType::toString`(`connection`?: [Connection](./ConnectionBase)): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/integer-type.js#L143)
 Stringify the type itself.
 
  If a `connection` argument is provided, then this

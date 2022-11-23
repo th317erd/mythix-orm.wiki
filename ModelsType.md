@@ -114,7 +114,7 @@ A "virtual" field `type` that defines a one to many,
    thing that will exist on your model will be the relational methods injected by this type.
    Said another way, and using the examples provided, there will be no "roles" attribute
    on your `User` model.
-#### **<a name="method-fieldNameToOperationName"></a>method `ModelsType::fieldNameToOperationName`(`field`: [Field](./Field), `operation`: `string`, `rootMethod`: `boolean`): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/virtual/models-type.js#L387)
+#### **<a name="method-fieldNameToOperationName"></a>method `ModelsType::fieldNameToOperationName`(`field`: [Field](./Field), `operation`: `string`, `rootMethod`: `boolean`): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/virtual/models-type.js#L386)
 Internal method used to generate injected method names.
 
  This method likely should never be called by the user.
@@ -136,7 +136,7 @@ Internal method used to generate injected method names.
 
 <br>
 
-#### **<a name="method-initialize"></a>method `ModelsType::initialize`(`connection`: [Connection](./ConnectionBase), `self`: [Model](./Model))** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/virtual/models-type.js#L410)
+#### **<a name="method-initialize"></a>method `ModelsType::initialize`(`connection`: [Connection](./ConnectionBase), `self`: [Model](./Model))** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/virtual/models-type.js#L409)
 Inject type methods into the model instance.
 
  The [Type.initialize](./Type#method-initialize) method is always called

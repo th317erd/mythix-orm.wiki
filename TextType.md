@@ -27,7 +27,7 @@
    }
    ```
 **See also**: [Type](./Type)
-#### **<a name="method-castToType"></a>method `TextType::castToType`(`context`: [CastToTypeContext](./Type#method-castToType)): `string` | `null` | `undefined`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/text-type.js#L84)
+#### **<a name="method-castToType"></a>method `TextType::castToType`(`context`: [CastToTypeContext](./Type#method-castToType)): `string` | `null` | `undefined`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/text-type.js#L83)
 Cast provided value to underlying type.
 
  This will cast the incoming value to the
@@ -49,7 +49,7 @@ Cast provided value to underlying type.
 
 <br>
 
-#### **<a name="method-constructor"></a>method `TextType::constructor`(`length`?: `number`): `StringType`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/text-type.js#L61)
+#### **<a name="method-constructor"></a>method `TextType::constructor`(`length`?: `number`): `StringType`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/text-type.js#L60)
 Construct a new `TEXT` type.
 
  The `length` argument specifies
@@ -65,7 +65,7 @@ Construct a new `TEXT` type.
 
 <br>
 
-#### **<a name="method-isValidValue"></a>method `TextType::isValidValue`(`value`: `any`): `boolean`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/text-type.js#L103)
+#### **<a name="method-isValidValue"></a>method `TextType::isValidValue`(`value`: `any`): `boolean`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/text-type.js#L102)
 Check if the provided value is valid.
 
  This will check if the provided value is
@@ -82,7 +82,7 @@ Check if the provided value is valid.
 
 <br>
 
-#### **<a name="method-static-getDisplayName"></a>static method `TextType::getDisplayName`(): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/text-type.js#L46)
+#### **<a name="method-static-getDisplayName"></a>static method `TextType::getDisplayName`(): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/text-type.js#L45)
 Get the "display" name for this type.
 
  This method is called from [Model.toString](./Model#method-toString)
@@ -98,7 +98,7 @@ Get the "display" name for this type.
 
 <br>
 
-#### **<a name="method-toString"></a>method `TextType::toString`(`connection`?: [Connection](./ConnectionBase)): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/text-type.js#L126)
+#### **<a name="method-toString"></a>method `TextType::toString`(`connection`?: [Connection](./ConnectionBase)): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/text-type.js#L125)
 Stringify the type itself.
 
  If a `connection` argument is provided, then this

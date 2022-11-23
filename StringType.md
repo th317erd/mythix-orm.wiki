@@ -20,7 +20,7 @@
    }
    ```
 **See also**: [Type](./Type)
-#### **<a name="method-castToType"></a>method `StringType::castToType`(`context`: [CastToTypeContext](./Type#method-castToType)): `string` | `null` | `undefined`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/string-type.js#L77)
+#### **<a name="method-castToType"></a>method `StringType::castToType`(`context`: [CastToTypeContext](./Type#method-castToType)): `string` | `null` | `undefined`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/string-type.js#L76)
 Cast provided value to underlying type.
 
  This will cast the incoming value to the
@@ -42,7 +42,7 @@ Cast provided value to underlying type.
 
 <br>
 
-#### **<a name="method-constructor"></a>method `StringType::constructor`(`length`?: `number`): `StringType`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/string-type.js#L54)
+#### **<a name="method-constructor"></a>method `StringType::constructor`(`length`?: `number`): `StringType`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/string-type.js#L53)
 Construct a new `STRING` type.
 
  The `length` argument specifies
@@ -58,7 +58,7 @@ Construct a new `STRING` type.
 
 <br>
 
-#### **<a name="method-isValidValue"></a>method `StringType::isValidValue`(`value`: `any`): `boolean`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/string-type.js#L96)
+#### **<a name="method-isValidValue"></a>method `StringType::isValidValue`(`value`: `any`): `boolean`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/string-type.js#L95)
 Check if the provided value is valid.
 
  This will check if the provided value is
@@ -75,7 +75,7 @@ Check if the provided value is valid.
 
 <br>
 
-#### **<a name="method-static-getDisplayName"></a>static method `StringType::getDisplayName`(): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/string-type.js#L39)
+#### **<a name="method-static-getDisplayName"></a>static method `StringType::getDisplayName`(): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/string-type.js#L38)
 Get the "display" name for this type.
 
  This method is called from [Model.toString](./Model#method-toString)
@@ -91,7 +91,7 @@ Get the "display" name for this type.
 
 <br>
 
-#### **<a name="method-toString"></a>method `StringType::toString`(`connection`?: [Connection](./ConnectionBase)): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/string-type.js#L119)
+#### **<a name="method-toString"></a>method `StringType::toString`(`connection`?: [Connection](./ConnectionBase)): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/string-type.js#L118)
 Stringify the type itself.
 
  If a `connection` argument is provided, then this

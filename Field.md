@@ -204,7 +204,7 @@ If this method is provided, then it will be called from [Model.onValidate](./Mod
 
 <br>
 
-#### **<a name="method-clone"></a>method `Field::clone`(): [Field](./Field)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/field.js#L271)
+#### **<a name="method-clone"></a>method `Field::clone`(): [Field](./Field)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/field.js#L270)
 Clone this field instance.
 >
 > **Return value**: [Field](./Field)
@@ -213,7 +213,7 @@ Clone this field instance.
 
 <br>
 
-#### **<a name="method-constructor"></a>method `Field::constructor`(`fieldDescription`: `object` | [Field](./Field)): [Field](./Field)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/field.js#L257)
+#### **<a name="method-constructor"></a>method `Field::constructor`(`fieldDescription`: `object` | [Field](./Field)): [Field](./Field)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/field.js#L256)
 Construct a Field.
 
  This method will create a new instance of [Field](./Field).
@@ -230,7 +230,7 @@ Construct a Field.
 
 <br>
 
-#### **<a name="method-setModel"></a>method `Field::setModel`(`Model`: class [Model](./Model)): `undefined`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/field.js#L284)
+#### **<a name="method-setModel"></a>method `Field::setModel`(`Model`: class [Model](./Model)): `undefined`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/field.js#L283)
 Set the parent [Model](./Model) class
  for this field.
 >
@@ -243,7 +243,7 @@ Set the parent [Model](./Model) class
 
 <br>
 
-#### **<a name="method-static-isField"></a>static method `Field::isField`(`value`: `any`): `boolean`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/field.js#L225)
+#### **<a name="method-static-isField"></a>static method `Field::isField`(`value`: `any`): `boolean`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/field.js#L224)
 Check if the provided `value` is
  a [Field](./Field) instance.
 
@@ -269,7 +269,7 @@ Check if the provided `value` is
 
 <br>
 
-#### **<a name="method-static-isFieldClass"></a>static method `Field::isFieldClass`(`value`: `any`): `boolean`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/field.js#L191)
+#### **<a name="method-static-isFieldClass"></a>static method `Field::isFieldClass`(`value`: `any`): `boolean`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/field.js#L190)
 Check if the provided `value` is
  a [Field](./Field) class.
 
