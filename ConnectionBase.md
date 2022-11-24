@@ -1,4 +1,4 @@
-# class `ConnectionBase` extends `EventEmitter`
+# class `ConnectionBase` extends `EventEmitter` [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L64)
 
 ConnectionBase is the base class that
  all connection classes should inherit from.
@@ -34,7 +34,7 @@ ConnectionBase is the base class that
  4. `disconnect` - Commonly fired when a connection is disconnected
 
  *This is just an example of common connection driver events.
- Please see documentation for your specific database connection for the proper events.* [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L64)
+ Please see documentation for your specific database connection for the proper events.*
 
 
 #### **<a name="property-_isMythixConnection"></a>static property `ConnectionBase::_isMythixConnection`: `boolean`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L71)

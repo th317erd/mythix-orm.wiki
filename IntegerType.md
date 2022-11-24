@@ -1,4 +1,4 @@
-# class `IntegerType` extends `Type`
+# class `IntegerType` extends `Type` [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/integer-type.js#L38)
 
 `INTEGER` type.
 
@@ -10,7 +10,7 @@
  used in the backing storage of the field value. Each database
  driver will interpret this `length` differently. For example,
  a MySQL driver may choose to use a `TINYINT`, `SMALLINT`, a
- `MEDIUMINT` based on the number of bytes specified. [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/integer-type.js#L38)
+ `MEDIUMINT` based on the number of bytes specified.
 
 
 **Example**:

@@ -1,4 +1,4 @@
-# class `UUIDV1Type` extends `UUIDBaseType`
+# class `UUIDV1Type` extends `UUIDBaseType` [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/uuid-v1-type.js#L59)
 
 `UUID` (version 1) type.
 
@@ -16,7 +16,7 @@
 
  See the [uuid](https://www.npmjs.com/package/uuid)
  module to properly understand the options for this
- field type. [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/uuid-v1-type.js#L59)
+ field type.
 
 
 **Example**:

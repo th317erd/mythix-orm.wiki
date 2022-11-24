@@ -1,4 +1,4 @@
-# class `AverageLiteral` extends `LiteralFieldBase`
+# class `AverageLiteral` extends `LiteralFieldBase` [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/literals/average-literal.js#L42)
 
 Define an "average" literal for the underlying database.
 
@@ -28,7 +28,7 @@ Define an "average" literal for the underlying database.
  is an `options` object, that generally contains connection-specific (and operation-specific) options...
  however, there are common options that can be supplied, such as `as: string;` which allows you to
  define an alias for the defined field, and `noProjectionAliases: boolean;`, which allows you to disable
- the column alias entirely. [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/literals/average-literal.js#L42)
+ the column alias entirely.
 
 
 **Example**:

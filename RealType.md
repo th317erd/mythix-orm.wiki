@@ -1,4 +1,4 @@
-# class `RealType` extends `Type`
+# class `RealType` extends `Type` [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/real-type.js#L36)
 
 `REAL` type.
  Also known as `FLOAT`, or `DOUBLE` in some databases.
@@ -18,7 +18,7 @@
  essentially mean that you want an integer (no decimal places),
  whereas a `scale` of `2` would mean you want two decimal places.
  It is important to call out that different database drivers
- may interpret and use these values differently. [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/real-type.js#L36)
+ may interpret and use these values differently.
 
 
 **Example**:

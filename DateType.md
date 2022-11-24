@@ -1,4 +1,4 @@
-# class `DateType` extends `Type`
+# class `DateType` extends `Type` [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/date-type.js#L49)
 
 `DATE` type.
 
@@ -12,7 +12,7 @@
  this type. **This is a client-side format only**. It doesn't
  specify the format for storing the value in the database. Instead
  it is used to parse provided date strings, and when serializing the
- field (for example via [Model.toJSON](./Model#method-toJSON)). [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/date-type.js#L49)
+ field (for example via [Model.toJSON](./Model#method-toJSON)).
 
 
 **Example**:

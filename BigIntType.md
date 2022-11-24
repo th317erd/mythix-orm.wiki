@@ -1,4 +1,4 @@
-# class `BigIntType` extends `Type`
+# class `BigIntType` extends `Type` [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/bigint-type.js#L49)
 
 `BIGINT` type.
 
@@ -15,7 +15,7 @@
  `{ strict: true }` argument to the constructor when
  defining the type, and in this case it will instead
  use JavaScript's [BigInt](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/BigInt)
- type to store this value client-side. [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/bigint-type.js#L49)
+ type to store this value client-side.
 
 
 **Example**:

@@ -1,4 +1,4 @@
-# class `TextType` extends `Type`
+# class `TextType` extends `Type` [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/text-type.js#L33)
 
 `TEXT` type.
 
@@ -13,7 +13,7 @@
  outside of the engine in a separate file space, and
  so this type can be a little slower than other types,
  however the tradeoff is that you can store a large
- amount of text. [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/text-type.js#L33)
+ amount of text.
 
 
 **Example**:

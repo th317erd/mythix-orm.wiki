@@ -1,6 +1,6 @@
-# class `Type`
+# class `Type` [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/type.js#L6)
 
-Base type class for all other field types. [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/type.js#L6)
+Base type class for all other field types.
 
 
 #### **<a name="property-_isMythixFieldType"></a>static property `Type::_isMythixFieldType`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/type.js#L15)

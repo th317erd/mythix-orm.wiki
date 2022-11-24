@@ -1,8 +1,8 @@
-# class `BooleanType` extends `Type`
+# class `BooleanType` extends `Type` [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/boolean-type.js#L18)
 
 `BOOLEAN` type.
 
- This represents a "boolean" type for the underlying database. [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/boolean-type.js#L18)
+ This represents a "boolean" type for the underlying database.
 
 
 **Example**:

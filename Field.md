@@ -1,8 +1,8 @@
-# class `Field`
+# class `Field` [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/field.js#L165)
 
 Field class, that holds the properties
  of all field descriptors that define
- the model's fields. [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/field.js#L165)
+ the model's fields.
 
 
 

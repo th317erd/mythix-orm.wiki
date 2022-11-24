@@ -1,4 +1,4 @@
-# class `CacheKey`
+# class `CacheKey` [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L19)
 
 Used as a unique key for cache.
  Caches will generally be stored in
@@ -7,7 +7,7 @@ Used as a unique key for cache.
  object on Models that will change
  when they are dirty. This will allow
  downstream libraries to use this "dirty"
- key as a cache key. [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L19)
+ key as a cache key.
 
 
 #### **<a name="method-constructor"></a>method `CacheKey::constructor`(`number`: `number`): `CacheKey`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L29)

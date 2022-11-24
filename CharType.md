@@ -1,9 +1,9 @@
-# class `CharType` extends `Type`
+# class `CharType` extends `Type` [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/char-type.js#L20)
 
 `CHAR` type.
 
  This represents a "char" type for the underlying database,
- which is a single character. [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/char-type.js#L20)
+ which is a single character.
 
 
 **Example**:

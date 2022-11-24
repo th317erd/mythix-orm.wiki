@@ -1,4 +1,4 @@
-# class `XIDType` extends `UUIDBaseType`
+# class `XIDType` extends `UUIDBaseType` [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/xid-type.js#L46)
 
 `XID` type.
 
@@ -14,7 +14,7 @@
  any prefix you provide.
 
  This type uses the [xid-js](https://www.npmjs.com/package/xid-js)
- module to generate XIDs. [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/xid-type.js#L46)
+ module to generate XIDs.
 
 
 **Example**:
