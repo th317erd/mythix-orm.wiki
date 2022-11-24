@@ -7,10 +7,10 @@ Used as a unique key for cache.
  object on Models that will change
  when they are dirty. This will allow
  downstream libraries to use this "dirty"
- key as a cache key. [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L19)
+ key as a cache key. <a href="https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L19">📜</a>
 
 
-#### **<a name="method-constructor"></a>method `CacheKey::constructor`(`number`: `number`): `CacheKey`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L29)
+#### **<a name="method-constructor"></a>method `CacheKey::constructor`(`number`: `number`): `CacheKey`** <a href="https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L29">📜</a>
 A "number" argument is provided here
  as a way to get an "id" from a CacheKey.
  Another way to view this "number" is
@@ -26,7 +26,7 @@ A "number" argument is provided here
 
 <br>
 
-#### **<a name="method-valueOf"></a>method `CacheKey::valueOf`(): `number`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L37)
+#### **<a name="method-valueOf"></a>method `CacheKey::valueOf`(): `number`** <a href="https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L37">📜</a>
 Return the "number" or "version"
  of this CacheKey.
 >
