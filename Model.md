@@ -574,7 +574,7 @@ Checks if the primary key's value is valid.
  and provided with the current value of the
  primary key field.
 
- Type.isValidValue
+ [Type.isValidValue](./Type#method-isValidValue)
  is commonly implemented to be a strict check
  against the type. `null` will generally
  return `false` for an `isValidValue` call, however
@@ -2087,7 +2087,7 @@ Return a raw Object of the model's attributes,
 > **Return value**: `object`
 >  > All model attributes, ready to be serialized.
 >
-> **See also**: Type.serialize
+> **See also**: [Type.serialize](./Type#method-serialize)
 
 
 
