@@ -14,7 +14,9 @@
      };
    }
    ```
+
 **See also**: [Type](./Type)
+
 #### **<a name="method-castToType"></a>method `BooleanType::castToType`(`context`: [CastToTypeContext](./Type#method-castToType)): `boolean` | `null` | `undefined`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/boolean-type.js#L56)
 Cast provided value to underlying type.
 

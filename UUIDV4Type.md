@@ -41,7 +41,9 @@
      };
    }
    ```
+
 **See also**: [Type](./Type)
+
 #### **<a name="property-Default"></a>property `UUIDV4Type::Default`: `object` = `{ UUIDV4 }`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/uuid-v4-type.js#L56)
 `UUIDV4` is a method that can be used as the `defaultValue` of a [Field](./Field)
      to have this field auto-generate UUIDs for new models.

@@ -250,6 +250,7 @@ Get a field's value. Calling this is no different
 > **See also**: [Field](./Field)
 
 
+
 <br>
 
 #### **<a name="method-_initializeFieldData"></a>method `Model::_initializeFieldData`(`fieldName`: `string`, `field`: [Field](./Field), `fieldValue`: `any`, `data`: `object`)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L2208)
@@ -344,6 +345,7 @@ Set a field's value. Calling this is no different
 > **Return value**: `undefined`
 >
 > **See also**: [Field](./Field)
+
 
 
 <br>
@@ -1224,6 +1226,7 @@ Finalize a query before using it for database operations.
 > **See also**: [Connection.finalizeQuery](./ConnectionBase#method-finalizeQuery)
 
 
+
 <br>
 
 #### **<a name="method-static-first"></a>static method `Model::first`(`limit`?: `number` = `1`, `options`?: `object`): [Model](./Model) | Array<[Model](./Model)>** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L1804)
@@ -1519,6 +1522,7 @@ Get the plural model name for this model. By default
 > **See also**: **static** [Model.getSingularName](./Model#method-static-getSingularName)
 
 
+
 <br>
 
 #### **<a name="method-static-getPrimaryKeyField"></a>static method `Model::getPrimaryKeyField`(): [Field](./Field)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L1519)
@@ -1606,6 +1610,7 @@ Get the singular model name for this model. By default
 >  > The name the model in singular form.
 >
 > **See also**: **static** [Model.getPluralModelName](./Model#method-static-getPluralModelName), **static** [Model.getModelName](./Model#method-static-getModelName)
+
 
 
 <br>
@@ -2083,6 +2088,7 @@ Return a raw Object of the model's attributes,
 >  > All model attributes, ready to be serialized.
 >
 > **See also**: Type.serialize
+
 
 
 <br>

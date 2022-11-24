@@ -32,7 +32,9 @@
      };
    }
    ```
+
 **See also**: [Type](./Type)
+
 #### **<a name="method-castToType"></a>method `NumericType::castToType`(`context`: [CastToTypeContext](./Type#method-castToType)): `number` | `null` | `undefined`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/numeric-type.js#L102)
 Cast provided value to underlying type.
 

@@ -1567,6 +1567,7 @@ Finalize a query before using it for database operations.
 > **See also**: **static** [Model.finalizeQuery](./Model#method-static-finalizeQuery)
 
 
+
 <br>
 
 #### **<a name="method-findModelField"></a>method `ConnectionBase::findModelField`(`finder`: `Function`): `Field` | `undefined`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L926)
@@ -2023,6 +2024,7 @@ This is simply a convenience method that
 >  > The result. See [ModelUtils.parseQualifiedName](./ModelUtils#function-parseQualifiedName) for more information.
 >
 > **See also**: [ModelUtils.parseQualifiedName](./ModelUtils#function-parseQualifiedName)
+
 
 
 <br>
@@ -2614,6 +2616,7 @@ Create the literal specified by name.
 > **See also**: **static** [ConnectionBase.getLiteralClassByName](./ConnectionBase#method-static-getLiteralClassByName)
 
 
+
 <br>
 
 #### **<a name="method-stop"></a>method `ConnectionBase::stop`(): `Promise<void>`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L2593)
@@ -2898,6 +2901,7 @@ Insert or update (upsert) models into the database.
 >  > set it on `user.primaryRole`.
 >
 > **See also**: [ConnectionBase.insert](./ConnectionBase#method-insert)
+
 
 
 <br>

@@ -13,7 +13,9 @@
 
 <br>
 
+
 **See also**: [AverageLiteral](./AverageLiteral), [CountLiteral](./CountLiteral), [DistinctLiteral](./DistinctLiteral), [FieldLiteral](./FieldLiteral), [Literal](./Literal), [MaxLiteral](./MaxLiteral), [MinLiteral](./MinLiteral), [SumLiteral](./SumLiteral)
+
 #### **<a name="property-_isMythixLiteral"></a>static property `LiteralBase::_isMythixLiteral`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/literals/literal-base.js#L32)
 Assist with type-checking.
 
@@ -51,6 +53,7 @@ Take a field definition and return the actual [Field](./Field)
 > **See also**: [ModelUtils.parseQualifiedName](./ModelUtils#function-parseQualifiedName)
 
 
+
 <br>
 
 #### **<a name="method-fullyQualifiedNameToDefinition"></a>method `LiteralBase::fullyQualifiedNameToDefinition`(`fullyQualifiedName`)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/literals/literal-base.js#L184)
@@ -68,6 +71,7 @@ Take the value provided as either a [Field](./Field)
 >  * `fullyQualifiedName`
 >
 > **See also**: [ModelUtils.parseQualifiedName](./ModelUtils#function-parseQualifiedName)
+
 
 
 <br>

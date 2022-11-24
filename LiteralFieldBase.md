@@ -8,7 +8,9 @@ LiteralFieldBase is the ancestor that all
  fetch those fields when the engine needs them.
 
 
+
 **See also**: [LiteralBase](./LiteralBase), [Literal](./Literal)
+
 #### **<a name="method-constructor"></a>method `LiteralFieldBase::constructor`(`field`: `string` | [Field](./Field) | [LiteralBase](./LiteralBase), `options`?: `object`): `LiteralFieldBase`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/literals/literal-field-base.js#L42)
 Construct a new field-based literal. The
  first argument should be a fully qualified field name,
@@ -54,6 +56,7 @@ Get the fully qualified field name of the field
 > **See also**: [ModelUtils.parseQualifiedName](./ModelUtils#function-parseQualifiedName)
 
 
+
 <br>
 
 #### **<a name="method-static-isFieldRequired"></a>static method `LiteralFieldBase::isFieldRequired`(): `boolean`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/literals/literal-field-base.js#L26)
@@ -75,6 +78,7 @@ Return the raw field definition for
  the provided field.
 >
 > **See also**: [ModelUtils.parseQualifiedName](./ModelUtils#function-parseQualifiedName)
+
 
 
 <br>

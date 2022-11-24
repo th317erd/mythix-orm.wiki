@@ -20,7 +20,9 @@
      };
    }
    ```
+
 **See also**: [Type](./Type)
+
 #### **<a name="method-castToType"></a>method `BlobType::castToType`(`context`: [CastToTypeContext](./Type#method-castToType)): `Buffer` | `null` | `undefined`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/blob-type.js#L78)
 Cast provided value to underlying type.
 

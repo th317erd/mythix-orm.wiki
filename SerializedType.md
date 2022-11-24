@@ -33,7 +33,9 @@ A field type that serializes and deserializes raw objects.
  serializing algorithm.
 
 
+
 **See also**: [Type](./Type)
+
 #### **<a name="method-castToType"></a>method `SerializedType::castToType`(`context`: [CastToTypeContext](./Type#method-castToType)): `any` | `null` | `undefined`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/serialized-type.js#L188)
 Cast provided value to underlying type.
 
@@ -183,6 +185,7 @@ Call initialize on the underling type
 >  * `self`
 >
 > **See also**: [Type.initialize](./Type#method-initialize)
+
 
 
 <br>

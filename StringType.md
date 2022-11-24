@@ -19,7 +19,9 @@
      };
    }
    ```
+
 **See also**: [Type](./Type)
+
 #### **<a name="method-castToType"></a>method `StringType::castToType`(`context`: [CastToTypeContext](./Type#method-castToType)): `string` | `null` | `undefined`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/string-type.js#L76)
 Cast provided value to underlying type.
 

@@ -26,7 +26,9 @@
      };
    }
    ```
+
 **See also**: [Type](./Type)
+
 #### **<a name="method-castToType"></a>method `TextType::castToType`(`context`: [CastToTypeContext](./Type#method-castToType)): `string` | `null` | `undefined`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/text-type.js#L83)
 Cast provided value to underlying type.
 
