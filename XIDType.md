@@ -34,7 +34,8 @@
      };
    }
    ```
-**See also**: [Type](./Type)
+>
+> **See also**: [Type](./Type)
 #### **<a name="property-Default"></a>property `XIDType::Default`: `object` = `{ XID }`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/xid-type.js#L47)
 `XID` is a method that can be used as the `defaultValue` of a [Field](./Field)
      to have this field auto-generate XIDs for new models.

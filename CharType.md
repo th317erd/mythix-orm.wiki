@@ -15,7 +15,8 @@
      };
    }
    ```
-**See also**: [Type](./Type)
+>
+> **See also**: [Type](./Type)
 #### **<a name="method-castToType"></a>method `CharType::castToType`(`context`: [CastToTypeContext](./Type#method-castToType)): `string` | `null` | `undefined`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/char-type.js#L56)
 Cast provided value to underlying type.
 

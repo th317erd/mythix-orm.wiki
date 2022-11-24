@@ -31,7 +31,8 @@
      };
    }
    ```
-**See also**: [Type](./Type)
+>
+> **See also**: [Type](./Type)
 #### **<a name="method-castToType"></a>method `RealType::castToType`(`context`: [CastToTypeContext](./Type#method-castToType)): `number` | `null` | `undefined`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/real-type.js#L98)
 Cast provided value to underlying type.
 
