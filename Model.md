@@ -7,6 +7,10 @@ The base Model class for Mythix ORM.
  Mythix ORM. [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L138)
 
 
+
+
+<br>
+
 **Notes**:
   * Many model methods have both static and instance
    methods of the same name that do the same thing.
@@ -23,6 +27,12 @@ The base Model class for Mythix ORM.
    unless you know exactly what you are doing.
    It also implies that there is another method
    that can and should be overloaded instead.
+#### **<a name="property-_isMythixModel"></a>static property `Model::_isMythixModel`: `boolean`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L142)
+This property assists with type checking.
+
+
+<br>
+
 #### **<a name="method-_castFieldValue"></a>method `Model::_castFieldValue`(`field`: [Field](./Field), `value`: `any`): `any`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L2120)
 This casts a field value to its type,
  by calling the field's `field.type.castValue`

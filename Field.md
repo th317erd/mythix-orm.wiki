@@ -5,6 +5,10 @@ Field class, that holds the properties
  the model's fields. [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/field.js#L165)
 
 
+
+
+<br>
+
 **Example**:
  * ```typescript
    class User extends Model {
@@ -89,6 +93,12 @@ Field class, that holds the properties
      value: any;         // The current value of this field.
    }
    ```
+#### **<a name="property-_isMythixField"></a>static property `Field::_isMythixField`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/field.js#L167)
+This helps with type checking.
+
+
+<br>
+
 #### **<a name="property-allowNull"></a>property `Field::allowNull`: `boolean` = `true`** 
 If `true`, then this field is allowed to have a `NULL`
     value in the underlying database. If `false`, then this

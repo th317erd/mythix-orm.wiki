@@ -28,7 +28,7 @@
    }
    ```
 **See also**: [Type](./Type)
-#### **<a name="property-Default"></a>property `IntegerType::Default`: `object` = `{ AUTO_INCREMENT }`** 
+#### **<a name="property-Default"></a>property `IntegerType::Default`: `object` = `{ AUTO_INCREMENT }`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/integer-type.js#L39)
 `AUTO_INCREMENT` is a method that can be used as the `defaultValue` of a [Field](./Field)
      to have this field auto-increment in the underlying database.
 

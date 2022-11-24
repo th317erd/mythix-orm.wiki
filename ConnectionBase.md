@@ -37,19 +37,25 @@ ConnectionBase is the base class that
  Please see documentation for your specific database connection for the proper events.* [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L64)
 
 
-#### **<a name="property-_isMythixConnection"></a>static property `ConnectionBase::_isMythixConnection`: `boolean`** 
+#### **<a name="property-_isMythixConnection"></a>static property `ConnectionBase::_isMythixConnection`: `boolean`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L71)
 Helper for type checking methods. Should always be `true`.
 
 
 <br>
 
-#### **<a name="property-dialect"></a>property `ConnectionBase::dialect`: `string`** 
+#### **<a name="property-DefaultQueryGenerator"></a>static property `ConnectionBase::DefaultQueryGenerator` = `QueryGeneratorBase`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L67)
+
+
+
+<br>
+
+#### **<a name="property-dialect"></a>property `ConnectionBase::dialect`: `string` = `"none"`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L69)
 The dialect of the database, i.e. `'sqlite'`, or `'postgresql'`.
 
 
 <br>
 
-#### **<a name="property-Literals"></a>static property `ConnectionBase::Literals`: `Literals`** 
+#### **<a name="property-Literals"></a>static property `ConnectionBase::Literals`: `Literals` = `Literals`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L65)
 All default Mythix ORM literal classes,
      provided for convenient access.
 

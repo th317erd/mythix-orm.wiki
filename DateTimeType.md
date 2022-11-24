@@ -28,7 +28,7 @@
   * A `BigInt` timestamp is used to store the date
    and time in the underlying database.
 **See also**: [Type](./Type)
-#### **<a name="property-Default"></a>property `DateTimeType::Default`: `object` = `{ NOW }`** 
+#### **<a name="property-Default"></a>property `DateTimeType::Default`: `object` = `{ NOW }`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/datetime-type.js#L50)
 `NOW` is a method that can be used as the `defaultValue` of a [Field](./Field)
      to have this field use "NOW" time. There are a number of different ways
      to use this `defaultValue` method. If you use just `Types.DATETIME.Default.NOW`,

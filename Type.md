@@ -3,6 +3,18 @@
 Base type class for all other field types. [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/type.js#L6)
 
 
+#### **<a name="property-_isMythixFieldType"></a>static property `Type::_isMythixFieldType`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/type.js#L15)
+
+
+
+<br>
+
+#### **<a name="property-clone"></a>static property `Type::clone`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/type.js#L17)
+
+
+
+<br>
+
 #### **<a name="method-castToType"></a>method `Type::castToType`(`context`: `CastToTypeContext`): `any`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/type.js#L236)
 Cast a value to the underlying field type.
 
