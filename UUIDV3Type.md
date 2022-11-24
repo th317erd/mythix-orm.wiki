@@ -16,7 +16,7 @@
 
  See the [uuid](https://www.npmjs.com/package/uuid)
  module to properly understand the options for this
- field type. <a href="https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/uuid-v3-type.js#L55" target="_blank">📜</a>
+ field type. [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/uuid-v3-type.js#L55)
 
 
 **Example**:
@@ -42,14 +42,14 @@
    }
    ```
 **See also**: [Type](./Type)
-#### **<a name="property-Default"></a>property `UUIDV3Type::Default`: `object` = `{ UUIDV3 }`** <a href="https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/uuid-v3-type.js#L56" target="_blank">📜</a>
+#### **<a name="property-Default"></a>property `UUIDV3Type::Default`: `object` = `{ UUIDV3 }`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/uuid-v3-type.js#L56)
 `UUIDV3` is a method that can be used as the `defaultValue` of a [Field](./Field)
      to have this field auto-generate UUIDs for new models.
 
 
 <br>
 
-#### **<a name="method-castToType"></a>method `UUIDV3Type::castToType`(`context`: [CastToTypeContext](./Type#method-castToType)): `string` | `null` | `undefined`** <a href="https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/uuid-v3-type.js#L197" target="_blank">📜</a>
+#### **<a name="method-castToType"></a>method `UUIDV3Type::castToType`(`context`: [CastToTypeContext](./Type#method-castToType)): `string` | `null` | `undefined`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/uuid-v3-type.js#L197)
 Cast provided value to underlying type.
 
  This will cast the incoming value to the
@@ -86,7 +86,7 @@ Cast provided value to underlying type.
 
 <br>
 
-#### **<a name="method-getArgsForUUID"></a>method `UUIDV3Type::getArgsForUUID`(`options`: `object`): `Array<any>`** <a href="https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/uuid-v3-type.js#L100" target="_blank">📜</a>
+#### **<a name="method-getArgsForUUID"></a>method `UUIDV3Type::getArgsForUUID`(`options`: `object`): `Array<any>`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/uuid-v3-type.js#L100)
 This is an internal method that is used by the
  type. It prepares the arguments needed for the
  [uuid](https://www.npmjs.com/package/uuid) module
@@ -105,7 +105,7 @@ This is an internal method that is used by the
 
 <br>
 
-#### **<a name="method-isValidValue"></a>method `UUIDV3Type::isValidValue`(`value`: `any`): `boolean`** <a href="https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/uuid-v3-type.js#L218" target="_blank">📜</a>
+#### **<a name="method-isValidValue"></a>method `UUIDV3Type::isValidValue`(`value`: `any`): `boolean`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/uuid-v3-type.js#L218)
 Check if the provided value is valid.
 
  This will check if the provided value is
@@ -120,7 +120,7 @@ Check if the provided value is valid.
 
 <br>
 
-#### **<a name="method-static-getDisplayName"></a>static method `UUIDV3Type::getDisplayName`(): `string`** <a href="https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/uuid-v3-type.js#L82" target="_blank">📜</a>
+#### **<a name="method-static-getDisplayName"></a>static method `UUIDV3Type::getDisplayName`(): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/uuid-v3-type.js#L82)
 Get the "display" name for this type.
 
  This method is called from [Model.toString](./Model#method-toString)
@@ -136,7 +136,7 @@ Get the "display" name for this type.
 
 <br>
 
-#### **<a name="method-validateOptions"></a>method `UUIDV3Type::validateOptions`(`uuidArgs`: `Array<any>`): `undefined`** <a href="https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/uuid-v3-type.js#L152" target="_blank">📜</a>
+#### **<a name="method-validateOptions"></a>method `UUIDV3Type::validateOptions`(`uuidArgs`: `Array<any>`): `undefined`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/uuid-v3-type.js#L152)
 This is an internal method that is used by the
  type. It validates the arguments that will be passed
  to the [uuid.v3](https://www.npmjs.com/package/uuid#uuidv3name-namespace-buffer-offset) method.

@@ -15,7 +15,7 @@
  `{ strict: true }` argument to the constructor when
  defining the type, and in this case it will instead
  use JavaScript's [BigInt](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/BigInt)
- type to store this value client-side. <a href="https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/bigint-type.js#L49" target="_blank">📜</a>
+ type to store this value client-side. [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/bigint-type.js#L49)
 
 
 **Example**:
@@ -38,14 +38,14 @@
    IDs in its [mythix-orm-sqlite](https://www.npmjs.com/package/mythix-orm-sqlite)
    driver. You can read more about it in the documentation.
 **See also**: [Type](./Type)
-#### **<a name="property-Default"></a>property `BigIntType::Default`: `object` = `{ AUTO_INCREMENT }`** <a href="https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/bigint-type.js#L50" target="_blank">📜</a>
+#### **<a name="property-Default"></a>property `BigIntType::Default`: `object` = `{ AUTO_INCREMENT }`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/bigint-type.js#L50)
 `AUTO_INCREMENT` is a method that can be used as the `defaultValue` of a [Field](./Field)
      to have this field auto-increment in the underlying database.
 
 
 <br>
 
-#### **<a name="method-castToType"></a>method `BigIntType::castToType`(`context`: [CastToTypeContext](./Type#method-castToType)): `number` | `BigInt` | `null` | `undefined`** <a href="https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/bigint-type.js#L130" target="_blank">📜</a>
+#### **<a name="method-castToType"></a>method `BigIntType::castToType`(`context`: [CastToTypeContext](./Type#method-castToType)): `number` | `BigInt` | `null` | `undefined`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/bigint-type.js#L130)
 Cast provided value to underlying type.
 
  This will cast the incoming value to the
@@ -68,7 +68,7 @@ Cast provided value to underlying type.
 
 <br>
 
-#### **<a name="method-constructor"></a>method `BigIntType::constructor`(`length`?: `number` = `8`, `options`?: `object`): `BigIntType`** <a href="https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/bigint-type.js#L95" target="_blank">📜</a>
+#### **<a name="method-constructor"></a>method `BigIntType::constructor`(`length`?: `number` = `8`, `options`?: `object`): `BigIntType`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/bigint-type.js#L95)
 Construct a new `BIGINT` type.
 
  The `length` argument--as on all
@@ -99,7 +99,7 @@ Construct a new `BIGINT` type.
 
 <br>
 
-#### **<a name="method-isValidValue"></a>method `BigIntType::isValidValue`(`value`: `any`): `boolean`** <a href="https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/bigint-type.js#L153" target="_blank">📜</a>
+#### **<a name="method-isValidValue"></a>method `BigIntType::isValidValue`(`value`: `any`): `boolean`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/bigint-type.js#L153)
 Check if the provided value is valid.
 
  This will check if the provided value is
@@ -116,7 +116,7 @@ Check if the provided value is valid.
 
 <br>
 
-#### **<a name="method-static-getDisplayName"></a>static method `BigIntType::getDisplayName`(): `string`** <a href="https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/bigint-type.js#L65" target="_blank">📜</a>
+#### **<a name="method-static-getDisplayName"></a>static method `BigIntType::getDisplayName`(): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/bigint-type.js#L65)
 Get the "display" name for this type.
 
  This method is called from [Model.toString](./Model#method-toString)
@@ -132,7 +132,7 @@ Get the "display" name for this type.
 
 <br>
 
-#### **<a name="method-toString"></a>method `BigIntType::toString`(`connection`?: [Connection](./ConnectionBase)): `string`** <a href="https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/bigint-type.js#L178" target="_blank">📜</a>
+#### **<a name="method-toString"></a>method `BigIntType::toString`(`connection`?: [Connection](./ConnectionBase)): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/bigint-type.js#L178)
 Stringify the type itself.
 
  If a `connection` argument is provided, then this

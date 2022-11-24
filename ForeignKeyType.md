@@ -15,7 +15,7 @@
  be a fully qualified field name, but `'firstName'` would not be.
 
  Client-side storage for this field will be backed by
- the same type as the field the foreign key targets. <a href="https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/foreign-key-type.js#L47" target="_blank">📜</a>
+ the same type as the field the foreign key targets. [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/foreign-key-type.js#L47)
 
 
 **Example**:
@@ -42,7 +42,7 @@
    }
    ```
 **See also**: [Type](./Type)
-#### **<a name="method-castToType"></a>method `ForeignKeyType::castToType`(`context`: [CastToTypeContext](./Type#method-castToType)): `any`** <a href="https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/foreign-key-type.js#L176" target="_blank">📜</a>
+#### **<a name="method-castToType"></a>method `ForeignKeyType::castToType`(`context`: [CastToTypeContext](./Type#method-castToType)): `any`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/foreign-key-type.js#L176)
 Cast provided value to underlying type.
 
  This will cast the incoming value to the
@@ -63,7 +63,7 @@ Cast provided value to underlying type.
 
 <br>
 
-#### **<a name="method-constructor"></a>method `ForeignKeyType::constructor`(`fullyQualifiedName`: `string` | `object`, `options`?: `object`): `ForeignKeyType`** <a href="https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/foreign-key-type.js#L128" target="_blank">📜</a>
+#### **<a name="method-constructor"></a>method `ForeignKeyType::constructor`(`fullyQualifiedName`: `string` | `object`, `options`?: `object`): `ForeignKeyType`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/foreign-key-type.js#L128)
 Construct a new `ForeignKeyType` type.
 
  This constructor has two call patterns.
@@ -120,7 +120,7 @@ Construct a new `ForeignKeyType` type.
 
 <br>
 
-#### **<a name="method-getOptions"></a>method `ForeignKeyType::getOptions`(): `object`** <a href="https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/foreign-key-type.js#L339" target="_blank">📜</a>
+#### **<a name="method-getOptions"></a>method `ForeignKeyType::getOptions`(): `object`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/foreign-key-type.js#L339)
 Get the options that were passed to the
  `ForeignKeyType` on creation.
 >
@@ -130,7 +130,7 @@ Get the options that were passed to the
 
 <br>
 
-#### **<a name="method-getTargetField"></a>method `ForeignKeyType::getTargetField`(`connection`?: [Connection](./ConnectionBase)): [Field](./Field)** <a href="https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/foreign-key-type.js#L401" target="_blank">📜</a>
+#### **<a name="method-getTargetField"></a>method `ForeignKeyType::getTargetField`(`connection`?: [Connection](./ConnectionBase)): [Field](./Field)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/foreign-key-type.js#L401)
 Fetch the target field. You can always access
  the owning model via the `field.Model` property
  on the field.
@@ -151,7 +151,7 @@ Fetch the target field. You can always access
 
 <br>
 
-#### **<a name="method-getTargetFieldName"></a>method `ForeignKeyType::getTargetFieldName`(`connection`?: [Connection](./ConnectionBase)): `string`** <a href="https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/foreign-key-type.js#L422" target="_blank">📜</a>
+#### **<a name="method-getTargetFieldName"></a>method `ForeignKeyType::getTargetFieldName`(`connection`?: [Connection](./ConnectionBase)): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/foreign-key-type.js#L422)
 Fetch the target field's name.
 >
 > **Notes**:
@@ -170,7 +170,7 @@ Fetch the target field's name.
 
 <br>
 
-#### **<a name="method-getTargetModel"></a>method `ForeignKeyType::getTargetModel`(`connection`?: [Connection](./ConnectionBase)): `ModelClass`** <a href="https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/foreign-key-type.js#L358" target="_blank">📜</a>
+#### **<a name="method-getTargetModel"></a>method `ForeignKeyType::getTargetModel`(`connection`?: [Connection](./ConnectionBase)): `ModelClass`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/foreign-key-type.js#L358)
 Fetch the target model, which is the model
  owning the target field.
 >
@@ -190,7 +190,7 @@ Fetch the target model, which is the model
 
 <br>
 
-#### **<a name="method-getTargetModelName"></a>method `ForeignKeyType::getTargetModelName`(`connection`?: [Connection](./ConnectionBase)): `string`** <a href="https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/foreign-key-type.js#L380" target="_blank">📜</a>
+#### **<a name="method-getTargetModelName"></a>method `ForeignKeyType::getTargetModelName`(`connection`?: [Connection](./ConnectionBase)): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/foreign-key-type.js#L380)
 Fetch the name of target model, which is the model
  owning the target field.
 >
@@ -210,7 +210,7 @@ Fetch the name of target model, which is the model
 
 <br>
 
-#### **<a name="method-initialize"></a>method `ForeignKeyType::initialize`(`connection`: [Connection](./ConnectionBase), `self`: `Model`): `undefined`** <a href="https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/foreign-key-type.js#L304" target="_blank">📜</a>
+#### **<a name="method-initialize"></a>method `ForeignKeyType::initialize`(`connection`: [Connection](./ConnectionBase), `self`: `Model`): `undefined`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/foreign-key-type.js#L304)
 Initialize a model instance against this type.
 
  Initialize is called whenever a model instance is
@@ -239,7 +239,7 @@ Initialize a model instance against this type.
 
 <br>
 
-#### **<a name="method-isValidValue"></a>method `ForeignKeyType::isValidValue`(`value`: `any`): `boolean`** <a href="https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/foreign-key-type.js#L210" target="_blank">📜</a>
+#### **<a name="method-isValidValue"></a>method `ForeignKeyType::isValidValue`(`value`: `any`): `boolean`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/foreign-key-type.js#L210)
 Check if the provided value is valid.
 
  This will check if the provided value valid.
@@ -256,7 +256,7 @@ Check if the provided value is valid.
 
 <br>
 
-#### **<a name="method-parseOptionsAndCheckForErrors"></a>method `ForeignKeyType::parseOptionsAndCheckForErrors`(`SourceModel`: `ModelClass`, `sourceField`, `connection`: [Connection](./ConnectionBase)): `{ Model: ModelClass, Field: Field }`** <a href="https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/foreign-key-type.js#L235" target="_blank">📜</a>
+#### **<a name="method-parseOptionsAndCheckForErrors"></a>method `ForeignKeyType::parseOptionsAndCheckForErrors`(`SourceModel`: `ModelClass`, `sourceField`, `connection`: [Connection](./ConnectionBase)): `{ Model: ModelClass, Field: Field }`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/foreign-key-type.js#L235)
 This is called when the field is first initialized on
  any model instance. It will verify the options provided
  to the field, and ensure that it can find the target
@@ -278,7 +278,7 @@ This is called when the field is first initialized on
 
 <br>
 
-#### **<a name="method-static-getDisplayName"></a>static method `ForeignKeyType::getDisplayName`(): `string`** <a href="https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/foreign-key-type.js#L74" target="_blank">📜</a>
+#### **<a name="method-static-getDisplayName"></a>static method `ForeignKeyType::getDisplayName`(): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/foreign-key-type.js#L74)
 Get the "display" name for this type.
 
  This method is called from [Model.toString](./Model#method-toString)
@@ -294,7 +294,7 @@ Get the "display" name for this type.
 
 <br>
 
-#### **<a name="method-static-isForeignKey"></a>static method `ForeignKeyType::isForeignKey`(): `boolean`** <a href="https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/foreign-key-type.js#L59" target="_blank">📜</a>
+#### **<a name="method-static-isForeignKey"></a>static method `ForeignKeyType::isForeignKey`(): `boolean`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/foreign-key-type.js#L59)
 Check if this is a foreign key type.
 
  There are multiple different "type checking"
@@ -310,7 +310,7 @@ Check if this is a foreign key type.
 
 <br>
 
-#### **<a name="method-toString"></a>method `ForeignKeyType::toString`(`connection`?: [Connection](./ConnectionBase)): `string`** <a href="https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/foreign-key-type.js#L457" target="_blank">📜</a>
+#### **<a name="method-toString"></a>method `ForeignKeyType::toString`(`connection`?: [Connection](./ConnectionBase)): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/foreign-key-type.js#L457)
 Stringify the type itself. **This will be
  the type of the target field**.
 

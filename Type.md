@@ -1,21 +1,21 @@
 # class `Type`
 
-Base type class for all other field types. <a href="https://github.com/th317erd/mythix-orm/blob/main/lib/types/type.js#L6" target="_blank">📜</a>
+Base type class for all other field types. [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/type.js#L6)
 
 
-#### **<a name="property-_isMythixFieldType"></a>static property `Type::_isMythixFieldType`** <a href="https://github.com/th317erd/mythix-orm/blob/main/lib/types/type.js#L15" target="_blank">📜</a>
-
-
-
-<br>
-
-#### **<a name="property-clone"></a>static property `Type::clone`** <a href="https://github.com/th317erd/mythix-orm/blob/main/lib/types/type.js#L17" target="_blank">📜</a>
+#### **<a name="property-_isMythixFieldType"></a>static property `Type::_isMythixFieldType`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/type.js#L15)
 
 
 
 <br>
 
-#### **<a name="method-castToType"></a>method `Type::castToType`(`context`: `CastToTypeContext`): `any`** <a href="https://github.com/th317erd/mythix-orm/blob/main/lib/types/type.js#L236" target="_blank">📜</a>
+#### **<a name="property-clone"></a>static property `Type::clone`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/type.js#L17)
+
+
+
+<br>
+
+#### **<a name="method-castToType"></a>method `Type::castToType`(`context`: `CastToTypeContext`): `any`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/type.js#L236)
 Cast a value to the underlying field type.
 
  This method is implemented differently for
@@ -45,7 +45,7 @@ Cast a value to the underlying field type.
 
 <br>
 
-#### **<a name="method-initialize"></a>method `Type::initialize`(`connection`: [Connection](./ConnectionBase), `self`: `Model`): `undefined`** <a href="https://github.com/th317erd/mythix-orm/blob/main/lib/types/type.js#L258" target="_blank">📜</a>
+#### **<a name="method-initialize"></a>method `Type::initialize`(`connection`: [Connection](./ConnectionBase), `self`: `Model`): `undefined`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/type.js#L258)
 Initialize a model instance against this type.
 
  Initialize is called whenever a model instance is
@@ -67,7 +67,7 @@ Initialize a model instance against this type.
 
 <br>
 
-#### **<a name="method-toConnectionType"></a>method `Type::toConnectionType`(`connection`: [Connection](./ConnectionBase), `options`?: `object`): `string`** <a href="https://github.com/th317erd/mythix-orm/blob/main/lib/types/type.js#L301" target="_blank">📜</a>
+#### **<a name="method-toConnectionType"></a>method `Type::toConnectionType`(`connection`: [Connection](./ConnectionBase), `options`?: `object`): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/type.js#L301)
 Convert this type to the underlying type
  of the database driver.
 

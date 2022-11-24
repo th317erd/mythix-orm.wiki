@@ -30,11 +30,11 @@ A field type that serializes and deserializes raw objects.
  `SerializedType`, and overload the `isDirty` method, or provided
  an `isDirty` method to the field `options` to check
  for dirtiness yourself, based on what makes sense with your
- serializing algorithm. <a href="https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/serialized-type.js#L38" target="_blank">📜</a>
+ serializing algorithm. [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/serialized-type.js#L38)
 
 
 **See also**: [Type](./Type)
-#### **<a name="method-castToType"></a>method `SerializedType::castToType`(`context`: [CastToTypeContext](./Type#method-castToType)): `any` | `null` | `undefined`** <a href="https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/serialized-type.js#L188" target="_blank">📜</a>
+#### **<a name="method-castToType"></a>method `SerializedType::castToType`(`context`: [CastToTypeContext](./Type#method-castToType)): `any` | `null` | `undefined`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/serialized-type.js#L188)
 Cast provided value to underlying type.
 
  This will cast the incoming value by calling
@@ -64,7 +64,7 @@ Cast provided value to underlying type.
 
 <br>
 
-#### **<a name="method-constructor"></a>method `SerializedType::constructor`(`options`?: `Type` | `SerializedTypeOptions`): `SerializedType`** <a href="https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/serialized-type.js#L107" target="_blank">📜</a>
+#### **<a name="method-constructor"></a>method `SerializedType::constructor`(`options`?: `Type` | `SerializedTypeOptions`): `SerializedType`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/serialized-type.js#L107)
 Construct a new instance of the `SerializedType` type.
 >
 > **Interfaces**:
@@ -124,7 +124,7 @@ Construct a new instance of the `SerializedType` type.
 
 <br>
 
-#### **<a name="method-deserialize"></a>method `SerializedType::deserialize`(`value`: `any`, `connection`?: [Connection](./ConnectionBase)): `any`** <a href="https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/serialized-type.js#L367" target="_blank">📜</a>
+#### **<a name="method-deserialize"></a>method `SerializedType::deserialize`(`value`: `any`, `connection`?: [Connection](./ConnectionBase)): `any`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/serialized-type.js#L367)
 Deserialize the field's value, and
  return the deserialized result.
 
@@ -164,7 +164,7 @@ Deserialize the field's value, and
 
 <br>
 
-#### **<a name="method-getOptions"></a>method `SerializedType::getOptions`(): `object`** <a href="https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/serialized-type.js#L150" target="_blank">📜</a>
+#### **<a name="method-getOptions"></a>method `SerializedType::getOptions`(): `object`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/serialized-type.js#L150)
 Get the options passed to the field
  when it was defined.
 >
@@ -174,7 +174,7 @@ Get the options passed to the field
 
 <br>
 
-#### **<a name="method-initialize"></a>method `SerializedType::initialize`(`connection`, `self`)** <a href="https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/serialized-type.js#L158" target="_blank">📜</a>
+#### **<a name="method-initialize"></a>method `SerializedType::initialize`(`connection`, `self`)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/serialized-type.js#L158)
 Call initialize on the underling type
  field.
 >
@@ -187,7 +187,7 @@ Call initialize on the underling type
 
 <br>
 
-#### **<a name="method-isDirty"></a>method `SerializedType::isDirty`(`context`: `CheckDirtyContext`): `any`** <a href="https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/serialized-type.js#L273" target="_blank">📜</a>
+#### **<a name="method-isDirty"></a>method `SerializedType::isDirty`(`context`: `CheckDirtyContext`): `any`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/serialized-type.js#L273)
 Check if this field is dirty, including if
  the object value stored on the field has changed
  since the last persist.
@@ -230,7 +230,7 @@ Check if this field is dirty, including if
 
 <br>
 
-#### **<a name="method-isValidValue"></a>method `SerializedType::isValidValue`(): `boolean`** <a href="https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/serialized-type.js#L293" target="_blank">📜</a>
+#### **<a name="method-isValidValue"></a>method `SerializedType::isValidValue`(): `boolean`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/serialized-type.js#L293)
 Validate the underlying field value.
  For the `SerializedType` this simply
  always returns `true`.
@@ -241,7 +241,7 @@ Validate the underlying field value.
 
 <br>
 
-#### **<a name="method-onSetFieldValue"></a>method `SerializedType::onSetFieldValue`(`context`: `SetFieldValueContext`): `undefined`** <a href="https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/serialized-type.js#L229" target="_blank">📜</a>
+#### **<a name="method-onSetFieldValue"></a>method `SerializedType::onSetFieldValue`(`context`: `SetFieldValueContext`): `undefined`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/serialized-type.js#L229)
 This is called whenever the model's field
  owning this type is changed. This method
  will update the "dirty" serialized cache
@@ -285,7 +285,7 @@ This is called whenever the model's field
 
 <br>
 
-#### **<a name="method-serialize"></a>method `SerializedType::serialize`(`value`: `any`, `connection`?: [Connection](./ConnectionBase)): `any`** <a href="https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/serialized-type.js#L319" target="_blank">📜</a>
+#### **<a name="method-serialize"></a>method `SerializedType::serialize`(`value`: `any`, `connection`?: [Connection](./ConnectionBase)): `any`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/serialized-type.js#L319)
 Serialize the field's value, and
  return the serialized result.
 
@@ -312,7 +312,7 @@ Serialize the field's value, and
 
 <br>
 
-#### **<a name="method-static-getDisplayName"></a>static method `SerializedType::getDisplayName`(): `string`** <a href="https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/serialized-type.js#L50" target="_blank">📜</a>
+#### **<a name="method-static-getDisplayName"></a>static method `SerializedType::getDisplayName`(): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/serialized-type.js#L50)
 Get the "display" name for this type.
 
  This method is called from [Model.toString](./Model#method-toString)
@@ -328,7 +328,7 @@ Get the "display" name for this type.
 
 <br>
 
-#### **<a name="method-toString"></a>method `SerializedType::toString`(`connection`?: [Connection](./ConnectionBase)): `string`** <a href="https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/serialized-type.js#L396" target="_blank">📜</a>
+#### **<a name="method-toString"></a>method `SerializedType::toString`(`connection`?: [Connection](./ConnectionBase)): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/serialized-type.js#L396)
 Stringify the type itself. **This will be
  the type of the underlying storage field**.
 

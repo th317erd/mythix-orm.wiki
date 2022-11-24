@@ -14,7 +14,7 @@
  any prefix you provide.
 
  This type uses the [xid-js](https://www.npmjs.com/package/xid-js)
- module to generate XIDs. <a href="https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/xid-type.js#L46" target="_blank">📜</a>
+ module to generate XIDs. [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/xid-type.js#L46)
 
 
 **Example**:
@@ -35,14 +35,14 @@
    }
    ```
 **See also**: [Type](./Type)
-#### **<a name="property-Default"></a>property `XIDType::Default`: `object` = `{ XID }`** <a href="https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/xid-type.js#L47" target="_blank">📜</a>
+#### **<a name="property-Default"></a>property `XIDType::Default`: `object` = `{ XID }`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/xid-type.js#L47)
 `XID` is a method that can be used as the `defaultValue` of a [Field](./Field)
      to have this field auto-generate XIDs for new models.
 
 
 <br>
 
-#### **<a name="method-castToType"></a>method `XIDType::castToType`(`context`: [CastToTypeContext](./Type#method-castToType)): `string` | `null` | `undefined`** <a href="https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/xid-type.js#L102" target="_blank">📜</a>
+#### **<a name="method-castToType"></a>method `XIDType::castToType`(`context`: [CastToTypeContext](./Type#method-castToType)): `string` | `null` | `undefined`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/xid-type.js#L102)
 Cast provided value to underlying type.
 
  This will cast the incoming value to the
@@ -77,7 +77,7 @@ Cast provided value to underlying type.
 
 <br>
 
-#### **<a name="method-isValidValue"></a>method `XIDType::isValidValue`(`value`: `any`): `boolean`** <a href="https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/xid-type.js#L123" target="_blank">📜</a>
+#### **<a name="method-isValidValue"></a>method `XIDType::isValidValue`(`value`: `any`): `boolean`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/xid-type.js#L123)
 Check if the provided value is valid.
 
  This will check if the provided value is
@@ -92,7 +92,7 @@ Check if the provided value is valid.
 
 <br>
 
-#### **<a name="method-static-getDisplayName"></a>static method `XIDType::getDisplayName`(): `string`** <a href="https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/xid-type.js#L68" target="_blank">📜</a>
+#### **<a name="method-static-getDisplayName"></a>static method `XIDType::getDisplayName`(): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/xid-type.js#L68)
 Get the "display" name for this type.
 
  This method is called from [Model.toString](./Model#method-toString)
