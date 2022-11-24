@@ -43,8 +43,7 @@ Define a "count" literal for the underlying database.
  however, there are common options that can be supplied, such as `as: string;` which allows you to
  define an alias for the defined field, and `noProjectionAliases: boolean;`, which allows you to disable
  the column alias entirely.
->
-> **See also**: [LiteralFieldBase](./LiteralFieldBase), [LiteralBase](./LiteralBase)
+**See also**: [LiteralFieldBase](./LiteralFieldBase), [LiteralBase](./LiteralBase)
 #### **<a name="method-static-isAggregate"></a>static method `CountLiteral::isAggregate`(): `boolean`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/literals/count-literal.js#L68)
 Return `true`, letting the caller know that
  this is an "aggregating literal".

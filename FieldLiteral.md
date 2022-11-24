@@ -31,8 +31,7 @@ Define a "field" literal for the underlying database.
    let literal1 = new Literals.FieldLiteral('User:age');
    let literal2 = new SQLiteConnection.Literals.FieldLiteral('User:age');
    ```
->
-> **See also**: [LiteralFieldBase](./LiteralFieldBase), [LiteralBase](./LiteralBase)
+**See also**: [LiteralFieldBase](./LiteralFieldBase), [LiteralBase](./LiteralBase)
 #### **<a name="method-toString"></a>method `FieldLiteral::toString`(`connection`?: [Connection](./ConnectionBase), `options`?: `object`)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/literals/field-literal.js#L60)
 Convert this literal to a string to be used in a database query.
 

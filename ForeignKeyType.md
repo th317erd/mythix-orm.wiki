@@ -41,8 +41,7 @@
      };
    }
    ```
->
-> **See also**: [Type](./Type)
+**See also**: [Type](./Type)
 #### **<a name="method-castToType"></a>method `ForeignKeyType::castToType`(`context`: [CastToTypeContext](./Type#method-castToType)): `any`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/foreign-key-type.js#L176)
 Cast provided value to underlying type.
 

@@ -39,8 +39,7 @@ Define an "average" literal for the underlying database.
    let literal1 = new Literals.MinLiteral('User:age');
    let literal2 = new SQLiteConnection.Literals.MinLiteral('User:age');
    ```
->
-> **See also**: [LiteralFieldBase](./LiteralFieldBase), [LiteralBase](./LiteralBase)
+**See also**: [LiteralFieldBase](./LiteralFieldBase), [LiteralBase](./LiteralBase)
 #### **<a name="method-static-isAggregate"></a>static method `MinLiteral::isAggregate`(): `boolean`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/literals/min-literal.js#L51)
 Return `true`, letting the caller know that
  this is an "aggregating literal".

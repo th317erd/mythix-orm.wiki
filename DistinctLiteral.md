@@ -47,8 +47,7 @@ Define a "distinct" literal for the underlying database.
 **Notes**:
   * The `DistinctLiteral` is rarely used directly. Normally you would want to
    call `query.DISTINCT` instead, which internally uses this literal.
->
-> **See also**: [LiteralFieldBase](./LiteralFieldBase), [LiteralBase](./LiteralBase)
+**See also**: [LiteralFieldBase](./LiteralFieldBase), [LiteralBase](./LiteralBase)
 #### **<a name="method-toString"></a>method `DistinctLiteral::toString`(`connection`?: [Connection](./ConnectionBase), `options`?: `object`)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/literals/distinct-literal.js#L77)
 Convert this literal to a string to be used in a database query.
 
