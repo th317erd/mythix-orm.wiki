@@ -1,9 +1,10 @@
-# class `AverageLiteral` extends `LiteralFieldBase` [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/literals/average-literal.js#L42)
+# class `AverageLiteral` extends `LiteralFieldBase` [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/literals/average-literal.js#L45)
 
 Define an "average" literal for the underlying database.
 
  Literals are special types in Mythix ORM that are used to
  define "literal values" for the underlying database.
+
  This literal defines an "average" operation across a single
  column. It is used by [Connection.average](./ConnectionBase#method-average) to get
  the average across all rows for a single column in the underlying
@@ -38,8 +39,8 @@ Define an "average" literal for the underlying database.
    let literal1 = new Literals.AverageLiteral('User:age');
    let literal2 = new SQLiteConnection.Literals.AverageLiteral('User:age');
    ```
-**See also**: [LiteralBase](./LiteralBase)
-#### **<a name="method-static-isAggregate"></a>static method `AverageLiteral::isAggregate`(): `boolean`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/literals/average-literal.js#L48)
+**See also**: [LiteralFieldBase](./LiteralFieldBase), [LiteralBase](./LiteralBase)
+#### **<a name="method-static-isAggregate"></a>static method `AverageLiteral::isAggregate`(): `boolean`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/literals/average-literal.js#L51)
 Return `true`, letting the caller know that
  this is an "aggregating literal".
 >
@@ -49,13 +50,17 @@ Return `true`, letting the caller know that
 
 <br>
 
-#### **<a name="method-toString"></a>method `AverageLiteral::toString`(`connection`?: [Connection](./ConnectionBase), `options`?: `object`)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/literals/average-literal.js#L70)
+#### **<a name="method-toString"></a>method `AverageLiteral::toString`(`connection`?: [Connection](./ConnectionBase), `options`?: `object`)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/literals/average-literal.js#L77)
 Convert this literal to a string to be used in a database query.
 
  This method proxies the conversion of this literal to the connection
  by calling [Connection.literalToString](./ConnectionBase#method-literalToString). If no connection
  is provided when this is called, then the literal will be converted
  to a string representing it for debugging, i.e. `'AverageLiteral {}'`.
+>
+> **Notes**:
+>   * Ultimately, for most connections, this will end up calling
+   QueryGenerator._averageLiteralToString.
 >
 > **Arguments**:
 >  * `connection`?: [Connection](./ConnectionBase)
