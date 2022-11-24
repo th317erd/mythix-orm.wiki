@@ -18,7 +18,7 @@
  essentially mean that you want an integer (no decimal places),
  whereas a `scale` of `2` would mean you want two decimal places.
  It is important to call out that different database drivers
- may interpret and use these values differently. <a href="https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/real-type.js#L36">📜</a>
+ may interpret and use these values differently. <a href="https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/real-type.js#L36" target="_blank">📜</a>
 
 
 **Example**:
@@ -32,7 +32,7 @@
    }
    ```
 **See also**: [Type](./Type)
-#### **<a name="method-castToType"></a>method `RealType::castToType`(`context`: [CastToTypeContext](./Type#method-castToType)): `number` | `null` | `undefined`** <a href="https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/real-type.js#L98">📜</a>
+#### **<a name="method-castToType"></a>method `RealType::castToType`(`context`: [CastToTypeContext](./Type#method-castToType)): `number` | `null` | `undefined`** <a href="https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/real-type.js#L98" target="_blank">📜</a>
 Cast provided value to underlying type.
 
  This will cast the incoming value to the
@@ -54,7 +54,7 @@ Cast provided value to underlying type.
 
 <br>
 
-#### **<a name="method-constructor"></a>method `RealType::constructor`(`length`?: `number` = `4`, `scale`?: `number` = `6`): `RealType`** <a href="https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/real-type.js#L74">📜</a>
+#### **<a name="method-constructor"></a>method `RealType::constructor`(`length`?: `number` = `4`, `scale`?: `number` = `6`): `RealType`** <a href="https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/real-type.js#L74" target="_blank">📜</a>
 Construct a new `REAL` type.
 
  The `length` argument specifies the total number of
@@ -81,7 +81,7 @@ Construct a new `REAL` type.
 
 <br>
 
-#### **<a name="method-isValidValue"></a>method `RealType::isValidValue`(`value`: `any`): `boolean`** <a href="https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/real-type.js#L121">📜</a>
+#### **<a name="method-isValidValue"></a>method `RealType::isValidValue`(`value`: `any`): `boolean`** <a href="https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/real-type.js#L121" target="_blank">📜</a>
 Check if the provided value is valid.
 
  This will check if the provided value is
@@ -98,7 +98,7 @@ Check if the provided value is valid.
 
 <br>
 
-#### **<a name="method-static-getDisplayName"></a>static method `RealType::getDisplayName`(): `string`** <a href="https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/real-type.js#L48">📜</a>
+#### **<a name="method-static-getDisplayName"></a>static method `RealType::getDisplayName`(): `string`** <a href="https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/real-type.js#L48" target="_blank">📜</a>
 Get the "display" name for this type.
 
  This method is called from [Model.toString](./Model#method-toString)
@@ -114,7 +114,7 @@ Get the "display" name for this type.
 
 <br>
 
-#### **<a name="method-toString"></a>method `RealType::toString`(`connection`?: [Connection](./ConnectionBase)): `string`** <a href="https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/real-type.js#L144">📜</a>
+#### **<a name="method-toString"></a>method `RealType::toString`(`connection`?: [Connection](./ConnectionBase)): `string`** <a href="https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/real-type.js#L144" target="_blank">📜</a>
 Stringify the type itself.
 
  If a `connection` argument is provided, then this

@@ -28,7 +28,7 @@ Define an "average" literal for the underlying database.
  is an `options` object, that generally contains connection-specific (and operation-specific) options...
  however, there are common options that can be supplied, such as `as: string;` which allows you to
  define an alias for the defined field, and `noProjectionAliases: boolean;`, which allows you to disable
- the column alias entirely. <a href="https://github.com/th317erd/mythix-orm/blob/main/lib/connection/literals/average-literal.js#L42">📜</a>
+ the column alias entirely. <a href="https://github.com/th317erd/mythix-orm/blob/main/lib/connection/literals/average-literal.js#L42" target="_blank">📜</a>
 
 
 **Example**:
@@ -39,7 +39,7 @@ Define an "average" literal for the underlying database.
    let literal2 = new SQLiteConnection.Literals.AverageLiteral('User:age');
    ```
 **See also**: [LiteralBase](./LiteralBase)
-#### **<a name="method-static-isAggregate"></a>static method `AverageLiteral::isAggregate`(): `boolean`** <a href="https://github.com/th317erd/mythix-orm/blob/main/lib/connection/literals/average-literal.js#L48">📜</a>
+#### **<a name="method-static-isAggregate"></a>static method `AverageLiteral::isAggregate`(): `boolean`** <a href="https://github.com/th317erd/mythix-orm/blob/main/lib/connection/literals/average-literal.js#L48" target="_blank">📜</a>
 Return `true`, letting the caller know that
  this is an "aggregating literal".
 >
@@ -49,7 +49,7 @@ Return `true`, letting the caller know that
 
 <br>
 
-#### **<a name="method-toString"></a>method `AverageLiteral::toString`(`connection`?: [Connection](./ConnectionBase), `options`?: `object`)** <a href="https://github.com/th317erd/mythix-orm/blob/main/lib/connection/literals/average-literal.js#L70">📜</a>
+#### **<a name="method-toString"></a>method `AverageLiteral::toString`(`connection`?: [Connection](./ConnectionBase), `options`?: `object`)** <a href="https://github.com/th317erd/mythix-orm/blob/main/lib/connection/literals/average-literal.js#L70" target="_blank">📜</a>
 Convert this literal to a string to be used in a database query.
 
  This method proxies the conversion of this literal to the connection

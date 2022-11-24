@@ -12,7 +12,7 @@
  this type. **This is a client-side format only**. It doesn't
  specify the format for storing the value in the database. Instead
  it is used to parse provided date strings, and when serializing the
- field (for example via [Model.toJSON](./Model#method-toJSON)). <a href="https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/date-type.js#L49">📜</a>
+ field (for example via [Model.toJSON](./Model#method-toJSON)). <a href="https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/date-type.js#L49" target="_blank">📜</a>
 
 
 **Example**:
@@ -28,7 +28,7 @@
   * A `BigInt` timestamp is used to store the date
    in the underlying database.
 **See also**: [Type](./Type)
-#### **<a name="property-Default"></a>property `DateType::Default`: `object` = `{ NOW }`** <a href="https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/date-type.js#L50">📜</a>
+#### **<a name="property-Default"></a>property `DateType::Default`: `object` = `{ NOW }`** <a href="https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/date-type.js#L50" target="_blank">📜</a>
 `NOW` is a method that can be used as the `defaultValue` of a [Field](./Field)
      to have this field use "NOW" time. There are a number of different ways
      to use this `defaultValue` method. If you use just `Types.DATE.Default.NOW`,
@@ -43,7 +43,7 @@
 
 <br>
 
-#### **<a name="method-castToType"></a>method `DateType::castToType`(`context`: [CastToTypeContext](./Type#method-castToType)): `DateTime` | `null` | `undefined`** <a href="https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/date-type.js#L117">📜</a>
+#### **<a name="method-castToType"></a>method `DateType::castToType`(`context`: [CastToTypeContext](./Type#method-castToType)): `DateTime` | `null` | `undefined`** <a href="https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/date-type.js#L117" target="_blank">📜</a>
 Cast provided value to underlying type.
 
  This will cast the incoming value to the
@@ -70,7 +70,7 @@ Cast provided value to underlying type.
 
 <br>
 
-#### **<a name="method-constructor"></a>method `DateType::constructor`(`format`?: `string`): `DateType`** <a href="https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/date-type.js#L89">📜</a>
+#### **<a name="method-constructor"></a>method `DateType::constructor`(`format`?: `string`): `DateType`** <a href="https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/date-type.js#L89" target="_blank">📜</a>
 Construct a new `DATE` type.
 
  The `format` argument will specify the
@@ -95,7 +95,7 @@ Construct a new `DATE` type.
 
 <br>
 
-#### **<a name="method-deserialize"></a>method `DateType::deserialize`(`value`: `DateTime` | `Date` | `string` | `number` | `BigInt` | `null` | `undefined`, `connection`?: [Connection](./ConnectionBase)): `DateTime`** <a href="https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/date-type.js#L248">📜</a>
+#### **<a name="method-deserialize"></a>method `DateType::deserialize`(`value`: `DateTime` | `Date` | `string` | `number` | `BigInt` | `null` | `undefined`, `connection`?: [Connection](./ConnectionBase)): `DateTime`** <a href="https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/date-type.js#L248" target="_blank">📜</a>
 Deserialize the field value.
 
  This method is used to deserialize a provided
@@ -130,7 +130,7 @@ Deserialize the field value.
 
 <br>
 
-#### **<a name="method-isValidValue"></a>method `DateType::isValidValue`(`value`: `any`): `boolean`** <a href="https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/date-type.js#L143">📜</a>
+#### **<a name="method-isValidValue"></a>method `DateType::isValidValue`(`value`: `any`): `boolean`** <a href="https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/date-type.js#L143" target="_blank">📜</a>
 Check if the provided value is valid.
 
  This will check if the provided value is
@@ -150,7 +150,7 @@ Check if the provided value is valid.
 
 <br>
 
-#### **<a name="method-serialize"></a>method `DateType::serialize`(`value`: `DateTime`, `connection`?: [Connection](./ConnectionBase)): `string` | `null` | `undefined`** <a href="https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/date-type.js#L200">📜</a>
+#### **<a name="method-serialize"></a>method `DateType::serialize`(`value`: `DateTime`, `connection`?: [Connection](./ConnectionBase)): `string` | `null` | `undefined`** <a href="https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/date-type.js#L200" target="_blank">📜</a>
 Serialize the field value.
 
  This will be called whenever the field's value
@@ -179,7 +179,7 @@ Serialize the field value.
 
 <br>
 
-#### **<a name="method-static-getDisplayName"></a>static method `DateType::getDisplayName`(): `string`** <a href="https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/date-type.js#L65">📜</a>
+#### **<a name="method-static-getDisplayName"></a>static method `DateType::getDisplayName`(): `string`** <a href="https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/date-type.js#L65" target="_blank">📜</a>
 Get the "display" name for this type.
 
  This method is called from [Model.toString](./Model#method-toString)
@@ -195,7 +195,7 @@ Get the "display" name for this type.
 
 <br>
 
-#### **<a name="method-toString"></a>method `DateType::toString`(`connection`?: [Connection](./ConnectionBase)): `string`** <a href="https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/date-type.js#L170">📜</a>
+#### **<a name="method-toString"></a>method `DateType::toString`(`connection`?: [Connection](./ConnectionBase)): `string`** <a href="https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/date-type.js#L170" target="_blank">📜</a>
 Stringify the type itself.
 
  If a `connection` argument is provided, then this

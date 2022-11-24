@@ -13,7 +13,7 @@
  outside of the engine in a separate file space, and
  so this type can be a little slower than other types,
  however the tradeoff is that you can store a large
- amount of text. <a href="https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/text-type.js#L33">📜</a>
+ amount of text. <a href="https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/text-type.js#L33" target="_blank">📜</a>
 
 
 **Example**:
@@ -27,7 +27,7 @@
    }
    ```
 **See also**: [Type](./Type)
-#### **<a name="method-castToType"></a>method `TextType::castToType`(`context`: [CastToTypeContext](./Type#method-castToType)): `string` | `null` | `undefined`** <a href="https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/text-type.js#L83">📜</a>
+#### **<a name="method-castToType"></a>method `TextType::castToType`(`context`: [CastToTypeContext](./Type#method-castToType)): `string` | `null` | `undefined`** <a href="https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/text-type.js#L83" target="_blank">📜</a>
 Cast provided value to underlying type.
 
  This will cast the incoming value to the
@@ -49,7 +49,7 @@ Cast provided value to underlying type.
 
 <br>
 
-#### **<a name="method-constructor"></a>method `TextType::constructor`(`length`?: `number`): `StringType`** <a href="https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/text-type.js#L60">📜</a>
+#### **<a name="method-constructor"></a>method `TextType::constructor`(`length`?: `number`): `StringType`** <a href="https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/text-type.js#L60" target="_blank">📜</a>
 Construct a new `TEXT` type.
 
  The `length` argument specifies
@@ -65,7 +65,7 @@ Construct a new `TEXT` type.
 
 <br>
 
-#### **<a name="method-isValidValue"></a>method `TextType::isValidValue`(`value`: `any`): `boolean`** <a href="https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/text-type.js#L102">📜</a>
+#### **<a name="method-isValidValue"></a>method `TextType::isValidValue`(`value`: `any`): `boolean`** <a href="https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/text-type.js#L102" target="_blank">📜</a>
 Check if the provided value is valid.
 
  This will check if the provided value is
@@ -82,7 +82,7 @@ Check if the provided value is valid.
 
 <br>
 
-#### **<a name="method-static-getDisplayName"></a>static method `TextType::getDisplayName`(): `string`** <a href="https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/text-type.js#L45">📜</a>
+#### **<a name="method-static-getDisplayName"></a>static method `TextType::getDisplayName`(): `string`** <a href="https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/text-type.js#L45" target="_blank">📜</a>
 Get the "display" name for this type.
 
  This method is called from [Model.toString](./Model#method-toString)
@@ -98,7 +98,7 @@ Get the "display" name for this type.
 
 <br>
 
-#### **<a name="method-toString"></a>method `TextType::toString`(`connection`?: [Connection](./ConnectionBase)): `string`** <a href="https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/text-type.js#L125">📜</a>
+#### **<a name="method-toString"></a>method `TextType::toString`(`connection`?: [Connection](./ConnectionBase)): `string`** <a href="https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/text-type.js#L125" target="_blank">📜</a>
 Stringify the type itself.
 
  If a `connection` argument is provided, then this

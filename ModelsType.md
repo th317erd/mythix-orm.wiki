@@ -53,7 +53,7 @@ A "virtual" field `type` that defines a one to many,
  default implementations. For example, you could define a `getRoles` method on your model class,
  and from that call the "super" method simply by calling `this._getRoles`. This is required because
  with method injection `super` doesn't actually exist, because the method was injected, instead of being
- defined on the model class's prototype. <a href="https://github.com/th317erd/mythix-orm/blob/main/lib/types/virtual/models-type.js#L360">📜</a>
+ defined on the model class's prototype. <a href="https://github.com/th317erd/mythix-orm/blob/main/lib/types/virtual/models-type.js#L360" target="_blank">📜</a>
 
 
 **Example**:
@@ -114,7 +114,7 @@ A "virtual" field `type` that defines a one to many,
    thing that will exist on your model will be the relational methods injected by this type.
    Said another way, and using the examples provided, there will be no "roles" attribute
    on your `User` model.
-#### **<a name="method-fieldNameToOperationName"></a>method `ModelsType::fieldNameToOperationName`(`field`: [Field](./Field), `operation`: `string`, `rootMethod`: `boolean`): `string`** <a href="https://github.com/th317erd/mythix-orm/blob/main/lib/types/virtual/models-type.js#L386">📜</a>
+#### **<a name="method-fieldNameToOperationName"></a>method `ModelsType::fieldNameToOperationName`(`field`: [Field](./Field), `operation`: `string`, `rootMethod`: `boolean`): `string`** <a href="https://github.com/th317erd/mythix-orm/blob/main/lib/types/virtual/models-type.js#L386" target="_blank">📜</a>
 Internal method used to generate injected method names.
 
  This method likely should never be called by the user.
@@ -136,7 +136,7 @@ Internal method used to generate injected method names.
 
 <br>
 
-#### **<a name="method-initialize"></a>method `ModelsType::initialize`(`connection`: [Connection](./ConnectionBase), `self`: [Model](./Model))** <a href="https://github.com/th317erd/mythix-orm/blob/main/lib/types/virtual/models-type.js#L409">📜</a>
+#### **<a name="method-initialize"></a>method `ModelsType::initialize`(`connection`: [Connection](./ConnectionBase), `self`: [Model](./Model))** <a href="https://github.com/th317erd/mythix-orm/blob/main/lib/types/virtual/models-type.js#L409" target="_blank">📜</a>
 Inject type methods into the model instance.
 
  The [Type.initialize](./Type#method-initialize) method is always called

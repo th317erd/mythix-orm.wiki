@@ -2,7 +2,7 @@
 
 `BOOLEAN` type.
 
- This represents a "boolean" type for the underlying database. <a href="https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/boolean-type.js#L18">📜</a>
+ This represents a "boolean" type for the underlying database. <a href="https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/boolean-type.js#L18" target="_blank">📜</a>
 
 
 **Example**:
@@ -15,7 +15,7 @@
    }
    ```
 **See also**: [Type](./Type)
-#### **<a name="method-castToType"></a>method `BooleanType::castToType`(`context`: [CastToTypeContext](./Type#method-castToType)): `boolean` | `null` | `undefined`** <a href="https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/boolean-type.js#L56">📜</a>
+#### **<a name="method-castToType"></a>method `BooleanType::castToType`(`context`: [CastToTypeContext](./Type#method-castToType)): `boolean` | `null` | `undefined`** <a href="https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/boolean-type.js#L56" target="_blank">📜</a>
 Cast provided value to underlying type.
 
  This will cast the incoming value to the
@@ -42,7 +42,7 @@ Cast provided value to underlying type.
 
 <br>
 
-#### **<a name="method-isValidValue"></a>method `BooleanType::isValidValue`(`value`: `any`): `boolean`** <a href="https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/boolean-type.js#L81">📜</a>
+#### **<a name="method-isValidValue"></a>method `BooleanType::isValidValue`(`value`: `any`): `boolean`** <a href="https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/boolean-type.js#L81" target="_blank">📜</a>
 Check if the provided value is valid.
 
  This will check if the provided value is
@@ -59,7 +59,7 @@ Check if the provided value is valid.
 
 <br>
 
-#### **<a name="method-static-getDisplayName"></a>static method `BooleanType::getDisplayName`(): `string`** <a href="https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/boolean-type.js#L30">📜</a>
+#### **<a name="method-static-getDisplayName"></a>static method `BooleanType::getDisplayName`(): `string`** <a href="https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/boolean-type.js#L30" target="_blank">📜</a>
 Get the "display" name for this type.
 
  This method is called from [Model.toString](./Model#method-toString)
@@ -75,7 +75,7 @@ Get the "display" name for this type.
 
 <br>
 
-#### **<a name="method-toString"></a>method `BooleanType::toString`(`connection`?: [Connection](./ConnectionBase)): `string`** <a href="https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/boolean-type.js#L104">📜</a>
+#### **<a name="method-toString"></a>method `BooleanType::toString`(`connection`?: [Connection](./ConnectionBase)): `string`** <a href="https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/boolean-type.js#L104" target="_blank">📜</a>
 Stringify the type itself.
 
  If a `connection` argument is provided, then this

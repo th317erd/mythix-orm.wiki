@@ -2,7 +2,7 @@
 
 Field class, that holds the properties
  of all field descriptors that define
- the model's fields. <a href="https://github.com/th317erd/mythix-orm/blob/main/lib/field.js#L165">📜</a>
+ the model's fields. <a href="https://github.com/th317erd/mythix-orm/blob/main/lib/field.js#L165" target="_blank">📜</a>
 
 
 
@@ -93,7 +93,7 @@ Field class, that holds the properties
      value: any;         // The current value of this field.
    }
    ```
-#### **<a name="property-_isMythixField"></a>static property `Field::_isMythixField`** <a href="https://github.com/th317erd/mythix-orm/blob/main/lib/field.js#L167">📜</a>
+#### **<a name="property-_isMythixField"></a>static property `Field::_isMythixField`** <a href="https://github.com/th317erd/mythix-orm/blob/main/lib/field.js#L167" target="_blank">📜</a>
 This helps with type checking.
 
 
@@ -214,7 +214,7 @@ If this method is provided, then it will be called from [Model.onValidate](./Mod
 
 <br>
 
-#### **<a name="method-clone"></a>method `Field::clone`(): [Field](./Field)** <a href="https://github.com/th317erd/mythix-orm/blob/main/lib/field.js#L270">📜</a>
+#### **<a name="method-clone"></a>method `Field::clone`(): [Field](./Field)** <a href="https://github.com/th317erd/mythix-orm/blob/main/lib/field.js#L270" target="_blank">📜</a>
 Clone this field instance.
 >
 > **Return value**: [Field](./Field)
@@ -223,7 +223,7 @@ Clone this field instance.
 
 <br>
 
-#### **<a name="method-constructor"></a>method `Field::constructor`(`fieldDescription`: `object` | [Field](./Field)): [Field](./Field)** <a href="https://github.com/th317erd/mythix-orm/blob/main/lib/field.js#L256">📜</a>
+#### **<a name="method-constructor"></a>method `Field::constructor`(`fieldDescription`: `object` | [Field](./Field)): [Field](./Field)** <a href="https://github.com/th317erd/mythix-orm/blob/main/lib/field.js#L256" target="_blank">📜</a>
 Construct a Field.
 
  This method will create a new instance of [Field](./Field).
@@ -240,7 +240,7 @@ Construct a Field.
 
 <br>
 
-#### **<a name="method-setModel"></a>method `Field::setModel`(`Model`: class [Model](./Model)): `undefined`** <a href="https://github.com/th317erd/mythix-orm/blob/main/lib/field.js#L283">📜</a>
+#### **<a name="method-setModel"></a>method `Field::setModel`(`Model`: class [Model](./Model)): `undefined`** <a href="https://github.com/th317erd/mythix-orm/blob/main/lib/field.js#L283" target="_blank">📜</a>
 Set the parent [Model](./Model) class
  for this field.
 >
@@ -253,7 +253,7 @@ Set the parent [Model](./Model) class
 
 <br>
 
-#### **<a name="method-static-isField"></a>static method `Field::isField`(`value`: `any`): `boolean`** <a href="https://github.com/th317erd/mythix-orm/blob/main/lib/field.js#L224">📜</a>
+#### **<a name="method-static-isField"></a>static method `Field::isField`(`value`: `any`): `boolean`** <a href="https://github.com/th317erd/mythix-orm/blob/main/lib/field.js#L224" target="_blank">📜</a>
 Check if the provided `value` is
  a [Field](./Field) instance.
 
@@ -279,7 +279,7 @@ Check if the provided `value` is
 
 <br>
 
-#### **<a name="method-static-isFieldClass"></a>static method `Field::isFieldClass`(`value`: `any`): `boolean`** <a href="https://github.com/th317erd/mythix-orm/blob/main/lib/field.js#L190">📜</a>
+#### **<a name="method-static-isFieldClass"></a>static method `Field::isFieldClass`(`value`: `any`): `boolean`** <a href="https://github.com/th317erd/mythix-orm/blob/main/lib/field.js#L190" target="_blank">📜</a>
 Check if the provided `value` is
  a [Field](./Field) class.
 
