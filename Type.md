@@ -54,11 +54,11 @@ Clone this field type.
 
 <br>
 
-#### **<a name="method-constructor"></a>method `Type::constructor`(`args`: `Array<any>`): `Type`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/type.js#L224)
+#### **<a name="method-constructor"></a>method `Type::constructor`(`...args`: `Array<any>`): `Type`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/type.js#L224)
 Instantiate a new field Type.
 >
 > **Arguments**:
->  * `args`: `Array<any>`
+>  * `...args`: `Array<any>`
 >      > All field types "record" their constructor arguments, always.
 >      >      Mythix ORM requires that all field types, when calling `super` in
 >      >      their constructor, provide the base `Type` class all arguments

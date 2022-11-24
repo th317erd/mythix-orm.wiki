@@ -38,7 +38,7 @@ Fetch a previous named scope.
 
 <br>
 
-#### **<a name="method-_inheritContext"></a>method `QueryEngineBase::_inheritContext`(`context`: `object`, `name`?: `string`, `args`?: `Array<object>`): `object`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/query-engine-base.js#L269)
+#### **<a name="method-_inheritContext"></a>method `QueryEngineBase::_inheritContext`(`context`: `object`, `name`?: `string`, `...args`?: `Array<object>`): `object`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/query-engine-base.js#L269)
 This "stacks" an incoming "operation context" on top
  the previous context in the "operation stack". It will
  also reset the `value` of the context to `undefined`, and
@@ -60,7 +60,7 @@ This "stacks" an incoming "operation context" on top
 >      >      These methods will set a "scope name" so that it can later be fetched using
 >      >      [QueryEngineBase._fetchScope](./QueryEngineBase#method-_fetchScope). Scope names will only ever be one of
 >      >      `'queryEngine'`, `'model'`, or `'field'`.
->  * `args`?: `Array<object>`
+>  * `...args`?: `Array<object>`
 >      > Other objects to merge into the context.
 >
 > **Return value**: `object`
