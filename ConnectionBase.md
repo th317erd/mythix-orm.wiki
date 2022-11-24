@@ -1937,10 +1937,10 @@ Convert the provided Literal to a string
  will be database specific. The database driver connection
  is free to override this method.
 
- This method will convert a [AverageLiteral](./AverageLiteral), a
- [CountLiteral](./CountLiteral), a [DistinctLiteral](./DistinctLiteral),
- a [FieldLiteral](./FieldLiteral), a [MaxLiteral](./MaxLiteral), a
- [MinLiteral](./MinLiteral), a [SumLiteral](./SumLiteral), or a
+ This method will convert an [AverageLiteral](./AverageLiteral),
+ [CountLiteral](./CountLiteral), [DistinctLiteral](./DistinctLiteral),
+ [FieldLiteral](./FieldLiteral), [MaxLiteral](./MaxLiteral),
+ [MinLiteral](./MinLiteral), [SumLiteral](./SumLiteral), or a
  [Literal](./Literal) to a string. If the provided literal
  is not one of these types, than an exception will be thrown.
 
@@ -2471,7 +2471,7 @@ Recursively walk all provided models and split models into a map
 
 <br>
 
-#### **<a name="method-stackAssign"></a>method `ConnectionBase::stackAssign`(`obj`: `object`): `object`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L316)
+#### **<a name="method-stackAssign"></a>method `ConnectionBase::stackAssign`(`obj`: `object`, `...args`: `Array<object>`): `object`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L316)
 An `Object.assign` type of operation... with a twist.
 
  `stackAssign` works kinda like `Object.assign`. It has
@@ -2500,8 +2500,8 @@ An `Object.assign` type of operation... with a twist.
 >  * `obj`: `object`
 >      > The object to set as the prototype of the newly created object,
 >      >      using `Object.create` on it.
->      >    ...args: Array<object>
->      >      The other objects to merge into this object, using `Object.assign`.</object>
+>  * `...args`: `Array<object>`
+>      > The other objects to merge into this object, using `Object.assign`.
 >
 > **Return value**: `object`
 >  > The newly "stacked" and merged object.
@@ -2591,7 +2591,7 @@ Use this method to check if a class
 
 <br>
 
-#### **<a name="method-static-Literal"></a>static method `ConnectionBase::Literal`(`name`: `string`): [LiteralBase](./LiteralBase)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L193)
+#### **<a name="method-static-Literal"></a>static method `ConnectionBase::Literal`(`name`: `string`, `...args`: `Array<any>`): [LiteralBase](./LiteralBase)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L193)
 Create the literal specified by name.
 
  Whereas [ConnectionBase.static getLiteralClassByName](./ConnectionBase#method-static-getLiteralClassByName) will
@@ -2606,8 +2606,8 @@ Create the literal specified by name.
 >      > The name of the literal to create. See
 >      >      [ConnectionBase.static getLiteralClassByName](./ConnectionBase#method-static-getLiteralClassByName) for
 >      >      possible values.
->      >    ...args: Array<any>
->      >      Arguments to provide to the literal constructor.</any>
+>  * `...args`: `Array<any>`
+>      > Arguments to provide to the literal constructor.
 >
 > **Return value**: [LiteralBase](./LiteralBase)
 >  > Return an instance the literal requested,
