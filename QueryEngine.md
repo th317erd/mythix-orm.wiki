@@ -617,7 +617,7 @@ Update all matching rows in the database with
 >    ```
 >
 > **Notes**:
->   * **This will not call onBefore* or onAfter* update hooks
+>   * **This will not call onBefore or onAfter update hooks
    on the model instances**. It is a direct bulk-write
    operation to the underlying database.
 >   * This operation will only ever update the "root model"
