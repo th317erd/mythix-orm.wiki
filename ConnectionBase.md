@@ -2341,7 +2341,7 @@ Select data from the underlying database.
 
  This method is an async generator method, and is designed for
  "streaming" results from the database, one "row" at a time. Many
- methods that call this method (such as QueryEngine.all)
+ methods that call this method (such as [QueryEngine.all](./QueryEngine#method-all))
  collect all the results from the async generator to return an array
  of results to the caller. This is because it is often tedious to
  collect the results yourself from the async generator, and often the
@@ -2349,7 +2349,7 @@ Select data from the underlying database.
  However, if you intend to fetch large amounts of data from your database,
  it is a good idea to call this method directly, and iterate the results
  of the async generator manually. All methods that in-turn call this
- method (such as QueryEngine.all) will generally have a
+ method (such as [QueryEngine.all](./QueryEngine#method-all)) will generally have a
  `{ stream: true }` option that can be provided, causing the method to
  return the async generator, instead of the collected results.
 >

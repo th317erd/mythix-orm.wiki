@@ -434,7 +434,7 @@ Destroy this model instance.
 >
 > **Arguments**:
 >  * `options`?: `object`
->      > Options to pass to the underlying QueryEngine.destroy
+>      > Options to pass to the underlying [QueryEngine.destroy](./QueryEngine#method-destroy)
 >      >      call. If a `connection` property is present on this options object,
 >      >      then it will be used as the connection for this operation.
 >
@@ -870,7 +870,7 @@ Reload the model in-place.
 >
 > **Arguments**:
 >  * `options`?: `object`
->      > Options to pass to the underlying QueryEngine.first
+>      > Options to pass to the underlying [QueryEngine.first](./QueryEngine#method-first)
 >      >      call. If a `connection` property is present on this options object,
 >      >      then it will be used as the connection for this operation.
 >

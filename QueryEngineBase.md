@@ -164,7 +164,7 @@ Construct a new QueryEngine instance.
 > **Arguments**:
 >  * `context`: `object`
 >      > The "root" "operation context" for the query. This is required to contain a
->      >      `connection` property, with a valid connection as a value. Besides that, you can apply
+>      >      `connection` property, with a valid [Connection](./ConnectionBase) instance as a value. Besides that, you can apply
 >      >      any properties you want here, and they will be available on all "operation contexts".
 >
 > **Return value**: `QueryEngineBase`

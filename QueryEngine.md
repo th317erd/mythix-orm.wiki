@@ -1,507 +1,606 @@
-Mythix ORM uses an advanced (but simple) custom query engine that is unique. The query engine uses and requires JavaScript [Proxy](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Proxy) support. Because of this, Mythix ORM won't run on Node versions less than `6.0`. If Mythix ORM is being used in the browser, then it will require browser support for [Proxy](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Proxy).
+# class `QueryEngine` extends `QueryEngineBase` [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/query-engine.js#L51)
+
+QueryEngine is the "root level" of a query.
+ It manages things like `MERGE`, `unscoped`,
+ and all the database interfaces, such as `all`,
+ `first`, `pluck`, etc...
+
+ Being a Proxy, it will "listen" for key access,
+ and lookup models if there is a key access where
+ the key name starts with an upper-case letter. In this
+ case, it will check the `connection` it owns to see
+ if such a model (by name) is registered with the
+ connection. If there is, then it will use the model
+ found to push a [ModelScope](./ModelScope) onto the "operation stack",
+ and then return that to the user. Take the following example:
+ ```javascript
+ let queryRoot = new QueryEngine({ connection });
+ let userModelScope = queryRoot.User;
+ ```
+ When we attempt to access the key `'User'` on
+ the QueryEngine scope, we will find that no such key
+ exists on the class. Now that no such property is found
+ on the class, the [ProxyClass](./ProxyClass) with call the method
+ `MISSING` on the `QueryEngine`, and this `MISSING` method
+ will check the `connection` to see if there is a model
+ named `'User'`. The `connection` finds this model, and
+ returns it. The `QueryEngine` then takes this model class,
+ and uses it to create and return a [ModelScope](./ModelScope)
+ using [QueryEngineBase._newModelScope](./QueryEngineBase#method-_newModelScope). Now
+ that we have a [ModelScope](./ModelScope), we can continue
+ chaining by looking up a field `queryRoot.User.id`, and
+ the process repeats on `ModelScope`, but this time looking
+ for a field from the `connection` instead of a model. The
+ model owning the field is already known, because we already
+ have a `Model` class on our "operation stack" for the query.
+ So the field `id` is looked up on the `User` model, and if
+ found, returned as a [FieldScope](./FieldScope) using [QueryEngineBase._newFieldScope](./QueryEngineBase#method-_newFieldScope).
+
+
+
+**See also**: [QueryEngineBase](./QueryEngineBase), [ModelScope](./ModelScope), [FieldScope](./FieldScope)
+
+#### **<a name="method-all"></a>method `QueryEngine::all`(`options`?: `object`): `Array<Model>`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/query-engine.js#L309)
+Fetch all rows matching the query from the database.
+
+ By default all rows fetched will be converted into
+ [Model](./Model) instances.
+
+ This method will fetch in batches. By default the batch
+ size is `500`, but can be modified with the `{ batchSize: number; }`
+ `options`. Even though it fetches from the database in batches,
+ it won't return until all data has been fetched from the database.
+>
+> **Notes**:
+>   * To stream from the database instead, use the
+   [QueryEngine.cursor](./QueryEngine#method-cursor) method.
+>
+> **Arguments**:
+>  * `options`?: `object`
+>      > Options to pass into the operation. These are generally connection
+>      >      specific. However, one option that is always available is the `connection`
+>      >      option, which can define the [Connection](./ConnectionBase) to use for the
+>      >      operation. This specific operation also has a `batchSize: number;`
+>      >      option that can be used to specify the batch size for fetching.
+>
+> **Return value**: `Array<Model>`
+>  > An array of all matching root model instances found by the query.
+
+
+<br>
+
+#### **<a name="method-average"></a>method `QueryEngine::average`(`field`: [Field](./Field) | `string` | [Literal](./Literal), `options`?: `object`): `number`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/query-engine.js#L504)
+Calculate the "average" of all matching rows for
+ a single column in the database.
+>
+> **Example**:
+>  * ```typescript
+>    let averageUserAge = await User.where.average('User:age');
+>    ```
+>
+> **Arguments**:
+>  * `field`: [Field](./Field) | `string` | [Literal](./Literal)
+>      > A field, fully qualified field name, or literal to average across.
+>  * `options`?: `object`
+>      > Options to pass into the operation. These are generally connection
+>      >      specific. However, one option that is always available is the `connection`
+>      >      option, which can define the [Connection](./ConnectionBase) to use for the
+>      >      operation.
+>
+> **Return value**: `number`
+>  > The "average" of all matching rows for a single column.
+
+
+<br>
+
+#### **<a name="method-constructor"></a>method `QueryEngine::constructor`(`context`: `object`): `QueryEngine`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/query-engine.js#L75)
+Construct a new QueryEngine instance.
+>
+> **Arguments**:
+>  * `context`: `object`
+>      > The "root" "operation context" for the query. This is required to contain a
+>      >      `connection` property, with a valid [Connection](./ConnectionBase) instance as a value. Besides that, you can apply
+>      >      any properties you want here, and they will be available on all "operation contexts".
+>
+> **Return value**: `QueryEngine`
+
+
+<br>
+
+#### **<a name="method-count"></a>method `QueryEngine::count`(`field`?: [Field](./Field) | `string` | `literal`, `options`?: `object`): `number`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/query-engine.js#L538)
+Count the number of matching rows.
+
+ A `field` can be provided, which is used as the column to count on.
+ If a `DISTINCT` operation is used in the query, then the `DISTINCT`
+ field will be used for counting, regardless of what `field`
+ you specify. If no `field` is provided, then all fields (`*`)
+ is assumed.
+>
+> **Notes**:
+>   * Due to database limitations, it can sometimes be difficult or
+   impossible in the underlying database to use an `ORDER`, `LIMIT`, or `OFFSET`,
+   with this operation. Because of this, any `ORDER` on the query
+   is simply ignored for now (help solving this problem would be
+   greatly appreciated!).
+>
+> **Arguments**:
+>  * `field`?: [Field](./Field) | `string` | `literal`
+>      > A field, fully qualified field name, or literal to count on. If
+>      >      a `DISTINCT` operation is used in the query, then this argument
+>      >      will be ignored, and the field defined on the `DISTINCT` operation
+>      >      will be used instead.
+>  * `options`?: `object`
+>      > Options to pass into the operation. These are generally connection
+>      >      specific. However, one option that is always available is the `connection`
+>      >      option, which can define the [Connection](./ConnectionBase) to use for the
+>      >      operation.
+>
+> **Return value**: `number`
+>  > The number of rows that match the query.
+
+
+<br>
+
+#### **<a name="method-cursor"></a>method `QueryEngine::cursor`(`options`?: `object`): `Array<Model>`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/query-engine.js#L343)
+Fetch all rows matching the query from the database,
+ by streaming them, using an async generator.
+
+ By default all rows fetched will be converted into
+ [Model](./Model) instances.
+
+ This method will fetch in batches. By default the batch
+ size is `500`, but can be modified with the `{ batchSize: number; }`
+ `options`. All data being fetched will be "streamed" to the caller
+ via an async generator return value.
+>
+> **Notes**:
+>   * To collect all results at once instead of streaming,
+   use the [QueryEngine.all](./QueryEngine#method-all) method instead.
+>
+> **Arguments**:
+>  * `options`?: `object`
+>      > Options to pass into the operation. These are generally connection
+>      >      specific. However, one option that is always available is the `connection`
+>      >      option, which can define the [Connection](./ConnectionBase) to use for the
+>      >      operation. This specific operation also has a `batchSize: number;`
+>      >      option that can be used to specify the batch size for fetching.
+>
+> **Return value**: `Array<Model>`
+>  > An array of all matching root model instances found by the query.
+
+
+<br>
+
+#### **<a name="method-destroy"></a>method `QueryEngine::destroy`(`options`?: `object`): `number`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/query-engine.js#L482)
+Delete matching rows in the database.
+
+ This method will delete all rows matching the query
+ from the database (for only the root model).
+>
+> **Notes**:
+>   * This operation will only ever update the "root model"
+   table. The "root model" of a query is the first model
+   used in the query. For example, `User` is the root model
+   in the query `User.where`.
+>
+> **Arguments**:
+>  * `options`?: `object`
+>      > Options to pass into the operation. These are generally connection
+>      >      specific. However, one option that is always available is the `connection`
+>      >      option, which can define the [Connection](./ConnectionBase) to use for the
+>      >      operation.
+>
+> **Return value**: `number`
+>  > Return the number of rows that were updated.
+
+
+<br>
+
+#### **<a name="method-exists"></a>method `QueryEngine::exists`(`options`?: `object`): `boolean`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/query-engine.js#L653)
+Check if any rows match the query.
+>
+> **Arguments**:
+>  * `options`?: `object`
+>      > Options to pass into the operation. These are generally connection
+>      >      specific. However, one option that is always available is the `connection`
+>      >      option, which can define the [Connection](./ConnectionBase) to use for the
+>      >      operation.
+>
+> **Return value**: `boolean`
+>  > Return `true` if at least one row matches the query, or `false` otherwise.
+
+
+<br>
+
+#### **<a name="method-finalizeQuery"></a>method `QueryEngine::finalizeQuery`(`type`: `string`, `options`?: `object`): [QueryEngine](./QueryEngine)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/query-engine.js#L682)
+Finalize the query before a database operation.
+
+ This method simply proxies the request to [Connection.finalizeQuery](./ConnectionBase#method-finalizeQuery).
+ If no connection can be found (for whatever reason), then `this`
+ (the current query) is simply returned.
+>
+> **Notes**:
+>   * This system was designed for "row level permissions" systems,
+   or simply to allow models themselves to control how queries are
+   carried out against them.
+>
+> **Arguments**:
+>  * `type`: `string`
+>      > The CRUD operation type being performed. Can be one of `'create'`, `'read'`,
+>      >      `'update'`, or `'delete'`. The `'create'` operation is currently never used
+>      >      by Mythix ORM, since no query is ever involved in an `INSERT` operation; however
+>      >      it has been reserved for future use.
+>  * `options`?: `object`
+>      > The options that were provided by the user to the operation being executed.
+>      >      These are the operation options themselves, but can contain properties
+>      >      specifically targeted for custom down-stream code.
+>
+> **Return value**: [QueryEngine](./QueryEngine)
+>  > Return `this` query, possibly altered by down-stream code.
+
+
+<br>
+
+#### **<a name="method-first"></a>method `QueryEngine::first`(`limit`?: `number` = `1`, `options`?: `object`): `Array<Model>` | `Model`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/query-engine.js#L374)
+Fetch the first matching row(s) from the database.
+
+ By default all rows fetched will be converted into
+ [Model](./Model) instances.
+
+ This method will always apply a `LIMIT` of `limit`, but it
+ won't modify the `OFFSET`... so it is possible to get
+ the nth item(s) by supplying your own `OFFSET` on the query.
+>
+> **Notes**:
+>   * An `ORDER` should be applied on the query before
+   calling this method... or you might get funky results.
+>
+> **Arguments**:
+>  * `limit`?: `number` *(Default: `1`)*
+>      > The number of rows to fetch from the database. The default is `1`.
+>  * `options`?: `object`
+>      > Options to pass into the operation. These are generally connection
+>      >      specific. However, one option that is always available is the `connection`
+>      >      option, which can define the [Connection](./ConnectionBase) to use for the
+>      >      operation.
+>
+> **Return value**: `Array<Model>` | `Model`
+>  > Return just one `Model` if the `limit` is set to `1`, otherwise
+>  > return an `Array` of `Model`.
+
+
+<br>
+
+#### **<a name="method-getFieldScopeClass"></a>method `QueryEngine::getFieldScopeClass`()** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/query-engine.js#L64)
+Get the `FieldScope` class for the
+ query engine.
+>
+> **See also**: [QueryEngineBase.getFieldScopeClass](./QueryEngineBase#method-getFieldScopeClass)
+
+
+
+<br>
+
+#### **<a name="method-getModelScopeClass"></a>method `QueryEngine::getModelScopeClass`()** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/query-engine.js#L56)
+Get the `ModelScope` class for the
+ query engine.
+>
+> **See also**: [QueryEngineBase.getModelScopeClass](./QueryEngineBase#method-getModelScopeClass)
+
+
+
+<br>
+
+#### **<a name="method-last"></a>method `QueryEngine::last`(`limit`?: `number` = `1`, `options`?: `object`): `Array<Model>` | `Model`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/query-engine.js#L411)
+Fetch the last matching row(s) from the database.
+
+ By default all rows fetched will be converted into
+ [Model](./Model) instances.
+
+ This method will always apply a `LIMIT` of `limit`, but it
+ won't modify the `OFFSET`... so it is possible to get
+ the nth item(s) by supplying your own `OFFSET` on the query.
+
+ This method works by forcing the query `ORDER` to invert itself,
+ and then it selects the first `limit` rows from the top.
+>
+> **Notes**:
+>   * An `ORDER` should be applied on the query before
+   calling this method... or you might get funky results.
+>
+> **Arguments**:
+>  * `limit`?: `number` *(Default: `1`)*
+>      > The number of rows to fetch from the database. The default is `1`.
+>  * `options`?: `object`
+>      > Options to pass into the operation. These are generally connection
+>      >      specific. However, one option that is always available is the `connection`
+>      >      option, which can define the [Connection](./ConnectionBase) to use for the
+>      >      operation.
+>
+> **Return value**: `Array<Model>` | `Model`
+>  > Return just one `Model` if the `limit` is set to `1`, otherwise
+>  > return an `Array` of `Model`.
+
+
+<br>
+
+#### **<a name="method-max"></a>method `QueryEngine::max`(`field`: [Field](./Field) | `string` | [Literal](./Literal), `options`?: `object`): `number`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/query-engine.js#L582)
+Calculate the "maximum" of all matching rows for
+ a single column in the database.
+>
+> **Example**:
+>  * ```typescript
+>    let oldestUserAge = await User.where.max('User:age');
+>    ```
+>
+> **Arguments**:
+>  * `field`: [Field](./Field) | `string` | [Literal](./Literal)
+>      > A field, fully qualified field name, or literal to calculate on.
+>  * `options`?: `object`
+>      > Options to pass into the operation. These are generally connection
+>      >      specific. However, one option that is always available is the `connection`
+>      >      option, which can define the [Connection](./ConnectionBase) to use for the
+>      >      operation.
+>
+> **Return value**: `number`
+>  > The "maximum" value of all matching rows for a single column.
+
+
+<br>
+
+#### **<a name="method-MERGE"></a>method `QueryEngine::MERGE`(`incomingQuery`: [QueryEngine](./QueryEngine), `options`?: `object`): [QueryEngine](./QueryEngine)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/query-engine.js#L225)
+Merge one query onto another one.
+
+ This method will merge two queries together
+ by "replaying" the provided one onto `this`
+ one. For example:
+ ```javascript
+ let userQuery = User.where.id.EQ(1);
+ let roleQuery = Role.where.userID.EQ(User.where.id).name.EQ('admin');
+ let finalQuery = userQuery.AND.MERGE(roleQuery);
+ // finalQuery == User.where.id.EQ(1).AND.Role.where.userID.EQ(User.where.id).name.EQ('admin');
+ ```
+
+ This is almost like a "concatenate" operation, but there are a few notable differences:
+ 1) The first "logical" operator encountered is always skipped
+ 2) `PROJECT` operations are skipped by default (but can be merged with the use of `options`)
+ 3) Any `GROUP_BY`, `ORDER`, or `PROJECT` are *merged* together, instead of replacing the previous operation.
+
+ The first logical operator is skipped for a good reason. It is to allow one to `OR` merge
+ the query, or `AND` merge it instead. If we were to simply "concatenate" the stacks together,
+ then we might have contexts that look like (pseudo/concept code):
+ `[ User, AND, id, EQ(1) ].OR.MERGE([ Role, AND, userID, EQ(...), ... ])`.
+ The problem here should be obvious: The `OR` is (nearly) immediately followed by an `AND` in
+ the query we are merging with. If we didn't skip the first logical operator, then this would
+ nearly always be the case, especially since the `QueryEngine` turns on the `AND` operator
+ by default for all new queries. This is why we skip the first logical operator, so that we
+ are able to `.AND.MERGE(...)`, or `.OR.MERGE(...)` a query together... a distinction which
+ sometimes can be vitally important.
+
+ `PROJECT` operations are skipped by default unless you specify the `options` of `{ projections: true }`.
+ This is simply because it often isn't desired to have projections merge over from sub-queries that
+ are being merged in... causing extra data to be pulled from the database. Projections in Mythix ORM
+ should **always** be deliberate and direct.
+ On the other hand, `ORDER` and `GROUP_BY` operations are automatically merged for you by default. The
+ reason should be fairly obvious, if two parts of the query need a specific order, or group-by fields,
+ then they probably shouldn't be skipped. They can always be skipped if desired by passing the `options`
+ of `{ orders: false }`, or `{ groupBys: false }` (or both).
+>
+> **Notes**:
+>   * Because merges (and other operations) can get quite complex, it is recommend that you always
+   apply a projection, order, limit, and offset immediately before you use your query to interact
+   with the database.
+>
+> **Arguments**:
+>  * `incomingQuery`: [QueryEngine](./QueryEngine)
+>      > The query to merge/replay on-top a clone of `this` query.
+>  * `options`?: `object`
+>      > Options for the operation. See the table below for a list of possible options:
+>      > | Option | Type | Default Value | Description |
+>      > | ------------- | ---- | ------------- | ----------- |
+>      > | `projections` | `boolean` | `false` | If `true`, then also merge projections together. |
+>      > | `orders` | `boolean` | `true` | If `true`, then also merge order clauses together. |
+>      > | `groupBys` | `boolean` | `true` | If `true`, then also merge group-by clauses together. |
+>      > | `connection` | `Connection` | `this.getConnection()` | The connection to supply to the newly created `QueryEngine`. If none is supplied, then `this.getConnection()` is used to retrieve the connection. |
+>
+> **Return value**: [QueryEngine](./QueryEngine)
+>  > Return the newly merged query.
+
+
+<br>
+
+#### **<a name="method-min"></a>method `QueryEngine::min`(`field`: [Field](./Field) | `string` | [Literal](./Literal), `options`?: `object`): `number`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/query-engine.js#L560)
+Calculate the "minimum" of all matching rows for
+ a single column in the database.
+>
+> **Example**:
+>  * ```typescript
+>    let youngestUserAge = await User.where.min('User:age');
+>    ```
+>
+> **Arguments**:
+>  * `field`: [Field](./Field) | `string` | [Literal](./Literal)
+>      > A field, fully qualified field name, or literal to calculate on.
+>  * `options`?: `object`
+>      > Options to pass into the operation. These are generally connection
+>      >      specific. However, one option that is always available is the `connection`
+>      >      option, which can define the [Connection](./ConnectionBase) to use for the
+>      >      operation.
+>
+> **Return value**: `number`
+>  > The "minimum" value of all matching rows for a single column.
+
+
+<br>
+
+#### **<a name="method-Model"></a>method `QueryEngine::Model`(`modelName`: `string`): [ModelScope](./ModelScope)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/query-engine.js#L103)
+This method will directly fetch a model by
+ name and return a [ModelScope](./ModelScope).
+
+ This can be useful when you have a name collision,
+ or when you just want to go the direct route to get
+ a model operation in place.
+>
+> **Arguments**:
+>  * `modelName`: `string`
+>      > The model name to fetch and use for the `ModelScope`.
+>
+> **Return value**: [ModelScope](./ModelScope)
+>  > A new `ModelScope` using the model found by the name provided.
+
+
+<br>
+
+#### **<a name="method-pluck"></a>method `QueryEngine::pluck`(`fields`: [Field](./Field) | `string` | Array<[Field](./Field)> | `Array<string>`, `options`?: `object`): `Array<any>` | `Array<Array<any>>`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/query-engine.js#L637)
+Pluck specific fields directly from the database.
+ These plucked fields will not be converted into
+ model instances, but instead will be returned raw
+ to the caller.
+
+ If only a single field is provided for `fields` then
+ an array of column values is returned, i.e. `[ ... ]`. If
+ however more than one field is specified for `fields`,
+ then an array of arrays containing column values is
+ returned, i.e. `[ [ ... ], [ ... ], ... ]`.
+>
+> **Arguments**:
+>  * `fields`: [Field](./Field) | `string` | Array<[Field](./Field)> | `Array<string>`
+>      > The field(s) to pluck from the database. A single field may be specified.
+>  * `options`?: `object`
+>      > Options to pass into the operation. These are generally connection
+>      >      specific. However, one option that is always available is the `connection`
+>      >      option, which can define the [Connection](./ConnectionBase) to use for the
+>      >      operation. The option `{ mapToObjects: true }` can be specified to
+>      >      map the results to objects, instead of returning arrays of raw values.
+>
+> **Return value**: `Array<any>` | `Array<Array<any>>`
+>  > If a single field is specified for `fields`, then an array of column values
+>  > will be returned. If more than one field is specified, then an array of arrays
+>  > of column values will be returned. It matters not if you specify the single field
+>  > directly, or as an array, i.e. `.pluck('User:firstName')` is the same as `.pluck([ 'User:firstName' ])`.
+>  > The engine only cares if "one field" is used... it doesn't care how it receives
+>  > that single field.
+
+
+<br>
+
+#### **<a name="method-sum"></a>method `QueryEngine::sum`(`field`: [Field](./Field) | `string` | [Literal](./Literal), `options`?: `object`): `number`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/query-engine.js#L604)
+Calculate the "sum" of all matching rows for
+ a single column in the database.
+>
+> **Example**:
+>  * ```typescript
+>    let totalInventoryPrice = await Product.where.sum('Product:price');
+>    ```
+>
+> **Arguments**:
+>  * `field`: [Field](./Field) | `string` | [Literal](./Literal)
+>      > A field, fully qualified field name, or literal to average across.
+>  * `options`?: `object`
+>      > Options to pass into the operation. These are generally connection
+>      >      specific. However, one option that is always available is the `connection`
+>      >      option, which can define the [Connection](./ConnectionBase) to use for the
+>      >      operation.
+>
+> **Return value**: `number`
+>  > The "sum" of all matching rows for a single column.
+
+
+<br>
+
+#### **<a name="method-toString"></a>method `QueryEngine::toString`(`...args`?: `Array<any>`): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/query-engine.js#L162)
+Stringify this query, using the underlying database
+ connection. This is similar to a `toSQL` method in other ORMs.
+ It isn't exactly that though... because for non-SQL
+ database drivers, it might stringify the query into
+ something that is non-SQL. By default the query will
+ be turned into a string that represents a `SELECT`
+ statement (or other type of fetch statement) for the
+ underlying database driver.
+>
+> **Arguments**:
+>  * `...args`?: `Array<any>`
+>      > Any arguments you want to pass off to the underlying
+>      >      QueryGenerator.toConnectionString method that
+>      >      is called to stringify the query.
+>
+> **Return value**: `string`
+>  > The query, turned into a "fetch" representation for the underlying
+>  > database driver. For SQL-based databases this would be a `SELECT` statement.
+
+
+<br>
+
+#### **<a name="method-unscoped"></a>method `QueryEngine::unscoped`(): [QueryEngine](./QueryEngine)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/query-engine.js#L131)
+This method will reset the query "operation stack"
+ back to the root context--and, if possible, to the root
+ model scope and root model projection.
+ All other operations will be wiped, including
+ the any Model.defaultScope that has been
+ applied. One would generally call this as the very
+ first thing on an query to ensure it has been reset
+ back to its primary parts *before* you would
+ apply any other operations. For example: `let users = await User.where.unscoped().lastName.EQ('Smith').all();`,
+ would "ignore" any Model.defaultScope applied to
+ the query, including any default `ORDER` that `defaultScope`
+ applied. `User.where.lastName.EQ('Smith').unscoped()` would
+ be equivalent to `User.where` (assuming no Model.defaultScope
+ is in-play).
+>
+> **Return value**: [QueryEngine](./QueryEngine)
+>  > A new query, reset back to only its root context, or the root model
+>  > scope (if there is a root model available on the query). If there
+>  > is a root model available, then its projection will also be applied
+>  > as usual.
+
+
+<br>
+
+#### **<a name="method-updateAll"></a>method `QueryEngine::updateAll`(`attributes`: `object` | [Model](./Model), `options`?: `object`): `number`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/query-engine.js#L457)
+Update all matching rows in the database with
+ the attributes provided.
+
+ This method will bulk-write to the rows matching
+ the query, using the attributes provided to update
+ matching rows. The attributes provided can be a model instance,
+ but will generally just be an object of attributes
+ (where the key names must match model `fieldName`s).
+>
+> **Example**:
+>  * ```typescript
+>    // Update all users who are 'inactive' to now be 'active'
+>    await User.where.status.EQ('inactive').updateAll({ status: 'active' });
+>    ```
+>
+> **Notes**:
+>   * **This will not call onBefore* or onAfter* update hooks
+   on the model instances**. It is a direct bulk-write
+   operation to the underlying database.
+>   * This operation will only ever update the "root model"
+   table. The "root model" of a query is the first model
+   used in the query. For example, `User` is the root model
+   in the query `User.where`.
+>
+> **Arguments**:
+>  * `attributes`: `object` | [Model](./Model)
+>      > The attributes to update across all rows. The key names of
+>      >      this object must be `fieldName`s from the root model of the
+>      >      query (**NOT** column names).
+>  * `options`?: `object`
+>      > Options to pass into the operation. These are generally connection
+>      >      specific. However, one option that is always available is the `connection`
+>      >      option, which can define the [Connection](./ConnectionBase) to use for the
+>      >      operation.
+>
+> **Return value**: `number`
+>  > Return the number of rows that were updated.
+
+
+<br>
+
+
+
+<br>
 
-## Getting started
 
-Before we start discussing how the query engine works, let's first jump into some examples so we can see it in action.
 
-Example 1: Query a user by ID
-
-```javascript
-let user = await User.where.id.EQ(userID).first();
-```
-
-Example 2: Query a user's roles by joining tables
-
-```javascript
-let roles = await Role.where.userID.EQ(User.where.id).all();
-```
-
-Example 3: Query a user's roles with a sub-query
-
-```javascript
-let roles = await Role.where.userID.EQ(User.where.firstName.EQ('Bob').lastName.EQ('Brown').PROJECT('id')).all();
-```
-
-## Terminology
-
-In this document we will refer to some common items. A brief overview of terminology here may assist the reader:
-
-  1. "root model" (sometimes also referred to as the "target model") refers to the first model used in a query. For example, for the following query "`User.where`" the root model is "`User`".
-  2. "query engine" the query engine class and related family (`ModelScope` and `FieldScope`)
-  3. "operation" is any single call to a query engine method that results in a new "operation frame" being pushed onto the internal stack. `Model`, `Field`, `DISTINCT`, `EQ`, `PROJECTION`, `LEFT_JOIN`, etc... are all "operations" that push a "frame" onto the "operation stack".
-  4. "generator" is the underlying connection generator interface, that takes a query engine and turns it into a query for the underlying database engine.
-  5. "fully qualified field name" is a field that defines both the model and the field. For example: `User:id`, or `User:firstName`. This special pattern can be used nearly everywhere a field can be specified, and is sometimes required. It isn't always required to use fully qualified syntax. Short-hand syntax is just the field name, for example: `firstName`. If there is only one model in the query then Mythix ORM generally won't complain, and will be able to find the field name just fine. However, if there is more than one model in the query, Mythix ORM will require that you use fully qualified syntax for fields.
-
-## How the Query Engine works
-
-The Mythix ORM Query Engine works by returning a Proxy class instance when a query engine is first constructed.
-
-"What the heck is a 'Proxy class'?" I hear you already asking...
-
-In JavaScript, any non-primitive instance of an object can be returned from a class constructor. Whatever instance is returned from a class constructor will be the instantiated instance returned by the `new` operator.
-
-Take for example the following:
-
-```javascript
-class TestClass {
-  constructor() {
-    return { hello: 'world' };
-  }
-}
-
-console.log(new TestClass());
-// output: { "hello": "world" }
-```
-
-As you can see, instead of an instance of `TestClass`, what we get is actually the instance of the object we created in the constructor: `{ "hello": "world" }`.
-
-With this in mind, we can create "Proxy classes". This works by wrapping `this` in a proxy:
-
-```javascript
-class QueryEngine {
-  constructor() {
-    return new Proxy(this, { ...handlers });
-  }
-}
-```
-
-So now, when we invoke `new QueryEngine()`, we get back an instance of `QueryEngine`, but wrapped in a `Proxy`. What we *do* with this proxy is where the magic happens.
-
-Since we return a proxy instead of just the `QueryEngine` class instance, we can intercept all attribute get and sets. This is why the following works:
-
-```javascript
-await User.where.id.EQ(userID).first();
-```
-
-What is happening here is the following:
-
-  1. `User.where` is a `getter` attribute that returns a new `QueryEngine` proxy class.
-  2. When we attempt to access the `id` property of the query engine proxy, the proxy looks inside the query engine and sees that no such property exists. So it then looks up to see if the `User` model has an `id` field. Since the `User` model *does* have an `id` field, it pushes that operation (a field operation) onto the query engine's internal stack.
-  3. The `id` property fetch itself returns the query engine again... or rather, a modified scope of the query engine, called a `FieldScope`.
-  4. This `FieldScope`--that is itself a query engine proxy--knows that certain operations can be done on fields, including `.EQ`. So when we ask for the property `.EQ`, the `FieldScope` query engine proxy returns a "conditional method", that we call to provide a value. In our case, we call it like `.EQ(userID)`. When called, the method pushes a conditional "equals" operation onto the query engine stack, along with the value `userID`.
-  5. Finally, the query engine itself defines common useful methods for interacting with a query, such as `first`, `last`, `all`, `pluck`, `count`, etc... So when we fetch the `first` property from the proxy, the proxy sees that a `first` method/key does indeed exist on the `QueryEngine` instance, and simply returns that method. When this method is called, it supplies itself (the query) to the lower-level `connection` method `select` to select some rows from the database, using the query that was just constructed.
-
-Okay! Whoa! I just choked on my tea! That was a lot bro...
-
-Right... information overload. Okay, let me take a step back and explain in a little more detail.
-
-There are actually three primary classes at work in the Query Engine. They are `QueryEngine`, `ModelScope`, and `FieldScope`. All of these classes are a `QueryEngine`, or inherit from a `QueryEngine`. Because of this, all these classes are also proxies around the class instance.
-
-Being proxies, we can intercept any key access, and redirect it to instead do something else. So, for example, when we call `User.where`, what is actually happening behind the scenes is something to the effect of:
-
-```javascript
-function where() {
-  return new QueryEngine(this.getConnection()).Model('User');
-}
-```
-
-So actually, when you call `User.where`, what you actually get back is a sub-set of the `QueryEngine`, a `ModelScope`. This happens because we call `.Model('User')` (which is just long-hand for `query['User']`). When we specify a model on the query engine, a `ModelScope` is returned, so that we can call operators that are relevant to models.
-
-We separate concerns into these "scopes" because otherwise some things may not make much sense. Take for example the following erroneous example:
-
-```javascript
-let user = User.where.EQ('Bob');
-```
-
-What? What are you asking for here? A **model** that equals the value `'Bob'`? That makes no sense at all...
-
-No, it really doesn't make sense. This is why we separate concerns with "scopes". When you are actively inside a "model scope", then there are no conditional operators for example, because that doesn't make sense. The same goes for the `FieldScope`. It wouldn't make sense to do the following for example:
-
-```javascript
-let user = User.where.id.EQ.PROJECTION('User:id');
-```
-
-What? How can we apply a projection to a single field/column? This makes no sense...
-
-Indeed.
-
-So the query engine will return the correct "scope" based on what was just asked for.
-
-So back to our original example... let's break it down. I will use the "direct" syntax instead of going through `User.where` so we can see all the magic happening. Keep in mind that the following example is identical to using `User.where`:
-
-```javascript
-let user = await new QueryEngine({ connection: User.getConnection() }).User.id.EQ(userID).first();
-```
-
-This is the *exact* equivalent of our original example. `new QueryEngine({ connection: User.getConnection() }).User` is what is happening behind the scenes when we call `User.where`.
-
-So, let's break this down:
-
-  1. `new QueryEngine({ connection: User.getConnection() })`: Return a new query engine, bound to the model's connection.
-  2. `.User`: Ask the proxy class to look for the `User` key on the query engine. It won't find it, and so, seeing as it starts with an upper-case letter, and is part of the "query engine" scope, it will look for the model named "User" from the provided connection. When it finds that model, it will push a "model operation" onto the internal query stack, and return a `ModelScope` for interacting with the model just requested.
-  3. `.id`: Ask the `ModelScope` proxy class to look for the `id` key. The model scope itself has no such key, so the proxy looks for a field inside the current model class (which is `User`, as defined by the previous operation at the top of the internal operation stack), and it finds such a field. It then takes this field, pushes it as a "field operation" onto the internal query engine operation stack, and returns a `FieldScope` proxy.
-  4. `.EQ`: When we call `.EQ` we are asking the `FieldScope` proxy for a key named `EQ`. This is one of the methods defined on the `FieldScope` proxy, so this method is simply returned for the user to call.
-  5. Next, we call the `EQ` method that was returned, providing the value `userID`. When we do this, a "conditional operation" gets pushed onto the internal operation stack, with the operator `EQ`, and the value of `userID`. The call to this method returns a `ModelScope` proxy, so we can continue chaining if we want.
-  6. Finally, we request a `first` key, which the `ModelScope` proxy knows nothing about, and which is not a field in the `User` model, so the `ModelScope` redirects the request to its parent `QueryEngine` proxy, which *does* have a `first` method. This method gets returned to the user, and when called, will then call `connection.select` to select the first model using the query just defined.
-
-See? Not quite as complicated as you might have first thought. Really, the entire system boils down to the following moving parts:
-
-  1. An internal "operation" stack is continually added to for each operation.
-  2. Proxies are used to lookup keys to figure out what the user is requesting.
-  3. The correct "scope" is returned as part of the proxy system to ensure we don't do anything that is wonky.
-
-## AND, OR, and NOT
-
-### AND & OR
-
-The Mythix ORM Query Engine obviously supports logical operations. To properly use them you should understand how they work. The first thing to mention is that `AND` and `OR` operators are *state systems*. What I mean by this is that they "toggle" the internal state. So if for example we do: `User.where.id.EQ('Something').firstName.EQ('Bob').lastName.EQ('Brown')`, this works because `AND` is the default operation of a query engine, and by default it is "toggled *on*". In essence, when you first instantiate a query engine, it is equivalent to `User.where.AND.id.EQ('Something')...`. At any time we can switch into `OR` mode simply by accessing the `OR` key: `User.where.id.EQ('Something').OR.firstName.EQ('Bob').lastName.EQ('Brown')`. As you can see here, we "toggle" into "OR" mode, and all statements following `OR` are in this mode. So the final database query would look like the following: `WHERE user.id = 'Something' OR user.firstName = 'Bob' OR user.lastName = 'Brown'`.
-
-### NOT
-
-Unlike `AND` and `OR`, a `NOT` operation is *not* a toggle. `NOT` behaves differently. `NOT` is only "enabled" until the next operation. Once the next operation has been executed, `NOT` is toggled back off. So if we were to `User.where.id.NOT.EQ('Something').firstName.EQ('Bob')`, then the resulting database query would be `WHERE user.id != 'Something' AND user.firstName = 'Bob'`. Notice how `firstName` is "equals", instead of "not equals". This is because the `NOT` operator is disabled as soon as we call the first `EQ`. The reason for this behavior is that it is often desired for `AND` and `OR` to continue after a condition, but it is rarely desired for `NOT` to continue after a condition.
-
-### Chaining multiple
-
-If you were to chain multiple logical operators, only the last one takes effect, and the previous ones are ignored. For example, if you do a `User.where.AND.AND.AND.OR.id.EQ('Something')` then only the last `OR` is honored.
-
-Once again, as already explained, `NOT` is a one-shot operator, and only takes effect once... so if you threw a `NOT` somewhere in the above example, it would also take effect, but only once, and would be combined with the final `AND` or `OR` operator in the chain.
-
-### Grouping conditions
-
-Any good query engine needs the ability to group conditions. Grouping with the Mythix ORM Query Engine is as simple as *calling* the `AND` or `OR` operator, and providing it a sub-query. Take for example: `User.where.id.EQ('Something').AND(User.where.firstName.EQ('Bob').lastName.EQ('Brown)).OR(User.where.age.GT(18))`. This would produce the following database query `WHERE user.id = 'Something' AND (user.firstName = 'Bob' AND user.lastName = 'Brown') OR (user.age = 18)`.
-
-As you can see, *calling* the logical operator, and providing a query engine as the first and only argument, you can group conditions, and can do so as many times and group as deeply as needed.
-
-## Merging queries
-
-Mythix ORM has the ability for a user to merge two or more queries together. This makes the query engine even more powerful, as queries can be generated and composed. Take a look at the following example to better understand this:
-
-```javascript
-let userQuery = User.where.id.EQ('Something').firstName.EQ('Bob').lastName.EQ('Brown');
-
-let roleQuery = Role.where.userID.EQ(User.where.id).name.EQ('admin');
-
-let finalQuery = userQuery.MERGE(roleQuery);
-```
-
-Merge is mostly a concatenation operation. It works by concatenating the operation stack of the target query unto the source query. There are a few exceptions though that make this unlike a concatenation. First, any "prefixing" logical operators will be ignored. This is intentional so that `.AND.MERGE` and `.OR.MERGE` actually make sense (otherwise, if the target query started with an `.AND` or `.OR` the previous one on the source query would be ignored). The second exception that makes this unlike concatenation is that any `ORDER`, `GROUP_BY`, or `PROJECTION` on the target query are ADDED to their respective parts on the source query. For example, a `PROJECTION` on the target query will not reset the projection, but instead add to it.
-
-After the merge shown above, we can see by concatenating the two queries "operation stacks" together, that we end up with a final query that is equivalent to:
-
-```javascript
-let finalQuery = User.where.id.EQ('Something').firstName.EQ('Bob').lastName.EQ('Brown').AND.Role.where.userID.EQ(User.where.id).name.EQ('admin');
-```
-
-A keen reader will have noticed that I threw and `.AND.MERGE` into the above example. Remember how we discussed that `AND` and `OR` operators are toggles, and `AND` is defaulted to "on"? Well, since `AND` is the current logical operator, we "and merge" the query. We could just as easily `.OR.MERGE(query)` and that would `OR` the two queries together instead of `AND`ing them together. This might be important if you are merging two conditional queries together, and want `{first conditions} OR {second conditions}` instead of `{first conditions} AND {second conditions}`.
-
-Mythix ORM is smart enough to know what to do with this query. It will always "scan" a query in the generation process to see if there are any table joins as a first step. In our above example, it will find `.Role.where.userID.EQ(User.where.id)`, which is a table join, so this will come first in our query during generation into SQL (or whatever). It will then walk the chain of operators to build the `WHERE` conditions. In short: it doesn't matter where you place table joins, projections, group clauses, or order clauses. They can be at the beginning of your query, or at the very end, and Mythix ORM will still understand what you want, and do the right thing. The only thing that actually matters is that the order remain consistent in the operation stack.
-
-## Table joins
-
-A table join using the Mythix ORM Query Engine is as simple as `Role.where.userID.EQ(User.where.id)`. You will notice that the internal query provided to `EQ` doesn't have any conditions. It is just a field. Essentially, we are saying `where role.userID = user.id`... which looks very much like a table join. It should be no surprise that is exactly what it is.
-
-If you want to join on multiple fields/columns, then you simply repeat the process: `Role.where.userID.EQ(User.where.id).AND.name.EQ(User.where.primaryRoleName)`, and this would join on `role.userID = user.id AND role.name = user.primaryRoleName`.
-
-You also need not stop at a single join. Join as many times as you like!
-
-```javascript
-Role.where.userID.EQ(User.where.id).AND.Posts.userID.EQ(User.where.id).AND.Comments.userID.EQ(User.where.ID)
-```
-
-*Note:* The `AND` operators above are not needed... they are simply provided for clarity (`AND` is the default logical operator, and is already toggled "on", so it isn't required).
-
-You can specify what type of join to do with one of the control operations. They are listed below:
-
-1. `INNER_JOIN` (use an inner table join)
-2. `LEFT_JOIN` (use a left table join)
-3. `RIGHT_JOIN` (use a right table join)
-4. `FULL_JOIN` (use a full table join)
-5. `CROSS_JOIN` (use a cross table join)
-6. `JOIN(type)` (use a custom user specified join type)
-
-To use one of these, simply specify it before you join:
-
-```javascript
-let roles = await Role.where.LEFT_JOIN.userID.EQ(User.where.id).all();
-```
-
-## Sub-queries
-
-Unlike table joins, sub-queries can be specified by *providing at least one condition for the sub-query*. For example, if we do the following `Role.where.userID.EQ(User.where.id.EQ([ 'value1', 'value2', 'value3' ]))` then this would specify a sub-query. **Sub queries have conditions... table joins do not**. The result of this query would be:
-
-```sql
-SELECT Role.* WHERE Role.userID IN (SELECT User.id WHERE user.id IN ('value1', 'value2', 'value3'))
-```
-
-So, again, I repeat myself:
-
-  1. Table joins are specified where the provided sub-query results in a field, **and has no conditions**.
-  2. A sub-query is specified where the provided sub-query results in a **full query with conditions**.
-
-## Special cases
-
-There are some special cases where the query engine will improve the quality of life of the developer by *inferring* what the developer actually meant. For example, if you noticed the query above, we provided an *array* of values to `EQ`, and this turned into an `IN (...)` condition when it went through the SQL generator. This is the standard behavior when you provide an array to the `EQ` or `NEQ` operators. Furthermore, Mythix ORM takes an extra step to make your life easier, and will pluck out any `null`, `true`, or `false` values inside the array, and appropriately generate the query to reflect these. For example, if you were to query like `User.where.firstName.EQ([ 'Bob', 'Scott', 'Barbera', 'Tina', null ])` then the generated query would be `WHERE (user.firstName IN ('Bob', 'Scott', 'Barbera', 'Tina') OR user.firstName IS NULL)`. This is also the case for `true` and `false`: `Property.where.key.EQ('someKey').AND.value.EQ([ null, true, false ])` would result in `WHERE property.key = 'someKey' AND (property.value IS NULL OR property.value IS TRUE OR property.value IS FALSE)`.
-
-So, in short, providing arrays to `EQ` or `NEQ` operators is equivalent to an `IN` operator (or `NOT IN` for `NEQ`), with special cases handled automatically for you.
-
-*Note:* Mythix ORM **does not** provide an `IN` operator on the query engine, because it is expected that you will simply use `EQ` or `NEQ` with an array of values instead.
-
-## Projections
-
-Projections define which columns you want returned from the database. One important thing to note right up-front is that Mythix ORM by default will *always* **only** return the root model of a query unless you specifically request or project other columns. In Mythix ORM you **never** specify a column name directly. This is a deliberate design decision to try and abstract the engine away from your database so you don't lock yourself into a corner, relying heavily on the exact structure of your database. However, the actual column name can be defined on your field schema, so you can still always target exactly what you *intend* to target.
-
-The next most important thing to inform you of is that there is no "includes" B.S. in Mythix ORM. If you want to include related models in a query then you **project those model's fields**. Said another way, whatever model fields you project will be the models that are constructed on load.
-
-Let's see some examples:
-
-```javascript
-let roles = await Role.where.userID.EQ(User.where.id).all();
-```
-
-This will return *only* `Role` model instances. There will be no `User` models loaded from the database.
-
-However, if you *project* the `User` fields, then the `User` models will be loaded:
-
-```javascript
-let rolesWithUsers = await Role.where.userID.EQ(User.where.id).PROJECT('Role', 'User').all();
-
-let users = rolesWithUsers.reduce((users, role) => {
-  return users.concat(role.Users);
-}, []);
-```
-
-### Adding to the projection
-
-Normally when you specify a projection it will *replace* any previous projection. This is not always desired however. Sometimes you just want to add, or subtract something from the projection. This is easy to do in Mythix ORM. All you need to do to *add* to the projection is prefix your fully qualified field name with a `+` character. For example, `.PROJECT('+User:firstName')` will *add* the first name of the user to the field projection, whereas `.PROJECT('User:firstName')` would *replace* the projection.
-
-You can also define `'+'` first, as any argument, and all arguments following it will be *added*. For example: `.PROJECT('+', 'User:firstName', 'User:lastName', 'User:age')` will *add* the specified user fields to the projection.
-
-*Note:* If even one field is encountered and the operation ("add" or "subtract") isn't known, then the projection will be reset. For example, the following would reset the projection: `.PROJECT('User:id', '+', 'User:firstName', 'User:lastName', 'User:age')`. The first `'User:id'` here would reset the previous projection (if any) because Mythix ORM doesn't know if you want to add or subtract the field, and the default is "replace projection". In this case, the final projection would include *four* user fields. `'User:id'` replaces the projection, and then `'User:firstName'`, '`User:lastName'`, and `'User:age'` are added to it.
-
-### Subtracting from the projection
-
-To subtract in the projection... you guessed it, you just use `-` instead of `+`:
-
-```javascript
-let justRoles = await Role.where.userID.EQ(User.where.id).PROJECT('Role', 'User').PROJECT('-User').all();
-```
-
-Just like `'+'` you can use `'-'` as any argument, and all fields following it will be subtracted:
-
-```javascript
-let justRoles = await Role.where.userID.EQ(User.where.id).PROJECT('Role', 'User').PROJECT('-', 'User:id', 'User:firstName', 'User:lastName', 'User:age').all();
-```
-
-### Adding and subtracting to/from projection
-
-You can mix and match `'+'` and `'-'` in any order... the only rule is that any argument following one of these will be either added or subtracted:
-
-```javascript
-let strangeQuery = User.where.id.EQ('something').PROJECT('+', 'User:id', 'User:firstName', '-', 'User:lastName', '+', 'User:age')
-```
-
-### Include everything
-
-A shorthand to "include everything" is to simply use the `*` operator:
-
-```javascript
-let rolesWithUsers = await Role.where.userID.EQ(User.where.id).PROJECT('*').all();
-```
-
-You can also include everything, and then subtract some things:
-
-```javascript
-let rolesWithPartialUsers = await Role.where.userID.EQ(User.where.id).PROJECT('*', '-', 'User:lastName', 'User:age').all();
-```
-
-And, as always, you can use literals anywhere:
-
-```javascript
-const { Literals } = require('mythix-orm');
-...
-
-let roleCountQuery = Role.where.PROJECT(new Literals.Literal('COUNT(*)'));
-```
-
-Though the previous example would be better using the correct literal:
-
-```javascript
-const { Literals } = require('mythix-orm');
-...
-
-let roleCountQuery = Role.where.PROJECT(new Literals.CountLiteral('Role:id', { as: 'count' }));
-```
-
-**Note: Everything discussed above also applies to `GROUP_BY` and `ORDER` operations. These also behave the same way with adding and subtracting fields.**
-
-## Order
-
-Query row order can be specified with the `ORDER` operation. `ORDER` behaves exactly the same as the `PROJECT` operation, allowing you to add and remove order fields in the same way.
-
-So, if fields can be added and removed from the order, great! But, how does one specify "ASC" or "DESC" order for the fields provided? Simple! Just use the `.ASC` and `.DESC` sub-calls to the `ORDER` operation. When you do this, any fields that are being added in the operation will be either "ASC" or "DESC" as defined. For example:
-
-```javascript
-let query = User.where.id.EQ('something').ORDER.ASC('+User:firstName').ORDER.DESC('+User:lastName');
-```
-
-Here we are adding the `User:firstName` field to the order, in ASC (ascending) order, and we are also adding
-`User:lastName`, in DESC (descending) order.
-
-Sometimes you just need to add to the order fields, while also specifying the direction at the same time. This can be useful for example if you are taking field orders directly from a third-party (i.e. a client). A client for example might send along with its request the fields it wants, and in what order.
-
-For this purpose, Mythix ORM provides `ORDER.ADD` and `ORDER.REPLACE`. Unlike the default mode of operation where `+` and `-` prefixes on fields mean `add` or `subtract` the field, when you use `ORDER.ADD` or `ORDER.REPLACE`, the `+` and `-` prefixes instead mean "ASC" or "DESC" respectively.
-
-So for example, we can add the following fields to the order, while specifying if each field is in "ASC" or "DESC" order:
-
-```javascript
-let adultUsers = await User.where.age.GTE(18).ORDER('createdAt').ORDER.ADD('+firstName', '-lastName').all();
-// will result in SQL like: ... ORDER BY createdAt ASC, firstName ASC, lastName DESC;
-```
-
-`ORDER.REPLACE` will replace any previous `ORDER` specified, while also using the `+` and `-` prefix on fields to define their "ASC" or "DESC" order. For example:
-
-```javascript
-let adultUsers = await User.where.age.GTE(18).ORDER('createdAt').ORDER.REPLACE('+firstName', '-lastName').all();
-// will result in SQL like: ... ORDER BY firstName ASC, lastName DESC;
-// notice how "createdAt" was dropped from the ORDER, because we used REPLACE.
-```
-
-There is no `SUB` (subtract) operation for this style of ORDER operation, because you can still subtract with the normal `ORDER` operator. For example:
-
-```javascript
-let adultUsers = await User.where.age.GTE(18).ORDER('createdAt').ORDER.ADD('+firstName', '-lastName').ORDER('-createdAt').all();
-// will result in SQL like: ... ORDER BY firstName ASC, lastName DESC;
-// notice how "createdAt" was dropped from the ORDER, because we used ORDER('-createdAt').
-```
-
-## Grouping
-
-Grouping (`GROUP BY`) can be achieved by using the `GROUP_BY` operation. It behaves identically to `PROJECT`, and will allow you to add and remove fields to the `ORDER BY` clause in the same way you would add or remove fields from a projection.
-
-With group by you often want to use literals because you might need aggregates. This is fully supported, and can be provided just like you would provide them to `PROJECT`.
-
-You can always combine a `GROUP_BY` operation with `HAVING`. `HAVING` takes a sub-query with conditions specified. Those conditions will be turned into `HAVING` conditions for the `GROUP BY` clause.
-
-```javascript
-// Get the number of same last-name's across all adult users
-let countLiteral = new Literals.CountLiteral('User:lastName', { as: 'count' });
-let sameLastNameCounts = await User.where.GROUP_BY(countLiteral).HAVING(User.where.age.GTE(18)).PROJECT(new Literals.FieldLiteral('User:lastName', { as: 'lastName' }), countLiteral).all();
-```
-*Note: Mythix ORM will not return models when a `GROUP_BY` is used in a query. When a `GROUP_BY` is active on a query, then the `select` results of the query will always be returned as raw data (the group by results).*
-
-*Note: Mythix ORM will not modify your projection for you simply because a GROUP_BY was specified. You must ensure yourself that your projection matches the GROUP_BY fields that you specify.*
-
-## Distinct
-
-You can turn any query into a `DISTINCT` query using the `DISTINCT` operation. This operation takes two forms. You can *just* specify `DISTINCT`, as in:
-
-```javascript
-let roles = await Role.where.DISTINCT.userID.EQ(User.where.id).all();
-```
-
-Or, you can specify a field for the `DISTINCT` operation:
-
-```javascript
-let roles = await Role.where.DISTINCT('Role:id').userID.EQ(User.where.id).all();
-```
-
-*Note:* `DISTINCT` can work differently across databases. For example, some databases won't allow you to specify a field for `DISTINCT`, and some databases might behave differently with a `DISTINCT`. Your query won't change however, the low-level query generator will simply adjust according to the connection/database. Just keep in mind that this might behave differently across databases.
-
-## List of connection interface methods
-
-Connection interface methods are methods which hand off the query to a connection method to interact with the database. The following are methods that can be called directly from a query engine to act upon the query.
-
-  1. `all(options)` - load everything specified in the query from the database. The default `batchSize` is `500`. The entire query is fetched in batches, until the query has been exhausted, and the entire result returned as an array of model instances.
-  2. `cursor(options)` - load everything specified in the query from the database. The default `batchSize` is `500`. The entire query is fetched in batches, until the query has been exhausted, and the entire result returned as an array of model instances. Unlike `all`, this returns an async generator, and each model fetched
-  will be streamed from the database (using a `yield` for each model fetched).
-  3. `first(count, options)` - get only the first (count) rows from the database, using the query provided. If `count` is not specified, or is `null`, then it defaults to `1`. The result(s) (if any) will be returned as a model instance (if a count of `1` was specified), or an array of model instances.
-  4. `last(count, options)` - get only the last (count) rows from the database, using the query provided. If `count` is not specified, or is `null`, then it defaults to `1`. This operation works by ordering the query generator interface to invert the `ORDER` specified on the query, and then selects the first (count) rows specified. The result(s) (if any) will be returned as a model instance (if a count of `1` was specified), or an array of model instances.
-  5. `updateAll(attributes, options)` - update all rows matching the query using the attributes provided. This is a bulk update operation. It expects a single object of attributes (field values) to apply across all matching rows. *Note: `on*Save` and `on*Update` hooks **will not be run** when using this operation.*
-  6. `destroy(options)` - destroy all matching rows. This works by using a sub-query, i.e. `DELETE FROM table WHERE table.id (SELECT id FROM table WHERE ...)`.
-  7. `average(field, options)` - select an average across matching rows for a single column. The underlying connection is required to always return a `number`.
-  8. `count(field, options)` - count the number of rows matching the query. If field is `null` or `undefined` then it will default to `*` (all fields). The underlying connection is required to always return a `number`.
-  9. `min(field, options)` - get the minimum value for a single column for all rows matching the query. The underlying connection is required to always return a `number`.
-  10. `max(field, options)` - get the maximum value for a single column for all rows matching the query. The underlying connection is required to always return a `number`.
-  11. `sum(field, options)` - get the summed value for a single column for all rows matching the query. The underlying connection is required to always return a `number`.
-  12. `pluck(fields, options)` - pluck only certain columns from all matching rows. If a single field is provided, then the return value will be a flat array of column values. If more than one field is specified, then the return value will be a two-dimensional array of row/column values.
-  13. `exists(options)` - check to see if any rows match the query. This will return `true` if one or more rows match the query, and `false` otherwise.
-
-## List of operators
-
-### Logical
-
-  1. `AND` or `AND(...)`
-  2. `OR` or `OR(...)`
-  3. `NOT`
-
-### Conditional
-
-*Note:* `NOT` is always a logical inversion.
-
-  1. `EQ(...)` (equals `=`)
-  2. `EQ([ ... ])` (in list of values `IN (...)`)
-  3. `EQ.ANY(subQuery)` (equals any in the list returned by the sub-query)
-  4. `EQ.ALL(subQuery)` (equals any in the list returned by the sub-query)
-  5. `NOT.EQ(...)` (not equals `!=`)
-  6. `NOT.EQ([ ... ])` (not in list of values `NOT IN (...)`)
-  7. `NEQ(...)` (not equals `!=`)
-  8. `NEQ([ ... ])` (not in list of values `NOT IN (...)`)
-  9. `NEQ.ANY(subQuery)` (not equals any in the list returned by the sub-query)
-  10. `NEQ.ALL(subQuery)` (not equals any in the list returned by the sub-query)
-  11. `NOT.NEQ(...)` (equals `=`)
-  12. `NOT.NEQ([ ... ])` (in list of values `IN (...)`)
-  13. `GT(...)` (greater than `>`)
-  14. `GT.ANY(subQuery)` (greater than any value returned by sub-query)
-  15. `GT.ALL(subQuery)` (greater than largest value returned by sub-query)
-  16. `NOT.GT(...)` (less than or equal to `<=`)
-  17. `GTE(...)` (greater than or equal to `>=`)
-  18. `GTE.ANY(subQuery)` (greater than or equal to any value returned by sub-query)
-  19. `GTE.ALL(subQuery)` (greater than or equal to largest value returned by sub-query)
-  20. `NOT.GTE(...)` (less than `<`)
-  21. `LT(...)` (less than `<`)
-  22. `LT.ANY(subQuery)` (less than any value returned by sub-query)
-  23. `LT.ALL(subQuery)` (less than the smallest value returned by sub-query)
-  24. `NOT.LT(...)` (greater than or equal to `>=`)
-  25. `LTE(...)` (less than or equal to `<=`)
-  26. `LTE.ANY(subQuery)` (less than or equal to any value returned by sub-query)
-  27. `LTE.ALL(subQuery)` (less than or equal to smallest value returned by sub-query)
-  28. `NOT.LTE(...)` (greater than `>`)
-  29. `LIKE(...)` (pattern match `LIKE '%something%'`)
-  30. `LIKE(..., { caseSensitive: true })` (pattern match `LIKE '%something%'`) [only supported in PostgreSQL -- default in PostgreSQL is `ILIKE`]
-  31. `NOT.LIKE(...)` (not matching pattern `NOT LIKE '%something%'`)
-  32. `NOT.LIKE(..., { caseSensitive: true })` (not matching pattern `NOT LIKE '%something%'`) [only supported in PostgreSQL -- default in PostgreSQL is `NOT ILIKE`]
-
-### Control
-
-  1. `PROJECTION('+', ...)` (add specified fields to the projection)
-  2. `PROJECTION('-', ...)` (remove specified fields from the projection)
-  3. `PROJECTION(...)` (replace projection with specified fields)
-  4. `PROJECTION('+Model:field', '-OtherModel:field')` (mixed addition and removal)
-  5. `DISTINCT` (distinct across entire projection)
-  6. `DISTINCT('Model:field')` (distinct on specified field)
-  7. `LIMIT(number)` (limit query to number of rows)
-  8. `OFFSET(number)` (offset into rows to start selecting)
-  9. `ORDER(...)` (add or remove specified fields from the order clause--added fields are in ascending order)
-  10. `ORDER('+Model:field', '-OtherModel:field')` (mixed addition and removal to the order clause--added fields are in ascending order)
-  11. `ORDER.ASC(...)` (add or remove fields from the order clause--added fields are in ascending order)
-  12. `ORDER.DESC(...)` (add or remove fields from the order clause--added fields are in descending order)
-  13. `ORDER.ADD(...)` (add fields to the order clause--the `+` and `-` prefixes on fields specifies the "ASC" or "DESC" order for each field [instead of specifying to remove or add fields])
-  14. `ORDER.REPLACE(...)` (replace any previous order with this one, and add the specified fields to the order clause--the `+` and `-` prefixes on fields specifies the "ASC" or "DESC" order for each field [instead of specifying to remove or add fields])
-  15. `GROUP_BY(...)` (add or remove specified fields from the group by clause)
-  16. `GROUP_BY('+Model:field', '-OtherModel:field')` (mixed addition and removal to the group by clause)
-  17. `HAVING(subQueryWithConditions)` (specify conditions for a GROUP_BY clause... will be ignored if no `GROUP_BY` has been applied to the query)
-  18. `INNER_JOIN` (use an inner table join)
-  19. `LEFT_JOIN` (use a left table join)
-  20. `RIGHT_JOIN` (use a right table join)
-  21. `FULL_JOIN` (use a full table join)
-  22. `CROSS_JOIN` (use a cross table join)
-  23. `JOIN(type)` (use a custom user specified join type)
-  24. `EXISTS(subQuery)` (returns true if the sub-query returns at least one row)
-
-## Other
-
-  1. `MERGE` (merge a query onto this query, without modifying the original query)
-  2. `Model(...)` (select a model directly and return a `ModelScope`)
-  3. `Field(...)` (select a field directly and return a `FieldScope`)
-  4. `toString` (convert the query into a string... generated by the underlying connection)
-  5. `unscoped()` (reset the query back to its root model, with no default scope applied)
-
-## Final Notes
-
-  1. `$` is a short-hand for `where`, so the following two examples are equivalent: `User.where.id.EQ('something')`, and `User.$.id.EQ('something')`.
-  2. Don't forget `$` or `where` in sub-queries. It is easy to do `Role.where.userID.EQ(User.id)`, but this won't work. Mythix ORM doesn't expose the fields directly on the model by design, so `User.id` will simply be `undefined`. Don't forget to turn this properly into a sub-query with `$` or `where`: `Role.where.userID.EQ(User.$.id)`.
-  3. You can use `toString` to turn the query into a query string generated by the underlying connection: `query.toString()`
-  4. You can use literals almost anywhere there is an input into the query engine.
-  5. `Model` is a way to directly specify a model. This can be handy for example if you have a name collision. `query.Model('MyModel')` is the same as `query.MyModel`, but might be important, if for example, your model just happened to be named `Field`, which is the name of another method on the query engine itself: `query.Model('Field')`.
-  6. `Field` is a way to directly specify a field. This can be handy for example if you have a name collision. `query.Field('myField')` is the same as `query.myField`, but might be important, if for example, your field just happened to be named `Model`, which is the name of another method on the query engine itself: `query.Field('Model')`.
-  7. **Never specify column names directly**. This won't work in Mythix ORM. You must specify the field name defined in your model schema for all operations. Mythix ORM will convert it to the proper column name in all operations. You can always use literals if you need to bypass this constraint.
