@@ -3,7 +3,7 @@
 * [Connection Binding](./ConnectionBinding)
 * [Home](./Home)
 * [Models](./Models)
-* [Query Engine](./QueryEngine)
+* [Queries](./Queries)
 * [TypeScript](./TypeScript)
 * [Types Reference](./TypesReference)
 * [namespace Helpers](./Helpers)
