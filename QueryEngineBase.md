@@ -1,4 +1,4 @@
-# class `QueryEngineBase` extends `ProxyClass` [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/query-engine-base.js#L16)
+# class `QueryEngineBase` extends `ProxyClass` [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/query-engine-base.js#L22)
 
 `QueryEngineBase` is the class that all other
  query engine classes inherit from. It provides
@@ -7,7 +7,12 @@
  inherit from this class.
 
 
-#### **<a name="method-_fetchScope"></a>method `QueryEngineBase::_fetchScope`(`...scopeNames`: `Array<string>`): [QueryEngine](./QueryEngine) | [ModelScope](./ModelScope) | [FieldScope](./FieldScope)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/query-engine-base.js#L316)
+**Notes**:
+  * `QueryEngineBase` is a sub-part of the `QueryEngine`, and so is generally referred to
+   simply as the `QueryEngine` as a whole. This is also the case for [ModelScope](./ModelScope),
+   and [FieldScope](./FieldScope), which also make up the `QueryEngine` as sub-parts,
+   and so are also often referred to simply as "the query engine".
+#### **<a name="method-_fetchScope"></a>method `QueryEngineBase::_fetchScope`(`...scopeNames`: `Array<string>`): [QueryEngine](./QueryEngine) | [ModelScope](./ModelScope) | [FieldScope](./FieldScope)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/query-engine-base.js#L322)
 Fetch a previous named scope.
 
  This is useful when you want to change scopes during query operations.
@@ -38,7 +43,7 @@ Fetch a previous named scope.
 
 <br>
 
-#### **<a name="method-_inheritContext"></a>method `QueryEngineBase::_inheritContext`(`context`: `object`, `name`?: `string`, `...args`?: `Array<object>`): `object`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/query-engine-base.js#L269)
+#### **<a name="method-_inheritContext"></a>method `QueryEngineBase::_inheritContext`(`context`: `object`, `name`?: `string`, `...args`?: `Array<object>`): `object`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/query-engine-base.js#L275)
 This "stacks" an incoming "operation context" on top
  the previous context in the "operation stack". It will
  also reset the `value` of the context to `undefined`, and
@@ -73,7 +78,7 @@ This "stacks" an incoming "operation context" on top
 
 <br>
 
-#### **<a name="method-_newFieldScope"></a>method `QueryEngineBase::_newFieldScope`(`Field`: [Field](./Field)): [FieldScope](./FieldScope)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/query-engine-base.js#L431)
+#### **<a name="method-_newFieldScope"></a>method `QueryEngineBase::_newFieldScope`(`Field`: [Field](./Field)): [FieldScope](./FieldScope)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/query-engine-base.js#L437)
 Create a new "field scope" (`FieldScope` scope), push it onto the
  "operation stack", and return the newly created scope.
 >
@@ -93,7 +98,7 @@ Create a new "field scope" (`FieldScope` scope), push it onto the
 
 <br>
 
-#### **<a name="method-_newModelScope"></a>method `QueryEngineBase::_newModelScope`(`Model`: class [Model](./Model)): [ModelScope](./ModelScope)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/query-engine-base.js#L374)
+#### **<a name="method-_newModelScope"></a>method `QueryEngineBase::_newModelScope`(`Model`: class [Model](./Model)): [ModelScope](./ModelScope)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/query-engine-base.js#L380)
 Create a new "model scope" (`ModelScope` scope), push it onto the
  "operation stack", and return the newly created scope.
 >
@@ -113,7 +118,7 @@ Create a new "model scope" (`ModelScope` scope), push it onto the
 
 <br>
 
-#### **<a name="method-_newQueryEngineScope"></a>method `QueryEngineBase::_newQueryEngineScope`(): [QueryEngine](./QueryEngine)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/query-engine-base.js#L351)
+#### **<a name="method-_newQueryEngineScope"></a>method `QueryEngineBase::_newQueryEngineScope`(): [QueryEngine](./QueryEngine)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/query-engine-base.js#L357)
 Create a new "root scope" (`QueryEngine` scope), push it onto the
  "operation stack", and return the newly created scope.
 >
@@ -129,7 +134,7 @@ Create a new "root scope" (`QueryEngine` scope), push it onto the
 
 <br>
 
-#### **<a name="method-_pushOperationOntoStack"></a>method `QueryEngineBase::_pushOperationOntoStack`(`frame`: `object`, `context`?: `object`)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/query-engine-base.js#L687)
+#### **<a name="method-_pushOperationOntoStack"></a>method `QueryEngineBase::_pushOperationOntoStack`(`frame`: `object`, `context`?: `object`)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/query-engine-base.js#L693)
 Push a new operation onto the internal "operation stack"
  for the query.
 >
@@ -148,7 +153,7 @@ Push a new operation onto the internal "operation stack"
 
 <br>
 
-#### **<a name="method-clone"></a>method `QueryEngineBase::clone`(): [ModelScope](./ModelScope) | [QueryEngine](./QueryEngine)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/query-engine-base.js#L756)
+#### **<a name="method-clone"></a>method `QueryEngineBase::clone`(): [ModelScope](./ModelScope) | [QueryEngine](./QueryEngine)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/query-engine-base.js#L762)
 Clone this query.
 >
 > **Return value**: [ModelScope](./ModelScope) | [QueryEngine](./QueryEngine)
@@ -158,7 +163,7 @@ Clone this query.
 
 <br>
 
-#### **<a name="method-constructor"></a>method `QueryEngineBase::constructor`(`context`: `object`): `QueryEngineBase`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/query-engine-base.js#L462)
+#### **<a name="method-constructor"></a>method `QueryEngineBase::constructor`(`context`: `object`): `QueryEngineBase`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/query-engine-base.js#L468)
 Construct a new QueryEngine instance.
 >
 > **Arguments**:
@@ -172,7 +177,7 @@ Construct a new QueryEngine instance.
 
 <br>
 
-#### **<a name="method-filter"></a>method `QueryEngineBase::filter`(`callback`: `(operationContext: object, index: number, parts: Array<object>, query: QueryEngine) => boolean;`): [FieldScope](./FieldScope) | [ModelScope](./ModelScope) | [QueryEngine](./QueryEngine)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/query-engine-base.js#L780)
+#### **<a name="method-filter"></a>method `QueryEngineBase::filter`(`callback`: `(operationContext: object, index: number, parts: Array<object>, query: QueryEngine) => boolean;`): [FieldScope](./FieldScope) | [ModelScope](./ModelScope) | [QueryEngine](./QueryEngine)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/query-engine-base.js#L786)
 Clone this query, filtering the internal "operation stack"
  while doing so. This allows the user to entirely alter the
  nature of the query. You can filter out any operations you
@@ -197,7 +202,7 @@ Clone this query, filtering the internal "operation stack"
 
 <br>
 
-#### **<a name="method-getAllModelsUsedInQuery"></a>method `QueryEngineBase::getAllModelsUsedInQuery`(`options`?: `object`): Array<class [Model](./Model)>** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/query-engine-base.js#L921)
+#### **<a name="method-getAllModelsUsedInQuery"></a>method `QueryEngineBase::getAllModelsUsedInQuery`(`options`?: `object`): Array<class [Model](./Model)>** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/query-engine-base.js#L927)
 Fetch all models used in the query.
 
  By default, this will return all unique models
@@ -218,7 +223,7 @@ Fetch all models used in the query.
 
 <br>
 
-#### **<a name="method-getConnection"></a>method `QueryEngineBase::getConnection`(): [Connection](./ConnectionBase)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/query-engine-base.js#L705)
+#### **<a name="method-getConnection"></a>method `QueryEngineBase::getConnection`(): [Connection](./ConnectionBase)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/query-engine-base.js#L711)
 Get the `connection` supplied to the query
  engine when it was first created.
 >
@@ -228,7 +233,7 @@ Get the `connection` supplied to the query
 
 <br>
 
-#### **<a name="method-getFieldScopeClass"></a>method `QueryEngineBase::getFieldScopeClass`(): class inherits [FieldScope](./FieldScope)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/query-engine-base.js#L205)
+#### **<a name="method-getFieldScopeClass"></a>method `QueryEngineBase::getFieldScopeClass`(): class inherits [FieldScope](./FieldScope)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/query-engine-base.js#L211)
 Get the `FieldScope` class that should be used
  for the query. By default this will be [FieldScope](./FieldScope).
 
@@ -256,7 +261,7 @@ Get the `FieldScope` class that should be used
 
 <br>
 
-#### **<a name="method-getModel"></a>method `QueryEngineBase::getModel`(`modelName`): class [Model](./Model)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/query-engine-base.js#L716)
+#### **<a name="method-getModel"></a>method `QueryEngineBase::getModel`(`modelName`): class [Model](./Model)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/query-engine-base.js#L722)
 Get a model class by name.
 
  This will fetch the `connection` using [QueryEngineBase.getConnection](./QueryEngineBase#method-getConnection),
@@ -271,7 +276,7 @@ Get a model class by name.
 
 <br>
 
-#### **<a name="method-getModelScopeClass"></a>method `QueryEngineBase::getModelScopeClass`(): class inherits [ModelScope](./ModelScope)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/query-engine-base.js#L178)
+#### **<a name="method-getModelScopeClass"></a>method `QueryEngineBase::getModelScopeClass`(): class inherits [ModelScope](./ModelScope)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/query-engine-base.js#L184)
 Get the `ModelScope` class that should be used
  for the query. By default this will be [ModelScope](./ModelScope).
 
@@ -300,7 +305,7 @@ Get the `ModelScope` class that should be used
 
 <br>
 
-#### **<a name="method-getOperationContext"></a>method `QueryEngineBase::getOperationContext`(): `object`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/query-engine-base.js#L548)
+#### **<a name="method-getOperationContext"></a>method `QueryEngineBase::getOperationContext`(): `object`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/query-engine-base.js#L554)
 Return the top-most "operation context" for the query.
 
  The internal operation stack looks like this `[ root context, <- context1, <- context2, <- context3, ... ]`
@@ -330,7 +335,7 @@ Return the top-most "operation context" for the query.
 
 <br>
 
-#### **<a name="method-getOperationStack"></a>method `QueryEngineBase::getOperationStack`(): `Array<context>`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/query-engine-base.js#L575)
+#### **<a name="method-getOperationStack"></a>method `QueryEngineBase::getOperationStack`(): `Array<context>`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/query-engine-base.js#L581)
 Return the entire "operation stack" for the query.
 
  The internal operation stack looks like this `[ root context, <- context1, <- context2, <- context3, ... ]`
@@ -358,7 +363,7 @@ Return the entire "operation stack" for the query.
 
 <br>
 
-#### **<a name="method-getQueryEngineClass"></a>method `QueryEngineBase::getQueryEngineClass`(): class [QueryEngine](./QueryEngine)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/query-engine-base.js#L746)
+#### **<a name="method-getQueryEngineClass"></a>method `QueryEngineBase::getQueryEngineClass`(): class [QueryEngine](./QueryEngine)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/query-engine-base.js#L752)
 Get the `QueryEngine` class that is being used for the query.
 
  This works by calling [QueryEngineBase.getQueryEngineScope](./QueryEngineBase#method-getQueryEngineScope)
@@ -372,7 +377,7 @@ Get the `QueryEngine` class that is being used for the query.
 
 <br>
 
-#### **<a name="method-getQueryEngineScope"></a>method `QueryEngineBase::getQueryEngineScope`(): [QueryEngine](./QueryEngine)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/query-engine-base.js#L733)
+#### **<a name="method-getQueryEngineScope"></a>method `QueryEngineBase::getQueryEngineScope`(): [QueryEngine](./QueryEngine)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/query-engine-base.js#L739)
 Fetch the top-most "root scope" or "queryEngine scope".
 >
 > **Return value**: [QueryEngine](./QueryEngine)
@@ -381,7 +386,7 @@ Fetch the top-most "root scope" or "queryEngine scope".
 
 <br>
 
-#### **<a name="method-getQueryEngineScopeClass"></a>method `QueryEngineBase::getQueryEngineScopeClass`(): class inherits [QueryEngine](./QueryEngine)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/query-engine-base.js#L236)
+#### **<a name="method-getQueryEngineScopeClass"></a>method `QueryEngineBase::getQueryEngineScopeClass`(): class inherits [QueryEngine](./QueryEngine)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/query-engine-base.js#L242)
 Get the `QueryEngine` class that should be used
  for the query. By default this will be [QueryEngine](./QueryEngine).
 
@@ -413,7 +418,7 @@ Get the `QueryEngine` class that should be used
 
 <br>
 
-#### **<a name="method-getQueryID"></a>method `QueryEngineBase::getQueryID`(): `number`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/query-engine-base.js#L519)
+#### **<a name="method-getQueryID"></a>method `QueryEngineBase::getQueryID`(): `number`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/query-engine-base.js#L525)
 Fetch the current (top most) context id of the query.
 
  Each "operation context" gets its own unique ID. This
@@ -431,7 +436,7 @@ Fetch the current (top most) context id of the query.
 
 <br>
 
-#### **<a name="method-isLastOperationCondition"></a>method `QueryEngineBase::isLastOperationCondition`(): `boolean`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/query-engine-base.js#L616)
+#### **<a name="method-isLastOperationCondition"></a>method `QueryEngineBase::isLastOperationCondition`(): `boolean`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/query-engine-base.js#L622)
 Check if the very last operation in the internal "operation stack"
  is a "condition" operation. "condition" operations are operations that
  are conditions for the query, for example `EQ`, `GT`, `LT`, etc...
@@ -443,7 +448,7 @@ Check if the very last operation in the internal "operation stack"
 
 <br>
 
-#### **<a name="method-isLastOperationControl"></a>method `QueryEngineBase::isLastOperationControl`(): `boolean`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/query-engine-base.js#L599)
+#### **<a name="method-isLastOperationControl"></a>method `QueryEngineBase::isLastOperationControl`(): `boolean`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/query-engine-base.js#L605)
 Check if the very last operation in the internal "operation stack"
  is a "control" operation. "control" operations are operations that
  change how the query behaves, and include `LIMIT`, `OFFSET`, `ORDER`,
@@ -453,13 +458,13 @@ Check if the very last operation in the internal "operation stack"
 >  > Return `true` if the very last operation on the "operation stack"
 >  > is categorized as a `control` level operation.
 >
-> **See also**: ModelScope.LIMIT, ModelScope.OFFSET, ModelScope.ORDER, ModelScope.GROUP_BY, ModelScope.HAVING, ModelScope.PROJECT
+> **See also**: [ModelScope.LIMIT](./ModelScope#method-LIMIT), [ModelScope.OFFSET](./ModelScope#method-OFFSET), ModelScope.ORDER, [ModelScope.GROUP_BY](./ModelScope#method-GROUP_BY), [ModelScope.HAVING](./ModelScope#method-HAVING), [ModelScope.PROJECT](./ModelScope#method-PROJECT)
 
 
 
 <br>
 
-#### **<a name="method-isModelUsedInQuery"></a>method `QueryEngineBase::isModelUsedInQuery`(`Model`: class [Model](./Model), `options`?: `object`): `boolean`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/query-engine-base.js#L974)
+#### **<a name="method-isModelUsedInQuery"></a>method `QueryEngineBase::isModelUsedInQuery`(`Model`: class [Model](./Model), `options`?: `object`): `boolean`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/query-engine-base.js#L980)
 Check if the model specified is used in the query.
 
  By default, this will check if the provided `Model`
@@ -486,7 +491,7 @@ Check if the model specified is used in the query.
 
 <br>
 
-#### **<a name="method-logQueryOperations"></a>method `QueryEngineBase::logQueryOperations`()** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/query-engine-base.js#L658)
+#### **<a name="method-logQueryOperations"></a>method `QueryEngineBase::logQueryOperations`()** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/query-engine-base.js#L664)
 Debug a query.
 
  This will call `console.log` for every operation
@@ -496,7 +501,7 @@ Debug a query.
 
 <br>
 
-#### **<a name="method-map"></a>method `QueryEngineBase::map`(`callback`: `(operationContext: object, index: number, parts: Array<object>, query: QueryEngine) => object;`): [FieldScope](./FieldScope) | [ModelScope](./ModelScope) | [QueryEngine](./QueryEngine)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/query-engine-base.js#L826)
+#### **<a name="method-map"></a>method `QueryEngineBase::map`(`callback`: `(operationContext: object, index: number, parts: Array<object>, query: QueryEngine) => object;`): [FieldScope](./FieldScope) | [ModelScope](./ModelScope) | [QueryEngine](./QueryEngine)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/query-engine-base.js#L832)
 Clone this query, mapping the internal "operation stack"
  while doing so. This allows the user to entirely alter the
  nature of the query. You can map any operations you
@@ -523,7 +528,7 @@ Clone this query, mapping the internal "operation stack"
 
 <br>
 
-#### **<a name="method-queryHasConditions"></a>method `QueryEngineBase::queryHasConditions`(): `boolean`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/query-engine-base.js#L633)
+#### **<a name="method-queryHasConditions"></a>method `QueryEngineBase::queryHasConditions`(): `boolean`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/query-engine-base.js#L639)
 Check if the query has any conditions.
 
  A query might not have conditions... if for example
@@ -535,7 +540,7 @@ Check if the query has any conditions.
 
 <br>
 
-#### **<a name="method-queryHasJoins"></a>method `QueryEngineBase::queryHasJoins`(): `boolean`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/query-engine-base.js#L642)
+#### **<a name="method-queryHasJoins"></a>method `QueryEngineBase::queryHasJoins`(): `boolean`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/query-engine-base.js#L648)
 Check if the query has any table joins.
 >
 > **Return value**: `boolean`
@@ -544,7 +549,7 @@ Check if the query has any table joins.
 
 <br>
 
-#### **<a name="method-static-generateID"></a>static method `QueryEngineBase::generateID`(): `number`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/query-engine-base.js#L22)
+#### **<a name="method-static-generateID"></a>static method `QueryEngineBase::generateID`(): `number`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/query-engine-base.js#L28)
 Used to generate unique "operation ids"
  for the query operation stack.
 >
@@ -554,7 +559,7 @@ Used to generate unique "operation ids"
 
 <br>
 
-#### **<a name="method-static-getQueryOperationInfo"></a>static method `QueryEngineBase::getQueryOperationInfo`(`query`: [QueryEngine](./QueryEngine)): `QueryInfo`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/query-engine-base.js#L107)
+#### **<a name="method-static-getQueryOperationInfo"></a>static method `QueryEngineBase::getQueryOperationInfo`(`query`: [QueryEngine](./QueryEngine)): `QueryInfo`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/query-engine-base.js#L113)
 Get information about the query.
 
  This method will return an object
@@ -586,7 +591,7 @@ Get information about the query.
 
 <br>
 
-#### **<a name="method-static-isQuery"></a>static method `QueryEngineBase::isQuery`(`value`: `any`): `boolean`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/query-engine-base.js#L66)
+#### **<a name="method-static-isQuery"></a>static method `QueryEngineBase::isQuery`(`value`: `any`): `boolean`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/query-engine-base.js#L72)
 Check to see if the provided value is
  an *instance* of a Mythix ORM [QueryEngineBase](./QueryEngineBase).
  It will return `true` if the provided value is an `instanceof`
@@ -604,7 +609,7 @@ Check to see if the provided value is
 
 <br>
 
-#### **<a name="method-static-isQueryOperationContext"></a>static method `QueryEngineBase::isQueryOperationContext`(`value`: `object`): `boolean`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/query-engine-base.js#L49)
+#### **<a name="method-static-isQueryOperationContext"></a>static method `QueryEngineBase::isQueryOperationContext`(`value`: `object`): `boolean`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/query-engine-base.js#L55)
 Check if the provided `value` is an "operation context".
 
  The query engine works by creating an "operation stack",
@@ -632,7 +637,7 @@ Check if the provided `value` is an "operation context".
 
 <br>
 
-#### **<a name="method-walk"></a>method `QueryEngineBase::walk`(`callback`: `(subQuery: QueryEngine, parentOperationContext: object, contextKey: string, depth: number) => void;`, `contextKeys`?: `Array<string>` = `[ 'value' ]`): `undefined`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/query-engine-base.js#L878)
+#### **<a name="method-walk"></a>method `QueryEngineBase::walk`(`callback`: `(subQuery: QueryEngine, parentOperationContext: object, contextKey: string, depth: number) => void;`, `contextKeys`?: `Array<string>` = `[ 'value' ]`): `undefined`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/query-engine-base.js#L884)
 This method recursively walks the query, calling the provided
  `callback` for every sub-query encountered. The provided `callback`
  will never be called with `this` query (the root query being walked).

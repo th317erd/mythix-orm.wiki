@@ -138,7 +138,7 @@ Get the "display" name for this type.
 
 <br>
 
-#### **<a name="method-validateOptions"></a>method `UUIDV4Type::validateOptions`(): `undefined`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/uuid-v4-type.js#L143)
+#### **<a name="method-validateOptions"></a>method `UUIDV4Type::validateOptions`(`uuidArgs`: `Array<any>`): `undefined`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/uuid-v4-type.js#L143)
 This is an internal method that is used by the
  type. It validates the arguments that will be passed
  to the [uuid.v4](https://www.npmjs.com/package/uuid#uuidv4options-buffer-offset) method.
@@ -149,6 +149,11 @@ This is an internal method that is used by the
 > **Notes**:
 >   * The provided "options" are not validated until
    the first UUID is generated for the first time.
+>
+> **Arguments**:
+>  * `uuidArgs`: `Array<any>`
+>      > The arguments that will be passed to [uuid.v4](https://www.npmjs.com/package/uuid#uuidv4options-buffer-offset).
+>      >      If an issue is detected than an exception will be thrown.
 >
 > **Return value**: `undefined`
 

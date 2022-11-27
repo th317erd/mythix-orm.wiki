@@ -287,7 +287,7 @@ Check if this field type is a virtual field type.
 
 <br>
 
-#### **<a name="method-onSetFieldValue"></a>method `Type::onSetFieldValue`(): `undefined`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/type.js#L505)
+#### **<a name="method-onSetFieldValue"></a>method `Type::onSetFieldValue`(`context`: `SetFieldValueContext`): `undefined`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/type.js#L505)
 This method is called any time a field's value is set on a model.
 
  It is only used by the [SerializedType](./SerializedType) to update its internal
@@ -303,6 +303,10 @@ This method is called any time a field's value is set on a model.
 >      self: Model;
 >    }
 >    ```
+>
+> **Arguments**:
+>  * `context`: `SetFieldValueContext`
+>      > The context provided to the call.
 >
 > **Return value**: `undefined`
 >  > This method returns nothing.

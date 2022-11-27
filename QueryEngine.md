@@ -1,4 +1,4 @@
-# class `QueryEngine` extends `QueryEngineBase` [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/query-engine.js#L51)
+# class `QueryEngine` extends `QueryEngineBase` [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/query-engine.js#L57)
 
 QueryEngine is the "root level" of a query.
  It manages things like `MERGE`, `unscoped`,
@@ -19,8 +19,8 @@ QueryEngine is the "root level" of a query.
  ```
  When we attempt to access the key `'User'` on
  the QueryEngine scope, we will find that no such key
- exists on the class. Now that no such property is found
- on the class, the [ProxyClass](./ProxyClass) will call the method
+ exists on the `QueryEngine` class. Now that no such property is found
+ on the `QueryEngine` class, the [ProxyClass](./ProxyClass) will call the method
  `MISSING` on the `QueryEngine`, and this `MISSING` method
  will check the `connection` to see if there is a model
  named `'User'`. The `connection` finds this model, and
@@ -37,10 +37,15 @@ QueryEngine is the "root level" of a query.
  found, returned as a [FieldScope](./FieldScope) using [QueryEngineBase._newFieldScope](./QueryEngineBase#method-_newFieldScope).
 
 
+**Notes**:
+  * `QueryEngine` is the primary part "the query engine", and so is generally referred to
+   simply as the `QueryEngine` as a whole. This is also the case for [ModelScope](./ModelScope),
+   and [FieldScope](./FieldScope), and [QueryEngineBase](./QueryEngineBase) which also make up the `QueryEngine`
+   as sub-parts, and so are also often referred to simply as "the query engine".
 
 **See also**: [QueryEngineBase](./QueryEngineBase), [ModelScope](./ModelScope), [FieldScope](./FieldScope)
 
-#### **<a name="method-all"></a>method `QueryEngine::all`(`options`?: `object`): `Array<Model>`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/query-engine.js#L312)
+#### **<a name="method-all"></a>method `QueryEngine::all`(`options`?: `object`): `Array<Model>`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/query-engine.js#L318)
 Fetch all rows matching the query from the database.
 
  By default all rows fetched will be converted into
@@ -74,7 +79,7 @@ Fetch all rows matching the query from the database.
 
 <br>
 
-#### **<a name="method-average"></a>method `QueryEngine::average`(`field`: [Field](./Field) | `string` | [Literal](./Literal), `options`?: `object`): `number`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/query-engine.js#L523)
+#### **<a name="method-average"></a>method `QueryEngine::average`(`field`: [Field](./Field) | `string` | [Literal](./Literal), `options`?: `object`): `number`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/query-engine.js#L529)
 Calculate the "average" of all matching rows for
  a single column in the database.
 >
@@ -98,7 +103,7 @@ Calculate the "average" of all matching rows for
 
 <br>
 
-#### **<a name="method-constructor"></a>method `QueryEngine::constructor`(`context`: `object`): `QueryEngine`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/query-engine.js#L75)
+#### **<a name="method-constructor"></a>method `QueryEngine::constructor`(`context`: `object`): `QueryEngine`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/query-engine.js#L81)
 Construct a new QueryEngine instance.
 >
 > **Arguments**:
@@ -112,7 +117,7 @@ Construct a new QueryEngine instance.
 
 <br>
 
-#### **<a name="method-count"></a>method `QueryEngine::count`(`field`?: [Field](./Field) | `string` | `literal`, `options`?: `object`): `number`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/query-engine.js#L560)
+#### **<a name="method-count"></a>method `QueryEngine::count`(`field`?: [Field](./Field) | `string` | `literal`, `options`?: `object`): `number`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/query-engine.js#L566)
 Count the number of matching rows.
 
  A `field` can be provided, which is used as the column to count on.
@@ -151,7 +156,7 @@ Count the number of matching rows.
 
 <br>
 
-#### **<a name="method-cursor"></a>method `QueryEngine::cursor`(`options`?: `object`): `Array<Model>`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/query-engine.js#L351)
+#### **<a name="method-cursor"></a>method `QueryEngine::cursor`(`options`?: `object`): `Array<Model>`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/query-engine.js#L357)
 Fetch all rows matching the query from the database,
  by streaming them, using an async generator.
 
@@ -188,7 +193,7 @@ Fetch all rows matching the query from the database,
 
 <br>
 
-#### **<a name="method-destroy"></a>method `QueryEngine::destroy`(`options`?: `object`): `number`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/query-engine.js#L501)
+#### **<a name="method-destroy"></a>method `QueryEngine::destroy`(`options`?: `object`): `number`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/query-engine.js#L507)
 Delete matching rows in the database.
 
  This method will delete all rows matching the query
@@ -213,12 +218,12 @@ Delete matching rows in the database.
 >      >      operation.
 >
 > **Return value**: `number`
->  > Return the number of rows that were updated.
+>  > Return the number of rows that were deleted.
 
 
 <br>
 
-#### **<a name="method-exists"></a>method `QueryEngine::exists`(`options`?: `object`): `boolean`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/query-engine.js#L681)
+#### **<a name="method-exists"></a>method `QueryEngine::exists`(`options`?: `object`): `boolean`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/query-engine.js#L687)
 Check if any rows match the query.
 >
 > **Example**:
@@ -239,7 +244,7 @@ Check if any rows match the query.
 
 <br>
 
-#### **<a name="method-finalizeQuery"></a>method `QueryEngine::finalizeQuery`(`type`: `string`, `options`?: `object`): [QueryEngine](./QueryEngine)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/query-engine.js#L710)
+#### **<a name="method-finalizeQuery"></a>method `QueryEngine::finalizeQuery`(`type`: `string`, `options`?: `object`): [QueryEngine](./QueryEngine)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/query-engine.js#L716)
 Finalize the query before a database operation.
 
  This method simply proxies the request to [Connection.finalizeQuery](./ConnectionBase#method-finalizeQuery).
@@ -268,7 +273,7 @@ Finalize the query before a database operation.
 
 <br>
 
-#### **<a name="method-first"></a>method `QueryEngine::first`(`limit`?: `number` = `1`, `options`?: `object`): `Array<Model>` | `Model`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/query-engine.js#L385)
+#### **<a name="method-first"></a>method `QueryEngine::first`(`limit`?: `number` = `1`, `options`?: `object`): `Array<Model>` | `Model`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/query-engine.js#L391)
 Fetch the first matching row(s) from the database.
 
  By default all rows fetched will be converted into
@@ -303,7 +308,7 @@ Fetch the first matching row(s) from the database.
 
 <br>
 
-#### **<a name="method-getFieldScopeClass"></a>method `QueryEngine::getFieldScopeClass`()** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/query-engine.js#L64)
+#### **<a name="method-getFieldScopeClass"></a>method `QueryEngine::getFieldScopeClass`()** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/query-engine.js#L70)
 Get the `FieldScope` class for the
  query engine.
 >
@@ -313,7 +318,7 @@ Get the `FieldScope` class for the
 
 <br>
 
-#### **<a name="method-getModelScopeClass"></a>method `QueryEngine::getModelScopeClass`()** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/query-engine.js#L56)
+#### **<a name="method-getModelScopeClass"></a>method `QueryEngine::getModelScopeClass`()** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/query-engine.js#L62)
 Get the `ModelScope` class for the
  query engine.
 >
@@ -323,7 +328,7 @@ Get the `ModelScope` class for the
 
 <br>
 
-#### **<a name="method-last"></a>method `QueryEngine::last`(`limit`?: `number` = `1`, `options`?: `object`): `Array<Model>` | `Model`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/query-engine.js#L427)
+#### **<a name="method-last"></a>method `QueryEngine::last`(`limit`?: `number` = `1`, `options`?: `object`): `Array<Model>` | `Model`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/query-engine.js#L433)
 Fetch the last matching row(s) from the database.
 
  By default all rows fetched will be converted into
@@ -363,7 +368,7 @@ Fetch the last matching row(s) from the database.
 
 <br>
 
-#### **<a name="method-max"></a>method `QueryEngine::max`(`field`: [Field](./Field) | `string` | [Literal](./Literal), `options`?: `object`): `number`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/query-engine.js#L604)
+#### **<a name="method-max"></a>method `QueryEngine::max`(`field`: [Field](./Field) | `string` | [Literal](./Literal), `options`?: `object`): `number`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/query-engine.js#L610)
 Calculate the "maximum" of all matching rows for
  a single column in the database.
 >
@@ -387,7 +392,7 @@ Calculate the "maximum" of all matching rows for
 
 <br>
 
-#### **<a name="method-MERGE"></a>method `QueryEngine::MERGE`(`incomingQuery`: [QueryEngine](./QueryEngine), `options`?: `object`): [QueryEngine](./QueryEngine)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/query-engine.js#L225)
+#### **<a name="method-MERGE"></a>method `QueryEngine::MERGE`(`incomingQuery`: [QueryEngine](./QueryEngine), `options`?: `object`): [QueryEngine](./QueryEngine)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/query-engine.js#L231)
 Merge one query onto another one.
 
  This method will merge two queries together
@@ -448,7 +453,7 @@ Merge one query onto another one.
 
 <br>
 
-#### **<a name="method-min"></a>method `QueryEngine::min`(`field`: [Field](./Field) | `string` | [Literal](./Literal), `options`?: `object`): `number`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/query-engine.js#L582)
+#### **<a name="method-min"></a>method `QueryEngine::min`(`field`: [Field](./Field) | `string` | [Literal](./Literal), `options`?: `object`): `number`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/query-engine.js#L588)
 Calculate the "minimum" of all matching rows for
  a single column in the database.
 >
@@ -472,7 +477,7 @@ Calculate the "minimum" of all matching rows for
 
 <br>
 
-#### **<a name="method-Model"></a>method `QueryEngine::Model`(`modelName`: `string`): [ModelScope](./ModelScope)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/query-engine.js#L103)
+#### **<a name="method-Model"></a>method `QueryEngine::Model`(`modelName`: `string`): [ModelScope](./ModelScope)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/query-engine.js#L109)
 This method will directly fetch a model by
  name and return a [ModelScope](./ModelScope).
 
@@ -490,7 +495,7 @@ This method will directly fetch a model by
 
 <br>
 
-#### **<a name="method-pluck"></a>method `QueryEngine::pluck`(`fields`: [Field](./Field) | `string` | Array<[Field](./Field)> | `Array<string>`, `options`?: `object`): `Array<any>` | `Array<Array<any>>`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/query-engine.js#L662)
+#### **<a name="method-pluck"></a>method `QueryEngine::pluck`(`fields`: [Field](./Field) | `string` | Array<[Field](./Field)> | `Array<string>`, `options`?: `object`): `Array<any>` | `Array<Array<any>>`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/query-engine.js#L668)
 Pluck specific fields directly from the database.
  These plucked fields will not be converted into
  model instances, but instead will be returned raw
@@ -528,7 +533,7 @@ Pluck specific fields directly from the database.
 
 <br>
 
-#### **<a name="method-sum"></a>method `QueryEngine::sum`(`field`: [Field](./Field) | `string` | [Literal](./Literal), `options`?: `object`): `number`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/query-engine.js#L626)
+#### **<a name="method-sum"></a>method `QueryEngine::sum`(`field`: [Field](./Field) | `string` | [Literal](./Literal), `options`?: `object`): `number`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/query-engine.js#L632)
 Calculate the "sum" of all matching rows for
  a single column in the database.
 >
@@ -552,7 +557,7 @@ Calculate the "sum" of all matching rows for
 
 <br>
 
-#### **<a name="method-toString"></a>method `QueryEngine::toString`(`...args`?: `Array<any>`): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/query-engine.js#L162)
+#### **<a name="method-toString"></a>method `QueryEngine::toString`(`...args`?: `Array<any>`): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/query-engine.js#L168)
 Stringify this query, using the underlying database
  connection. This is similar to a `toSQL` method in other ORMs.
  It isn't exactly that though... because for non-SQL
@@ -575,7 +580,7 @@ Stringify this query, using the underlying database
 
 <br>
 
-#### **<a name="method-unscoped"></a>method `QueryEngine::unscoped`(): [QueryEngine](./QueryEngine)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/query-engine.js#L131)
+#### **<a name="method-unscoped"></a>method `QueryEngine::unscoped`(): [QueryEngine](./QueryEngine)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/query-engine.js#L137)
 This method will reset the query "operation stack"
  back to the root context--and, if possible, to the root
  model scope and root model projection.
@@ -600,7 +605,7 @@ This method will reset the query "operation stack"
 
 <br>
 
-#### **<a name="method-updateAll"></a>method `QueryEngine::updateAll`(`attributes`: `object` | [Model](./Model), `options`?: `object`): `number`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/query-engine.js#L473)
+#### **<a name="method-updateAll"></a>method `QueryEngine::updateAll`(`attributes`: `object` | [Model](./Model), `options`?: `object`): `number`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/query-engine.js#L479)
 Update all matching rows in the database with
  the attributes provided.
 
