@@ -117,7 +117,7 @@ Provide a default value for this field. `defaultValue` in
     it is a function, it will be called when the model is initialized
     if no value for the field was provided to the model during instantiation.
     As a method, it can have numerous different "flags" set on it, via
-    the DefaultHelpers.defaultValueFlags factory. Reference this
+    the [Helpers.defaultValueFlags](./Helpers#function-defaultValueFlags) factory. Reference this
     methods documentation for a better understanding of what default value
     flags are, and what they do.
 

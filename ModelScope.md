@@ -368,7 +368,7 @@ Apply a `LIMIT` clause to the query.
 Merge fields together, replacing, adding, or subtracting from
  the field set.
 
- This method is used by ModelScope.ORDER, [ModelScope.GROUP_BY](./ModelScope#method-GROUP_BY),
+ This method is used by [ModelScope.ORDER](./ModelScope#method-ORDER), [ModelScope.GROUP_BY](./ModelScope#method-GROUP_BY),
  and [ModelScope.PROJECT](./ModelScope#method-PROJECT). It works be replacing, adding, or subtracting
  from the current set of fields defined by any of these operations.
 

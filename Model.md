@@ -1004,7 +1004,7 @@ Get the underlying connection bound to
  This method will return a connection in the following
  order: 1) The provided `connection` argument, if supplied,
  2) The `connection` property on the "model context" from
- Model.getModelContext from `AsyncLocalStorage`,
+ [Model.static getModelContext](./Model#method-static-getModelContext) from `AsyncLocalStorage`,
  if one is available, and 3) Finally the bound connection, if
  available, which is found by searching the `static Model._mythixBoundConnection`
  property of the class.
@@ -2059,7 +2059,7 @@ Update this Model class's "model context" from the `AsyncLocalStorage` context.
  Just be cautious if you set a `connection` property, as you might overwrite any
  connection currently set on the context. Any properties you set here will be available
  in any child function calls (inside this context scope), and can be accessed via a
- call to Model.getModelContext.
+ call to [Model.static getModelContext](./Model#method-static-getModelContext).
 >
 > **Notes**:
 >   * An `AsyncLocalStorage` context might not exist when this call is made,
