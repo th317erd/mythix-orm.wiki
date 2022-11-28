@@ -19,7 +19,7 @@
 **See also**: [QueryEngineBase](./QueryEngineBase), [QueryEngine](./QueryEngine), [ModelScope](./ModelScope)
 
 #### **<a name="method-_fetchOperatorValue"></a>method `FieldScope::_fetchOperatorValue`(`value`: `any`): `any`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/field-scope.js#L134)
-This method assist in conversion of provided values to conditions.
+This method assists in conversion of provided values to conditions.
 
  For example, if you provide a conditional operator (i.e. `EQ`) with
  a model, i.e. `Role.where.userID.EQ(User)`, then this method will
