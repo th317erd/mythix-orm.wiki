@@ -10,10 +10,6 @@
  `NOT`, `AND`, and `OR`) must be called and provided a value.
 
 
-
-
-<br>
-
 **Notes**:
   * `FieldScope` is a sub-part of the `QueryEngine`, and so is generally referred to
    simply as the `QueryEngine` as a whole. This is also the case for [QueryEngineBase](./QueryEngineBase),
@@ -22,7 +18,39 @@
 
 **See also**: [QueryEngineBase](./QueryEngineBase), [QueryEngine](./QueryEngine), [ModelScope](./ModelScope)
 
-#### **<a name="property-EQ"></a>property `FieldScope::EQ`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/field-scope.js#L219)
+#### **<a name="method-_fetchOperatorValue"></a>method `FieldScope::_fetchOperatorValue`(`value`: `any`): `any`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/field-scope.js#L134)
+This method assist in conversion of provided values to conditions.
+
+ For example, if you provide a conditional operator (i.e. `EQ`) with
+ a model, i.e. `Role.where.userID.EQ(User)`, then this method will
+ look up the primary key field of the model, and use that to create
+ a table-join.
+
+ If instead you provided a model *instance* as a value, then the primary
+ key field of that model will be looked up, and the resulting value from
+ the instance will be used as the value. For example: `Role.where.userID.EQ(userInstance)`
+ is equivalent to `Role.where.userID.EQ(userInstance.id)`.
+
+ Aside from these two exceptions (model classes, and model instances)
+ this method will simply return the value it was provided.
+
+ This method is called on **every** value provided to **every** call
+ to a conditional operator. It can be overloaded if you want to mutate
+ specific values going into conditional operations.
+>
+> **Arguments**:
+>  * `value`: `any`
+>      > The value being provided to a conditional operator.
+>
+> **Return value**: `any`
+>  > If `value` is a model class, then return a table-join query with that model. If
+>  > `value` is a model instance, then return the value of the model's primary key field.
+>  > Otherwise, return the `value` provided.
+
+
+<br>
+
+#### **<a name="method-EQ"></a>method `FieldScope::EQ`(`value`: `any`, `options`?: `object`): [ModelScope](./ModelScope)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/field-scope.js#L221)
 "equals" condition.
 
  This will check equality with the value(s) provided.
@@ -70,11 +98,22 @@
 >   * Mythix ORM has no `IN` operator built into the query engine by design. It is expected
    that you will use `EQ` or `NEQ` in combination with an array to get `IN` and `NOT IN`
    functionality.
+>
+> **Arguments**:
+>  * `value`: `any`
+>      > The value to check against for equality. If an array is provided, then this operator will
+>      >      turn into an `IN` operator instead. `null`, `true`, and `false` values are treated separately.
+>  * `options`?: `object`
+>      > Options to supply to the operation. This is not used by Mythix ORM, but is provided should
+>      >      the user or underlying database driver need options.
+>
+> **Return value**: [ModelScope](./ModelScope)
+>  > Return a [ModelScope](./ModelScope) to allow the user to continue chaining operations on the query.
 
 
 <br>
 
-#### **<a name="property-GT"></a>property `FieldScope::GT`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/field-scope.js#L318)
+#### **<a name="method-GT"></a>method `FieldScope::GT`(`value`: `any`, `options`?: `object`): [ModelScope](./ModelScope)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/field-scope.js#L324)
 "greater than" condition.
 
  This will check if values in the database are greater than the value provided.
@@ -97,11 +136,22 @@
 >
 > **Notes**:
 >   * If you want to compare "greater than" on a sub-query, use `GT.ANY`, or `GT.ALL`.
+>
+> **Arguments**:
+>  * `value`: `any`
+>      > The value to compare against for a "greater than" operation. Providing an array, a `null`, a `true`, or
+>      >      a `false` value will generally throw an exception... unless this means something to the underlying database driver.
+>  * `options`?: `object`
+>      > Options to supply to the operation. This is not used by Mythix ORM, but is provided should
+>      >      the user or underlying database driver need options.
+>
+> **Return value**: [ModelScope](./ModelScope)
+>  > Return a [ModelScope](./ModelScope) to allow the user to continue chaining operations on the query.
 
 
 <br>
 
-#### **<a name="property-GTE"></a>property `FieldScope::GTE`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/field-scope.js#L355)
+#### **<a name="method-GTE"></a>method `FieldScope::GTE`(`value`: `any`, `options`?: `object`): [ModelScope](./ModelScope)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/field-scope.js#L363)
 "greater than or equals to" condition.
 
  This will check if values in the database are greater than or equal to the value provided.
@@ -124,11 +174,61 @@
 >
 > **Notes**:
 >   * If you want to compare "greater than or equal to" on a sub-query, use `GTE.ANY`, or `GTE.ALL`.
+>
+> **Arguments**:
+>  * `value`: `any`
+>      > The value to compare against for a "greater than or equal to" operation. Providing an array, a `null`, a `true`, or
+>      >      a `false` value will generally throw an exception... unless this means something to the underlying database driver.
+>  * `options`?: `object`
+>      > Options to supply to the operation. This is not used by Mythix ORM, but is provided should
+>      >      the user or underlying database driver need options.
+>
+> **Return value**: [ModelScope](./ModelScope)
+>  > Return a [ModelScope](./ModelScope) to allow the user to continue chaining operations on the query.
 
 
 <br>
 
-#### **<a name="property-LT"></a>property `FieldScope::LT`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/field-scope.js#L392)
+#### **<a name="method-LIKE"></a>method `FieldScope::LIKE`(`value`: `any`, `options`?: `object`): [ModelScope](./ModelScope)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/field-scope.js#L479)
+A "like" wildcard condition.
+
+ This will check if values in the database are "like" the value provided, using wildcards and pattern matching.
+
+ The `LIKE` operator in Mythix ORM follows PostgreSQL design, using `%` for a "zero or more" match, and an `_`
+ for a "single character" match. All database engines are required to follow this pattern, even if the underlying
+ database uses a different syntax. If that is the case, then the underlying database driver is required to behave
+ correctly by translating the value to the input it expects. In short, the interface here in Mythix ORM is unified,
+ and it is up to the underlying database driver to carry out the operation correctly.
+
+ The "escape character" for this operation is always set to a backslash `\` for all database drivers. So if you
+ need to match against a literal `%` or `_` character, you would do so by using the escape character, i.e. `LIKE('100\\%')`.
+ Two escape characters are needed, because Javascript also interprets `\` as an escape character, so a double backslash
+ `'\\'` will "escape" to a single backslash in Javascript.
+
+ For all databases, the Mythix ORM `LIKE` is case-insensitive. For databases like PostgreSQL, a standard Mythix ORM `LIKE` operation
+ is actually carried out as an `ILIKE` operation to follow this convention of case-insensitivity. There is
+ a boolean `options` that can be supplied to this operator, named `caseSensitive`. If supplied, for example
+ `LIKE('%something%', { caseSensitive: true })`, then the operation will be case-sensitive... but only if the underlying database
+ supports case-sensitivity for `LIKE`... and not all databases do. `LIKE` operations in most SQL databases are case-insensitive by default.
+>
+> **Arguments**:
+>  * `value`: `any`
+>      > The value to compare against for a "LIKE" operation. Providing any non-string value will
+>      >      likely throw an exception... unless the underlying database driver supports other pattern
+>      >      formats (i.e. `RegExp` is supported in Mongo).
+>  * `options`?: `object`
+>      > Options to supply to the operation. The only option supported for this operator is the boolean
+>      >      option `caseSensitive`. If `true`, then the database driver will attempt to carry out a case-sensitive
+>      >      operation. If not supported by the database, then the database driver should throw an exception.
+>      >      If a `RegExp` value is used (for databases that support it), then this option will be ignored.
+>
+> **Return value**: [ModelScope](./ModelScope)
+>  > Return a [ModelScope](./ModelScope) to allow the user to continue chaining operations on the query.
+
+
+<br>
+
+#### **<a name="method-LT"></a>method `FieldScope::LT`(`value`: `any`, `options`?: `object`): [ModelScope](./ModelScope)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/field-scope.js#L402)
 "less than" condition.
 
  This will check if values in the database are less than the value provided.
@@ -151,11 +251,22 @@
 >
 > **Notes**:
 >   * If you want to compare "less than" on a sub-query, use `LT.ANY`, or `LT.ALL`.
+>
+> **Arguments**:
+>  * `value`: `any`
+>      > The value to compare against for a "less than" operation. Providing an array, a `null`, a `true`, or
+>      >      a `false` value will generally throw an exception... unless this means something to the underlying database driver.
+>  * `options`?: `object`
+>      > Options to supply to the operation. This is not used by Mythix ORM, but is provided should
+>      >      the user or underlying database driver need options.
+>
+> **Return value**: [ModelScope](./ModelScope)
+>  > Return a [ModelScope](./ModelScope) to allow the user to continue chaining operations on the query.
 
 
 <br>
 
-#### **<a name="property-LTE"></a>property `FieldScope::LTE`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/field-scope.js#L429)
+#### **<a name="method-LTE"></a>method `FieldScope::LTE`(`value`: `any`, `options`?: `object`): [ModelScope](./ModelScope)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/field-scope.js#L441)
 "less than or equals to" condition.
 
  This will check if values in the database are less than or equal to the value provided.
@@ -178,11 +289,22 @@
 >
 > **Notes**:
 >   * If you want to compare "less than or equal to" on a sub-query, use `LTE.ANY`, or `LTE.ALL`.
+>
+> **Arguments**:
+>  * `value`: `any`
+>      > The value to compare against for a "less than or equal to" operation. Providing an array, a `null`, a `true`, or
+>      >      a `false` value will generally throw an exception... unless this means something to the underlying database driver.
+>  * `options`?: `object`
+>      > Options to supply to the operation. This is not used by Mythix ORM, but is provided should
+>      >      the user or underlying database driver need options.
+>
+> **Return value**: [ModelScope](./ModelScope)
+>  > Return a [ModelScope](./ModelScope) to allow the user to continue chaining operations on the query.
 
 
 <br>
 
-#### **<a name="property-NEQ"></a>property `FieldScope::NEQ`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/field-scope.js#L281)
+#### **<a name="method-NEQ"></a>method `FieldScope::NEQ`(`value`: `any`, `options`?: `object`): [ModelScope](./ModelScope)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/field-scope.js#L285)
 "not equals" condition.
 
  This will check inverse (not) equality with the value(s) provided.
@@ -230,74 +352,14 @@
 >   * Mythix ORM has no `IN` operator built into the query engine by design. It is expected
    that you will use `EQ` or `NEQ` in combination with an array to get `IN` and `NOT IN`
    functionality.
-
-
-<br>
-
-#### **<a name="method-_fetchOperatorValue"></a>method `FieldScope::_fetchOperatorValue`(`value`: `any`): `any`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/field-scope.js#L134)
-This method assist in conversion of provided values to conditions.
-
- For example, if you provide a conditional operator (i.e. `EQ`) with
- a model, i.e. `Role.where.userID.EQ(User)`, then this method will
- look up the primary key field of the model, and use that to create
- a table-join.
-
- If instead you provided a model *instance* as a value, then the primary
- key field of that model will be looked up, and the resulting value from
- the instance will be used as the value. For example: `Role.where.userID.EQ(userInstance)`
- is equivalent to `Role.where.userID.EQ(userInstance.id)`.
-
- Aside from these two exceptions (model classes, and model instances)
- this method will simply return the value it was provided.
-
- This method is called on **every** value provided to **every** call
- to a conditional operator. It can be overloaded if you want to mutate
- specific values going into conditional operations.
 >
 > **Arguments**:
 >  * `value`: `any`
->      > The value being provided to a conditional operator.
->
-> **Return value**: `any`
->  > If `value` is a model class, then return a table-join query with that model. If
->  > `value` is a model instance, then return the value of the model's primary key field.
->  > Otherwise, return the `value` provided.
-
-
-<br>
-
-#### **<a name="method-LIKE"></a>method `FieldScope::LIKE`(`value`: `any`, `options`?: `object`): [ModelScope](./ModelScope)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/field-scope.js#L467)
-A "like" wildcard condition.
-
- This will check if values in the database are "like" the value provided, using wildcards and pattern matching.
-
- The `LIKE` operator in Mythix ORM follows PostgreSQL design, using `%` for a "zero or more" match, and an `_`
- for a "single character" match. All database engines are required to follow this pattern, even if the underlying
- database uses a different syntax. If that is the case, then the underlying database driver is required to behave
- correctly by translating the value to the input it expects. In short, the interface here in Mythix ORM is unified,
- and it is up to the underlying database driver to carry out the operation correctly.
-
- The "escape character" for this operation is always set to a backslash `\` for all database drivers. So if you
- need to match against a literal `%` or `_` character, you would do so by using the escape character, i.e. `LIKE('100\\%')`.
- Two escape characters are needed, because Javascript also interprets `\` as an escape character, so a double backslash
- `'\\'` will "escape" to a single backslash in Javascript.
-
- For all databases, the Mythix ORM `LIKE` is case-insensitive. For databases like PostgreSQL, a standard Mythix ORM `LIKE` operation
- is actually carried out as an `ILIKE` operation to follow this convention of case-insensitivity. There is
- a boolean `options` that can be supplied to this operator, named `caseSensitive`. If supplied, for example
- `LIKE('%something%', { caseSensitive: true })`, then the operation will be case-sensitive... but only if the underlying database
- supports case-sensitivity for `LIKE`... and not all databases do. `LIKE` operations in most SQL databases are case-insensitive by default.
->
-> **Arguments**:
->  * `value`: `any`
->      > The value to compare against for a "LIKE" operation. Providing any non-string value will
->      >      likely throw an exception... unless the underlying database driver supports other pattern
->      >      formats (i.e. `RegExp` is supported in Mongo).
+>      > The value to check against for inverse (not) equality. If an array is provided, then this operator will
+>      >      turn into an `NOT IN` operator instead. `null`, `true`, and `false` values are treated separately.
 >  * `options`?: `object`
->      > Options to supply to the operation. The only option supported for this operator is the boolean
->      >      option `caseSensitive`. If `true`, then the database driver will attempt to carry out a case-sensitive
->      >      operation. If not supported by the database, then the database driver should throw an exception.
->      >      If a `RegExp` value is used (for databases that support it), then this option will be ignored.
+>      > Options to supply to the operation. This is not used by Mythix ORM, but is provided should
+>      >      the user or underlying database driver need options.
 >
 > **Return value**: [ModelScope](./ModelScope)
 >  > Return a [ModelScope](./ModelScope) to allow the user to continue chaining operations on the query.
@@ -329,7 +391,7 @@ Invert the logic of the following operator.
 
 <br>
 
-#### **<a name="method-NOT_LIKE"></a>method `FieldScope::NOT_LIKE`(`value`: `any`, `options`?: `object`): [ModelScope](./ModelScope)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/field-scope.js#L506)
+#### **<a name="method-NOT_LIKE"></a>method `FieldScope::NOT_LIKE`(`value`: `any`, `options`?: `object`): [ModelScope](./ModelScope)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/field-scope.js#L518)
 A "not like" wildcard condition.
 
  This will check if values in the database are "not like" the value provided, using wildcards and pattern matching.
@@ -364,26 +426,6 @@ A "not like" wildcard condition.
 >
 > **Return value**: [ModelScope](./ModelScope)
 >  > Return a [ModelScope](./ModelScope) to allow the user to continue chaining operations on the query.
-
-
-<br>
-
-
-
-<br>
-
-
-
-<br>
-
-
-
-<br>
-
-
-
-<br>
-
 
 
 <br>

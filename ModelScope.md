@@ -62,7 +62,7 @@ Get the specified field (by name) from the
 
 <br>
 
-#### **<a name="method-AND"></a>method `ModelScope::AND`(`query`?: [QueryEngine](./QueryEngine))** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/model-scope.js#L389)
+#### **<a name="method-AND"></a>method `ModelScope::AND`(`query`?: [QueryEngine](./QueryEngine)): [ModelScope](./ModelScope)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/model-scope.js#L395)
 Logical `AND`, for ANDing operations together.
 
  This method does not need to be called, but it can
@@ -83,11 +83,14 @@ Logical `AND`, for ANDing operations together.
 > **Arguments**:
 >  * `query`?: [QueryEngine](./QueryEngine)
 >      > An optional query, which if provided, will create a "condition group" as a result.
+>
+> **Return value**: [ModelScope](./ModelScope)
+>  > Return a [ModelScope](./ModelScope) to allow the user to continue chaining operations on the query.
 
 
 <br>
 
-#### **<a name="method-CROSS_JOIN"></a>method `ModelScope::CROSS_JOIN`()** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/model-scope.js#L870)
+#### **<a name="method-CROSS_JOIN"></a>method `ModelScope::CROSS_JOIN`(): [ModelScope](./ModelScope)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/model-scope.js#L918)
 Specify a `CROSS JOIN` operation for joining tables.
 
  This method does not need to be called.
@@ -98,11 +101,14 @@ Specify a `CROSS JOIN` operation for joining tables.
  you specify a `CROSS_JOIN` at the very beginning of your query, then
  **ALL** table joins in the query will be `CROSS JOIN`, unless you specify
  other join types, i.e. `User.where.CROSS_JOIN.id.EQ(Role.where.userID).AND.INNER_JOIN.id.EQ(Organization.where.userID)`.
+>
+> **Return value**: [ModelScope](./ModelScope)
+>  > Return a [ModelScope](./ModelScope) to allow the user to continue chaining operations on the query.
 
 
 <br>
 
-#### **<a name="method-DISTINCT"></a>method `ModelScope::DISTINCT`(`field`?: [Field](./Field) | [LiteralBase](./LiteralBase) | `string` | `false` = `Model.getPrimaryKeyField()`)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/model-scope.js#L735)
+#### **<a name="method-DISTINCT"></a>method `ModelScope::DISTINCT`(`field`?: [Field](./Field) | [LiteralBase](./LiteralBase) | `string` | `false` = `Model.getPrimaryKeyField()`): [ModelScope](./ModelScope)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/model-scope.js#L768)
 Apply a DISTINCT clause to the query.
 
  This method does not need to be called, but it can
@@ -154,11 +160,14 @@ Apply a DISTINCT clause to the query.
 >  * `field`?: [Field](./Field) | [LiteralBase](./LiteralBase) | `string` | `false` *(Default: `Model.getPrimaryKeyField()`)*
 >      > The field or literal to be `DISTINCT ON` (if the database supports it). If `false`
 >      >      is specified, then any previous `DISTINCT` operation is cleared.
+>
+> **Return value**: [ModelScope](./ModelScope)
+>  > Return a [ModelScope](./ModelScope) to allow the user to continue chaining operations on the query.
 
 
 <br>
 
-#### **<a name="method-EXISTS"></a>method `ModelScope::EXISTS`(`query`: [QueryEngine](./QueryEngine))** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/model-scope.js#L588)
+#### **<a name="method-EXISTS"></a>method `ModelScope::EXISTS`(`query`: [QueryEngine](./QueryEngine)): [ModelScope](./ModelScope)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/model-scope.js#L615)
 Check if any rows match the query provided.
 
  This is on the [ModelScope](./ModelScope) itself because
@@ -178,6 +187,9 @@ Check if any rows match the query provided.
 >  * `query`: [QueryEngine](./QueryEngine)
 >      > The sub-query to execute to check for existence. Use a [FieldLiteral](./FieldLiteral)
 >      >      to pair it with the primary query.
+>
+> **Return value**: [ModelScope](./ModelScope)
+>  > Return a [ModelScope](./ModelScope) to allow the user to continue chaining operations on the query.
 
 
 <br>
@@ -222,7 +234,7 @@ Specify a [FieldScope](./FieldScope) directly.
 
 <br>
 
-#### **<a name="method-FULL_JOIN"></a>method `ModelScope::FULL_JOIN`(`outerJoin`?: `boolean` = `false`)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/model-scope.js#L853)
+#### **<a name="method-FULL_JOIN"></a>method `ModelScope::FULL_JOIN`(`outerJoin`?: `boolean` = `false`): [ModelScope](./ModelScope)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/model-scope.js#L898)
 Specify a `FULL JOIN` operation for joining tables.
 
  This method does not need to be called, but it can
@@ -238,11 +250,14 @@ Specify a `FULL JOIN` operation for joining tables.
 > **Arguments**:
 >  * `outerJoin`?: `boolean` *(Default: `false`)*
 >      > If `true`, then this will result in a `FULL OUTER JOIN` if the database supports it.
+>
+> **Return value**: [ModelScope](./ModelScope)
+>  > Return a [ModelScope](./ModelScope) to allow the user to continue chaining operations on the query.
 
 
 <br>
 
-#### **<a name="method-GROUP_BY"></a>method `ModelScope::GROUP_BY`(`...args`: Array<[Field](./Field) | [LiteralBase](./LiteralBase) | `string` | `'+'` | `'-'` | `'*'>`)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/model-scope.js#L508)
+#### **<a name="method-GROUP_BY"></a>method `ModelScope::GROUP_BY`(`...args`: Array<[Field](./Field) | [LiteralBase](./LiteralBase) | `string` | `'+'` | `'-'` | `'*'>`): [ModelScope](./ModelScope)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/model-scope.js#L529)
 Apply a `GROUP BY` clause to the query.
 
  See [ModelScope.margeFields](./ModelScope#method-margeFields) to better understand how this method works.
@@ -255,11 +270,14 @@ Apply a `GROUP BY` clause to the query.
 >  * `...args`: Array<[Field](./Field) | [LiteralBase](./LiteralBase) | `string` | `'+'` | `'-'` | `'*'>`
 >      > New "fields" to supply to `GROUP BY`, replacing, adding, or subtracting the
 >      >      specified fields from the `GROUP_BY` operation.
+>
+> **Return value**: [ModelScope](./ModelScope)
+>  > Return a [ModelScope](./ModelScope) to allow the user to continue chaining operations on the query.
 
 
 <br>
 
-#### **<a name="method-HAVING"></a>method `ModelScope::HAVING`(`query`: [QueryEngine](./QueryEngine))** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/model-scope.js#L564)
+#### **<a name="method-HAVING"></a>method `ModelScope::HAVING`(`query`: [QueryEngine](./QueryEngine)): [ModelScope](./ModelScope)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/model-scope.js#L588)
 Apply a `HAVING` clause to the query.
 
  This will only be applied in the underlying database query
@@ -278,11 +296,14 @@ Apply a `HAVING` clause to the query.
 > **Arguments**:
 >  * `query`: [QueryEngine](./QueryEngine)
 >      > The query to use to apply conditions to the `HAVING` clause.
+>
+> **Return value**: [ModelScope](./ModelScope)
+>  > Return a [ModelScope](./ModelScope) to allow the user to continue chaining operations on the query.
 
 
 <br>
 
-#### **<a name="method-INNER_JOIN"></a>method `ModelScope::INNER_JOIN`()** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/model-scope.js#L787)
+#### **<a name="method-INNER_JOIN"></a>method `ModelScope::INNER_JOIN`(): [ModelScope](./ModelScope)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/model-scope.js#L823)
 Specify an `INNER JOIN` operation for joining tables.
 
  This method does not need to be called, but it can
@@ -298,11 +319,14 @@ Specify an `INNER JOIN` operation for joining tables.
 > **Notes**:
 >   * `INNER_JOIN` is the default table join type in Mythix ORM if no other table
    join type is specified in the query.
+>
+> **Return value**: [ModelScope](./ModelScope)
+>  > Return a [ModelScope](./ModelScope) to allow the user to continue chaining operations on the query.
 
 
 <br>
 
-#### **<a name="method-JOIN"></a>method `ModelScope::JOIN`(`type`: [Literal](./Literal) | `string`)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/model-scope.js#L895)
+#### **<a name="method-JOIN"></a>method `ModelScope::JOIN`(`type`: [Literal](./Literal) | `string`): [ModelScope](./ModelScope)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/model-scope.js#L946)
 Specify a custom join operation for the underlying database.
  It is recommended that you use a literal, though that isn't required.
 
@@ -321,11 +345,14 @@ Specify a custom join operation for the underlying database.
 > **Arguments**:
 >  * `type`: [Literal](./Literal) | `string`
 >      > The join type to use in the underlying database (a literal value).
+>
+> **Return value**: [ModelScope](./ModelScope)
+>  > Return a [ModelScope](./ModelScope) to allow the user to continue chaining operations on the query.
 
 
 <br>
 
-#### **<a name="method-LEFT_JOIN"></a>method `ModelScope::LEFT_JOIN`(`outerJoin`?: `boolean` = `false`)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/model-scope.js#L809)
+#### **<a name="method-LEFT_JOIN"></a>method `ModelScope::LEFT_JOIN`(`outerJoin`?: `boolean` = `false`): [ModelScope](./ModelScope)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/model-scope.js#L848)
 Specify a `LEFT JOIN` operation for joining tables.
 
  This method does not need to be called, but it can
@@ -341,11 +368,14 @@ Specify a `LEFT JOIN` operation for joining tables.
 > **Arguments**:
 >  * `outerJoin`?: `boolean` *(Default: `false`)*
 >      > If `true`, then this will result in a `LEFT OUTER JOIN` if the database supports it.
+>
+> **Return value**: [ModelScope](./ModelScope)
+>  > Return a [ModelScope](./ModelScope) to allow the user to continue chaining operations on the query.
 
 
 <br>
 
-#### **<a name="method-LIMIT"></a>method `ModelScope::LIMIT`(`limit`: `number`)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/model-scope.js#L435)
+#### **<a name="method-LIMIT"></a>method `ModelScope::LIMIT`(`limit`: `number`): [ModelScope](./ModelScope)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/model-scope.js#L447)
 Apply a `LIMIT` clause to the query.
 
  Any valid positive integer is acceptable, as well as `Infinity`.
@@ -360,6 +390,9 @@ Apply a `LIMIT` clause to the query.
 > **Arguments**:
 >  * `limit`: `number`
 >      > The limit to apply to the query.
+>
+> **Return value**: [ModelScope](./ModelScope)
+>  > Return a [ModelScope](./ModelScope) to allow the user to continue chaining operations on the query.
 
 
 <br>
@@ -456,7 +489,7 @@ Merge fields together, replacing, adding, or subtracting from
 
 <br>
 
-#### **<a name="method-NOT"></a>method `ModelScope::NOT`()** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/model-scope.js#L362)
+#### **<a name="method-NOT"></a>method `ModelScope::NOT`(): [ModelScope](./ModelScope)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/model-scope.js#L365)
 Invert the logic of the following operator.
 
  This method does not need to be called.
@@ -476,11 +509,14 @@ Invert the logic of the following operator.
    can see, the `NOT` doesn't apply to the second `lastName` operator, as it
    was turned off as soon as the first `EQ` operator was encountered on the `id`
    field.
+>
+> **Return value**: [ModelScope](./ModelScope)
+>  > Return a [ModelScope](./ModelScope) to allow the user to continue chaining operations on the query.
 
 
 <br>
 
-#### **<a name="method-OFFSET"></a>method `ModelScope::OFFSET`(`offset`: `number`)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/model-scope.js#L457)
+#### **<a name="method-OFFSET"></a>method `ModelScope::OFFSET`(`offset`: `number`): [ModelScope](./ModelScope)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/model-scope.js#L472)
 Apply an `OFFSET` clause to the query.
 
  Any valid positive integer is acceptable. `Infinity`, `NaN`,
@@ -492,11 +528,14 @@ Apply an `OFFSET` clause to the query.
 > **Arguments**:
 >  * `offset`: `number`
 >      > The offset to apply to the query.
+>
+> **Return value**: [ModelScope](./ModelScope)
+>  > Return a [ModelScope](./ModelScope) to allow the user to continue chaining operations on the query.
 
 
 <br>
 
-#### **<a name="method-OR"></a>method `ModelScope::OR`(`query`?: [QueryEngine](./QueryEngine))** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/model-scope.js#L416)
+#### **<a name="method-OR"></a>method `ModelScope::OR`(`query`?: [QueryEngine](./QueryEngine)): [ModelScope](./ModelScope)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/model-scope.js#L425)
 Logical `OR`, for ORing operations together.
 
  This method does not need to be called, but it can
@@ -517,11 +556,14 @@ Logical `OR`, for ORing operations together.
 > **Arguments**:
 >  * `query`?: [QueryEngine](./QueryEngine)
 >      > An optional query, which if provided, will create a "condition group" as a result.
+>
+> **Return value**: [ModelScope](./ModelScope)
+>  > Return a [ModelScope](./ModelScope) to allow the user to continue chaining operations on the query.
 
 
 <br>
 
-#### **<a name="method-ORDER"></a>method `ModelScope::ORDER`(`...args`: Array<[Field](./Field) | [LiteralBase](./LiteralBase) | `string` | `'+'` | `'-'` | `'*'>`)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/model-scope.js#L492)
+#### **<a name="method-ORDER"></a>method `ModelScope::ORDER`(`...args`: Array<[Field](./Field) | [LiteralBase](./LiteralBase) | `string` | `'+'` | `'-'` | `'*'>`): [ModelScope](./ModelScope)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/model-scope.js#L510)
 Apply an `ORDER BY` clause to the query, to sort
  the results on the fields specified, in either
  `ASC` or `DESC` order.
@@ -544,11 +586,14 @@ Apply an `ORDER BY` clause to the query, to sort
 >  * `...args`: Array<[Field](./Field) | [LiteralBase](./LiteralBase) | `string` | `'+'` | `'-'` | `'*'>`
 >      > New "fields" to supply to `ORDER`, replacing, adding, or subtracting the
 >      >      specified fields from the `ORDER` operation.
+>
+> **Return value**: [ModelScope](./ModelScope)
+>  > Return a [ModelScope](./ModelScope) to allow the user to continue chaining operations on the query.
 
 
 <br>
 
-#### **<a name="method-PROJECT"></a>method `ModelScope::PROJECT`(`...args`: Array<[Field](./Field) | [LiteralBase](./LiteralBase) | `string` | `'+'` | `'-'` | `'*'>`)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/model-scope.js#L636)
+#### **<a name="method-PROJECT"></a>method `ModelScope::PROJECT`(`...args`: Array<[Field](./Field) | [LiteralBase](./LiteralBase) | `string` | `'+'` | `'-'` | `'*'>`): [ModelScope](./ModelScope)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/model-scope.js#L666)
 Replace, add to, or subtract from the projection of the query.
 
  See [ModelScope.margeFields](./ModelScope#method-margeFields) to better understand how this method works.
@@ -566,11 +611,14 @@ Replace, add to, or subtract from the projection of the query.
 >  * `...args`: Array<[Field](./Field) | [LiteralBase](./LiteralBase) | `string` | `'+'` | `'-'` | `'*'>`
 >      > New "fields" to supply to the projection, replacing, adding, or subtracting the
 >      >      specified fields from the `PROJECT` operation.
+>
+> **Return value**: [ModelScope](./ModelScope)
+>  > Return a [ModelScope](./ModelScope) to allow the user to continue chaining operations on the query.
 
 
 <br>
 
-#### **<a name="method-RIGHT_JOIN"></a>method `ModelScope::RIGHT_JOIN`(`outerJoin`?: `boolean` = `false`)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/model-scope.js#L831)
+#### **<a name="method-RIGHT_JOIN"></a>method `ModelScope::RIGHT_JOIN`(`outerJoin`?: `boolean` = `false`): [ModelScope](./ModelScope)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/model-scope.js#L873)
 Specify a `RIGHT JOIN` operation for joining tables.
 
  This method does not need to be called, but it can
@@ -586,6 +634,9 @@ Specify a `RIGHT JOIN` operation for joining tables.
 > **Arguments**:
 >  * `outerJoin`?: `boolean` *(Default: `false`)*
 >      > If `true`, then this will result in a `RIGHT OUTER JOIN` if the database supports it.
+>
+> **Return value**: [ModelScope](./ModelScope)
+>  > Return a [ModelScope](./ModelScope) to allow the user to continue chaining operations on the query.
 
 
 <br>
