@@ -20,7 +20,7 @@ import `var { Utils: { AsyncStore } } = require('mythix-orm');`
  unless you know exactly what you are doing. These keys are reserved
  by Mythix ORM to pass connections and transactions through calls.** Any
  and all other custom keys are available for use, though it would be
- wise you prefix your key names so as to avoid future name collisions
+ wise for you to prefix your key names, so as to avoid future name collisions
  that might occur due to newer versions of Mythix ORM.
 
 #### **<a name="function-getContextStore"></a>function `getContextStore`(): `any`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/utils/async-store.js#L48)
