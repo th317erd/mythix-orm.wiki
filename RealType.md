@@ -34,7 +34,7 @@
 
 **See also**: [Type](./Type)
 
-#### **<a name="method-castToType"></a>method `RealType::castToType`(`context`: [CastToTypeContext](./Type#method-castToType)): `number` | `null` | `undefined`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/real-type.js#L98)
+### **<a name="method-castToType"></a>method `RealType::castToType`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`context`: [CastToTypeContext](./Type#method-castToType),<br>): `number` | `null` | `undefined`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/real-type.js#L98)
 Cast provided value to underlying type.
 
  This will cast the incoming value to the
@@ -44,19 +44,20 @@ Cast provided value to underlying type.
 
  See [Type.castToType](./Type#method-castToType) for a more
  detailed description.
->
-> **Arguments**:
->  * `context`: [CastToTypeContext](./Type#method-castToType)
->
-> **Return value**: `number` | `null` | `undefined`
->  > Return the incoming `value`, cast to this
->  > type. `null` and `undefined` are simply
->  > returned without casting.
+
+ **Arguments**:
+  * `context`: [CastToTypeContext](./Type#method-castToType)
+
+ **Return value**: `number` | `null` | `undefined`
+
+   Return the incoming `value`, cast to this
+   type. `null` and `undefined` are simply
+   returned without casting.
 
 
 <br>
 
-#### **<a name="method-constructor"></a>method `RealType::constructor`(`length`?: `number` = `4`, `scale`?: `number` = `6`): `RealType`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/real-type.js#L74)
+### **<a name="method-constructor"></a>method `RealType::constructor`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`length`?: `number` = `4`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`scale`?: `number` = `6`,<br>): `RealType`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/real-type.js#L74)
 Construct a new `REAL` type.
 
  The `length` argument specifies the total number of
@@ -65,58 +66,62 @@ Construct a new `REAL` type.
  desired after the decimal place. A `scale` of `0` is valid,
  meaning you want no digits after the decimal point.
  Note that this is dependant on database driver support.
->
-> **Arguments**:
->  * `length`?: `number` *(Default: `4`)*
->      > The number of bytes needed to store the value. Use `4`
->      >      to end up with a `FLOAT` on most database drivers, or
->      >      `8` for a `DOUBLE`.
->  * `scale`?: `number` *(Default: `6`)*
->      > How many digits are desired after the decimal point.
->      >      A value of `2` would allow two digits after the decimal
->      >      point. A value of `0` would allow no digits after the decimal
->      >      point, essentially turning this into an integer. This
->      >      depends on the underlying database to support it.
->
-> **Return value**: `RealType`
+
+ **Arguments**:
+  * `length`?: `number` *(Default: `4`)*
+
+       The number of bytes needed to store the value. Use `4`
+            to end up with a `FLOAT` on most database drivers, or
+            `8` for a `DOUBLE`.
+  * `scale`?: `number` *(Default: `6`)*
+
+       How many digits are desired after the decimal point.
+            A value of `2` would allow two digits after the decimal
+            point. A value of `0` would allow no digits after the decimal
+            point, essentially turning this into an integer. This
+            depends on the underlying database to support it.
+
+ **Return value**: `RealType`
 
 
 <br>
 
-#### **<a name="method-isValidValue"></a>method `RealType::isValidValue`(`value`: `any`): `boolean`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/real-type.js#L121)
+### **<a name="method-isValidValue"></a>method `RealType::isValidValue`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`value`: `any`,<br>): `boolean`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/real-type.js#L121)
 Check if the provided value is valid.
 
  This will check if the provided value is
  a `number` instance, and if it is finite.
  If both conditions are true, then it will
  return `true`.
->
-> **Arguments**:
->  * `value`: `any`
->      > The value to check.
->
-> **Return value**: `boolean`
+
+ **Arguments**:
+  * `value`: `any`
+
+       The value to check.
+
+ **Return value**: `boolean`
 
 
 <br>
 
-#### **<a name="method-static-getDisplayName"></a>static method `RealType::getDisplayName`(): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/real-type.js#L48)
+### **<a name="method-static-getDisplayName"></a>static method `RealType::getDisplayName`(): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/real-type.js#L48)
 Get the "display" name for this type.
 
  This method is called from [Model.toString](./Model#method-toString)
  when stringifying the model for representation.
->
-> **Notes**:
->   * This is also an instance method that can be called from
+
+ **Notes**:
+   * This is also an instance method that can be called from
    an instance of the type.
->
-> **Return value**: `string`
->  > Return the string value `'REAL'`
+
+ **Return value**: `string`
+
+   Return the string value `'REAL'`
 
 
 <br>
 
-#### **<a name="method-toString"></a>method `RealType::toString`(`connection`?: [Connection](./ConnectionBase)): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/real-type.js#L144)
+### **<a name="method-toString"></a>method `RealType::toString`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`connection`?: [Connection](./ConnectionBase),<br>): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/real-type.js#L144)
 Stringify the type itself.
 
  If a `connection` argument is provided, then this
@@ -125,17 +130,18 @@ Stringify the type itself.
  provided, then a "standard" SQL type will be returned
  for this type instead. The "standard" type returned
  when no `connection` is provided is `'FLOAT'`.
->
-> **Arguments**:
->  * `connection`?: [Connection](./ConnectionBase)
->      > An optional connection. If provided, send this
->      >      type through [Type.toConnectionType](./Type#method-toConnectionType)
->      >      to have the connection itself generate the underlying
->      >      type for the database. If `connection` is not provided,
->      >      then this will simply return a "standard" generic matching
->      >      SQL type.
->
-> **Return value**: `string`
+
+ **Arguments**:
+  * `connection`?: [Connection](./ConnectionBase)
+
+       An optional connection. If provided, send this
+            type through [Type.toConnectionType](./Type#method-toConnectionType)
+            to have the connection itself generate the underlying
+            type for the database. If `connection` is not provided,
+            then this will simply return a "standard" generic matching
+            SQL type.
+
+ **Return value**: `string`
 
 
 <br>

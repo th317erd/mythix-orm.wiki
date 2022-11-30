@@ -30,7 +30,7 @@
 
 **See also**: [Type](./Type)
 
-#### **<a name="property-Default"></a>property `DateTimeType::Default`: `object` = `{ NOW }`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/datetime-type.js#L50)
+### **<a name="property-Default"></a>property `DateTimeType::Default`: `object` = `{ NOW }`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/datetime-type.js#L50)
 `NOW` is a method that can be used as the `defaultValue` of a [Field](./Field)
      to have this field use "NOW" time. There are a number of different ways
      to use this `defaultValue` method. If you use just `Types.DATETIME.Default.NOW`,
@@ -45,7 +45,7 @@
 
 <br>
 
-#### **<a name="method-castToType"></a>method `DateTimeType::castToType`(`context`: [CastToTypeContext](./Type#method-castToType)): `DateTime` | `null` | `undefined`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/datetime-type.js#L119)
+### **<a name="method-castToType"></a>method `DateTimeType::castToType`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`context`: [CastToTypeContext](./Type#method-castToType),<br>): `DateTime` | `null` | `undefined`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/datetime-type.js#L119)
 Cast provided value to underlying type.
 
  This will cast the incoming value to the
@@ -55,19 +55,20 @@ Cast provided value to underlying type.
 
  See [Type.castToType](./Type#method-castToType) for a more
  detailed description.
->
-> **Arguments**:
->  * `context`: [CastToTypeContext](./Type#method-castToType)
->
-> **Return value**: `DateTime` | `null` | `undefined`
->  > Return the incoming `value`, cast to this
->  > type. `null` and `undefined` are simply
->  > returned without casting.
+
+ **Arguments**:
+  * `context`: [CastToTypeContext](./Type#method-castToType)
+
+ **Return value**: `DateTime` | `null` | `undefined`
+
+   Return the incoming `value`, cast to this
+   type. `null` and `undefined` are simply
+   returned without casting.
 
 
 <br>
 
-#### **<a name="method-constructor"></a>method `DateTimeType::constructor`(`format`?: `string`, `length`?: `number`): `DateTimeType`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/datetime-type.js#L95)
+### **<a name="method-constructor"></a>method `DateTimeType::constructor`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`format`?: `string`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`length`?: `number`,<br>): `DateTimeType`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/datetime-type.js#L95)
 Construct a new `DATETIME` type.
 
  The `format` argument will specify the
@@ -83,22 +84,24 @@ Construct a new `DATETIME` type.
 
  The `length` argument is used by some database drivers
  to modify the precision of the underlying timestamp/datetime value.
->
-> **Arguments**:
->  * `format`?: `string`
->      > Specify the client-side formatting for this date field.
->      >      This will be used for parsing date strings, and for serializing
->      >      the field.
->  * `length`?: `number`
->      > Used by some database drivers to specify the precision of the time
->      >      when stored in the database.
->
-> **Return value**: `DateTimeType`
+
+ **Arguments**:
+  * `format`?: `string`
+
+       Specify the client-side formatting for this date field.
+            This will be used for parsing date strings, and for serializing
+            the field.
+  * `length`?: `number`
+
+       Used by some database drivers to specify the precision of the time
+            when stored in the database.
+
+ **Return value**: `DateTimeType`
 
 
 <br>
 
-#### **<a name="method-deserialize"></a>method `DateTimeType::deserialize`(`value`: `DateTime` | `Date` | `string` | `number` | `BigInt` | `null` | `undefined`, `connection`?: [Connection](./ConnectionBase)): `DateTime`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/datetime-type.js#L250)
+### **<a name="method-deserialize"></a>method `DateTimeType::deserialize`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`value`: `DateTime` | `Date` | `string` | `number` | `BigInt` | `null` | `undefined`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`connection`?: [Connection](./ConnectionBase),<br>): `DateTime`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/datetime-type.js#L250)
 Deserialize the field value.
 
  This method is used to deserialize a provided
@@ -113,27 +116,29 @@ Deserialize the field value.
 
  If `null` or `undefined` are provided as a value
  then that value will simply be returned as-is.
->
-> **Notes**:
->   * This method is called by `castToType` to cast
+
+ **Notes**:
+   * This method is called by `castToType` to cast
    incoming values into `DateTime` instances.
->
-> **Arguments**:
->  * `value`: `DateTime` | `Date` | `string` | `number` | `BigInt` | `null` | `undefined`
->      > The value to deserialize.
->  * `connection`?: [Connection](./ConnectionBase)
->      > An optional connection that might be provided
->      >      depending on how and where this method is called from.
->      >      This method does nothing with the `connection`. It is
->      >      simply provided for if the user wishes to overload this
->      >      method.
->
-> **Return value**: `DateTime`
+
+ **Arguments**:
+  * `value`: `DateTime` | `Date` | `string` | `number` | `BigInt` | `null` | `undefined`
+
+       The value to deserialize.
+  * `connection`?: [Connection](./ConnectionBase)
+
+       An optional connection that might be provided
+            depending on how and where this method is called from.
+            This method does nothing with the `connection`. It is
+            simply provided for if the user wishes to overload this
+            method.
+
+ **Return value**: `DateTime`
 
 
 <br>
 
-#### **<a name="method-isValidValue"></a>method `DateTimeType::isValidValue`(`value`: `any`): `boolean`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/datetime-type.js#L145)
+### **<a name="method-isValidValue"></a>method `DateTimeType::isValidValue`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`value`: `any`,<br>): `boolean`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/datetime-type.js#L145)
 Check if the provided value is valid.
 
  This will check if the provided value is
@@ -143,17 +148,18 @@ Check if the provided value is valid.
  return `true`, otherwise it will return `false`.
 
  See the Luxon [DateTime](https://moment.github.io/luxon/#/) library documentation for more information.
->
-> **Arguments**:
->  * `value`: `any`
->      > The value to check.
->
-> **Return value**: `boolean`
+
+ **Arguments**:
+  * `value`: `any`
+
+       The value to check.
+
+ **Return value**: `boolean`
 
 
 <br>
 
-#### **<a name="method-serialize"></a>method `DateTimeType::serialize`(`value`: `DateTime`, `connection`?: [Connection](./ConnectionBase)): `string` | `null` | `undefined`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/datetime-type.js#L202)
+### **<a name="method-serialize"></a>method `DateTimeType::serialize`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`value`: `DateTime`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`connection`?: [Connection](./ConnectionBase),<br>): `string` | `null` | `undefined`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/datetime-type.js#L202)
 Serialize the field value.
 
  This will be called whenever the field's value
@@ -168,37 +174,40 @@ Serialize the field value.
  according to the provided `format` specified by the user. If
  no format was specified by the user, then it will be serialized
  to [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format.
->
-> **Arguments**:
->  * `value`: `DateTime`
->      > The date value to serialize.
->  * `connection`?: [Connection](./ConnectionBase)
->      > A connection instance, which if provided, will
->      >      proxy serialization to the underlying database connection
->      >      via the [Connection.convertDateToDBTime](./ConnectionBase#method-convertDateToDBTime) method.
->
-> **Return value**: `string` | `null` | `undefined`
+
+ **Arguments**:
+  * `value`: `DateTime`
+
+       The date value to serialize.
+  * `connection`?: [Connection](./ConnectionBase)
+
+       A connection instance, which if provided, will
+            proxy serialization to the underlying database connection
+            via the [Connection.convertDateToDBTime](./ConnectionBase#method-convertDateToDBTime) method.
+
+ **Return value**: `string` | `null` | `undefined`
 
 
 <br>
 
-#### **<a name="method-static-getDisplayName"></a>static method `DateTimeType::getDisplayName`(): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/datetime-type.js#L65)
+### **<a name="method-static-getDisplayName"></a>static method `DateTimeType::getDisplayName`(): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/datetime-type.js#L65)
 Get the "display" name for this type.
 
  This method is called from [Model.toString](./Model#method-toString)
  when stringifying the model for representation.
->
-> **Notes**:
->   * This is also an instance method that can be called from
+
+ **Notes**:
+   * This is also an instance method that can be called from
    an instance of the type.
->
-> **Return value**: `string`
->  > Return the string value `'DATETIME'`
+
+ **Return value**: `string`
+
+   Return the string value `'DATETIME'`
 
 
 <br>
 
-#### **<a name="method-toString"></a>method `DateTimeType::toString`(`connection`?: [Connection](./ConnectionBase)): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/datetime-type.js#L172)
+### **<a name="method-toString"></a>method `DateTimeType::toString`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`connection`?: [Connection](./ConnectionBase),<br>): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/datetime-type.js#L172)
 Stringify the type itself.
 
  If a `connection` argument is provided, then this
@@ -207,17 +216,18 @@ Stringify the type itself.
  provided, then a "standard" SQL type will be returned
  for this type instead. The "standard" type returned
  when no `connection` is provided is `'TIMESTAMP'`.
->
-> **Arguments**:
->  * `connection`?: [Connection](./ConnectionBase)
->      > An optional connection. If provided, send this
->      >      type through [Type.toConnectionType](./Type#method-toConnectionType)
->      >      to have the connection itself generate the underlying
->      >      type for the database. If `connection` is not provided,
->      >      then this will simply return a "standard" generic matching
->      >      SQL type.
->
-> **Return value**: `string`
+
+ **Arguments**:
+  * `connection`?: [Connection](./ConnectionBase)
+
+       An optional connection. If provided, send this
+            type through [Type.toConnectionType](./Type#method-toConnectionType)
+            to have the connection itself generate the underlying
+            type for the database. If `connection` is not provided,
+            then this will simply return a "standard" generic matching
+            SQL type.
+
+ **Return value**: `string`
 
 
 <br>

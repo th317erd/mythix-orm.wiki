@@ -41,7 +41,7 @@
 
 **See also**: [QueryEngineBase](./QueryEngineBase), [QueryEngine](./QueryEngine), [FieldScope](./FieldScope)
 
-#### **<a name="method-_getField"></a>method `ModelScope::_getField`(`fieldName`: `string`): [Field](./Field)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/model-scope.js#L188)
+### **<a name="method-_getField"></a>method `ModelScope::_getField`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`fieldName`: `string`,<br>): [Field](./Field)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/model-scope.js#L188)
 Get the specified field (by name) from the
  top-most model on the internal "operation stack".
 
@@ -51,18 +51,20 @@ Get the specified field (by name) from the
  found, and that method in turn calls this `_getField`
  method to see if the key specified was actually a field
  name on the most recent model in the "operation stack".
->
-> **Arguments**:
->  * `fieldName`: `string`
->      > The field name of the field to fetch from the top-most model on the stack.
->
-> **Return value**: [Field](./Field)
->  > The field found, or `undefined` if no such field is found.
+
+ **Arguments**:
+  * `fieldName`: `string`
+
+       The field name of the field to fetch from the top-most model on the stack.
+
+ **Return value**: [Field](./Field)
+
+   The field found, or `undefined` if no such field is found.
 
 
 <br>
 
-#### **<a name="method-AND"></a>method `ModelScope::AND`(`query`?: [QueryEngine](./QueryEngine)): [ModelScope](./ModelScope)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/model-scope.js#L395)
+### **<a name="method-AND"></a>method `ModelScope::AND`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`query`?: [QueryEngine](./QueryEngine),<br>): [ModelScope](./ModelScope)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/model-scope.js#L395)
 Logical `AND`, for ANDing operations together.
 
  This method does not need to be called, but it can
@@ -79,18 +81,20 @@ Logical `AND`, for ANDing operations together.
  `AND` can also be called to group conditions. For example, you could create
  the following query: `User.where.id.EQ('test').AND(User.where.lastName.EQ('John').OR.lastName.EQ('Brown'))`
  to create the following SQL query: `WHERE id = 'test' AND (lastName = 'John' OR lastName = 'Brown')`.
->
-> **Arguments**:
->  * `query`?: [QueryEngine](./QueryEngine)
->      > An optional query, which if provided, will create a "condition group" as a result.
->
-> **Return value**: [ModelScope](./ModelScope)
->  > Return a [ModelScope](./ModelScope) to allow the user to continue chaining operations on the query.
+
+ **Arguments**:
+  * `query`?: [QueryEngine](./QueryEngine)
+
+       An optional query, which if provided, will create a "condition group" as a result.
+
+ **Return value**: [ModelScope](./ModelScope)
+
+   Return a [ModelScope](./ModelScope) to allow the user to continue chaining operations on the query.
 
 
 <br>
 
-#### **<a name="method-CROSS_JOIN"></a>method `ModelScope::CROSS_JOIN`(): [ModelScope](./ModelScope)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/model-scope.js#L918)
+### **<a name="method-CROSS_JOIN"></a>method `ModelScope::CROSS_JOIN`(): [ModelScope](./ModelScope)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/model-scope.js#L918)
 Specify a `CROSS JOIN` operation for joining tables.
 
  This method does not need to be called.
@@ -101,14 +105,15 @@ Specify a `CROSS JOIN` operation for joining tables.
  you specify a `CROSS_JOIN` at the very beginning of your query, then
  **ALL** table joins in the query will be `CROSS JOIN`, unless you specify
  other join types, i.e. `User.where.CROSS_JOIN.id.EQ(Role.where.userID).AND.INNER_JOIN.id.EQ(Organization.where.userID)`.
->
-> **Return value**: [ModelScope](./ModelScope)
->  > Return a [ModelScope](./ModelScope) to allow the user to continue chaining operations on the query.
+
+ **Return value**: [ModelScope](./ModelScope)
+
+   Return a [ModelScope](./ModelScope) to allow the user to continue chaining operations on the query.
 
 
 <br>
 
-#### **<a name="method-DISTINCT"></a>method `ModelScope::DISTINCT`(`field`?: [Field](./Field) | [LiteralBase](./LiteralBase) | `string` | `false` = `Model.getPrimaryKeyField()`): [ModelScope](./ModelScope)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/model-scope.js#L768)
+### **<a name="method-DISTINCT"></a>method `ModelScope::DISTINCT`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`field`?: [Field](./Field) | [LiteralBase](./LiteralBase) | `string` | `false` = `Model.getPrimaryKeyField()`,<br>): [ModelScope](./ModelScope)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/model-scope.js#L768)
 Apply a DISTINCT clause to the query.
 
  This method does not need to be called, but it can
@@ -146,28 +151,30 @@ Apply a DISTINCT clause to the query.
  is just one example however... just know that the underlying database driver might
  alter the query, or take a completely different path to query if a `DISTINCT` operation
  is in-play.
->
-> **Notes**:
->   * The support for a `DISTINCT` clause changes wildly across databases. Some might support
+
+ **Notes**:
+   * The support for a `DISTINCT` clause changes wildly across databases. Some might support
    `ON` for a specific column, some may not. Some databases might force a certain `ORDER`
    when using `DISTINCT`, some may not... `DISTINCT` may be supported in sub-queries, or
    it may not... or might require the query be written differently. Mythix ORM does its best
    to make a "standard" out of this very non-standard situation (does any SQL actually follow a standard?),
    but just be aware that `DISTINCT` might bite you if you are changing database drivers to a
    database that behaves differently.
->
-> **Arguments**:
->  * `field`?: [Field](./Field) | [LiteralBase](./LiteralBase) | `string` | `false` *(Default: `Model.getPrimaryKeyField()`)*
->      > The field or literal to be `DISTINCT ON` (if the database supports it). If `false`
->      >      is specified, then any previous `DISTINCT` operation is cleared.
->
-> **Return value**: [ModelScope](./ModelScope)
->  > Return a [ModelScope](./ModelScope) to allow the user to continue chaining operations on the query.
+
+ **Arguments**:
+  * `field`?: [Field](./Field) | [LiteralBase](./LiteralBase) | `string` | `false` *(Default: `Model.getPrimaryKeyField()`)*
+
+       The field or literal to be `DISTINCT ON` (if the database supports it). If `false`
+            is specified, then any previous `DISTINCT` operation is cleared.
+
+ **Return value**: [ModelScope](./ModelScope)
+
+   Return a [ModelScope](./ModelScope) to allow the user to continue chaining operations on the query.
 
 
 <br>
 
-#### **<a name="method-EXISTS"></a>method `ModelScope::EXISTS`(`query`: [QueryEngine](./QueryEngine)): [ModelScope](./ModelScope)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/model-scope.js#L615)
+### **<a name="method-EXISTS"></a>method `ModelScope::EXISTS`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`query`: [QueryEngine](./QueryEngine),<br>): [ModelScope](./ModelScope)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/model-scope.js#L615)
 Check if any rows match the query provided.
 
  This is on the [ModelScope](./ModelScope) itself because
@@ -178,23 +185,25 @@ Check if any rows match the query provided.
  database. For example, you might want to query on users,
  but only if those users have an "admin" role:
  `await User.where.email.EQ('test@example.com').EXISTS(Role.where.name.EQ("admin").userID.EQ(new FieldLiteral('User:id')))`
->
-> **Notes**:
->   * You can execute a `NOT EXISTS` operation simply by prefixing `EXISTS` with a `.NOT`
+
+ **Notes**:
+   * You can execute a `NOT EXISTS` operation simply by prefixing `EXISTS` with a `.NOT`
    operation, for example `query.NOT.EXISTS(...)`.
->
-> **Arguments**:
->  * `query`: [QueryEngine](./QueryEngine)
->      > The sub-query to execute to check for existence. Use a [FieldLiteral](./FieldLiteral)
->      >      to pair it with the primary query.
->
-> **Return value**: [ModelScope](./ModelScope)
->  > Return a [ModelScope](./ModelScope) to allow the user to continue chaining operations on the query.
+
+ **Arguments**:
+  * `query`: [QueryEngine](./QueryEngine)
+
+       The sub-query to execute to check for existence. Use a [FieldLiteral](./FieldLiteral)
+            to pair it with the primary query.
+
+ **Return value**: [ModelScope](./ModelScope)
+
+   Return a [ModelScope](./ModelScope) to allow the user to continue chaining operations on the query.
 
 
 <br>
 
-#### **<a name="method-Field"></a>method `ModelScope::Field`(`fieldName`: `string`): [FieldScope](./FieldScope)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/model-scope.js#L228)
+### **<a name="method-Field"></a>method `ModelScope::Field`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`fieldName`: `string`,<br>): [FieldScope](./FieldScope)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/model-scope.js#L228)
 Specify a [FieldScope](./FieldScope) directly.
 
  This can be useful if you have a name collision, or if
@@ -204,37 +213,39 @@ Specify a [FieldScope](./FieldScope) directly.
  model on the internal "operation stack". If the field is found, then
  it will be used to create a new [FieldScope](./FieldScope), which will
  then be pushed onto the "operation stack", and returned to the user.
->
-> **Example**:
->  * ```typescript
->    // The two queries below are equivalent. The latter
->    // can be a good way to request a field if the field
->    // name being specified happens to be a name collision
->    // (i.e. has the same name as a QueryEngine or ModelScope
->    // property... such as "ORDER" or "OFFSET" for example).
->    let query1 = User.where.id.EQ('test');
->    let query2 = User.where.Field('id').EQ('test');
->    ```
->
-> **Notes**:
->   * An exception will be thrown in the specified field can not be found.
->   * This is one of the rare places in Mythix ORM where a fully qualified field
+
+ **Example**:
+  * ```typescript
+    // The two queries below are equivalent. The latter
+    // can be a good way to request a field if the field
+    // name being specified happens to be a name collision
+    // (i.e. has the same name as a QueryEngine or ModelScope
+    // property... such as "ORDER" or "OFFSET" for example).
+    let query1 = User.where.id.EQ('test');
+    let query2 = User.where.Field('id').EQ('test');
+    ```
+
+ **Notes**:
+   * An exception will be thrown in the specified field can not be found.
+   * This is one of the rare places in Mythix ORM where a fully qualified field
    name **SHOULD NOT** be used. The reason should be clear: The model in the
    operation should already be known.
->
-> **Arguments**:
->  * `fieldName`: `string`
->      > A field name (NOT fully qualified), as a string. It must be a field
->      >      that exists on the model from the top-most [ModelScope](./ModelScope) on
->      >      the internal "operation stack".
->
-> **Return value**: [FieldScope](./FieldScope)
->  > A new [FieldScope](./FieldScope), targeted to the field specified by `fieldName`.
+
+ **Arguments**:
+  * `fieldName`: `string`
+
+       A field name (NOT fully qualified), as a string. It must be a field
+            that exists on the model from the top-most [ModelScope](./ModelScope) on
+            the internal "operation stack".
+
+ **Return value**: [FieldScope](./FieldScope)
+
+   A new [FieldScope](./FieldScope), targeted to the field specified by `fieldName`.
 
 
 <br>
 
-#### **<a name="method-FULL_JOIN"></a>method `ModelScope::FULL_JOIN`(`outerJoin`?: `boolean` = `false`): [ModelScope](./ModelScope)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/model-scope.js#L898)
+### **<a name="method-FULL_JOIN"></a>method `ModelScope::FULL_JOIN`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`outerJoin`?: `boolean` = `false`,<br>): [ModelScope](./ModelScope)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/model-scope.js#L898)
 Specify a `FULL JOIN` operation for joining tables.
 
  This method does not need to be called, but it can
@@ -246,64 +257,70 @@ Specify a `FULL JOIN` operation for joining tables.
  you specify a `FULL_JOIN` at the very beginning of your query, then
  **ALL** table joins in the query will be `FULL JOIN`, unless you specify
  other join types, i.e. `User.where.FULL_JOIN.id.EQ(Role.where.userID).AND.INNER_JOIN.id.EQ(Organization.where.userID)`.
->
-> **Arguments**:
->  * `outerJoin`?: `boolean` *(Default: `false`)*
->      > If `true`, then this will result in a `FULL OUTER JOIN` if the database supports it.
->
-> **Return value**: [ModelScope](./ModelScope)
->  > Return a [ModelScope](./ModelScope) to allow the user to continue chaining operations on the query.
+
+ **Arguments**:
+  * `outerJoin`?: `boolean` *(Default: `false`)*
+
+       If `true`, then this will result in a `FULL OUTER JOIN` if the database supports it.
+
+ **Return value**: [ModelScope](./ModelScope)
+
+   Return a [ModelScope](./ModelScope) to allow the user to continue chaining operations on the query.
 
 
 <br>
 
-#### **<a name="method-GROUP_BY"></a>method `ModelScope::GROUP_BY`(`...args`: Array<[Field](./Field) | [LiteralBase](./LiteralBase) | `string` | `'+'` | `'-'` | `'*'>`): [ModelScope](./ModelScope)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/model-scope.js#L529)
+### **<a name="method-GROUP_BY"></a>method `ModelScope::GROUP_BY`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`...args`: Array<[Field](./Field) | [LiteralBase](./LiteralBase) | `string` | `'+'` | `'-'` | `'*'>`,<br>): [ModelScope](./ModelScope)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/model-scope.js#L529)
 Apply a `GROUP BY` clause to the query.
 
  See [ModelScope.margeFields](./ModelScope#method-margeFields) to better understand how this method works.
->
-> **Notes**:
->   * This method will flatten all provided arguments into a one dimensional array,
+
+ **Notes**:
+   * This method will flatten all provided arguments into a one dimensional array,
    so you can provide arrays or deeply nested arrays for the fields specified.
->
-> **Arguments**:
->  * `...args`: Array<[Field](./Field) | [LiteralBase](./LiteralBase) | `string` | `'+'` | `'-'` | `'*'>`
->      > New "fields" to supply to `GROUP BY`, replacing, adding, or subtracting the
->      >      specified fields from the `GROUP_BY` operation.
->
-> **Return value**: [ModelScope](./ModelScope)
->  > Return a [ModelScope](./ModelScope) to allow the user to continue chaining operations on the query.
+
+ **Arguments**:
+  * `...args`: Array<[Field](./Field) | [LiteralBase](./LiteralBase) | `string` | `'+'` | `'-'` | `'*'>`
+
+       New "fields" to supply to `GROUP BY`, replacing, adding, or subtracting the
+            specified fields from the `GROUP_BY` operation.
+
+ **Return value**: [ModelScope](./ModelScope)
+
+   Return a [ModelScope](./ModelScope) to allow the user to continue chaining operations on the query.
 
 
 <br>
 
-#### **<a name="method-HAVING"></a>method `ModelScope::HAVING`(`query`: [QueryEngine](./QueryEngine)): [ModelScope](./ModelScope)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/model-scope.js#L588)
+### **<a name="method-HAVING"></a>method `ModelScope::HAVING`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`query`: [QueryEngine](./QueryEngine),<br>): [ModelScope](./ModelScope)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/model-scope.js#L588)
 Apply a `HAVING` clause to the query.
 
  This will only be applied in the underlying database query
  if it is also paired with a [ModelScope.GROUP_BY](./ModelScope#method-GROUP_BY) operation,
  otherwise it will be ignored.
->
-> **Example**:
->  * ```typescript
->    let adultCountByAge = await User.where
->      .GROUP_BY('User:age')
->      .HAVING(User.where.age.GTE(18))
->      .PROJECT('User:age', new CountLiteral('User:age', { as: 'count' }))
->      .all();
->    ```
->
-> **Arguments**:
->  * `query`: [QueryEngine](./QueryEngine)
->      > The query to use to apply conditions to the `HAVING` clause.
->
-> **Return value**: [ModelScope](./ModelScope)
->  > Return a [ModelScope](./ModelScope) to allow the user to continue chaining operations on the query.
+
+ **Example**:
+  * ```typescript
+    let adultCountByAge = await User.where
+      .GROUP_BY('User:age')
+      .HAVING(User.where.age.GTE(18))
+      .PROJECT('User:age', new CountLiteral('User:age', { as: 'count' }))
+      .all();
+    ```
+
+ **Arguments**:
+  * `query`: [QueryEngine](./QueryEngine)
+
+       The query to use to apply conditions to the `HAVING` clause.
+
+ **Return value**: [ModelScope](./ModelScope)
+
+   Return a [ModelScope](./ModelScope) to allow the user to continue chaining operations on the query.
 
 
 <br>
 
-#### **<a name="method-INNER_JOIN"></a>method `ModelScope::INNER_JOIN`(): [ModelScope](./ModelScope)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/model-scope.js#L823)
+### **<a name="method-INNER_JOIN"></a>method `ModelScope::INNER_JOIN`(): [ModelScope](./ModelScope)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/model-scope.js#L823)
 Specify an `INNER JOIN` operation for joining tables.
 
  This method does not need to be called, but it can
@@ -315,44 +332,47 @@ Specify an `INNER JOIN` operation for joining tables.
  you specify an `INNER_JOIN` at the very beginning of your query, then
  **ALL** table joins in the query will be `INNER JOIN`, unless you specify
  other join types.
->
-> **Notes**:
->   * `INNER_JOIN` is the default table join type in Mythix ORM if no other table
+
+ **Notes**:
+   * `INNER_JOIN` is the default table join type in Mythix ORM if no other table
    join type is specified in the query.
->
-> **Return value**: [ModelScope](./ModelScope)
->  > Return a [ModelScope](./ModelScope) to allow the user to continue chaining operations on the query.
+
+ **Return value**: [ModelScope](./ModelScope)
+
+   Return a [ModelScope](./ModelScope) to allow the user to continue chaining operations on the query.
 
 
 <br>
 
-#### **<a name="method-JOIN"></a>method `ModelScope::JOIN`(`type`: [Literal](./Literal) | `string`): [ModelScope](./ModelScope)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/model-scope.js#L946)
+### **<a name="method-JOIN"></a>method `ModelScope::JOIN`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`type`: [Literal](./Literal) | `string`,<br>): [ModelScope](./ModelScope)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/model-scope.js#L946)
 Specify a custom join operation for the underlying database.
  It is recommended that you use a literal, though that isn't required.
 
  All Mythix ORM "join" operations should come immediately
  before a table join. For example: `User.where.JOIN('RIGHT INNER JOIN').id.EQ(Role.where.userID)`.
  They are "toggles", and so will remain "on" once used.
->
-> **Notes**:
->   * This method should be avoided if at all possible, since it will
+
+ **Notes**:
+   * This method should be avoided if at all possible, since it will
    likely be database specific, making your code not as portable to
    another database driver.
->   * Is there a standard join type that Mythix ORM missed, that should be
+   * Is there a standard join type that Mythix ORM missed, that should be
    supported across most or all databases? If so, let us know by opening
    an Issue or PR on our GitHub page. Thank you!
->
-> **Arguments**:
->  * `type`: [Literal](./Literal) | `string`
->      > The join type to use in the underlying database (a literal value).
->
-> **Return value**: [ModelScope](./ModelScope)
->  > Return a [ModelScope](./ModelScope) to allow the user to continue chaining operations on the query.
+
+ **Arguments**:
+  * `type`: [Literal](./Literal) | `string`
+
+       The join type to use in the underlying database (a literal value).
+
+ **Return value**: [ModelScope](./ModelScope)
+
+   Return a [ModelScope](./ModelScope) to allow the user to continue chaining operations on the query.
 
 
 <br>
 
-#### **<a name="method-LEFT_JOIN"></a>method `ModelScope::LEFT_JOIN`(`outerJoin`?: `boolean` = `false`): [ModelScope](./ModelScope)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/model-scope.js#L848)
+### **<a name="method-LEFT_JOIN"></a>method `ModelScope::LEFT_JOIN`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`outerJoin`?: `boolean` = `false`,<br>): [ModelScope](./ModelScope)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/model-scope.js#L848)
 Specify a `LEFT JOIN` operation for joining tables.
 
  This method does not need to be called, but it can
@@ -364,18 +384,20 @@ Specify a `LEFT JOIN` operation for joining tables.
  you specify a `LEFT_JOIN` at the very beginning of your query, then
  **ALL** table joins in the query will be `LEFT JOIN`, unless you specify
  other join types, i.e. `User.where.LEFT_JOIN.id.EQ(Role.where.userID).AND.INNER_JOIN.id.EQ(Organization.where.userID)`.
->
-> **Arguments**:
->  * `outerJoin`?: `boolean` *(Default: `false`)*
->      > If `true`, then this will result in a `LEFT OUTER JOIN` if the database supports it.
->
-> **Return value**: [ModelScope](./ModelScope)
->  > Return a [ModelScope](./ModelScope) to allow the user to continue chaining operations on the query.
+
+ **Arguments**:
+  * `outerJoin`?: `boolean` *(Default: `false`)*
+
+       If `true`, then this will result in a `LEFT OUTER JOIN` if the database supports it.
+
+ **Return value**: [ModelScope](./ModelScope)
+
+   Return a [ModelScope](./ModelScope) to allow the user to continue chaining operations on the query.
 
 
 <br>
 
-#### **<a name="method-LIMIT"></a>method `ModelScope::LIMIT`(`limit`: `number`): [ModelScope](./ModelScope)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/model-scope.js#L447)
+### **<a name="method-LIMIT"></a>method `ModelScope::LIMIT`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`limit`: `number`,<br>): [ModelScope](./ModelScope)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/model-scope.js#L447)
 Apply a `LIMIT` clause to the query.
 
  Any valid positive integer is acceptable, as well as `Infinity`.
@@ -383,21 +405,23 @@ Apply a `LIMIT` clause to the query.
  max possible value (in the billions... depending on the underlying database),
  or it will be stripped from the query entirely.
  `NaN`, or anything that isn't a valid positive integer will throw an error.
->
-> **Notes**:
->   * Positive floating point numbers are rounded with `Math.round`.
->
-> **Arguments**:
->  * `limit`: `number`
->      > The limit to apply to the query.
->
-> **Return value**: [ModelScope](./ModelScope)
->  > Return a [ModelScope](./ModelScope) to allow the user to continue chaining operations on the query.
+
+ **Notes**:
+   * Positive floating point numbers are rounded with `Math.round`.
+
+ **Arguments**:
+  * `limit`: `number`
+
+       The limit to apply to the query.
+
+ **Return value**: [ModelScope](./ModelScope)
+
+   Return a [ModelScope](./ModelScope) to allow the user to continue chaining operations on the query.
 
 
 <br>
 
-#### **<a name="method-margeFields"></a>method `ModelScope::margeFields`(`currentFields`: `Map<string, { value: Field | Literal | string; direction?: '+' | '-'; ... }>`, `incomingFields`: Array<[Model](./Model) | [Field](./Field) | `string` | `literal` | `'+'` | `'-'` | `'*'>`, `extraData`?: `object`, `options`?: `object`): `Map<string, { value: Field | Literal | string; direction?: '+' | '-'; ... }>`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/model-scope.js#L337)
+### **<a name="method-margeFields"></a>method `ModelScope::margeFields`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`currentFields`: `Map<string, { value: Field | Literal | string; direction?: '+' | '-'; ... }>`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`incomingFields`: Array<[Model](./Model) | [Field](./Field) | `string` | `literal` | `'+'` | `'-'` | `'*'>`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`extraData`?: `object`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `Map<string, { value: Field | Literal | string; direction?: '+' | '-'; ... }>`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/model-scope.js#L337)
 Merge fields together, replacing, adding, or subtracting from
  the field set.
 
@@ -444,52 +468,57 @@ Merge fields together, replacing, adding, or subtracting from
  `query.ORDER.ADD('+User:firstName', '+User:lastName').ORDER('-Role')`, which would "add" the
  `'User:firstName'` and `'User:lastName'` fields, simultaneously specifying their short direction,
  and then `ORDER('-Role')` is subtracting every field from the `Role` model.
->
-> **Notes**:
->   * A solo `+` or `-` operation is a no-op: `query.ORDER('+')` and `query.ORDER('-')`
+
+ **Notes**:
+   * A solo `+` or `-` operation is a no-op: `query.ORDER('+')` and `query.ORDER('-')`
    will do nothing at all, and will not modify the operation in the slightest.
->   * This method supports a short-cut for literals. You can specify a string prefixed
+   * This method supports a short-cut for literals. You can specify a string prefixed
    with an `@` symbol to specify a literal. For example, `query.PROJECT('@COUNT("users"."firstName") AS "count"')`.
    Doing so will create a new [Literal](./Literal) instance with the value provided. This
    is not the best way to provide a literal however, because the [Literal](./Literal) class
    defines a "raw" literal, whereas the typed literal classes (such as [CountLiteral](./CountLiteral))
    actually store the field they are operating on, and can report that field back to the engine.
->
-> **Arguments**:
->  * `currentFields`: `Map<string, { value: Field | Literal | string; direction?: '+' | '-'; ... }>`
->      > A map of the current fields for the operation. This is the value from the operation
->      >      context itself. For example, the `ORDER` method provides this argument via:
->      >      `this.getOperationContext().order`, providing any previous "order" operation
->      >      as the current fields.
->  * `incomingFields`: Array<[Model](./Model) | [Field](./Field) | `string` | `literal` | `'+'` | `'-'` | `'*'>`
->      > Incoming fields to replace, add, or subtract from the operation in question.
->      >      If no fields at all are provided, then this will reset/nullify the operation. For example,
->      >      an `ORDER()` would clear any `ORDER BY` clause entirely. If a model is provided, either
->      >      as a name, i.e. `'User'`, or as the raw model, i.e. `User`, then *all the fields* from the
->      >      specified model will be added or subtracted. A field can be specified as a fully qualified
->      >      field name, a raw [Field](./Field) instance, or just the field name itself, i.e. `'firstName'`.
->      >      If no model is specified (i.e. a non-fully-qualified field name), then the engine will attempt
->      >      to fetch the field specified from the root model of the query. Literals can be used for all
->      >      supported operations, `ORDER`, `GROUP_BY`, and `PROJECT`, and they also follow the replace, add
->      >      and subtract rules of the engine.
->  * `extraData`?: `object`
->      > Extra data to apply to the operation. For example, the `ORDER` operation applies a `direction` property
->      >      to each field in the map. The field map is a `Map` instance, where each key is the fully qualified field
->      >      name, or expanded literal value. Each value on the map is an object, containing at least a `value` property
->      >      that is the field or literal specified. This object can also contain any ancillary operation info, such
->      >      as in the case of the `ORDER` operation, which will also add a `direction` property to each field in the
->      >      map to specify the field's (or literal's) sort order.
->  * `options`?: `object`
->      > An options object to pass off to `Literal.toString` when expanding literals for use as `Map` keys.
->
-> **Return value**: `Map<string, { value: Field | Literal | string; direction?: '+' | '-'; ... }>`
->  > Return the new field set. A `Map` will always be returned, but it is possible
->  > for the `Map` to be empty.
+
+ **Arguments**:
+  * `currentFields`: `Map<string, { value: Field | Literal | string; direction?: '+' | '-'; ... }>`
+
+       A map of the current fields for the operation. This is the value from the operation
+            context itself. For example, the `ORDER` method provides this argument via:
+            `this.getOperationContext().order`, providing any previous "order" operation
+            as the current fields.
+  * `incomingFields`: Array<[Model](./Model) | [Field](./Field) | `string` | `literal` | `'+'` | `'-'` | `'*'>`
+
+       Incoming fields to replace, add, or subtract from the operation in question.
+            If no fields at all are provided, then this will reset/nullify the operation. For example,
+            an `ORDER()` would clear any `ORDER BY` clause entirely. If a model is provided, either
+            as a name, i.e. `'User'`, or as the raw model, i.e. `User`, then *all the fields* from the
+            specified model will be added or subtracted. A field can be specified as a fully qualified
+            field name, a raw [Field](./Field) instance, or just the field name itself, i.e. `'firstName'`.
+            If no model is specified (i.e. a non-fully-qualified field name), then the engine will attempt
+            to fetch the field specified from the root model of the query. Literals can be used for all
+            supported operations, `ORDER`, `GROUP_BY`, and `PROJECT`, and they also follow the replace, add
+            and subtract rules of the engine.
+  * `extraData`?: `object`
+
+       Extra data to apply to the operation. For example, the `ORDER` operation applies a `direction` property
+            to each field in the map. The field map is a `Map` instance, where each key is the fully qualified field
+            name, or expanded literal value. Each value on the map is an object, containing at least a `value` property
+            that is the field or literal specified. This object can also contain any ancillary operation info, such
+            as in the case of the `ORDER` operation, which will also add a `direction` property to each field in the
+            map to specify the field's (or literal's) sort order.
+  * `options`?: `object`
+
+       An options object to pass off to `Literal.toString` when expanding literals for use as `Map` keys.
+
+ **Return value**: `Map<string, { value: Field | Literal | string; direction?: '+' | '-'; ... }>`
+
+   Return the new field set. A `Map` will always be returned, but it is possible
+   for the `Map` to be empty.
 
 
 <br>
 
-#### **<a name="method-NOT"></a>method `ModelScope::NOT`(): [ModelScope](./ModelScope)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/model-scope.js#L365)
+### **<a name="method-NOT"></a>method `ModelScope::NOT`(): [ModelScope](./ModelScope)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/model-scope.js#L365)
 Invert the logic of the following operator.
 
  This method does not need to be called.
@@ -501,41 +530,44 @@ Invert the logic of the following operator.
  `User.where.id.NEQ('test')`--selecting everything NOT EQUAL TO `'test'`.
  `NOT` can also be used in combination with `EXISTS`, `ANY`, `ALL`, `IN`,
  etc... inverting any operator following `NOT`.
->
-> **Notes**:
->   * `NOT` is only ever used once, and then it is toggled back off. For example,
+
+ **Notes**:
+   * `NOT` is only ever used once, and then it is toggled back off. For example,
    if we did: `User.where.id.NOT.EQ('test').AND.lastName.EQ('Smith')`, then
    we would have a query where `id != 'test' AND lastName = 'Smith'`. As you
    can see, the `NOT` doesn't apply to the second `lastName` operator, as it
    was turned off as soon as the first `EQ` operator was encountered on the `id`
    field.
->
-> **Return value**: [ModelScope](./ModelScope)
->  > Return a [ModelScope](./ModelScope) to allow the user to continue chaining operations on the query.
+
+ **Return value**: [ModelScope](./ModelScope)
+
+   Return a [ModelScope](./ModelScope) to allow the user to continue chaining operations on the query.
 
 
 <br>
 
-#### **<a name="method-OFFSET"></a>method `ModelScope::OFFSET`(`offset`: `number`): [ModelScope](./ModelScope)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/model-scope.js#L472)
+### **<a name="method-OFFSET"></a>method `ModelScope::OFFSET`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`offset`: `number`,<br>): [ModelScope](./ModelScope)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/model-scope.js#L472)
 Apply an `OFFSET` clause to the query.
 
  Any valid positive integer is acceptable. `Infinity`, `NaN`,
  or anything that isn't a valid positive integer will throw an error.
->
-> **Notes**:
->   * Positive floating point numbers are rounded with `Math.round`.
->
-> **Arguments**:
->  * `offset`: `number`
->      > The offset to apply to the query.
->
-> **Return value**: [ModelScope](./ModelScope)
->  > Return a [ModelScope](./ModelScope) to allow the user to continue chaining operations on the query.
+
+ **Notes**:
+   * Positive floating point numbers are rounded with `Math.round`.
+
+ **Arguments**:
+  * `offset`: `number`
+
+       The offset to apply to the query.
+
+ **Return value**: [ModelScope](./ModelScope)
+
+   Return a [ModelScope](./ModelScope) to allow the user to continue chaining operations on the query.
 
 
 <br>
 
-#### **<a name="method-OR"></a>method `ModelScope::OR`(`query`?: [QueryEngine](./QueryEngine)): [ModelScope](./ModelScope)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/model-scope.js#L425)
+### **<a name="method-OR"></a>method `ModelScope::OR`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`query`?: [QueryEngine](./QueryEngine),<br>): [ModelScope](./ModelScope)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/model-scope.js#L425)
 Logical `OR`, for ORing operations together.
 
  This method does not need to be called, but it can
@@ -552,18 +584,20 @@ Logical `OR`, for ORing operations together.
  `OR` can also be called to group conditions. For example, you could create
  the following query: `User.where.id.EQ('test').OR(User.where.firstName.EQ('John').OR.lastName.EQ('Brown'))`
  to create the following SQL query: `WHERE id = 'test' OR (firstName = 'John' AND lastName = 'Brown')`.
->
-> **Arguments**:
->  * `query`?: [QueryEngine](./QueryEngine)
->      > An optional query, which if provided, will create a "condition group" as a result.
->
-> **Return value**: [ModelScope](./ModelScope)
->  > Return a [ModelScope](./ModelScope) to allow the user to continue chaining operations on the query.
+
+ **Arguments**:
+  * `query`?: [QueryEngine](./QueryEngine)
+
+       An optional query, which if provided, will create a "condition group" as a result.
+
+ **Return value**: [ModelScope](./ModelScope)
+
+   Return a [ModelScope](./ModelScope) to allow the user to continue chaining operations on the query.
 
 
 <br>
 
-#### **<a name="method-ORDER"></a>method `ModelScope::ORDER`(`...args`: Array<[Field](./Field) | [LiteralBase](./LiteralBase) | `string` | `'+'` | `'-'` | `'*'>`): [ModelScope](./ModelScope)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/model-scope.js#L510)
+### **<a name="method-ORDER"></a>method `ModelScope::ORDER`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`...args`: Array<[Field](./Field) | [LiteralBase](./LiteralBase) | `string` | `'+'` | `'-'` | `'*'>`,<br>): [ModelScope](./ModelScope)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/model-scope.js#L510)
 Apply an `ORDER BY` clause to the query, to sort
  the results on the fields specified, in either
  `ASC` or `DESC` order.
@@ -577,48 +611,52 @@ Apply an `ORDER BY` clause to the query, to sort
  5) `ORDER.REPLACE` - **DO NOT** follow the rules of [ModelScope.margeFields](./ModelScope#method-margeFields), and instead **replace** the operation fields to the fields specified, with their sort order being specified instead by the `+` or `-` prefixes on each field.
 
  See [ModelScope.margeFields](./ModelScope#method-margeFields) to better understand how this method works.
->
-> **Notes**:
->   * This method will flatten all provided arguments into a one dimensional array,
+
+ **Notes**:
+   * This method will flatten all provided arguments into a one dimensional array,
    so you can provide arrays or deeply nested arrays for the fields specified.
->
-> **Arguments**:
->  * `...args`: Array<[Field](./Field) | [LiteralBase](./LiteralBase) | `string` | `'+'` | `'-'` | `'*'>`
->      > New "fields" to supply to `ORDER`, replacing, adding, or subtracting the
->      >      specified fields from the `ORDER` operation.
->
-> **Return value**: [ModelScope](./ModelScope)
->  > Return a [ModelScope](./ModelScope) to allow the user to continue chaining operations on the query.
+
+ **Arguments**:
+  * `...args`: Array<[Field](./Field) | [LiteralBase](./LiteralBase) | `string` | `'+'` | `'-'` | `'*'>`
+
+       New "fields" to supply to `ORDER`, replacing, adding, or subtracting the
+            specified fields from the `ORDER` operation.
+
+ **Return value**: [ModelScope](./ModelScope)
+
+   Return a [ModelScope](./ModelScope) to allow the user to continue chaining operations on the query.
 
 
 <br>
 
-#### **<a name="method-PROJECT"></a>method `ModelScope::PROJECT`(`...args`: Array<[Field](./Field) | [LiteralBase](./LiteralBase) | `string` | `'+'` | `'-'` | `'*'>`): [ModelScope](./ModelScope)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/model-scope.js#L666)
+### **<a name="method-PROJECT"></a>method `ModelScope::PROJECT`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`...args`: Array<[Field](./Field) | [LiteralBase](./LiteralBase) | `string` | `'+'` | `'-'` | `'*'>`,<br>): [ModelScope](./ModelScope)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/model-scope.js#L666)
 Replace, add to, or subtract from the projection of the query.
 
  See [ModelScope.margeFields](./ModelScope#method-margeFields) to better understand how this method works.
->
-> **Notes**:
->   * This method will flatten all provided arguments into a one dimensional array,
+
+ **Notes**:
+   * This method will flatten all provided arguments into a one dimensional array,
    so you can provide arrays or deeply nested arrays for the fields specified.
->   * Mythix ORM collects and returns models (or partial models) based on the projection.
+   * Mythix ORM collects and returns models (or partial models) based on the projection.
    By default only the "root model" of a query will be projected and converted into
    model instances. If you want to fetch more than just the root model while querying,
    make sure to project the models (or fields from other models) that you want to
    collect into model instances during load.
->
-> **Arguments**:
->  * `...args`: Array<[Field](./Field) | [LiteralBase](./LiteralBase) | `string` | `'+'` | `'-'` | `'*'>`
->      > New "fields" to supply to the projection, replacing, adding, or subtracting the
->      >      specified fields from the `PROJECT` operation.
->
-> **Return value**: [ModelScope](./ModelScope)
->  > Return a [ModelScope](./ModelScope) to allow the user to continue chaining operations on the query.
+
+ **Arguments**:
+  * `...args`: Array<[Field](./Field) | [LiteralBase](./LiteralBase) | `string` | `'+'` | `'-'` | `'*'>`
+
+       New "fields" to supply to the projection, replacing, adding, or subtracting the
+            specified fields from the `PROJECT` operation.
+
+ **Return value**: [ModelScope](./ModelScope)
+
+   Return a [ModelScope](./ModelScope) to allow the user to continue chaining operations on the query.
 
 
 <br>
 
-#### **<a name="method-RIGHT_JOIN"></a>method `ModelScope::RIGHT_JOIN`(`outerJoin`?: `boolean` = `false`): [ModelScope](./ModelScope)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/model-scope.js#L873)
+### **<a name="method-RIGHT_JOIN"></a>method `ModelScope::RIGHT_JOIN`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`outerJoin`?: `boolean` = `false`,<br>): [ModelScope](./ModelScope)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/model-scope.js#L873)
 Specify a `RIGHT JOIN` operation for joining tables.
 
  This method does not need to be called, but it can
@@ -630,13 +668,15 @@ Specify a `RIGHT JOIN` operation for joining tables.
  you specify a `RIGHT_JOIN` at the very beginning of your query, then
  **ALL** table joins in the query will be `RIGHT JOIN`, unless you specify
  other join types, i.e. `User.where.RIGHT_JOIN.id.EQ(Role.where.userID).AND.INNER_JOIN.id.EQ(Organization.where.userID)`.
->
-> **Arguments**:
->  * `outerJoin`?: `boolean` *(Default: `false`)*
->      > If `true`, then this will result in a `RIGHT OUTER JOIN` if the database supports it.
->
-> **Return value**: [ModelScope](./ModelScope)
->  > Return a [ModelScope](./ModelScope) to allow the user to continue chaining operations on the query.
+
+ **Arguments**:
+  * `outerJoin`?: `boolean` *(Default: `false`)*
+
+       If `true`, then this will result in a `RIGHT OUTER JOIN` if the database supports it.
+
+ **Return value**: [ModelScope](./ModelScope)
+
+   Return a [ModelScope](./ModelScope) to allow the user to continue chaining operations on the query.
 
 
 <br>

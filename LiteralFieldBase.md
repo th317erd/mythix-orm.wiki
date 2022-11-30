@@ -11,73 +11,78 @@ LiteralFieldBase is the ancestor that all
 
 **See also**: [LiteralBase](./LiteralBase), [Literal](./Literal)
 
-#### **<a name="method-constructor"></a>method `LiteralFieldBase::constructor`(`field`: `string` | [Field](./Field) | [LiteralBase](./LiteralBase), `options`?: `object`): `LiteralFieldBase`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/literals/literal-field-base.js#L42)
+### **<a name="method-constructor"></a>method `LiteralFieldBase::constructor`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`field`: `string` | [Field](./Field) | [LiteralBase](./LiteralBase),<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `LiteralFieldBase`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/literals/literal-field-base.js#L42)
 Construct a new field-based literal. The
  first argument should be a fully qualified field name,
  a [Field](./Field) instance, or another literal.
->
-> **Arguments**:
->  * `field`: `string` | [Field](./Field) | [LiteralBase](./LiteralBase)
->      > The "field" that this literal is representing. If this is a
->      >      string, then it is expected to be a fully qualified field name.
->      >      If instead this is a [Field](./Field), then that defines the
->      >      field. Finally, this can also be another literal.
->  * `options`?: `object`
->      > Connection, Literal, and operation specific options for this literal.
->
-> **Return value**: `LiteralFieldBase`
+
+ **Arguments**:
+  * `field`: `string` | [Field](./Field) | [LiteralBase](./LiteralBase)
+
+       The "field" that this literal is representing. If this is a
+            string, then it is expected to be a fully qualified field name.
+            If instead this is a [Field](./Field), then that defines the
+            field. Finally, this can also be another literal.
+  * `options`?: `object`
+
+       Connection, Literal, and operation specific options for this literal.
+
+ **Return value**: `LiteralFieldBase`
 
 
 <br>
 
-#### **<a name="method-getField"></a>method `LiteralFieldBase::getField`(`connection`): [Field](./Field)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/literals/literal-field-base.js#L92)
+### **<a name="method-getField"></a>method `LiteralFieldBase::getField`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`connection`,<br>): [Field](./Field)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/literals/literal-field-base.js#L92)
 Get the field represented by this literal.
->
-> **Arguments**:
->  * `connection`
->
-> **Return value**: [Field](./Field)
->  > The field that this literal is representing. This will
->  > be the field given to the `constructor` when the literal
->  > was first created.
+
+ **Arguments**:
+  * `connection`
+
+ **Return value**: [Field](./Field)
+
+   The field that this literal is representing. This will
+   be the field given to the `constructor` when the literal
+   was first created.
 
 
 <br>
 
-#### **<a name="method-getFullyQualifiedFieldName"></a>method `LiteralFieldBase::getFullyQualifiedFieldName`(): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/literals/literal-field-base.js#L78)
+### **<a name="method-getFullyQualifiedFieldName"></a>method `LiteralFieldBase::getFullyQualifiedFieldName`(): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/literals/literal-field-base.js#L78)
 Get the fully qualified field name of the field
  that this literal is representing.
->
-> **Return value**: `string`
->  > The fully qualified field name of the field this literal
->  > is representing. This would be the same field provided to the
->  > `constructor` when the literal was first created.
->
-> **See also**: [ModelUtils.parseQualifiedName](./ModelUtils#function-parseQualifiedName)
+
+ **Return value**: `string`
+
+   The fully qualified field name of the field this literal
+   is representing. This would be the same field provided to the
+   `constructor` when the literal was first created.
+
+ **See also**: [ModelUtils.parseQualifiedName](./ModelUtils#function-parseQualifiedName)
 
 
 
 <br>
 
-#### **<a name="method-static-isFieldRequired"></a>static method `LiteralFieldBase::isFieldRequired`(): `boolean`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/literals/literal-field-base.js#L26)
+### **<a name="method-static-isFieldRequired"></a>static method `LiteralFieldBase::isFieldRequired`(): `boolean`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/literals/literal-field-base.js#L26)
 This is provided so each child class
  can overload it. By default it returns
  `true`. However, any literal that inherits
  from this literal may override it to instead
  return `false`. The [CountLiteral](./CountLiteral)
  does exactly this for example.
->
-> **Return value**: `boolean`
->  > Returns `true` by default, children can change the return value.
+
+ **Return value**: `boolean`
+
+   Returns `true` by default, children can change the return value.
 
 
 <br>
 
-#### **<a name="method-valueOf"></a>method `LiteralFieldBase::valueOf`()** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/literals/literal-field-base.js#L103)
+### **<a name="method-valueOf"></a>method `LiteralFieldBase::valueOf`()** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/literals/literal-field-base.js#L103)
 Return the raw field definition for
  the provided field.
->
-> **See also**: [ModelUtils.parseQualifiedName](./ModelUtils#function-parseQualifiedName)
+
+ **See also**: [ModelUtils.parseQualifiedName](./ModelUtils#function-parseQualifiedName)
 
 
 

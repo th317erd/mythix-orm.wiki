@@ -118,41 +118,47 @@ A "virtual" field `type` that defines a one to one
   * Behind the scenes the relationship methods provided always apply a `LIMIT(1)` to
    any query used. This is because this relationship type is singular, so it is expected
    that only a single model can ever be returned.
-#### **<a name="method-fieldNameToOperationName"></a>method `ModelType::fieldNameToOperationName`(`field`: [Field](./Field), `operation`: `string`, `rootMethod`: `boolean`): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/virtual/model-type.js#L269)
+### **<a name="method-fieldNameToOperationName"></a>method `ModelType::fieldNameToOperationName`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`field`: [Field](./Field),<br>&nbsp;&nbsp;&nbsp;&nbsp;`operation`: `string`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`rootMethod`: `boolean`,<br>): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/virtual/model-type.js#L269)
 Internal method used to generate injected method names.
 
  This method likely should never be called by the user.
  It is used to generate the injected method names.
->
-> **Arguments**:
->  * `field`: [Field](./Field)
->      > The parent field defining this relationship.
->  * `operation`: `string`
->      > The operation being injected into the model instance, which is one of
->      >      the prefixes listed above, i.e. `update`, `get`, `destroy`, etc...
->  * `rootMethod`: `boolean`
->      > If `true`, then return a generated "root method" name, instead of a "user method".
->      >      The only difference is that the "root method" name is prefixed with an underscore `_`.
->
-> **Return value**: `string`
->  > The method name to inject into the model instance.
+
+ **Arguments**:
+  * `field`: [Field](./Field)
+
+       The parent field defining this relationship.
+  * `operation`: `string`
+
+       The operation being injected into the model instance, which is one of
+            the prefixes listed above, i.e. `update`, `get`, `destroy`, etc...
+  * `rootMethod`: `boolean`
+
+       If `true`, then return a generated "root method" name, instead of a "user method".
+            The only difference is that the "root method" name is prefixed with an underscore `_`.
+
+ **Return value**: `string`
+
+   The method name to inject into the model instance.
 
 
 <br>
 
-#### **<a name="method-initialize"></a>method `ModelType::initialize`(`connection`: [Connection](./ConnectionBase), `self`: [Model](./Model))** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/virtual/model-type.js#L288)
+### **<a name="method-initialize"></a>method `ModelType::initialize`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`connection`: [Connection](./ConnectionBase),<br>&nbsp;&nbsp;&nbsp;&nbsp;`self`: [Model](./Model),<br>)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/virtual/model-type.js#L288)
 Inject type methods into the model instance.
 
  The [Type.initialize](./Type#method-initialize) method is always called
  for each model that is instantiated. For this type, this
  is used to inject the relational methods into the model
  instance.
->
-> **Arguments**:
->  * `connection`: [Connection](./ConnectionBase)
->      > The connection for the model being instantiated.
->  * `self`: [Model](./Model)
->      > The model instance the type is being initialized for.
+
+ **Arguments**:
+  * `connection`: [Connection](./ConnectionBase)
+
+       The connection for the model being instantiated.
+  * `self`: [Model](./Model)
+
+       The model instance the type is being initialized for.
 
 
 <br>

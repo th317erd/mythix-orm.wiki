@@ -2,7 +2,7 @@
 
 
 
-#### **<a name="function-parseQualifiedName"></a>function `parseQualifiedName`(`fieldName`: `string`): `object`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/utils/model-utils.js#L58)
+### **<a name="function-parseQualifiedName"></a>function `parseQualifiedName`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`fieldName`: `string`,<br>): `object`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/utils/model-utils.js#L58)
 Parse a fully qualified field name.
 
  A fully qualified field name is a field name that
@@ -33,18 +33,20 @@ Parse a fully qualified field name.
  prefix is present), then the provided value will be assumed to be a model name
  only if it starts with an upper-case letter. Otherwise, it is treated as a field
  name, and returned in the `fieldNames` array.
->
-> **Arguments**:
->  * `fieldName`: `string`
->      > A model name, field name, or fully qualified field name to parse.
->
-> **Return value**: `object`
->  > An object with the shape `{ modelName: string | undefined; fieldNames: Array<string> }`.
->  > The `modelName` property will contain the name of the model for the field, if it is known,
->  > which will only be the case for a fully qualified name (i.e. `'User:email'`), or a
->  > model name alone (i.e. `'User'`). `fieldNames` will always be an array of field names
->  > parsed, which will generally only be one. It can be empty if no field name was provided,
->  > for example if only a model name was provided (i.e. `'User'`).
+
+ **Arguments**:
+  * `fieldName`: `string`
+
+       A model name, field name, or fully qualified field name to parse.
+
+ **Return value**: `object`
+
+   An object with the shape `{ modelName: string | undefined; fieldNames: Array<string> }`.
+   The `modelName` property will contain the name of the model for the field, if it is known,
+   which will only be the case for a fully qualified name (i.e. `'User:email'`), or a
+   model name alone (i.e. `'User'`). `fieldNames` will always be an array of field names
+   parsed, which will generally only be one. It can be empty if no field name was provided,
+   for example if only a model name was provided (i.e. `'User'`).
 
 
 <br>

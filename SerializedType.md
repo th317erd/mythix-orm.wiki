@@ -36,7 +36,7 @@ A field type that serializes and deserializes raw objects.
 
 **See also**: [Type](./Type)
 
-#### **<a name="method-castToType"></a>method `SerializedType::castToType`(`context`: [CastToTypeContext](./Type#method-castToType)): `any` | `null` | `undefined`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/serialized-type.js#L188)
+### **<a name="method-castToType"></a>method `SerializedType::castToType`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`context`: [CastToTypeContext](./Type#method-castToType),<br>): `any` | `null` | `undefined`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/serialized-type.js#L188)
 Cast provided value to underlying type.
 
  This will cast the incoming value by calling
@@ -52,81 +52,83 @@ Cast provided value to underlying type.
 
  See [Type.castToType](./Type#method-castToType) for a more
  detailed description.
->
-> **Arguments**:
->  * `context`: [CastToTypeContext](./Type#method-castToType)
->
-> **Return value**: `any` | `null` | `undefined`
->  > Return the incoming `value`, cast to this
->  > type (deserialized). `null` and `undefined` are simply
->  > returned without casting by the default built-in JSON
->  > deserializer... however, they may be treated differently
->  > for other serializers.
+
+ **Arguments**:
+  * `context`: [CastToTypeContext](./Type#method-castToType)
+
+ **Return value**: `any` | `null` | `undefined`
+
+   Return the incoming `value`, cast to this
+   type (deserialized). `null` and `undefined` are simply
+   returned without casting by the default built-in JSON
+   deserializer... however, they may be treated differently
+   for other serializers.
 
 
 <br>
 
-#### **<a name="method-constructor"></a>method `SerializedType::constructor`(`options`?: `Type` | `SerializedTypeOptions`): `SerializedType`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/serialized-type.js#L107)
+### **<a name="method-constructor"></a>method `SerializedType::constructor`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `Type` | `SerializedTypeOptions`,<br>): `SerializedType`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/serialized-type.js#L107)
 Construct a new instance of the `SerializedType` type.
->
-> **Interfaces**:
->  * ```typescript
->    interface SerializeCallContext {
->      // The value to serialize or deserialize
->      value: any;
-> 
->      // The database driver connection.
->      connection: Connection;
->    }
->    ```
->  * ```typescript
->    interface SerializedTypeOptions {
->      // Method to serialize data. Note how the
->      // return type is `any`. Though commonly an
->      // underlying `STRING` type will be used for
->      // the field value, that isn't a requirement.
->      // For example, you might want to encode a bitmask
->      // into a `BIGINT`. The world is your oyster.
->      //
->      // Unlike other fields, `null` and `undefined` are
->      // not simply returned. They are left up to the
->      // serializer and deserializer to handle and do
->      // with as they want. For this reason, you need
->      // to properly handle `null` and `undefined` values,
->      // even if you just return them (allowing the underlying
->      // database field to contain a `NULL` value).
->      serialize?: (context: SerializeCallContext) => any;
-> 
->      // Deserialize the data provided.
->      deserialize?: (context: SerializeCallContext) => any;
-> 
->      // The underlying storage type of this field. This will
->      // commonly be a `STRING` of some larger size, but isn't
->      // required to be. It can be any type that works for your
->      // serializer and deserializer.
->      type: Type;
-> 
->      // Provide your own method to detect
->      // "dirtiness" of the field's value
->      // See the "isDirty" method of this
->      // class for more information.
->      isDirty?: (context: CheckDirtyContext) => any;
->    }
->    ```
->
-> **Arguments**:
->  * `options`?: `Type` | `SerializedTypeOptions`
->      > If this is a `Type`, then it will specify
->      >      the underlying field type that will store
->      >      the serialized value, and is the same as
->      >      specifying the `{ type: Type }` option.
->
-> **Return value**: `SerializedType`
+
+ **Interfaces**:
+  * ```typescript
+    interface SerializeCallContext {
+      // The value to serialize or deserialize
+      value: any;
+ 
+      // The database driver connection.
+      connection: Connection;
+    }
+    ```
+  * ```typescript
+    interface SerializedTypeOptions {
+      // Method to serialize data. Note how the
+      // return type is `any`. Though commonly an
+      // underlying `STRING` type will be used for
+      // the field value, that isn't a requirement.
+      // For example, you might want to encode a bitmask
+      // into a `BIGINT`. The world is your oyster.
+      //
+      // Unlike other fields, `null` and `undefined` are
+      // not simply returned. They are left up to the
+      // serializer and deserializer to handle and do
+      // with as they want. For this reason, you need
+      // to properly handle `null` and `undefined` values,
+      // even if you just return them (allowing the underlying
+      // database field to contain a `NULL` value).
+      serialize?: (context: SerializeCallContext) => any;
+ 
+      // Deserialize the data provided.
+      deserialize?: (context: SerializeCallContext) => any;
+ 
+      // The underlying storage type of this field. This will
+      // commonly be a `STRING` of some larger size, but isn't
+      // required to be. It can be any type that works for your
+      // serializer and deserializer.
+      type: Type;
+ 
+      // Provide your own method to detect
+      // "dirtiness" of the field's value
+      // See the "isDirty" method of this
+      // class for more information.
+      isDirty?: (context: CheckDirtyContext) => any;
+    }
+    ```
+
+ **Arguments**:
+  * `options`?: `Type` | `SerializedTypeOptions`
+
+       If this is a `Type`, then it will specify
+            the underlying field type that will store
+            the serialized value, and is the same as
+            specifying the `{ type: Type }` option.
+
+ **Return value**: `SerializedType`
 
 
 <br>
 
-#### **<a name="method-deserialize"></a>method `SerializedType::deserialize`(`value`: `any`, `connection`?: [Connection](./ConnectionBase)): `any`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/serialized-type.js#L367)
+### **<a name="method-deserialize"></a>method `SerializedType::deserialize`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`value`: `any`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`connection`?: [Connection](./ConnectionBase),<br>): `any`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/serialized-type.js#L367)
 Deserialize the field's value, and
  return the deserialized result.
 
@@ -145,52 +147,56 @@ Deserialize the field's value, and
  methods, so make sure your serializer can
  properly handle these values (even if that
  means simply returning them).
->
-> **Arguments**:
->  * `value`: `any`
->      > The value to deserialize. If this is *not*
->      >      the same type as the underlying storage type,
->      >      and is also *not* `null` or `undefined`, then
->      >      the value will simply be returned.
->  * `connection`?: [Connection](./ConnectionBase)
->      > The database driver connection requesting that this
->      >      field's value be deserialized (usually during load).
->
-> **Return value**: `any`
->  > The underlying field's value. If the value
->  > provided has a type that matches the underlying
->  > storage type (i.e. typeof value === 'string' && internalType === 'STRING')
->  > then the value will first be passed through the
->  > provided `deserialize` method before it is returned.
+
+ **Arguments**:
+  * `value`: `any`
+
+       The value to deserialize. If this is *not*
+            the same type as the underlying storage type,
+            and is also *not* `null` or `undefined`, then
+            the value will simply be returned.
+  * `connection`?: [Connection](./ConnectionBase)
+
+       The database driver connection requesting that this
+            field's value be deserialized (usually during load).
+
+ **Return value**: `any`
+
+   The underlying field's value. If the value
+   provided has a type that matches the underlying
+   storage type (i.e. typeof value === 'string' && internalType === 'STRING')
+   then the value will first be passed through the
+   provided `deserialize` method before it is returned.
 
 
 <br>
 
-#### **<a name="method-getOptions"></a>method `SerializedType::getOptions`(): `object`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/serialized-type.js#L150)
+### **<a name="method-getOptions"></a>method `SerializedType::getOptions`(): `object`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/serialized-type.js#L150)
 Get the options passed to the field
  when it was defined.
->
-> **Return value**: `object`
->  > The options object provided to the field.
+
+ **Return value**: `object`
+
+   The options object provided to the field.
 
 
 <br>
 
-#### **<a name="method-initialize"></a>method `SerializedType::initialize`(`connection`, `self`)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/serialized-type.js#L158)
+### **<a name="method-initialize"></a>method `SerializedType::initialize`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`connection`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`self`,<br>)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/serialized-type.js#L158)
 Call initialize on the underling type
  field.
->
-> **Arguments**:
->  * `connection`
->  * `self`
->
-> **See also**: [Type.initialize](./Type#method-initialize)
+
+ **Arguments**:
+  * `connection`
+  * `self`
+
+ **See also**: [Type.initialize](./Type#method-initialize)
 
 
 
 <br>
 
-#### **<a name="method-isDirty"></a>method `SerializedType::isDirty`(`context`: `CheckDirtyContext`): `any`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/serialized-type.js#L273)
+### **<a name="method-isDirty"></a>method `SerializedType::isDirty`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`context`: `CheckDirtyContext`,<br>): `any`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/serialized-type.js#L273)
 Check if this field is dirty, including if
  the object value stored on the field has changed
  since the last persist.
@@ -199,52 +205,54 @@ Check if this field is dirty, including if
  to the last persisted value by serializing the
  field's value and comparing it to the last serialized
  value when the field was persisted/loaded.
->
-> **Interface**:
->  * ```typescript
->    interface CheckDirtyContext {
->      // The current field value to check.
->      value: any;
-> 
->      // The field that contains this type
->      field: Field;
-> 
->      // The name of the field that contains this type
->      fieldName: string;
-> 
->      // The model instance itself
->      self: Model;
-> 
->      // The underlying database connection
->      // that is attempting to insert or update
->      // this field
->      connection: Connection;
->    }
->    ```
->
-> **Arguments**:
->  * `context`: `CheckDirtyContext`
->
-> **Return value**: `any`
->  > If `undefined` is returned, then this field is not considered
->  > dirty. If any other value is returned, then that will be used
->  > as the "dirty" value for the field.
+
+ **Interface**:
+  * ```typescript
+    interface CheckDirtyContext {
+      // The current field value to check.
+      value: any;
+ 
+      // The field that contains this type
+      field: Field;
+ 
+      // The name of the field that contains this type
+      fieldName: string;
+ 
+      // The model instance itself
+      self: Model;
+ 
+      // The underlying database connection
+      // that is attempting to insert or update
+      // this field
+      connection: Connection;
+    }
+    ```
+
+ **Arguments**:
+  * `context`: `CheckDirtyContext`
+
+ **Return value**: `any`
+
+   If `undefined` is returned, then this field is not considered
+   dirty. If any other value is returned, then that will be used
+   as the "dirty" value for the field.
 
 
 <br>
 
-#### **<a name="method-isValidValue"></a>method `SerializedType::isValidValue`(): `boolean`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/serialized-type.js#L293)
+### **<a name="method-isValidValue"></a>method `SerializedType::isValidValue`(): `boolean`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/serialized-type.js#L293)
 Validate the underlying field value.
  For the `SerializedType` this simply
  always returns `true`.
->
-> **Return value**: `boolean`
->  > Always return `true`.
+
+ **Return value**: `boolean`
+
+   Always return `true`.
 
 
 <br>
 
-#### **<a name="method-onSetFieldValue"></a>method `SerializedType::onSetFieldValue`(`context`: `SetFieldValueContext`): `undefined`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/serialized-type.js#L229)
+### **<a name="method-onSetFieldValue"></a>method `SerializedType::onSetFieldValue`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`context`: `SetFieldValueContext`,<br>): `undefined`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/serialized-type.js#L229)
 This is called whenever the model's field
  owning this type is changed. This method
  will update the "dirty" serialized cache
@@ -257,38 +265,38 @@ This is called whenever the model's field
  In short, this updates the last serialize cache
  to compare it with a serialize on insert/update
  to see if the serialized data is "dirty".
->
-> **Interface**:
->  * ```typescript
->    interface SetFieldValueContext {
->      // The field value that was just set onto the field.
->      value: any;
-> 
->      // The field that contains this type
->      field: Field;
-> 
->      // The name of the field that contains this type
->      fieldName: string;
-> 
->      // The model instance itself
->      self: Model;
->    }
->    ```
->
-> **Notes**:
->   * Because type instances for fields are shared across model
+
+ **Interface**:
+  * ```typescript
+    interface SetFieldValueContext {
+      // The field value that was just set onto the field.
+      value: any;
+ 
+      // The field that contains this type
+      field: Field;
+ 
+      // The name of the field that contains this type
+      fieldName: string;
+ 
+      // The model instance itself
+      self: Model;
+    }
+    ```
+
+ **Notes**:
+   * Because type instances for fields are shared across model
    instances, the actual "dirty" cache is stored on the model
    itself in a `_typeData` property on the model instance.
->
-> **Arguments**:
->  * `context`: `SetFieldValueContext`
->
-> **Return value**: `undefined`
+
+ **Arguments**:
+  * `context`: `SetFieldValueContext`
+
+ **Return value**: `undefined`
 
 
 <br>
 
-#### **<a name="method-serialize"></a>method `SerializedType::serialize`(`value`: `any`, `connection`?: [Connection](./ConnectionBase)): `any`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/serialized-type.js#L319)
+### **<a name="method-serialize"></a>method `SerializedType::serialize`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`value`: `any`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`connection`?: [Connection](./ConnectionBase),<br>): `any`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/serialized-type.js#L319)
 Serialize the field's value, and
  return the serialized result.
 
@@ -298,40 +306,44 @@ Serialize the field's value, and
  will only be happening when the database driver
  connection requests it, otherwise you likely
  just want the raw value of the field.
->
-> **Arguments**:
->  * `value`: `any`
->      > The value to serialize. If no `connection` argument
->      >      is provided, then this value will simply be returned.
->  * `connection`?: [Connection](./ConnectionBase)
->      > The database driver connection requesting that this
->      >      field's value be serialized for storage.
->
-> **Return value**: `any`
->  > The underlying field's value if no `connection`
->  > argument was provided, or the serialized result
->  > if a `connection` argument was provided.
+
+ **Arguments**:
+  * `value`: `any`
+
+       The value to serialize. If no `connection` argument
+            is provided, then this value will simply be returned.
+  * `connection`?: [Connection](./ConnectionBase)
+
+       The database driver connection requesting that this
+            field's value be serialized for storage.
+
+ **Return value**: `any`
+
+   The underlying field's value if no `connection`
+   argument was provided, or the serialized result
+   if a `connection` argument was provided.
 
 
 <br>
 
-#### **<a name="method-static-getDisplayName"></a>static method `SerializedType::getDisplayName`(): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/serialized-type.js#L50)
+### **<a name="method-static-getDisplayName"></a>static method `SerializedType::getDisplayName`(): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/serialized-type.js#L50)
 Get the "display" name for this type.
 
  This method is called from [Model.toString](./Model#method-toString)
  when stringifying the model for representation.
->
-> **Notes**:
->   * This is also an instance method that can be called from
+
+ **Notes**:
+   * This is also an instance method that can be called from
    an instance of the type.
->
-> **Return value**: `string`
->  > Return the string value `'SERIALIZED'`
+
+ **Return value**: `string`
+
+   Return the string value `'SERIALIZED'`
 
 
 <br>
 
-#### **<a name="method-toString"></a>method `SerializedType::toString`(`connection`?: [Connection](./ConnectionBase)): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/serialized-type.js#L396)
+### **<a name="method-toString"></a>method `SerializedType::toString`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`connection`?: [Connection](./ConnectionBase),<br>): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/serialized-type.js#L396)
 Stringify the type itself. **This will be
  the type of the underlying storage field**.
 
@@ -340,17 +352,18 @@ Stringify the type itself. **This will be
  for the underlying database. If no connection is
  provided, then a "standard" SQL type will be returned
  for underlying storage field type instead.
->
-> **Arguments**:
->  * `connection`?: [Connection](./ConnectionBase)
->      > An optional connection. If provided, send this
->      >      type through [Type.toConnectionType](./Type#method-toConnectionType)
->      >      to have the connection itself generate the underlying
->      >      type for the database. If `connection` is not provided,
->      >      then this will simply return a "standard" generic matching
->      >      SQL type of the underlying storage field type.
->
-> **Return value**: `string`
+
+ **Arguments**:
+  * `connection`?: [Connection](./ConnectionBase)
+
+       An optional connection. If provided, send this
+            type through [Type.toConnectionType](./Type#method-toConnectionType)
+            to have the connection itself generate the underlying
+            type for the database. If `connection` is not provided,
+            then this will simply return a "standard" generic matching
+            SQL type of the underlying storage field type.
+
+ **Return value**: `string`
 
 
 <br>

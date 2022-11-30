@@ -40,14 +40,14 @@
 
 **See also**: [Type](./Type)
 
-#### **<a name="property-Default"></a>property `BigIntType::Default`: `object` = `{ AUTO_INCREMENT }`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/bigint-type.js#L50)
+### **<a name="property-Default"></a>property `BigIntType::Default`: `object` = `{ AUTO_INCREMENT }`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/bigint-type.js#L50)
 `AUTO_INCREMENT` is a method that can be used as the `defaultValue` of a [Field](./Field)
      to have this field auto-increment in the underlying database.
 
 
 <br>
 
-#### **<a name="method-castToType"></a>method `BigIntType::castToType`(`context`: [CastToTypeContext](./Type#method-castToType)): `number` | `BigInt` | `null` | `undefined`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/bigint-type.js#L130)
+### **<a name="method-castToType"></a>method `BigIntType::castToType`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`context`: [CastToTypeContext](./Type#method-castToType),<br>): `number` | `BigInt` | `null` | `undefined`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/bigint-type.js#L130)
 Cast provided value to underlying type.
 
  This will cast the incoming value to the
@@ -58,19 +58,20 @@ Cast provided value to underlying type.
 
  See [Type.castToType](./Type#method-castToType) for a more
  detailed description.
->
-> **Arguments**:
->  * `context`: [CastToTypeContext](./Type#method-castToType)
->
-> **Return value**: `number` | `BigInt` | `null` | `undefined`
->  > Return the incoming `value`, cast to this
->  > type. `null` and `undefined` are simply
->  > returned without casting.
+
+ **Arguments**:
+  * `context`: [CastToTypeContext](./Type#method-castToType)
+
+ **Return value**: `number` | `BigInt` | `null` | `undefined`
+
+   Return the incoming `value`, cast to this
+   type. `null` and `undefined` are simply
+   returned without casting.
 
 
 <br>
 
-#### **<a name="method-constructor"></a>method `BigIntType::constructor`(`length`?: `number` = `8`, `options`?: `object`): `BigIntType`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/bigint-type.js#L95)
+### **<a name="method-constructor"></a>method `BigIntType::constructor`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`length`?: `number` = `8`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `BigIntType`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/bigint-type.js#L95)
 Construct a new `BIGINT` type.
 
  The `length` argument--as on all
@@ -87,54 +88,58 @@ Construct a new `BIGINT` type.
  will actually be a [BigInt](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/BigInt) type.
  By default, the underlying field value is stored
  as a `number` primitive.
->
-> **Arguments**:
->  * `length`?: `number` *(Default: `8`)*
->      > How many bytes to use in the underlying database to store the value.
->  * `options`?: `object`
->      > Only possible option is `{ strict: true }`, which will change the
->      >      underlying field to use [BigInt](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/BigInt)
->      >      for value storage.
->
-> **Return value**: `BigIntType`
+
+ **Arguments**:
+  * `length`?: `number` *(Default: `8`)*
+
+       How many bytes to use in the underlying database to store the value.
+  * `options`?: `object`
+
+       Only possible option is `{ strict: true }`, which will change the
+            underlying field to use [BigInt](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/BigInt)
+            for value storage.
+
+ **Return value**: `BigIntType`
 
 
 <br>
 
-#### **<a name="method-isValidValue"></a>method `BigIntType::isValidValue`(`value`: `any`): `boolean`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/bigint-type.js#L153)
+### **<a name="method-isValidValue"></a>method `BigIntType::isValidValue`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`value`: `any`,<br>): `boolean`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/bigint-type.js#L153)
 Check if the provided value is valid.
 
  This will check if the provided value is
  a `number` or a BigInt instance, and if
  it is finite. If both conditions are true,
  then it will return `true`.
->
-> **Arguments**:
->  * `value`: `any`
->      > The value to check.
->
-> **Return value**: `boolean`
+
+ **Arguments**:
+  * `value`: `any`
+
+       The value to check.
+
+ **Return value**: `boolean`
 
 
 <br>
 
-#### **<a name="method-static-getDisplayName"></a>static method `BigIntType::getDisplayName`(): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/bigint-type.js#L65)
+### **<a name="method-static-getDisplayName"></a>static method `BigIntType::getDisplayName`(): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/bigint-type.js#L65)
 Get the "display" name for this type.
 
  This method is called from [Model.toString](./Model#method-toString)
  when stringifying the model for representation.
->
-> **Notes**:
->   * This is also an instance method that can be called from
+
+ **Notes**:
+   * This is also an instance method that can be called from
    an instance of the type.
->
-> **Return value**: `string`
->  > Return the string value `'BIGINT'`
+
+ **Return value**: `string`
+
+   Return the string value `'BIGINT'`
 
 
 <br>
 
-#### **<a name="method-toString"></a>method `BigIntType::toString`(`connection`?: [Connection](./ConnectionBase)): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/bigint-type.js#L178)
+### **<a name="method-toString"></a>method `BigIntType::toString`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`connection`?: [Connection](./ConnectionBase),<br>): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/bigint-type.js#L178)
 Stringify the type itself.
 
  If a `connection` argument is provided, then this
@@ -145,17 +150,18 @@ Stringify the type itself.
  when no `connection` is provided is `'BIGINT'` or
  `'BIGINT(${this.length})'` if a `length` is provided to
  the type.
->
-> **Arguments**:
->  * `connection`?: [Connection](./ConnectionBase)
->      > An optional connection. If provided, send this
->      >      type through [Type.toConnectionType](./Type#method-toConnectionType)
->      >      to have the connection itself generate the underlying
->      >      type for the database. If `connection` is not provided,
->      >      then this will simply return a "standard" generic matching
->      >      SQL type.
->
-> **Return value**: `string`
+
+ **Arguments**:
+  * `connection`?: [Connection](./ConnectionBase)
+
+       An optional connection. If provided, send this
+            type through [Type.toConnectionType](./Type#method-toConnectionType)
+            to have the connection itself generate the underlying
+            type for the database. If `connection` is not provided,
+            then this will simply return a "standard" generic matching
+            SQL type.
+
+ **Return value**: `string`
 
 
 <br>

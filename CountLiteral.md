@@ -46,50 +46,54 @@ Define a "count" literal for the underlying database.
 
 **See also**: [LiteralFieldBase](./LiteralFieldBase), [LiteralBase](./LiteralBase)
 
-#### **<a name="method-static-isAggregate"></a>static method `CountLiteral::isAggregate`(): `boolean`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/literals/count-literal.js#L68)
+### **<a name="method-static-isAggregate"></a>static method `CountLiteral::isAggregate`(): `boolean`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/literals/count-literal.js#L68)
 Return `true`, letting the caller know that
  this is an "aggregating literal".
->
-> **Return value**: `boolean`
->  > Return `true`, informing the caller that this literal is used for aggregate operations.
+
+ **Return value**: `boolean`
+
+   Return `true`, informing the caller that this literal is used for aggregate operations.
 
 
 <br>
 
-#### **<a name="method-static-isFieldRequired"></a>static method `CountLiteral::isFieldRequired`(): `boolean`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/literals/count-literal.js#L59)
+### **<a name="method-static-isFieldRequired"></a>static method `CountLiteral::isFieldRequired`(): `boolean`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/literals/count-literal.js#L59)
 Return `false`, informing the engine that
  a field is not required for this literal type.
->
-> **Return value**: `boolean`
->  > Return `false`, informing the caller that this literal
->  > does not require a field.
+
+ **Return value**: `boolean`
+
+   Return `false`, informing the caller that this literal
+   does not require a field.
 
 
 <br>
 
-#### **<a name="method-toString"></a>method `CountLiteral::toString`(`connection`?: [Connection](./ConnectionBase), `options`?: `object`)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/literals/count-literal.js#L94)
+### **<a name="method-toString"></a>method `CountLiteral::toString`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`connection`?: [Connection](./ConnectionBase),<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/literals/count-literal.js#L94)
 Convert this literal to a string to be used in a database query.
 
  This method proxies the conversion of this literal to the connection
  by calling [Connection.literalToString](./ConnectionBase#method-literalToString). If no connection
  is provided when this is called, then the literal will be converted
  to a string representing it for debugging, i.e. `'CountLiteral {}'`.
->
-> **Notes**:
->   * Ultimately, for most connections, this will end up calling
+
+ **Notes**:
+   * Ultimately, for most connections, this will end up calling
    [QueryGenerator._countLiteralToString](./QueryGeneratorBase#method-_countLiteralToString).
->
-> **Arguments**:
->  * `connection`?: [Connection](./ConnectionBase)
->      > The connection to use to stringify this literal. If none is provided,
->      >      then a string representing this object will be returned instead.
->  * `options`?: `object`
->      > A connection and operation specific set of options that can be provided.
->      >      This might for example be `{ as: 'name' }` to provided a field alias, or
->      >      `{ isProjection: true }` to define that this is being stringified for use
->      >      as a field in the query projection. Normally the end-user won't care about
->      >      any literal options, except `as`, which is commonly used to give your literal
->      >      an alias.
+
+ **Arguments**:
+  * `connection`?: [Connection](./ConnectionBase)
+
+       The connection to use to stringify this literal. If none is provided,
+            then a string representing this object will be returned instead.
+  * `options`?: `object`
+
+       A connection and operation specific set of options that can be provided.
+            This might for example be `{ as: 'name' }` to provided a field alias, or
+            `{ isProjection: true }` to define that this is being stringified for use
+            as a field in the query projection. Normally the end-user won't care about
+            any literal options, except `as`, which is commonly used to give your literal
+            an alias.
 
 
 <br>

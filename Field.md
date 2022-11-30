@@ -93,13 +93,13 @@ Field class, that holds the properties
      value: any;         // The current value of this field.
    }
    ```
-#### **<a name="property-_isMythixField"></a>static property `Field::_isMythixField`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/field.js#L167)
+### **<a name="property-_isMythixField"></a>static property `Field::_isMythixField`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/field.js#L167)
 This helps with type checking.
 
 
 <br>
 
-#### **<a name="property-allowNull"></a>property `Field::allowNull`: `boolean` = `true`** 
+### **<a name="property-allowNull"></a>property `Field::allowNull`: `boolean` = `true`** 
 If `true`, then this field is allowed to have a `NULL`
     value in the underlying database. If `false`, then this
     field must not have a `NULL` value in the underlying database.
@@ -110,7 +110,7 @@ If `true`, then this field is allowed to have a `NULL`
 
 <br>
 
-#### **<a name="property-defaultValue"></a>property `Field::defaultValue`: `any | Function(context: DefaultValueContext)`** 
+### **<a name="property-defaultValue"></a>property `Field::defaultValue`: `any | Function(context: DefaultValueContext)`** 
 Provide a default value for this field. `defaultValue` in
     Mythix ORM can be either a literal value, such as a `string`
     or a `number`, it can be `null`, or it can be a function. If
@@ -124,7 +124,7 @@ Provide a default value for this field. `defaultValue` in
 
 <br>
 
-#### **<a name="property-fieldName"></a>property `Field::fieldName`: `string`** 
+### **<a name="property-fieldName"></a>property `Field::fieldName`: `string`** 
 The name of this field. If not provided, this will
      be the key that defined the field. If your model
      fields are defined as an `Array` or `Set`, then this
@@ -139,7 +139,7 @@ The name of this field. If not provided, this will
 
 <br>
 
-#### **<a name="property-get"></a>property `Field::get`: `Function(context: GetSetContext)`** 
+### **<a name="property-get"></a>property `Field::get`: `Function(context: GetSetContext)`** 
 A "getter" for this field. If defined, this will be called any time
     the field is accessed. The return value will be the value of the field.
     Use the `get` method provided by the `context` argument to get the underlying
@@ -150,7 +150,7 @@ A "getter" for this field. If defined, this will be called any time
 
 <br>
 
-#### **<a name="property-index"></a>property `Field::index`: `Array<boolean | string> | boolean` = `false`** 
+### **<a name="property-index"></a>property `Field::index`: `Array<boolean | string> | boolean` = `false`** 
 If `true`, then this field will be indexed in the database.
     If an array is provided, then it must be an array containing
     other field names to combine with this field to create a combined
@@ -163,14 +163,14 @@ If `true`, then this field will be indexed in the database.
 
 <br>
 
-#### **<a name="property-primaryKey"></a>property `Field::primaryKey`: `boolean` = `false`** 
+### **<a name="property-primaryKey"></a>property `Field::primaryKey`: `boolean` = `false`** 
 If `true`, then this field will be the primary key of the model.
      It will also be marked as the primary key in the underlying database.
 
 
 <br>
 
-#### **<a name="property-set"></a>property `Field::set`: `Function(context: GetSetContext)`** 
+### **<a name="property-set"></a>property `Field::set`: `Function(context: GetSetContext)`** 
 A "setter" for this field. If defined, this will be called any time
     the field is set. This field must call the `set` method provided by
     the `context` argument, or it must call [Model.setDataValue](./Model#method-setDataValue)
@@ -181,7 +181,7 @@ A "setter" for this field. If defined, this will be called any time
 
 <br>
 
-#### **<a name="property-type"></a>property `Field::type`: `Type`** 
+### **<a name="property-type"></a>property `Field::type`: `Type`** 
 The type of the field. Can be either a virtual or concrete type.
      You can supply either a `Type` instance (`type: new Types.BigIntType()`),
      a `Type` class (`type: Types.BigIntType`), a type wrapper
@@ -191,14 +191,14 @@ The type of the field. Can be either a virtual or concrete type.
 
 <br>
 
-#### **<a name="property-unique"></a>property `Field::unique`: `boolean` = `false`** 
+### **<a name="property-unique"></a>property `Field::unique`: `boolean` = `false`** 
 If `true`, then add a unique constraint to this field in
     the underlying database.
 
 
 <br>
 
-#### **<a name="property-validate"></a>property `Field::validate`: `async Function(value: any, context: { connection, Model, options })`** 
+### **<a name="property-validate"></a>property `Field::validate`: `async Function(value: any, context: { connection, Model, options })`** 
 If this method is provided, then it will be called from [Model.onValidate](./Model#method-onValidate)
     immediately before an insert or update operation. The return value of this method
     is ignored by Mythix ORM (though if you want, you can do something with it if you
@@ -214,46 +214,49 @@ If this method is provided, then it will be called from [Model.onValidate](./Mod
 
 <br>
 
-#### **<a name="method-clone"></a>method `Field::clone`(): [Field](./Field)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/field.js#L270)
+### **<a name="method-clone"></a>method `Field::clone`(): [Field](./Field)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/field.js#L270)
 Clone this field instance.
->
-> **Return value**: [Field](./Field)
->  > This field, cloned into a new instance.
+
+ **Return value**: [Field](./Field)
+
+   This field, cloned into a new instance.
 
 
 <br>
 
-#### **<a name="method-constructor"></a>method `Field::constructor`(`fieldDescription`: `object` | [Field](./Field)): [Field](./Field)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/field.js#L256)
+### **<a name="method-constructor"></a>method `Field::constructor`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`fieldDescription`: `object` | [Field](./Field),<br>): [Field](./Field)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/field.js#L256)
 Construct a Field.
 
  This method will create a new instance of [Field](./Field).
  The provided `fieldDefinition` argument is expected to
  be another [Field](./Field), or an iterable object containing
  the field attributes.
->
-> **Arguments**:
->  * `fieldDescription`: `object` | [Field](./Field)
->      > The attributes to provide to this field.
->
-> **Return value**: [Field](./Field)
+
+ **Arguments**:
+  * `fieldDescription`: `object` | [Field](./Field)
+
+       The attributes to provide to this field.
+
+ **Return value**: [Field](./Field)
 
 
 <br>
 
-#### **<a name="method-setModel"></a>method `Field::setModel`(`Model`: class [Model](./Model)): `undefined`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/field.js#L283)
+### **<a name="method-setModel"></a>method `Field::setModel`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`Model`: class [Model](./Model),<br>): `undefined`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/field.js#L283)
 Set the parent [Model](./Model) class
  for this field.
->
-> **Arguments**:
->  * `Model`: class [Model](./Model)
->      > The parent model class of this field.
->
-> **Return value**: `undefined`
+
+ **Arguments**:
+  * `Model`: class [Model](./Model)
+
+       The parent model class of this field.
+
+ **Return value**: `undefined`
 
 
 <br>
 
-#### **<a name="method-static-isField"></a>static method `Field::isField`(`value`: `any`): `boolean`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/field.js#L224)
+### **<a name="method-static-isField"></a>static method `Field::isField`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`value`: `any`,<br>): `boolean`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/field.js#L224)
 Check if the provided `value` is
  a [Field](./Field) instance.
 
@@ -266,20 +269,22 @@ Check if the provided `value` is
  case, then this method will return `true`.
  Finally, if all checks have failed, this
  method will return false.
->
-> **Arguments**:
->  * `value`: `any`
->      > The value to check.
->
-> **Return value**: `boolean`
->  > `true` if the provided value is a [Field](./Field)
->  > instance, or inherits from [Field](./Field). `false`
->  > otherwise.
+
+ **Arguments**:
+  * `value`: `any`
+
+       The value to check.
+
+ **Return value**: `boolean`
+
+   `true` if the provided value is a [Field](./Field)
+   instance, or inherits from [Field](./Field). `false`
+   otherwise.
 
 
 <br>
 
-#### **<a name="method-static-isFieldClass"></a>static method `Field::isFieldClass`(`value`: `any`): `boolean`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/field.js#L190)
+### **<a name="method-static-isFieldClass"></a>static method `Field::isFieldClass`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`value`: `any`,<br>): `boolean`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/field.js#L190)
 Check if the provided `value` is
  a [Field](./Field) class.
 
@@ -292,15 +297,17 @@ Check if the provided `value` is
  case, then this method will return `true`.
  Finally, if all checks have failed, this
  method will return false.
->
-> **Arguments**:
->  * `value`: `any`
->      > The value to check.
->
-> **Return value**: `boolean`
->  > `true` if the provided value is a [Field](./Field)
->  > class, or inherits from [Field](./Field). `false`
->  > otherwise.
+
+ **Arguments**:
+  * `value`: `any`
+
+       The value to check.
+
+ **Return value**: `boolean`
+
+   `true` if the provided value is a [Field](./Field)
+   class, or inherits from [Field](./Field). `false`
+   otherwise.
 
 
 <br>

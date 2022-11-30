@@ -37,14 +37,14 @@
 
 **See also**: [Type](./Type)
 
-#### **<a name="property-Default"></a>property `XIDType::Default`: `object` = `{ XID }`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/xid-type.js#L47)
+### **<a name="property-Default"></a>property `XIDType::Default`: `object` = `{ XID }`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/xid-type.js#L47)
 `XID` is a method that can be used as the `defaultValue` of a [Field](./Field)
      to have this field auto-generate XIDs for new models.
 
 
 <br>
 
-#### **<a name="method-castToType"></a>method `XIDType::castToType`(`context`: [CastToTypeContext](./Type#method-castToType)): `string` | `null` | `undefined`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/xid-type.js#L102)
+### **<a name="method-castToType"></a>method `XIDType::castToType`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`context`: [CastToTypeContext](./Type#method-castToType),<br>): `string` | `null` | `undefined`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/xid-type.js#L102)
 Cast provided value to underlying type.
 
  This will cast the incoming value to the
@@ -59,53 +59,56 @@ Cast provided value to underlying type.
  option, then that will be stripped off first
  before the provided value is validated.
  The prefix will be added back after validation.
->
-> **Notes**:
->   * If a valid XID is given without a prefix, then the
+
+ **Notes**:
+   * If a valid XID is given without a prefix, then the
    specified prefix (if any) will simply be added to
    the returned result.
 
  See [Type.castToType](./Type#method-castToType) for a more
  detailed description.
->
-> **Arguments**:
->  * `context`: [CastToTypeContext](./Type#method-castToType)
->
-> **Return value**: `string` | `null` | `undefined`
->  > Return the incoming `value`, cast to this
->  > type. `null` and `undefined` are simply
->  > returned without casting.
+
+ **Arguments**:
+  * `context`: [CastToTypeContext](./Type#method-castToType)
+
+ **Return value**: `string` | `null` | `undefined`
+
+   Return the incoming `value`, cast to this
+   type. `null` and `undefined` are simply
+   returned without casting.
 
 
 <br>
 
-#### **<a name="method-isValidValue"></a>method `XIDType::isValidValue`(`value`: `any`): `boolean`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/xid-type.js#L123)
+### **<a name="method-isValidValue"></a>method `XIDType::isValidValue`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`value`: `any`,<br>): `boolean`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/xid-type.js#L123)
 Check if the provided value is valid.
 
  This will check if the provided value is
  a valid XID, ignoring any prefix.
->
-> **Arguments**:
->  * `value`: `any`
->      > The value to check.
->
-> **Return value**: `boolean`
+
+ **Arguments**:
+  * `value`: `any`
+
+       The value to check.
+
+ **Return value**: `boolean`
 
 
 <br>
 
-#### **<a name="method-static-getDisplayName"></a>static method `XIDType::getDisplayName`(): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/xid-type.js#L68)
+### **<a name="method-static-getDisplayName"></a>static method `XIDType::getDisplayName`(): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/xid-type.js#L68)
 Get the "display" name for this type.
 
  This method is called from [Model.toString](./Model#method-toString)
  when stringifying the model for representation.
->
-> **Notes**:
->   * This is also an instance method that can be called from
+
+ **Notes**:
+   * This is also an instance method that can be called from
    an instance of the type.
->
-> **Return value**: `string`
->  > Return the string value `'XID'`
+
+ **Return value**: `string`
+
+   Return the string value `'XID'`
 
 
 <br>

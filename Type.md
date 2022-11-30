@@ -3,19 +3,19 @@
 Base type class for all other field types.
 
 
-#### **<a name="property-_isMythixFieldType"></a>static property `Type::_isMythixFieldType`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/type.js#L29)
+### **<a name="property-_isMythixFieldType"></a>static property `Type::_isMythixFieldType`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/type.js#L29)
 
 
 
 <br>
 
-#### **<a name="property-clone"></a>static property `Type::clone`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/type.js#L31)
+### **<a name="property-clone"></a>static property `Type::clone`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/type.js#L31)
 
 
 
 <br>
 
-#### **<a name="method-castToType"></a>method `Type::castToType`(`context`: `CastToTypeContext`): `any`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/type.js#L436)
+### **<a name="method-castToType"></a>method `Type::castToType`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`context`: `CastToTypeContext`,<br>): `any`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/type.js#L436)
 Cast a value to the underlying field type.
 
  This method is implemented differently for
@@ -23,54 +23,57 @@ Cast a value to the underlying field type.
  value provided to the type. For many types,
  if a `null` or `undefined` value is provided,
  then that value will simply be returned.
->
-> **Interface**:
->  * ```typescript
->    interface CastToTypeContext {
->      connection: Connection;  // The connection of the model.
->      field: Field;            // The field descriptor that has this type.
->      Model: class Model;      // The parent Model class of the field.
->      self: Model;             // The model instance.
->      value: any;              // The value that should be cast.
->    };
->    ```
->
-> **Arguments**:
->  * `context`: `CastToTypeContext`
->      > The "context" passed to `castToType`. This contains
->      >      all that any type should need to cast a value.
->
-> **Return value**: `any`
+
+ **Interface**:
+  * ```typescript
+    interface CastToTypeContext {
+      connection: Connection;  // The connection of the model.
+      field: Field;            // The field descriptor that has this type.
+      Model: class Model;      // The parent Model class of the field.
+      self: Model;             // The model instance.
+      value: any;              // The value that should be cast.
+    };
+    ```
+
+ **Arguments**:
+  * `context`: `CastToTypeContext`
+
+       The "context" passed to `castToType`. This contains
+            all that any type should need to cast a value.
+
+ **Return value**: `any`
 
 
 <br>
 
-#### **<a name="method-clone"></a>method `Type::clone`(): `Type`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/type.js#L251)
+### **<a name="method-clone"></a>method `Type::clone`(): `Type`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/type.js#L251)
 Clone this field type.
->
-> **Return value**: `Type`
->  > This field type, cloned to a new instance.
+
+ **Return value**: `Type`
+
+   This field type, cloned to a new instance.
 
 
 <br>
 
-#### **<a name="method-constructor"></a>method `Type::constructor`(`...args`: `Array<any>`): `Type`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/type.js#L224)
+### **<a name="method-constructor"></a>method `Type::constructor`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`...args`: `Array<any>`,<br>): `Type`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/type.js#L224)
 Instantiate a new field Type.
->
-> **Arguments**:
->  * `...args`: `Array<any>`
->      > All field types "record" their constructor arguments, always.
->      >      Mythix ORM requires that all field types, when calling `super` in
->      >      their constructor, provide the base `Type` class all arguments
->      >      provided to their constructor.
->      >      This is so that the field type can later be cloned or serialized.
->
-> **Return value**: `Type`
+
+ **Arguments**:
+  * `...args`: `Array<any>`
+
+       All field types "record" their constructor arguments, always.
+            Mythix ORM requires that all field types, when calling `super` in
+            their constructor, provide the base `Type` class all arguments
+            provided to their constructor.
+            This is so that the field type can later be cloned or serialized.
+
+ **Return value**: `Type`
 
 
 <br>
 
-#### **<a name="method-deserialize"></a>method `Type::deserialize`(`value`: `any`, `connection`?: [Connection](./ConnectionBase)): `any`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/type.js#L565)
+### **<a name="method-deserialize"></a>method `Type::deserialize`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`value`: `any`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`connection`?: [Connection](./ConnectionBase),<br>): `any`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/type.js#L565)
 Deserialize the field's value. This is the opposite of
  [Type.serialize](./Type#method-serialize).
 
@@ -81,24 +84,27 @@ Deserialize the field's value. This is the opposite of
  of the value. This is used for example with [DateType](./DateType)
  and [DateTimeType](./DateTimeType) types, when they need to be serialized to or from
  a database operation.
->
-> **Arguments**:
->  * `value`: `any`
->      > The field's value to deserialize.
->  * `connection`?: [Connection](./ConnectionBase)
->      > An optional connection, which if provided will likely change
->      >      how the value is deserialized.
->
-> **Return value**: `any`
->  > The deserialized value for the field.
->
-> **See also**: [Type.serialize](./Type#method-serialize)
+
+ **Arguments**:
+  * `value`: `any`
+
+       The field's value to deserialize.
+  * `connection`?: [Connection](./ConnectionBase)
+
+       An optional connection, which if provided will likely change
+            how the value is deserialized.
+
+ **Return value**: `any`
+
+   The deserialized value for the field.
+
+ **See also**: [Type.serialize](./Type#method-serialize)
 
 
 
 <br>
 
-#### **<a name="method-exposeToModel"></a>method `Type::exposeToModel`(): `boolean`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/type.js#L326)
+### **<a name="method-exposeToModel"></a>method `Type::exposeToModel`(): `boolean`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/type.js#L326)
 Used to decide if a field should be exposed on the model
  or not.
 
@@ -109,51 +115,53 @@ Used to decide if a field should be exposed on the model
  Most fields **do** expose themselves on the model, but any
  field that overrides this method and returns `false` will
  not be exposed on the model instance.
->
-> **Notes**:
->   * This method is also a static method on the type class.
->
-> **Return value**: `boolean`
->  > If `true` is returned, then the field owning this type
->  > will be added to the model instance, and accessible by
->  > the user. If `false` is returned, then the field will
->  > be "hidden", and not exposed to the user on model instances.
+
+ **Notes**:
+   * This method is also a static method on the type class.
+
+ **Return value**: `boolean`
+
+   If `true` is returned, then the field owning this type
+   will be added to the model instance, and accessible by
+   the user. If `false` is returned, then the field will
+   be "hidden", and not exposed to the user on model instances.
 
 
 <br>
 
-#### **<a name="method-getDisplayName"></a>method `Type::getDisplayName`(): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/type.js#L25)
+### **<a name="method-getDisplayName"></a>method `Type::getDisplayName`(): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/type.js#L25)
 Get the "display name" for this type instance.
 
  This will return a "human friendly" name for the type,
  generally used for logging or debugging. It will change
  based on the type it is called upon. For example, a
  [BooleanType](./BooleanType) will return the string value `'BOOLEAN'`.
->
-> **Notes**:
->   * This method is also a static method on the type class.
->
-> **Return value**: `string`
->  > A string representing the type. This is not the same as
->  > the database equivalent type. Rather, it is simply used
->  > to represent the type for logging or debugging.
+
+ **Notes**:
+   * This method is also a static method on the type class.
+
+ **Return value**: `string`
+
+   A string representing the type. This is not the same as
+   the database equivalent type. Rather, it is simply used
+   to represent the type for logging or debugging.
 
 
 <br>
 
-#### **<a name="method-getField"></a>method `Type::getField`()** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/type.js#L373)
+### **<a name="method-getField"></a>method `Type::getField`()** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/type.js#L373)
 Get the field that owns this type.
 
 
 <br>
 
-#### **<a name="method-getModel"></a>method `Type::getModel`()** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/type.js#L387)
+### **<a name="method-getModel"></a>method `Type::getModel`()** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/type.js#L387)
 Get the model class that owns this field type.
 
 
 <br>
 
-#### **<a name="method-initialize"></a>method `Type::initialize`(`connection`: [Connection](./ConnectionBase), `self`: `Model`): `undefined`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/type.js#L458)
+### **<a name="method-initialize"></a>method `Type::initialize`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`connection`: [Connection](./ConnectionBase),<br>&nbsp;&nbsp;&nbsp;&nbsp;`self`: `Model`,<br>): `undefined`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/type.js#L458)
 Initialize a model instance against this type.
 
  Initialize is called whenever a model instance is
@@ -163,78 +171,84 @@ Initialize a model instance against this type.
  because the type class can modify the model it
  exists on. For example, the [ModelType](./ModelType) and [ModelsType](./ModelsType) types
  inject custom relational methods onto each model instance.
->
-> **Arguments**:
->  * `connection`: [Connection](./ConnectionBase)
->      > The database connection of the calling model instance.
->  * `self`: `Model`
->      > The actual model instance that is calling this method.
->
-> **Return value**: `undefined`
+
+ **Arguments**:
+  * `connection`: [Connection](./ConnectionBase)
+
+       The database connection of the calling model instance.
+  * `self`: `Model`
+
+       The actual model instance that is calling this method.
+
+ **Return value**: `undefined`
 
 
 <br>
 
-#### **<a name="method-isDirty"></a>method `Type::isDirty`(`context`: `CheckDirtyContext`): `boolean`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/type.js#L482)
+### **<a name="method-isDirty"></a>method `Type::isDirty`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`context`: `CheckDirtyContext`,<br>): `boolean`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/type.js#L482)
 Check if the field value is dirty.
 
  This is only used by some field types, such as [SerializedType](./SerializedType).
  It will respond with `true` if the field is dirty, or `false` if it isn't.
->
-> **Interface**:
->  * ```typescript
->    interface CheckDirtyContext {
->      value: any; // The field's current value
->      field: Field; // The field that is being checked
->      fieldName: string; // The fieldName of the field that is being checked
->      self: Model; // The model instance the field is from
->      connection: ConnectionBase; // The current connection
->    }
->    ```
->
-> **Arguments**:
->  * `context`: `CheckDirtyContext`
->      > The context provided to the call.
->
-> **Return value**: `boolean`
->  > Returns `true` if the field is dirty, or `false` otherwise.
+
+ **Interface**:
+  * ```typescript
+    interface CheckDirtyContext {
+      value: any; // The field's current value
+      field: Field; // The field that is being checked
+      fieldName: string; // The fieldName of the field that is being checked
+      self: Model; // The model instance the field is from
+      connection: ConnectionBase; // The current connection
+    }
+    ```
+
+ **Arguments**:
+  * `context`: `CheckDirtyContext`
+
+       The context provided to the call.
+
+ **Return value**: `boolean`
+
+   Returns `true` if the field is dirty, or `false` otherwise.
 
 
 <br>
 
-#### **<a name="method-isForeignKey"></a>method `Type::isForeignKey`(): `boolean`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/type.js#L303)
+### **<a name="method-isForeignKey"></a>method `Type::isForeignKey`(): `boolean`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/type.js#L303)
 Check if this field type is a foreign key type.
->
-> **Notes**:
->   * This method is also a static method on the type class.
->
-> **Return value**: `boolean`
->  > Return `true` if this field type defines a foreign key,
->  > or `false` otherwise.
+
+ **Notes**:
+   * This method is also a static method on the type class.
+
+ **Return value**: `boolean`
+
+   Return `true` if this field type defines a foreign key,
+   or `false` otherwise.
 
 
 <br>
 
-#### **<a name="method-isRelational"></a>method `Type::isRelational`(): `boolean`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/type.js#L291)
+### **<a name="method-isRelational"></a>method `Type::isRelational`(): `boolean`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/type.js#L291)
 Check if this field type is a relational field type.
->
-> **Notes**:
->   * This method is also a static method on the type class.
->
-> **Return value**: `boolean`
->  > Return `true` if this field type defines a relation,
->  > instead of a direct value. Field types such as
->  > [ModelType](./ModelType) and [ModelsType](./ModelsType) are
->  > examples of relational field types. [ForeignKeyType](./ForeignKeyType)
->  > **is not** a relational type, but is instead considered
->  > a "concrete" type. Even though it does technically define
->  > a relationship, it is also a direct field, that actually
->  > has a concrete value, backed by database storage.
+
+ **Notes**:
+   * This method is also a static method on the type class.
+
+ **Return value**: `boolean`
+
+   Return `true` if this field type defines a relation,
+   instead of a direct value. Field types such as
+   [ModelType](./ModelType) and [ModelsType](./ModelsType) are
+   examples of relational field types. [ForeignKeyType](./ForeignKeyType)
+   **is not** a relational type, but is instead considered
+   a "concrete" type. Even though it does technically define
+   a relationship, it is also a direct field, that actually
+   has a concrete value, backed by database storage.
 
 
 <br>
 
-#### **<a name="method-isRemote"></a>method `Type::isRemote`(): `boolean`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/type.js#L341)
+### **<a name="method-isRemote"></a>method `Type::isRemote`(): `boolean`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/type.js#L341)
 Check if this field's value is driven by the database.
 
  For example, given an AUTOINCREMENTING id field, this
@@ -242,15 +256,16 @@ Check if this field's value is driven by the database.
  provided by the database itself. This can be true for
  nearly any field type, but is generally only true for
  auto-incrementing ids, and date/time types.
->
-> **Return value**: `boolean`
->  > Return `true` for any field type that has a value provided
->  > directly by the underlying database, or `false` otherwise.
+
+ **Return value**: `boolean`
+
+   Return `true` for any field type that has a value provided
+   directly by the underlying database, or `false` otherwise.
 
 
 <br>
 
-#### **<a name="method-isValidValue"></a>method `Type::isValidValue`(`value`: `any`): `boolean`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/type.js#L368)
+### **<a name="method-isValidValue"></a>method `Type::isValidValue`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`value`: `any`,<br>): `boolean`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/type.js#L368)
 Check if the value provided is a valid value for this field type.
 
  This is used to check if any value *would* be a valid value for
@@ -258,63 +273,68 @@ Check if the value provided is a valid value for this field type.
  then `isValidValue` would only return `true` if the provided `value`
  was either `true` or `false`. All field types have their own custom
  `isValidValue` implementation, to verify values against their type.
->
-> **Arguments**:
->  * `value`: `any`
->      > Any value to check.
->
-> **Return value**: `boolean`
->  > Return `true` if the provided `value` is a valid value for the field
->  > type this was called upon, or `false` otherwise.
+
+ **Arguments**:
+  * `value`: `any`
+
+       Any value to check.
+
+ **Return value**: `boolean`
+
+   Return `true` if the provided `value` is a valid value for the field
+   type this was called upon, or `false` otherwise.
 
 
 <br>
 
-#### **<a name="method-isVirtual"></a>method `Type::isVirtual`(): `boolean`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/type.js#L273)
+### **<a name="method-isVirtual"></a>method `Type::isVirtual`(): `boolean`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/type.js#L273)
 Check if this field type is a virtual field type.
->
-> **Notes**:
->   * This method is also a static method on the type class.
->
-> **Return value**: `boolean`
->  > Return `true` if this field type is a virtual field
->  > type. Virtual fields are fields that don't *directly*
->  > store a concrete value themselves. They often pull
->  > and combine values from other fields, or other models.
->  > Currently the only virtual fields in Mythix ORM are
->  > [ModelType](./ModelType) and [ModelsType](./ModelsType).
+
+ **Notes**:
+   * This method is also a static method on the type class.
+
+ **Return value**: `boolean`
+
+   Return `true` if this field type is a virtual field
+   type. Virtual fields are fields that don't *directly*
+   store a concrete value themselves. They often pull
+   and combine values from other fields, or other models.
+   Currently the only virtual fields in Mythix ORM are
+   [ModelType](./ModelType) and [ModelsType](./ModelsType).
 
 
 <br>
 
-#### **<a name="method-onSetFieldValue"></a>method `Type::onSetFieldValue`(`context`: `SetFieldValueContext`): `undefined`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/type.js#L505)
+### **<a name="method-onSetFieldValue"></a>method `Type::onSetFieldValue`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`context`: `SetFieldValueContext`,<br>): `undefined`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/type.js#L505)
 This method is called any time a field's value is set on a model.
 
  It is only used by the [SerializedType](./SerializedType) to update its internal
  "dirty" cache. It can be used by any field type however to detect when
  a model's field's value changes.
->
-> **Interface**:
->  * ```typescript
->    interface SetFieldValueContext {
->      value: any;
->      field: Field;
->      fieldName: string;
->      self: Model;
->    }
->    ```
->
-> **Arguments**:
->  * `context`: `SetFieldValueContext`
->      > The context provided to the call.
->
-> **Return value**: `undefined`
->  > This method returns nothing.
+
+ **Interface**:
+  * ```typescript
+    interface SetFieldValueContext {
+      value: any;
+      field: Field;
+      fieldName: string;
+      self: Model;
+    }
+    ```
+
+ **Arguments**:
+  * `context`: `SetFieldValueContext`
+
+       The context provided to the call.
+
+ **Return value**: `undefined`
+
+   This method returns nothing.
 
 
 <br>
 
-#### **<a name="method-serialize"></a>method `Type::serialize`(`value`: `any`, `connection`?: [Connection](./ConnectionBase)): `any` | `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/type.js#L538)
+### **<a name="method-serialize"></a>method `Type::serialize`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`value`: `any`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`connection`?: [Connection](./ConnectionBase),<br>): `any` | `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/type.js#L538)
 Serialize the field's value. This is the opposite of
  [Type.deserialize](./Type#method-deserialize).
 
@@ -331,45 +351,50 @@ Serialize the field's value. This is the opposite of
  of the value. This is used for example with [DateType](./DateType)
  and [DateTimeType](./DateTimeType) types, when they need to be serialized to or from
  a database operation.
->
-> **Arguments**:
->  * `value`: `any`
->      > The field's value to serialize.
->  * `connection`?: [Connection](./ConnectionBase)
->      > An optional connection, which if provided will likely change
->      >      how the value is serialized.
->
-> **Return value**: `any` | `string`
->  > Though the return value will generally be a string, it isn't required
->  > to be.
->
-> **See also**: [Type.deserialize](./Type#method-deserialize)
+
+ **Arguments**:
+  * `value`: `any`
+
+       The field's value to serialize.
+  * `connection`?: [Connection](./ConnectionBase)
+
+       An optional connection, which if provided will likely change
+            how the value is serialized.
+
+ **Return value**: `any` | `string`
+
+   Though the return value will generally be a string, it isn't required
+   to be.
+
+ **See also**: [Type.deserialize](./Type#method-deserialize)
 
 
 
 <br>
 
-#### **<a name="method-setField"></a>method `Type::setField`(`field`: [Field](./Field))** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/type.js#L382)
+### **<a name="method-setField"></a>method `Type::setField`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`field`: [Field](./Field),<br>)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/type.js#L382)
 Set the field that owns this type.
->
-> **Arguments**:
->  * `field`: [Field](./Field)
->      > The field that owns this type.
+
+ **Arguments**:
+  * `field`: [Field](./Field)
+
+       The field that owns this type.
 
 
 <br>
 
-#### **<a name="method-setModel"></a>method `Type::setModel`(`Model`: class [Model](./Model))** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/type.js#L409)
+### **<a name="method-setModel"></a>method `Type::setModel`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`Model`: class [Model](./Model),<br>)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/type.js#L409)
 Set the model class that this type belongs to.
->
-> **Arguments**:
->  * `Model`: class [Model](./Model)
->      > The model class that owns this field type.
+
+ **Arguments**:
+  * `Model`: class [Model](./Model)
+
+       The model class that owns this field type.
 
 
 <br>
 
-#### **<a name="method-static-instantiateType"></a>static method `Type::instantiateType`(`_type`): [Type](./Type)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/type.js#L125)
+### **<a name="method-static-instantiateType"></a>static method `Type::instantiateType`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`_type`,<br>): [Type](./Type)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/type.js#L125)
 Instantiate this field type.
 
  This method will instantiate the type class it
@@ -381,40 +406,43 @@ Instantiate this field type.
  or `type: Types.STRING()`). It may need to instantiate
  however if the user didn't do so, for example `type: Types.StringType`,
  or `type: Types.STRING`.
->
-> **Notes**:
->   * If the type is already instantiated, then it will be
+
+ **Notes**:
+   * If the type is already instantiated, then it will be
    cloned instead using [Type.clone](./Type#method-clone).
->
-> **Arguments**:
->  * `_type`
->
-> **Return value**: [Type](./Type)
->  > The instantiated type instance.
+
+ **Arguments**:
+  * `_type`
+
+ **Return value**: [Type](./Type)
+
+   The instantiated type instance.
 
 
 <br>
 
-#### **<a name="method-static-isSameType"></a>static method `Type::isSameType`(`value`: [Type](./Type)): `boolean`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/type.js#L103)
+### **<a name="method-static-isSameType"></a>static method `Type::isSameType`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`value`: [Type](./Type),<br>): `boolean`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/type.js#L103)
 Check to see if the provided type is the same as this type.
 
  This checks if the two types are the same type by comparing
  the type names. For example, a `Types.BooleanType.isSameType(new BooleanType())`
  would return `true`.
->
-> **Arguments**:
->  * `value`: [Type](./Type)
->      > A type instance to check. This must be a type instance, not a type class.
->
-> **Return value**: `boolean`
->  > Return `true` if the provided `value` is the same type instance as this type class.
->  > Return `false` otherwise. Similarity is based on the name of the types. If the class
->  > names between the two match, then the types are considered the same type.
+
+ **Arguments**:
+  * `value`: [Type](./Type)
+
+       A type instance to check. This must be a type instance, not a type class.
+
+ **Return value**: `boolean`
+
+   Return `true` if the provided `value` is the same type instance as this type class.
+   Return `false` otherwise. Similarity is based on the name of the types. If the class
+   names between the two match, then the types are considered the same type.
 
 
 <br>
 
-#### **<a name="method-static-isType"></a>static method `Type::isType`(`value`: `any`): `boolean`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/type.js#L76)
+### **<a name="method-static-isType"></a>static method `Type::isType`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`value`: `any`,<br>): `boolean`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/type.js#L76)
 Check to see if the provided value is
  an *instance* of a Mythix ORM [Type](./Type).
  Unlike [Type.static isTypeClass](./Type#method-static-isTypeClass), which
@@ -425,34 +453,36 @@ Check to see if the provided value is
  [Type](./Type), or if the value's `constructor`
  property has a truthy `_isMythixFieldType` property
  (`value.constructor._isMythixFieldType`)
->
-> **Arguments**:
->  * `value`: `any`
->      > Value to check.
->
-> **Return value**: `boolean`
+
+ **Arguments**:
+  * `value`: `any`
+
+       Value to check.
+
+ **Return value**: `boolean`
 
 
 <br>
 
-#### **<a name="method-static-isTypeClass"></a>static method `Type::isTypeClass`(`value`: `Function`): `boolean`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/type.js#L47)
+### **<a name="method-static-isTypeClass"></a>static method `Type::isTypeClass`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`value`: `Function`,<br>): `boolean`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/type.js#L47)
 Use this method to check if a class
  is a Mythix ORM field type. It will return
  `true` if the provided value is a class
  that inherits from [Type](./Type), or
  if the provided value has an attribute
  named `_isMythixFieldType` that is truthy.
->
-> **Arguments**:
->  * `value`: `Function`
->      > Value to check.
->
-> **Return value**: `boolean`
+
+ **Arguments**:
+  * `value`: `Function`
+
+       Value to check.
+
+ **Return value**: `boolean`
 
 
 <br>
 
-#### **<a name="method-static-wrapConstructor"></a>static method `Type::wrapConstructor`(`TypeKlass`: class [Type](./Type)): `Function`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/type.js#L176)
+### **<a name="method-static-wrapConstructor"></a>static method `Type::wrapConstructor`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`TypeKlass`: class [Type](./Type),<br>): `Function`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/type.js#L176)
 This method is used to create the "shortcut" types
  for Mythix ORM. For example, a "string" type can be
  created either via `new Types.StringType()`, or via `Types.STRING()`.
@@ -466,20 +496,22 @@ This method is used to create the "shortcut" types
  then the type system still knows what to do, because the wrapping
  method will be called by Mythix ORM to instantiate the type
  when the model's fields are first fetched.
->
-> **Arguments**:
->  * `TypeKlass`: class [Type](./Type)
->      > A `Type` class to wrap.
->
-> **Return value**: `Function`
->  > A callable function to instantiate the type class. If not called
->  > by the user, then Mythix ORM will call the method when the type
->  > is being created to fetch the type instance.
+
+ **Arguments**:
+  * `TypeKlass`: class [Type](./Type)
+
+       A `Type` class to wrap.
+
+ **Return value**: `Function`
+
+   A callable function to instantiate the type class. If not called
+   by the user, then Mythix ORM will call the method when the type
+   is being created to fetch the type instance.
 
 
 <br>
 
-#### **<a name="method-toConnectionType"></a>method `Type::toConnectionType`(`connection`: [Connection](./ConnectionBase), `options`?: `object`): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/type.js#L595)
+### **<a name="method-toConnectionType"></a>method `Type::toConnectionType`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`connection`: [Connection](./ConnectionBase),<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/type.js#L595)
 Convert this type to the underlying type
  of the database driver.
 
@@ -491,21 +523,24 @@ Convert this type to the underlying type
  If no `connection` argument is provided, then
  it will simply return the "common" SQL string
  representation for this type.
->
-> **Arguments**:
->  * `connection`: [Connection](./ConnectionBase)
->      > The database driver connection this type
->      >      is being converted to.
->  * `options`?: `object`
->      > Any options to pass through with the type
->      >      conversion. This options object will be
->      >      passed to the [Connection.typeToString](./ConnectionBase#method-typeToString)
->      >      call.
->
-> **Return value**: `string`
->  > A string type representing the underlying
->  > database driver type, or the "common" SQL
->  > type if not `connection` is provided.
+
+ **Arguments**:
+  * `connection`: [Connection](./ConnectionBase)
+
+       The database driver connection this type
+            is being converted to.
+  * `options`?: `object`
+
+       Any options to pass through with the type
+            conversion. This options object will be
+            passed to the [Connection.typeToString](./ConnectionBase#method-typeToString)
+            call.
+
+ **Return value**: `string`
+
+   A string type representing the underlying
+   database driver type, or the "common" SQL
+   type if not `connection` is provided.
 
 
 <br>
