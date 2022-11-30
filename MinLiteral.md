@@ -62,7 +62,7 @@ Convert this literal to a string to be used in a database query.
 >
 > **Notes**:
 >   * Ultimately, for most connections, this will end up calling
-   QueryGenerator._minLiteralToString.
+   [QueryGenerator._minLiteralToString](./QueryGeneratorBase#method-_minLiteralToString).
 >
 > **Arguments**:
 >  * `connection`?: [Connection](./ConnectionBase)

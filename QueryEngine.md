@@ -570,7 +570,7 @@ Stringify this query, using the underlying database
 > **Arguments**:
 >  * `...args`?: `Array<any>`
 >      > Any arguments you want to pass off to the underlying
->      >      QueryGenerator.toConnectionString method that
+>      >      [QueryGenerator.toConnectionString](./QueryGeneratorBase#method-toConnectionString) method that
 >      >      is called to stringify the query.
 >
 > **Return value**: `string`

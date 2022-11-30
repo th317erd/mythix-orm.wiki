@@ -44,7 +44,7 @@ Convert this literal to a string to be used in a database query.
 >
 > **Notes**:
 >   * Ultimately, for most connections, this will end up calling
-   QueryGenerator._fieldLiteralToString.
+   [QueryGenerator._fieldLiteralToString](./QueryGeneratorBase#method-_fieldLiteralToString).
 >
 > **Arguments**:
 >  * `connection`?: [Connection](./ConnectionBase)

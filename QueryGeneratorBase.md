@@ -1,7 +1,356 @@
-# class `QueryGeneratorBase` [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/query-generator-base.js#L6)
+# class `QueryGeneratorBase` [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/query-generator-base.js#L38)
 
 The base query generator class.
 
+ A "query generator" is an interface that will take
+ parameters (usually a [QueryEngine](./QueryEngine) or a
+ [Model](./Model)) and generate database query statements
+ from the input. For SQL type databases this would mean
+ generating `SELECT`, `INSERT`, `UPDATE`, and `DELETE`
+ statements, as well as generators for creating and altering
+ tables, among other things.
+
+ The methods of this class are generally many, with the
+ design pattern for most generators being that nearly
+ all methods are split apart and added to the class, allowing
+ by deliberate design much finer control when using overloaded
+ methods, to modify or replace any parts of the generator.
+
+ Any connection can be provided a custom query generator
+ interface via the `queryGenerator` option that can be
+ used when instantiating a connection. Most connections
+ will supply their own by default.
+
+ A connection should always be bound to a query generator
+ instance. If not when first created, then at least when
+ provided to a connection. The connection is a required
+ part of the generator interface, and will do things, such
+ as for example, escaping values and ids using the connection
+ itself. The connection may be used for other operations as
+ well.
+
+
+**Notes**:
+  * Some database drivers may not have a generator at all. Though
+   database drivers commonly do have a database statement generator,
+   a connection isn't required to have one.
+#### **<a name="method-_averageLiteralToString"></a>method `QueryGeneratorBase::_averageLiteralToString`(`literal`: [AverageLiteral](./AverageLiteral), `options`?: `object`): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/query-generator-base.js#L130)
+Convert an [AverageLiteral](./AverageLiteral) into a
+ string representation for the underlying database.
+
+ It is expected that each database driver will implement
+ this method. By default it will simply throw an
+ "unsupported" error.
+
+ Refer to the specific documentation for your database
+ driver for more information.
+>
+> **Arguments**:
+>  * `literal`: [AverageLiteral](./AverageLiteral)
+>      > The literal to stringify for the underlying database.
+>  * `options`?: `object`
+>      > Options for the stringify process. These are often database
+>      >      driver specific. However, one common option is the `as`
+>      >      option, which will allow you to give your literal an alias.
+>
+> **Return value**: `string`
+>  > The literal, converted into the proper string for the underlying
+>  > database.
+
+
+<br>
+
+#### **<a name="method-_countLiteralToString"></a>method `QueryGeneratorBase::_countLiteralToString`(`literal`: [CountLiteral](./CountLiteral), `options`?: `object`): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/query-generator-base.js#L156)
+Convert an [CountLiteral](./CountLiteral) into a
+ string representation for the underlying database.
+
+ It is expected that each database driver will implement
+ this method. By default it will simply throw an
+ "unsupported" error.
+
+ Refer to the specific documentation for your database
+ driver for more information.
+>
+> **Arguments**:
+>  * `literal`: [CountLiteral](./CountLiteral)
+>      > The literal to stringify for the underlying database.
+>  * `options`?: `object`
+>      > Options for the stringify process. These are often database
+>      >      driver specific. However, one common option is the `as`
+>      >      option, which will allow you to give your literal an alias.
+>
+> **Return value**: `string`
+>  > The literal, converted into the proper string for the underlying
+>  > database.
+
+
+<br>
+
+#### **<a name="method-_distinctLiteralToString"></a>method `QueryGeneratorBase::_distinctLiteralToString`(`literal`: [DistinctLiteral](./DistinctLiteral), `options`?: `object`): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/query-generator-base.js#L182)
+Convert an [DistinctLiteral](./DistinctLiteral) into a
+ string representation for the underlying database.
+
+ It is expected that each database driver will implement
+ this method. By default it will simply throw an
+ "unsupported" error.
+
+ Refer to the specific documentation for your database
+ driver for more information.
+>
+> **Arguments**:
+>  * `literal`: [DistinctLiteral](./DistinctLiteral)
+>      > The literal to stringify for the underlying database.
+>  * `options`?: `object`
+>      > Options for the stringify process. These are often database
+>      >      driver specific. However, one common option is the `as`
+>      >      option, which will allow you to give your literal an alias.
+>
+> **Return value**: `string`
+>  > The literal, converted into the proper string for the underlying
+>  > database.
+
+
+<br>
+
+#### **<a name="method-_fieldLiteralToString"></a>method `QueryGeneratorBase::_fieldLiteralToString`(`literal`: [FieldLiteral](./FieldLiteral), `options`?: `object`): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/query-generator-base.js#L208)
+Convert an [FieldLiteral](./FieldLiteral) into a
+ string representation for the underlying database.
+
+ It is expected that each database driver will implement
+ this method. By default it will simply throw an
+ "unsupported" error.
+
+ Refer to the specific documentation for your database
+ driver for more information.
+>
+> **Arguments**:
+>  * `literal`: [FieldLiteral](./FieldLiteral)
+>      > The literal to stringify for the underlying database.
+>  * `options`?: `object`
+>      > Options for the stringify process. These are often database
+>      >      driver specific. However, one common option is the `as`
+>      >      option, which will allow you to give your literal an alias.
+>
+> **Return value**: `string`
+>  > The literal, converted into the proper string for the underlying
+>  > database.
+
+
+<br>
+
+#### **<a name="method-_maxLiteralToString"></a>method `QueryGeneratorBase::_maxLiteralToString`(`literal`: [MaxLiteral](./MaxLiteral), `options`?: `object`): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/query-generator-base.js#L234)
+Convert an [MaxLiteral](./MaxLiteral) into a
+ string representation for the underlying database.
+
+ It is expected that each database driver will implement
+ this method. By default it will simply throw an
+ "unsupported" error.
+
+ Refer to the specific documentation for your database
+ driver for more information.
+>
+> **Arguments**:
+>  * `literal`: [MaxLiteral](./MaxLiteral)
+>      > The literal to stringify for the underlying database.
+>  * `options`?: `object`
+>      > Options for the stringify process. These are often database
+>      >      driver specific. However, one common option is the `as`
+>      >      option, which will allow you to give your literal an alias.
+>
+> **Return value**: `string`
+>  > The literal, converted into the proper string for the underlying
+>  > database.
+
+
+<br>
+
+#### **<a name="method-_minLiteralToString"></a>method `QueryGeneratorBase::_minLiteralToString`(`literal`: [MinLiteral](./MinLiteral), `options`?: `object`): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/query-generator-base.js#L260)
+Convert an [MinLiteral](./MinLiteral) into a
+ string representation for the underlying database.
+
+ It is expected that each database driver will implement
+ this method. By default it will simply throw an
+ "unsupported" error.
+
+ Refer to the specific documentation for your database
+ driver for more information.
+>
+> **Arguments**:
+>  * `literal`: [MinLiteral](./MinLiteral)
+>      > The literal to stringify for the underlying database.
+>  * `options`?: `object`
+>      > Options for the stringify process. These are often database
+>      >      driver specific. However, one common option is the `as`
+>      >      option, which will allow you to give your literal an alias.
+>
+> **Return value**: `string`
+>  > The literal, converted into the proper string for the underlying
+>  > database.
+
+
+<br>
+
+#### **<a name="method-_sumLiteralToString"></a>method `QueryGeneratorBase::_sumLiteralToString`(`literal`: [SumLiteral](./SumLiteral), `options`?: `object`): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/query-generator-base.js#L286)
+Convert an [SumLiteral](./SumLiteral) into a
+ string representation for the underlying database.
+
+ It is expected that each database driver will implement
+ this method. By default it will simply throw an
+ "unsupported" error.
+
+ Refer to the specific documentation for your database
+ driver for more information.
+>
+> **Arguments**:
+>  * `literal`: [SumLiteral](./SumLiteral)
+>      > The literal to stringify for the underlying database.
+>  * `options`?: `object`
+>      > Options for the stringify process. These are often database
+>      >      driver specific. However, one common option is the `as`
+>      >      option, which will allow you to give your literal an alias.
+>
+> **Return value**: `string`
+>  > The literal, converted into the proper string for the underlying
+>  > database.
+
+
+<br>
+
+#### **<a name="method-constructor"></a>method `QueryGeneratorBase::constructor`(`connection`?: [Connection](./ConnectionBase)): `QueryGeneratorBase`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/query-generator-base.js#L48)
+Construct a new query generator.
+>
+> **Arguments**:
+>  * `connection`?: [Connection](./ConnectionBase)
+>      > The connection that this interface is for. Sometimes the connection
+>      >      isn't yet available when creating the query generator, so this argument
+>      >      is optional. When provided to a [Connection](./ConnectionBase), the connection
+>      >      will call [QueryGenerator.setConnection](./QueryGeneratorBase#method-setConnection) with itself to set
+>      >      the connection for the query generator.
+>
+> **Return value**: `QueryGeneratorBase`
+
+
+<br>
+
+#### **<a name="method-escape"></a>method `QueryGeneratorBase::escape`(`args`)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/query-generator-base.js#L96)
+This call proxies to [Connection.escape](./ConnectionBase#method-escape).
+ Refer to the documentation of that method for more information.
+>
+> **Arguments**:
+>  * `args`
+>
+> **See also**: [Connection.escape](./ConnectionBase#method-escape)
+
+
+
+<br>
+
+#### **<a name="method-escapeID"></a>method `QueryGeneratorBase::escapeID`(`args`)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/query-generator-base.js#L104)
+This call proxies to [Connection.escapeID](./ConnectionBase#method-escapeID).
+ Refer to the documentation of that method for more information.
+>
+> **Arguments**:
+>  * `args`
+>
+> **See also**: [Connection.escapeID](./ConnectionBase#method-escapeID)
+
+
+
+<br>
+
+#### **<a name="method-getConnection"></a>method `QueryGeneratorBase::getConnection`(): [Connection](./ConnectionBase)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/query-generator-base.js#L66)
+Get the [Connection](./ConnectionBase) bound to this
+ query generator.
+>
+> **Return value**: [Connection](./ConnectionBase)
+>  > The connection bound to this query generator. A connection
+>  > should always be bound before any generating methods of
+>  > the class are called.
+
+
+<br>
+
+#### **<a name="method-getFieldDefaultValue"></a>method `QueryGeneratorBase::getFieldDefaultValue`(`field`: [Field](./Field), `fieldName`: `string`, `options`?: `object`): `any`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/query-generator-base.js#L340)
+Get the "default value" for the given field
+ for the underlying database. This is used
+ primarily for "CREATE TABLE" statements.
+
+ By default, the implementation of this method
+ is empty. It is expected that each database driver
+ will implement their own version of this method.
+>
+> **Arguments**:
+>  * `field`: [Field](./Field)
+>      > The field instance we are getting a "default value"
+>      >      from.
+>  * `fieldName`: `string`
+>      > The name of the field that we are getting the "default value"
+>      >      from. This should always be the same as `field.fieldName`.
+>  * `options`?: `object`
+>      > Options for the operation. These will likely be connection
+>      >      specific. Please refer to the documentation of your specific
+>      >      connection for more details.
+>
+> **Return value**: `any`
+>  > Though in most cases this method will return a string for
+>  > most database drivers in most situations, it may return other
+>  > types as well, such as literals, or other raw values.
+>  > Please refer to the documentation of your specific
+>  > connection for more details.
+
+
+<br>
+
+#### **<a name="method-setConnection"></a>method `QueryGeneratorBase::setConnection`(`connection`: [Connection](./ConnectionBase)): [QueryGenerator](./QueryGeneratorBase)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/query-generator-base.js#L79)
+Set the [Connection](./ConnectionBase) bound to this
+ query generator.
+>
+> **Arguments**:
+>  * `connection`: [Connection](./ConnectionBase)
+>      > The connection to bind to this query generator.
+>
+> **Return value**: [QueryGenerator](./QueryGeneratorBase)
+>  > Return `this` to allow for chaining.
+
+
+<br>
+
+#### **<a name="method-stackAssign"></a>method `QueryGeneratorBase::stackAssign`(`obj`, `args`)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/query-generator-base.js#L88)
+This call proxies to [Connection.stackAssign](./ConnectionBase#method-stackAssign).
+ Refer to the documentation of that method for more information.
+>
+> **Arguments**:
+>  * `obj`
+>  * `args`
+>
+> **See also**: [Connection.stackAssign](./ConnectionBase#method-stackAssign)
+
+
+
+<br>
+
+#### **<a name="method-toConnectionString"></a>method `QueryGeneratorBase::toConnectionString`(`queryEngine`: [QueryEngine](./QueryEngine), `options`?: `object`): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/query-generator-base.js#L309)
+Take a [QueryEngine](./QueryEngine) instance and
+ convert it into a query. For SQL type databases
+ this would turn a [QueryEngine](./QueryEngine) into a
+ `SELECT` statement. For other types of databases,
+ this should return a "fetch" query--or string representation
+ of such a query--in the database's native query language.
+>
+> **Arguments**:
+>  * `queryEngine`: [QueryEngine](./QueryEngine)
+>      > The query engine instance to stringify.
+>  * `options`?: `object`
+>      > Connection and operation specific options. These
+>      >      generally aren't needed, but are provided in case
+>      >      the underlying connection needs them.
+>
+> **Return value**: `string`
+>  > A "fetch" query in the databases native query language,
+>  > generated from the provided `queryEngine`.
+
+
+<br>
 
 
 

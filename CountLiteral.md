@@ -77,7 +77,7 @@ Convert this literal to a string to be used in a database query.
 >
 > **Notes**:
 >   * Ultimately, for most connections, this will end up calling
-   QueryGenerator._countLiteralToString.
+   [QueryGenerator._countLiteralToString](./QueryGeneratorBase#method-_countLiteralToString).
 >
 > **Arguments**:
 >  * `connection`?: [Connection](./ConnectionBase)

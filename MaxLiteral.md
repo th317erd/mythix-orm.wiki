@@ -62,7 +62,7 @@ Convert this literal to a string to be used in a database query.
 >
 > **Notes**:
 >   * Ultimately, for most connections, this will end up calling
-   QueryGenerator._maxLiteralToString.
+   [QueryGenerator._maxLiteralToString](./QueryGeneratorBase#method-_maxLiteralToString).
 >
 > **Arguments**:
 >  * `connection`?: [Connection](./ConnectionBase)

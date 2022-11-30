@@ -209,7 +209,7 @@ Get the dirty fields of the model instance.
 > **Notes**:
 >   * If this is an "update" or "insert" operation, as defined by
    the `update` or `insert` "options", then the default value
-   for the field will be fetched via the QueryGenerator.getFieldDefaultValue
+   for the field will be fetched via the [QueryGenerator.getFieldDefaultValue](./QueryGeneratorBase#method-getFieldDefaultValue)
    method through the provided `connection`.
 >
 > **Arguments**:
