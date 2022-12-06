@@ -1819,7 +1819,7 @@ Get the default order for selecting rows
  **Return value**: `Map<string, { value: Field | Literal | string; direction?: '+' | '-'; ... }>`
 
    Return the field-set for the default ordering to apply to the operation taking place.
-   This `Map` should have the same format as is returned by [ModelScope.margeFields](./ModelScope#method-margeFields).
+   This `Map` should have the same format as is returned by [ModelScope.mergeFields](./ModelScope#method-mergeFields).
 
 
 <br>

@@ -273,7 +273,7 @@ Specify a `FULL JOIN` operation for joining tables.
 ### **<a name="method-GROUP_BY"></a>method `ModelScope::GROUP_BY`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`...args`: Array<[Field](./Field) | [LiteralBase](./LiteralBase) | `string` | `'+'` | `'-'` | `'*'>`,<br>): [ModelScope](./ModelScope)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/model-scope.js#L529)
 Apply a `GROUP BY` clause to the query.
 
- See [ModelScope.margeFields](./ModelScope#method-margeFields) to better understand how this method works.
+ See [ModelScope.mergeFields](./ModelScope#method-mergeFields) to better understand how this method works.
 
  **Notes**:
    * This method will flatten all provided arguments into a one dimensional array,
@@ -421,7 +421,7 @@ Apply a `LIMIT` clause to the query.
 
 <br>
 
-### **<a name="method-margeFields"></a>method `ModelScope::margeFields`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`currentFields`: `Map<string, { value: Field | Literal | string; direction?: '+' | '-'; ... }>`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`incomingFields`: Array<[Model](./Model) | [Field](./Field) | `string` | `literal` | `'+'` | `'-'` | `'*'>`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`extraData`?: `object`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `Map<string, { value: Field | Literal | string; direction?: '+' | '-'; ... }>`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/model-scope.js#L337)
+### **<a name="method-mergeFields"></a>method `ModelScope::mergeFields`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`currentFields`: `Map<string, { value: Field | Literal | string; direction?: '+' | '-'; ... }>`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`incomingFields`: Array<[Model](./Model) | [Field](./Field) | `string` | `literal` | `'+'` | `'-'` | `'*'>`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`extraData`?: `object`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `Map<string, { value: Field | Literal | string; direction?: '+' | '-'; ... }>`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/model-scope.js#L337)
 Merge fields together, replacing, adding, or subtracting from
  the field set.
 
@@ -605,12 +605,12 @@ Apply an `ORDER BY` clause to the query, to sort
  There are five variants to this method, `ORDER.ASC`,
  `ORDER.DESC`, `ORDER.ADD`, `ORDER.REPLACE`, and `ORDER` (which is an alias for `ORDER.ASC`), .
  1) `ORDER` - Alias for `ORDER.ASC`.
- 2) `ORDER.ASC` - Follow the rules of [ModelScope.margeFields](./ModelScope#method-margeFields). Each field/literal added is in `ASC` order.
- 3) `ORDER.DESC` - Follow the rules of [ModelScope.margeFields](./ModelScope#method-margeFields). Each field/literal added is in `DESC` order.
- 4) `ORDER.ADD` - **DO NOT** follow the rules of [ModelScope.margeFields](./ModelScope#method-margeFields), and instead **add** all fields specified, with their sort order being specified instead by the `+` or `-` prefixes on each field.
- 5) `ORDER.REPLACE` - **DO NOT** follow the rules of [ModelScope.margeFields](./ModelScope#method-margeFields), and instead **replace** the operation fields to the fields specified, with their sort order being specified instead by the `+` or `-` prefixes on each field.
+ 2) `ORDER.ASC` - Follow the rules of [ModelScope.mergeFields](./ModelScope#method-mergeFields). Each field/literal added is in `ASC` order.
+ 3) `ORDER.DESC` - Follow the rules of [ModelScope.mergeFields](./ModelScope#method-mergeFields). Each field/literal added is in `DESC` order.
+ 4) `ORDER.ADD` - **DO NOT** follow the rules of [ModelScope.mergeFields](./ModelScope#method-mergeFields), and instead **add** all fields specified, with their sort order being specified instead by the `+` or `-` prefixes on each field.
+ 5) `ORDER.REPLACE` - **DO NOT** follow the rules of [ModelScope.mergeFields](./ModelScope#method-mergeFields), and instead **replace** the operation fields to the fields specified, with their sort order being specified instead by the `+` or `-` prefixes on each field.
 
- See [ModelScope.margeFields](./ModelScope#method-margeFields) to better understand how this method works.
+ See [ModelScope.mergeFields](./ModelScope#method-mergeFields) to better understand how this method works.
 
  **Notes**:
    * This method will flatten all provided arguments into a one dimensional array,
@@ -632,7 +632,7 @@ Apply an `ORDER BY` clause to the query, to sort
 ### **<a name="method-PROJECT"></a>method `ModelScope::PROJECT`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`...args`: Array<[Field](./Field) | [LiteralBase](./LiteralBase) | `string` | `'+'` | `'-'` | `'*'>`,<br>): [ModelScope](./ModelScope)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/model-scope.js#L666)
 Replace, add to, or subtract from the projection of the query.
 
- See [ModelScope.margeFields](./ModelScope#method-margeFields) to better understand how this method works.
+ See [ModelScope.mergeFields](./ModelScope#method-mergeFields) to better understand how this method works.
 
  **Notes**:
    * This method will flatten all provided arguments into a one dimensional array,

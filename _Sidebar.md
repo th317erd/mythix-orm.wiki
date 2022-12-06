@@ -352,7 +352,7 @@
   * method [JOIN](./ModelScope#method-JOIN)
   * method [LEFT_JOIN](./ModelScope#method-LEFT_JOIN)
   * method [LIMIT](./ModelScope#method-LIMIT)
-  * method [margeFields](./ModelScope#method-margeFields)
+  * method [mergeFields](./ModelScope#method-mergeFields)
   * method [NOT](./ModelScope#method-NOT)
   * method [OFFSET](./ModelScope#method-OFFSET)
   * method [OR](./ModelScope#method-OR)
