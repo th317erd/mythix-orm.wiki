@@ -62,7 +62,7 @@ All default Mythix ORM literal classes,
 
 <br>
 
-### **<a name="method-_averageLiteralToString"></a>method `ConnectionBase::_averageLiteralToString`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`literal`: [AverageLiteral](./AverageLiteral),<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L1269)
+### **<a name="method-_averageLiteralToString"></a>method `ConnectionBase::_averageLiteralToString`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`literal`: [AverageLiteral](./AverageLiteral),<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L1267)
 Convert the provided [AverageLiteral](./AverageLiteral) to a string
  for the underlying database driver. The conversion
  will be database specific. The database driver connection
@@ -96,7 +96,7 @@ Convert the provided [AverageLiteral](./AverageLiteral) to a string
 
 <br>
 
-### **<a name="method-_bigintTypeToString"></a>method `ConnectionBase::_bigintTypeToString`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`type`: [Type](./Type),<br>): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L1577)
+### **<a name="method-_bigintTypeToString"></a>method `ConnectionBase::_bigintTypeToString`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`type`: [Type](./Type),<br>): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L1575)
 Convert a "BIGINT" field type to a type
  acceptable by the underlying database driver.
 
@@ -115,7 +115,7 @@ Convert a "BIGINT" field type to a type
 
 <br>
 
-### **<a name="method-_blobTypeToString"></a>method `ConnectionBase::_blobTypeToString`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`type`: [Type](./Type),<br>): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L1594)
+### **<a name="method-_blobTypeToString"></a>method `ConnectionBase::_blobTypeToString`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`type`: [Type](./Type),<br>): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L1592)
 Convert a "BLOB" field type to a type
  acceptable by the underlying database driver.
 
@@ -134,7 +134,7 @@ Convert a "BLOB" field type to a type
 
 <br>
 
-### **<a name="method-_booleanTypeToString"></a>method `ConnectionBase::_booleanTypeToString`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`type`: [Type](./Type),<br>): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L1611)
+### **<a name="method-_booleanTypeToString"></a>method `ConnectionBase::_booleanTypeToString`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`type`: [Type](./Type),<br>): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L1609)
 Convert a "BOOLEAN" field type to a type
  acceptable by the underlying database driver.
 
@@ -153,7 +153,7 @@ Convert a "BOOLEAN" field type to a type
 
 <br>
 
-### **<a name="method-_charTypeToString"></a>method `ConnectionBase::_charTypeToString`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`type`: [Type](./Type),<br>): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L1628)
+### **<a name="method-_charTypeToString"></a>method `ConnectionBase::_charTypeToString`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`type`: [Type](./Type),<br>): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L1626)
 Convert a "CHAR" field type to a type
  acceptable by the underlying database driver.
 
@@ -172,7 +172,7 @@ Convert a "CHAR" field type to a type
 
 <br>
 
-### **<a name="method-_countLiteralToString"></a>method `ConnectionBase::_countLiteralToString`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`literal`: [CountLiteral](./CountLiteral),<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L1308)
+### **<a name="method-_countLiteralToString"></a>method `ConnectionBase::_countLiteralToString`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`literal`: [CountLiteral](./CountLiteral),<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L1306)
 Convert the provided [CountLiteral](./CountLiteral) to a string
  for the underlying database driver. The conversion
  will be database specific. The database driver connection
@@ -206,7 +206,7 @@ Convert the provided [CountLiteral](./CountLiteral) to a string
 
 <br>
 
-### **<a name="method-_datetimeTypeToString"></a>method `ConnectionBase::_datetimeTypeToString`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`type`: [Type](./Type),<br>): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L1674)
+### **<a name="method-_datetimeTypeToString"></a>method `ConnectionBase::_datetimeTypeToString`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`type`: [Type](./Type),<br>): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L1672)
 Convert a "DATETIME" field type to a type
  acceptable by the underlying database driver.
 
@@ -231,7 +231,7 @@ Convert a "DATETIME" field type to a type
 
 <br>
 
-### **<a name="method-_dateTypeToString"></a>method `ConnectionBase::_dateTypeToString`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`type`: [Type](./Type),<br>): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L1651)
+### **<a name="method-_dateTypeToString"></a>method `ConnectionBase::_dateTypeToString`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`type`: [Type](./Type),<br>): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L1649)
 Convert a "DATE" field type to a type
  acceptable by the underlying database driver.
 
@@ -256,7 +256,7 @@ Convert a "DATE" field type to a type
 
 <br>
 
-### **<a name="method-_distinctLiteralToString"></a>method `ConnectionBase::_distinctLiteralToString`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`literal`: [DistinctLiteral](./DistinctLiteral),<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L1347)
+### **<a name="method-_distinctLiteralToString"></a>method `ConnectionBase::_distinctLiteralToString`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`literal`: [DistinctLiteral](./DistinctLiteral),<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L1345)
 Convert the provided [DistinctLiteral](./DistinctLiteral) to a string
  for the underlying database driver. The conversion
  will be database specific. The database driver connection
@@ -290,7 +290,7 @@ Convert the provided [DistinctLiteral](./DistinctLiteral) to a string
 
 <br>
 
-### **<a name="method-_escape"></a>method `ConnectionBase::_escape`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`value`: `any`,<br>): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L1109)
+### **<a name="method-_escape"></a>method `ConnectionBase::_escape`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`value`: `any`,<br>): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L1107)
 The low-level DB interface for escaping a
  value. By default this function simply returns
  the value it is provided. It is up to the
@@ -317,7 +317,7 @@ The low-level DB interface for escaping a
 
 <br>
 
-### **<a name="method-_escapeID"></a>method `ConnectionBase::_escapeID`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`value`: `string`,<br>): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L1211)
+### **<a name="method-_escapeID"></a>method `ConnectionBase::_escapeID`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`value`: `string`,<br>): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L1209)
 Low-level database method for escaping an identifier.
  Each database driver should provide its own version of
  this method. This is the "default" method Mythix ORM
@@ -340,7 +340,7 @@ Low-level database method for escaping an identifier.
 
 <br>
 
-### **<a name="method-_fieldLiteralToString"></a>method `ConnectionBase::_fieldLiteralToString`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`literal`: [FieldLiteral](./FieldLiteral),<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L1386)
+### **<a name="method-_fieldLiteralToString"></a>method `ConnectionBase::_fieldLiteralToString`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`literal`: [FieldLiteral](./FieldLiteral),<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L1384)
 Convert the provided [FieldLiteral](./FieldLiteral) to a string
  for the underlying database driver. The conversion
  will be database specific. The database driver connection
@@ -374,7 +374,7 @@ Convert the provided [FieldLiteral](./FieldLiteral) to a string
 
 <br>
 
-### **<a name="method-_getFromModelCache"></a>method `ConnectionBase::_getFromModelCache`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`Model`: class [Model](./Model),<br>&nbsp;&nbsp;&nbsp;&nbsp;`key`: `any`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`defaultValue`?: `any`,<br>): `any`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L476)
+### **<a name="method-_getFromModelCache"></a>method `ConnectionBase::_getFromModelCache`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`Model`: class [Model](./Model),<br>&nbsp;&nbsp;&nbsp;&nbsp;`key`: `any`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`defaultValue`?: `any`,<br>): `any`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L474)
 A convenience method to get from "model cache".
 
  Model Cache is a simple system to cache
@@ -410,7 +410,7 @@ A convenience method to get from "model cache".
 
 <br>
 
-### **<a name="method-_integerTypeToString"></a>method `ConnectionBase::_integerTypeToString`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`type`: [Type](./Type),<br>): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L1726)
+### **<a name="method-_integerTypeToString"></a>method `ConnectionBase::_integerTypeToString`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`type`: [Type](./Type),<br>): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L1724)
 Convert a "INTEGER" field type to a type
  acceptable by the underlying database driver.
 
@@ -429,7 +429,7 @@ Convert a "INTEGER" field type to a type
 
 <br>
 
-### **<a name="method-_maxLiteralToString"></a>method `ConnectionBase::_maxLiteralToString`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`literal`: [MaxLiteral](./MaxLiteral),<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L1425)
+### **<a name="method-_maxLiteralToString"></a>method `ConnectionBase::_maxLiteralToString`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`literal`: [MaxLiteral](./MaxLiteral),<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L1423)
 Convert the provided [MaxLiteral](./MaxLiteral) to a string
  for the underlying database driver. The conversion
  will be database specific. The database driver connection
@@ -463,7 +463,7 @@ Convert the provided [MaxLiteral](./MaxLiteral) to a string
 
 <br>
 
-### **<a name="method-_minLiteralToString"></a>method `ConnectionBase::_minLiteralToString`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`literal`: [MinLiteral](./MinLiteral),<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L1464)
+### **<a name="method-_minLiteralToString"></a>method `ConnectionBase::_minLiteralToString`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`literal`: [MinLiteral](./MinLiteral),<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L1462)
 Convert the provided [MinLiteral](./MinLiteral) to a string
  for the underlying database driver. The conversion
  will be database specific. The database driver connection
@@ -497,7 +497,7 @@ Convert the provided [MinLiteral](./MinLiteral) to a string
 
 <br>
 
-### **<a name="method-_numericTypeToString"></a>method `ConnectionBase::_numericTypeToString`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`type`: [Type](./Type),<br>): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L1692)
+### **<a name="method-_numericTypeToString"></a>method `ConnectionBase::_numericTypeToString`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`type`: [Type](./Type),<br>): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L1690)
 Convert a "NUMERIC" field type to a type
  acceptable by the underlying database driver.
 
@@ -517,7 +517,7 @@ Convert a "NUMERIC" field type to a type
 
 <br>
 
-### **<a name="method-_realTypeToString"></a>method `ConnectionBase::_realTypeToString`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`type`: [Type](./Type),<br>): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L1709)
+### **<a name="method-_realTypeToString"></a>method `ConnectionBase::_realTypeToString`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`type`: [Type](./Type),<br>): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L1707)
 Convert a "REAL" field type to a type
  acceptable by the underlying database driver.
 
@@ -536,7 +536,7 @@ Convert a "REAL" field type to a type
 
 <br>
 
-### **<a name="method-_setToModelCache"></a>method `ConnectionBase::_setToModelCache`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`Model`: class [Model](./Model),<br>&nbsp;&nbsp;&nbsp;&nbsp;`key`: `any`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`value`: `any`,<br>): `any`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L517)
+### **<a name="method-_setToModelCache"></a>method `ConnectionBase::_setToModelCache`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`Model`: class [Model](./Model),<br>&nbsp;&nbsp;&nbsp;&nbsp;`key`: `any`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`value`: `any`,<br>): `any`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L515)
 A convenience method to set to the "model cache".
 
  Model Cache is a simple system to cache
@@ -572,7 +572,7 @@ A convenience method to set to the "model cache".
 
 <br>
 
-### **<a name="method-_stringTypeToString"></a>method `ConnectionBase::_stringTypeToString`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`type`: [Type](./Type),<br>): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L1743)
+### **<a name="method-_stringTypeToString"></a>method `ConnectionBase::_stringTypeToString`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`type`: [Type](./Type),<br>): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L1741)
 Convert a "STRING" field type to a type
  acceptable by the underlying database driver.
 
@@ -591,7 +591,7 @@ Convert a "STRING" field type to a type
 
 <br>
 
-### **<a name="method-_sumLiteralToString"></a>method `ConnectionBase::_sumLiteralToString`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`literal`: [SumLiteral](./SumLiteral),<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L1503)
+### **<a name="method-_sumLiteralToString"></a>method `ConnectionBase::_sumLiteralToString`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`literal`: [SumLiteral](./SumLiteral),<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L1501)
 Convert the provided [SumLiteral](./SumLiteral) to a string
  for the underlying database driver. The conversion
  will be database specific. The database driver connection
@@ -625,7 +625,7 @@ Convert the provided [SumLiteral](./SumLiteral) to a string
 
 <br>
 
-### **<a name="method-_textTypeToString"></a>method `ConnectionBase::_textTypeToString`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`type`: [Type](./Type),<br>): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L1760)
+### **<a name="method-_textTypeToString"></a>method `ConnectionBase::_textTypeToString`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`type`: [Type](./Type),<br>): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L1758)
 Convert a "TEXT" field type to a type
  acceptable by the underlying database driver.
 
@@ -644,7 +644,7 @@ Convert a "TEXT" field type to a type
 
 <br>
 
-### **<a name="method-_uuidV1TypeToString"></a>method `ConnectionBase::_uuidV1TypeToString`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`type`: [Type](./Type),<br>): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L1777)
+### **<a name="method-_uuidV1TypeToString"></a>method `ConnectionBase::_uuidV1TypeToString`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`type`: [Type](./Type),<br>): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L1775)
 Convert a "UUIDV1" field type to a type
  acceptable by the underlying database driver.
 
@@ -663,7 +663,7 @@ Convert a "UUIDV1" field type to a type
 
 <br>
 
-### **<a name="method-_uuidV3TypeToString"></a>method `ConnectionBase::_uuidV3TypeToString`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`type`: [Type](./Type),<br>): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L1794)
+### **<a name="method-_uuidV3TypeToString"></a>method `ConnectionBase::_uuidV3TypeToString`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`type`: [Type](./Type),<br>): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L1792)
 Convert a "UUIDV3" field type to a type
  acceptable by the underlying database driver.
 
@@ -682,7 +682,7 @@ Convert a "UUIDV3" field type to a type
 
 <br>
 
-### **<a name="method-_uuidV4TypeToString"></a>method `ConnectionBase::_uuidV4TypeToString`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`type`: [Type](./Type),<br>): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L1811)
+### **<a name="method-_uuidV4TypeToString"></a>method `ConnectionBase::_uuidV4TypeToString`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`type`: [Type](./Type),<br>): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L1809)
 Convert a "UUIDV4" field type to a type
  acceptable by the underlying database driver.
 
@@ -701,7 +701,7 @@ Convert a "UUIDV4" field type to a type
 
 <br>
 
-### **<a name="method-_uuidV5TypeToString"></a>method `ConnectionBase::_uuidV5TypeToString`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`type`: [Type](./Type),<br>): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L1828)
+### **<a name="method-_uuidV5TypeToString"></a>method `ConnectionBase::_uuidV5TypeToString`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`type`: [Type](./Type),<br>): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L1826)
 Convert a "UUIDV5" field type to a type
  acceptable by the underlying database driver.
 
@@ -720,7 +720,7 @@ Convert a "UUIDV5" field type to a type
 
 <br>
 
-### **<a name="method-_xidTypeToString"></a>method `ConnectionBase::_xidTypeToString`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`type`: [Type](./Type),<br>): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L1845)
+### **<a name="method-_xidTypeToString"></a>method `ConnectionBase::_xidTypeToString`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`type`: [Type](./Type),<br>): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L1843)
 Convert a "XID" field type to a type
  acceptable by the underlying database driver.
 
@@ -739,7 +739,7 @@ Convert a "XID" field type to a type
 
 <br>
 
-### **<a name="method-addColumn"></a>method `ConnectionBase::addColumn`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`Field`: [Field](./Field),<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `Promise<void>`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L2994)
+### **<a name="method-addColumn"></a>method `ConnectionBase::addColumn`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`Field`: [Field](./Field),<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `Promise<void>`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L2992)
 Add the column/field specified to the database.
 
  The table/bucket to add the field to is fetched from the
@@ -760,7 +760,7 @@ Add the column/field specified to the database.
 
 <br>
 
-### **<a name="method-addIndex"></a>method `ConnectionBase::addIndex`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`Model`: class [Model](./Model),<br>&nbsp;&nbsp;&nbsp;&nbsp;`indexFields`: `Array<string>`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `Promise<void>`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L3036)
+### **<a name="method-addIndex"></a>method `ConnectionBase::addIndex`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`Model`: class [Model](./Model),<br>&nbsp;&nbsp;&nbsp;&nbsp;`indexFields`: `Array<string>`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `Promise<void>`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L3034)
 Create an index (or combo index) in the database.
 
  This will create a new index for the field(s) specified.
@@ -806,7 +806,7 @@ Create an index (or combo index) in the database.
 
 <br>
 
-### **<a name="method-aggregate"></a>method `ConnectionBase::aggregate`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`query`: [QueryEngine](./QueryEngine),<br>&nbsp;&nbsp;&nbsp;&nbsp;`literal`: [LiteralBase](./LiteralBase),<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `Promise<number>`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L3432)
+### **<a name="method-aggregate"></a>method `ConnectionBase::aggregate`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`query`: [QueryEngine](./QueryEngine),<br>&nbsp;&nbsp;&nbsp;&nbsp;`literal`: [LiteralBase](./LiteralBase),<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `Promise<number>`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L3430)
 Aggregate data across rows.
 
  Though this method can be called directly, it is generally called from
@@ -845,7 +845,7 @@ Aggregate data across rows.
 
 <br>
 
-### **<a name="method-alterColumn"></a>method `ConnectionBase::alterColumn`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`Field`: [Field](./Field),<br>&nbsp;&nbsp;&nbsp;&nbsp;`NewField`: [Field](./Field) | `object`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `Promise<void>`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L2976)
+### **<a name="method-alterColumn"></a>method `ConnectionBase::alterColumn`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`Field`: [Field](./Field),<br>&nbsp;&nbsp;&nbsp;&nbsp;`NewField`: [Field](./Field) | `object`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `Promise<void>`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L2974)
 Alter the specified column/field in the database.
 
  This will take the two fields, `Field` and `NewField`,
@@ -886,7 +886,7 @@ Alter the specified column/field in the database.
 
 <br>
 
-### **<a name="method-alterTable"></a>method `ConnectionBase::alterTable`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`Model`: class [Model](./Model),<br>&nbsp;&nbsp;&nbsp;&nbsp;`newAttributes`: `object`,<br>): `Promise<void>`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L2915)
+### **<a name="method-alterTable"></a>method `ConnectionBase::alterTable`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`Model`: class [Model](./Model),<br>&nbsp;&nbsp;&nbsp;&nbsp;`newAttributes`: `object`,<br>): `Promise<void>`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L2913)
 Alter a table/bucket based on the provided attributes for
  the model.
 
@@ -911,7 +911,7 @@ Alter a table/bucket based on the provided attributes for
 
 <br>
 
-### **<a name="method-average"></a>method `ConnectionBase::average`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`query`: [QueryEngine](./QueryEngine),<br>&nbsp;&nbsp;&nbsp;&nbsp;`field`: [Field](./Field) | `string`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `Promise<number>`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L3455)
+### **<a name="method-average"></a>method `ConnectionBase::average`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`query`: [QueryEngine](./QueryEngine),<br>&nbsp;&nbsp;&nbsp;&nbsp;`field`: [Field](./Field) | `string`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `Promise<number>`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L3453)
 Get the average for a single column, spanning all matching rows.
 
  This will return the average of all values in a column,
@@ -938,7 +938,7 @@ Get the average for a single column, spanning all matching rows.
 
 <br>
 
-### **<a name="method-buildConnectionContext"></a>method `ConnectionBase::buildConnectionContext`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`connection`?: [Connection](./ConnectionBase) = `this`,<br>): `Map<any, any>`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L863)
+### **<a name="method-buildConnectionContext"></a>method `ConnectionBase::buildConnectionContext`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`connection`?: [Connection](./ConnectionBase) = `this`,<br>): `Map<any, any>`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L861)
 This builds a "connection context" to provide to
  the [AsyncLocalStorage](https://nodejs.org/docs/latest-v16.x/api/async_context.html) context
  of a [Connection.createContext](./ConnectionBase#method-createContext) call.
@@ -969,7 +969,7 @@ This builds a "connection context" to provide to
 
 <br>
 
-### **<a name="method-bulkModelOperation"></a>method `ConnectionBase::bulkModelOperation`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`Model`: class [Model](./Model),<br>&nbsp;&nbsp;&nbsp;&nbsp;`models`: `Array<Model>`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`beforeCallback`?: (Model: typeof [Model](./Model), batchModelInstances: Array<Model>, options: object, queryGenerator: [QueryGenerator](./QueryGeneratorBase)) => Promise<void>,<br>&nbsp;&nbsp;&nbsp;&nbsp;`callback`: (Model: typeof [Model](./Model), preparedModels: [PreparedModels](./ConnectionBase#method-prepareAllModelsForOperation), options: object, queryGenerator: [QueryGenerator](./QueryGeneratorBase)) => Promise<void>,<br>&nbsp;&nbsp;&nbsp;&nbsp;`afterCallback`?: (Model: typeof [Model](./Model), models: Array<Model>, options: object, queryGenerator: [QueryGenerator](./QueryGeneratorBase)) => Promise<void>,<br>&nbsp;&nbsp;&nbsp;&nbsp;`afterOperationCallback`?: (Model: typeof [Model](./Model), dirtyModels: Set<Model>, options: object, queryGenerator: [QueryGenerator](./QueryGeneratorBase)) => Promise<void>,<br>): `Array<Model>`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L2381)
+### **<a name="method-bulkModelOperation"></a>method `ConnectionBase::bulkModelOperation`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`Model`: class [Model](./Model),<br>&nbsp;&nbsp;&nbsp;&nbsp;`models`: `Array<Model>`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`beforeCallback`?: (Model: typeof [Model](./Model), batchModelInstances: Array<Model>, options: object, queryGenerator: [QueryGenerator](./QueryGeneratorBase)) => Promise<void>,<br>&nbsp;&nbsp;&nbsp;&nbsp;`callback`: (Model: typeof [Model](./Model), preparedModels: [PreparedModels](./ConnectionBase#method-prepareAllModelsForOperation), options: object, queryGenerator: [QueryGenerator](./QueryGeneratorBase)) => Promise<void>,<br>&nbsp;&nbsp;&nbsp;&nbsp;`afterCallback`?: (Model: typeof [Model](./Model), models: Array<Model>, options: object, queryGenerator: [QueryGenerator](./QueryGeneratorBase)) => Promise<void>,<br>&nbsp;&nbsp;&nbsp;&nbsp;`afterOperationCallback`?: (Model: typeof [Model](./Model), dirtyModels: Set<Model>, options: object, queryGenerator: [QueryGenerator](./QueryGeneratorBase)) => Promise<void>,<br>): `Array<Model>`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L2379)
 This is a low-level "helper" method that is used by all
  "bulk operations", such as `insert`, `upsert`, `update`,
  or `destroyModels`. It prepares all provided models for operation,
@@ -1062,7 +1062,7 @@ Create a connection.
 
 <br>
 
-### **<a name="method-convertDateToDBTime"></a>method `ConnectionBase::convertDateToDBTime`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`value`: `any`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`type`: [Type](./Type),<br>): `any`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L1934)
+### **<a name="method-convertDateToDBTime"></a>method `ConnectionBase::convertDateToDBTime`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`value`: `any`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`type`: [Type](./Type),<br>): `any`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L1932)
 Convert a given "time" type object to
  the value needed by the underlying database.
 
@@ -1101,7 +1101,7 @@ Convert a given "time" type object to
 
 <br>
 
-### **<a name="method-count"></a>method `ConnectionBase::count`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`query`: [QueryEngine](./QueryEngine),<br>&nbsp;&nbsp;&nbsp;&nbsp;`field`: [Field](./Field) | `string`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `Promise<number>`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L3484)
+### **<a name="method-count"></a>method `ConnectionBase::count`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`query`: [QueryEngine](./QueryEngine),<br>&nbsp;&nbsp;&nbsp;&nbsp;`field`: [Field](./Field) | `string`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `Promise<number>`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L3482)
 Get the number of rows matching the query.
 
  This will return the number of rows matching
@@ -1134,7 +1134,7 @@ Get the number of rows matching the query.
 
 <br>
 
-### **<a name="method-createContext"></a>method `ConnectionBase::createContext`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`callback`: `async Function`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`connection`?: [Connection](./ConnectionBase) = `this`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`thisArg`?: `any` = `this`,<br>): `any`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L901)
+### **<a name="method-createContext"></a>method `ConnectionBase::createContext`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`callback`: `async Function`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`connection`?: [Connection](./ConnectionBase) = `this`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`thisArg`?: `any` = `this`,<br>): `any`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L899)
 Create a connection context to serve all code
  running inside it this connection.
 
@@ -1171,7 +1171,7 @@ This method will create the default query generator.
 
 <br>
 
-### **<a name="method-createTable"></a>method `ConnectionBase::createTable`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`Model`: class [Model](./Model),<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `any`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L2806)
+### **<a name="method-createTable"></a>method `ConnectionBase::createTable`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`Model`: class [Model](./Model),<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `any`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L2804)
 Create a table/bucket using the provided model class.
 
  The provided `options` are database specific,
@@ -1200,7 +1200,7 @@ Create a table/bucket using the provided model class.
 
 <br>
 
-### **<a name="method-createTables"></a>method `ConnectionBase::createTables`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`Models`: Array<class [Model](./Model)>,<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `any`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L2846)
+### **<a name="method-createTables"></a>method `ConnectionBase::createTables`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`Models`: Array<class [Model](./Model)>,<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `any`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L2844)
 Create all specified tables/buckets in the database.
 
  This uses the provided `Models` classes to
@@ -1244,7 +1244,7 @@ Create all specified tables/buckets in the database.
 
 <br>
 
-### **<a name="method-destroy"></a>method `ConnectionBase::destroy`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`queryOrModel`: class [Model](./Model) | [QueryEngine](./QueryEngine),<br>&nbsp;&nbsp;&nbsp;&nbsp;`modelsOrOptions`: `Array<Model>` | `Model` | `object`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object` | `undefined`,<br>): `Promise<Array<Models>` | `Model` | `number>`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L3357)
+### **<a name="method-destroy"></a>method `ConnectionBase::destroy`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`queryOrModel`: class [Model](./Model) | [QueryEngine](./QueryEngine),<br>&nbsp;&nbsp;&nbsp;&nbsp;`modelsOrOptions`: `Array<Model>` | `Model` | `object`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object` | `undefined`,<br>): `Promise<Array<Models>` | `Model` | `number>`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L3355)
 Destroy multiple models by query, or by the
  provided models themselves. If models are provided,
  then each model must have a valid primary key field,
@@ -1292,7 +1292,7 @@ Destroy multiple models by query, or by the
 
 <br>
 
-### **<a name="method-destroyModels"></a>method `ConnectionBase::destroyModels`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`Model`: class [Model](./Model),<br>&nbsp;&nbsp;&nbsp;&nbsp;`models`: `Array<Model | object>` | `object` | [Model](./Model),<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `Promise<Array<Model>` | `Model>`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L3313)
+### **<a name="method-destroyModels"></a>method `ConnectionBase::destroyModels`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`Model`: class [Model](./Model),<br>&nbsp;&nbsp;&nbsp;&nbsp;`models`: `Array<Model | object>` | `object` | [Model](./Model),<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `Promise<Array<Model>` | `Model>`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L3311)
 Destroy the provided models.
 
  This method will bulk-iterate the specified
@@ -1346,7 +1346,7 @@ Destroy the provided models.
 
 <br>
 
-### **<a name="method-dirtyFieldHelper"></a>method `ConnectionBase::dirtyFieldHelper`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`context`: `DefaultValueContext`,<br>): `any`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L3778)
+### **<a name="method-dirtyFieldHelper"></a>method `ConnectionBase::dirtyFieldHelper`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`context`: `DefaultValueContext`,<br>): `any`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L3776)
 A connection specific "helper" to force "dirty" fields
  for all models.
 
@@ -1380,7 +1380,7 @@ A connection specific "helper" to force "dirty" fields
 
 <br>
 
-### **<a name="method-dropColumn"></a>method `ConnectionBase::dropColumn`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`Field`: [Field](./Field),<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `any`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L2939)
+### **<a name="method-dropColumn"></a>method `ConnectionBase::dropColumn`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`Field`: [Field](./Field),<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `any`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L2937)
 Drop the specified column/field from the database.
 
  The table/bucket to drop the field from is known
@@ -1408,7 +1408,7 @@ Drop the specified column/field from the database.
 
 <br>
 
-### **<a name="method-dropIndex"></a>method `ConnectionBase::dropIndex`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`Model`: class [Model](./Model),<br>&nbsp;&nbsp;&nbsp;&nbsp;`indexFields`: `Array<string>`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `Promise<void>`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L3058)
+### **<a name="method-dropIndex"></a>method `ConnectionBase::dropIndex`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`Model`: class [Model](./Model),<br>&nbsp;&nbsp;&nbsp;&nbsp;`indexFields`: `Array<string>`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `Promise<void>`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L3056)
 Drop the index from the database based on the specified fields.
 
  This is the exact inverse of [ConnectionBase.addIndex](./ConnectionBase#method-addIndex),
@@ -1434,7 +1434,7 @@ Drop the index from the database based on the specified fields.
 
 <br>
 
-### **<a name="method-dropTable"></a>method `ConnectionBase::dropTable`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`Model`: class [Model](./Model),<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `any`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L2711)
+### **<a name="method-dropTable"></a>method `ConnectionBase::dropTable`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`Model`: class [Model](./Model),<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `any`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L2709)
 Drop a table/bucket from the database.
 
  This uses the provided `Model` class to
@@ -1465,7 +1465,7 @@ Drop a table/bucket from the database.
 
 <br>
 
-### **<a name="method-dropTables"></a>method `ConnectionBase::dropTables`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`Models`: Array<class [Model](./Model)>,<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `any`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L2749)
+### **<a name="method-dropTables"></a>method `ConnectionBase::dropTables`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`Models`: Array<class [Model](./Model)>,<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `any`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L2747)
 Drop all specified tables/buckets from the database.
 
  This uses the provided `Models` classes to
@@ -1507,7 +1507,7 @@ Drop all specified tables/buckets from the database.
 
 <br>
 
-### **<a name="method-ensureAllModelsAreInstances"></a>method `ConnectionBase::ensureAllModelsAreInstances`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`Model`: class [Model](./Model),<br>&nbsp;&nbsp;&nbsp;&nbsp;`models`: `object` | [Model](./Model) | `Array<Model | object>`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`: `object`,<br>): `Array<Model>`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L1978)
+### **<a name="method-ensureAllModelsAreInstances"></a>method `ConnectionBase::ensureAllModelsAreInstances`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`Model`: class [Model](./Model),<br>&nbsp;&nbsp;&nbsp;&nbsp;`models`: `object` | [Model](./Model) | `Array<Model | object>`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`: `object`,<br>): `Array<Model>`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L1976)
 This method will ensure all provided "models"
  are instances of the provided model class.
 
@@ -1545,7 +1545,7 @@ This method will ensure all provided "models"
 
 <br>
 
-### **<a name="method-escape"></a>method `ConnectionBase::escape`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`field`: [Field](./Field),<br>&nbsp;&nbsp;&nbsp;&nbsp;`value`: `any`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L1171)
+### **<a name="method-escape"></a>method `ConnectionBase::escape`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`field`: [Field](./Field),<br>&nbsp;&nbsp;&nbsp;&nbsp;`value`: `any`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L1169)
 Unlike [ConnectionBase._escape](./ConnectionBase#method-_escape) --which is
  a low-level interface for the database-- this method
  will escape specific values in specific ways needed
@@ -1612,7 +1612,7 @@ Unlike [ConnectionBase._escape](./ConnectionBase#method-_escape) --which is
 
 <br>
 
-### **<a name="method-escapeID"></a>method `ConnectionBase::escapeID`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`value`: `string`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L1234)
+### **<a name="method-escapeID"></a>method `ConnectionBase::escapeID`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`value`: `string`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L1232)
 This method is very similar to [ConnectionBase._escapeID](./ConnectionBase#method-_escapeID),
  except that instead of being a "low level database method" that the
  database driver itself provides, this is the "Mythix ORM" implementation
@@ -1639,7 +1639,7 @@ This method is very similar to [ConnectionBase._escapeID](./ConnectionBase#metho
 
 <br>
 
-### **<a name="method-exists"></a>method `ConnectionBase::exists`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`query`: [QueryEngine](./QueryEngine),<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `boolean`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L3622)
+### **<a name="method-exists"></a>method `ConnectionBase::exists`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`query`: [QueryEngine](./QueryEngine),<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `boolean`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L3620)
 Check if any rows match the provided `query`.
 
  **Arguments**:
@@ -1659,7 +1659,7 @@ Check if any rows match the provided `query`.
 
 <br>
 
-### **<a name="method-finalizeQuery"></a>method `ConnectionBase::finalizeQuery`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`crudOperation`: `'create'` | `'read'` | `'update'` | `'delete'`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`query`: [QueryEngine](./QueryEngine),<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): [QueryEngine](./QueryEngine)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L635)
+### **<a name="method-finalizeQuery"></a>method `ConnectionBase::finalizeQuery`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`crudOperation`: `'create'` | `'read'` | `'update'` | `'delete'`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`query`: [QueryEngine](./QueryEngine),<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): [QueryEngine](./QueryEngine)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L633)
 Finalize a query before using it for database operations.
 
  `finalizeQuery` is called on **every** query immediately
@@ -1712,7 +1712,7 @@ Finalize a query before using it for database operations.
 
 <br>
 
-### **<a name="method-findModelField"></a>method `ConnectionBase::findModelField`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`finder`: `Function`,<br>): `Field` | `undefined`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L928)
+### **<a name="method-findModelField"></a>method `ConnectionBase::findModelField`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`finder`: `Function`,<br>): `Field` | `undefined`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L926)
 Find a specific field across all registered models.
 
  This method is similar to [Array.find](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/find),
@@ -1737,7 +1737,7 @@ Find a specific field across all registered models.
 
 <br>
 
-### **<a name="method-getContextValue"></a>method `ConnectionBase::getContextValue`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`key`: `any`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`defaultValue`?: `any`,<br>): `any`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L811)
+### **<a name="method-getContextValue"></a>method `ConnectionBase::getContextValue`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`key`: `any`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`defaultValue`?: `any`,<br>): `any`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L809)
 Get a value from the `AsyncLocalStorage` context.
 
  [AsyncLocalStorage](https://nodejs.org/docs/latest-v16.x/api/async_context.html)
@@ -1766,7 +1766,7 @@ Get a value from the `AsyncLocalStorage` context.
 
 <br>
 
-### **<a name="method-getDefaultFieldValue"></a>method `ConnectionBase::getDefaultFieldValue`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`type`: [Type](./Type),<br>&nbsp;&nbsp;&nbsp;&nbsp;`context`: `DefaultValueContext`,<br>): `any`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L3746)
+### **<a name="method-getDefaultFieldValue"></a>method `ConnectionBase::getDefaultFieldValue`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`type`: [Type](./Type),<br>&nbsp;&nbsp;&nbsp;&nbsp;`context`: `DefaultValueContext`,<br>): `any`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L3744)
 Translate the `defaultValue` as provided by each models field's
  into a `DEFAULT` value for the underlying database.
 
@@ -1797,7 +1797,7 @@ Translate the `defaultValue` as provided by each models field's
 
 <br>
 
-### **<a name="method-getDefaultOrder"></a>method `ConnectionBase::getDefaultOrder`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`Model`: class [Model](./Model),<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`: `object`,<br>): `Array<string>`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L404)
+### **<a name="method-getDefaultOrder"></a>method `ConnectionBase::getDefaultOrder`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`Model`: class [Model](./Model),<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`: `object`,<br>): `Map<string, { value: Field | Literal | string; direction?: '+' | '-'; ... }>`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L402)
 Get the default order for selecting rows
  from the database. The connection
  driver itself might specify a default order for
@@ -1816,17 +1816,15 @@ Get the default order for selecting rows
 
        Operation specific options (i.e. options for a "select" call)
 
- **Return value**: `Array<string>`
+ **Return value**: `Map<string, { value: Field | Literal | string; direction?: '+' | '-'; ... }>`
 
-   An array of fully qualified field names for this model should
-   be returned by this method. An empty array, `null`, or `undefined`
-   are also valid return values (in which case no order will be
-   applied to the given operation).
+   Return the field-set for the default ordering to apply to the operation taking place.
+   This `Map` should have the same format as is returned by [ModelScope.margeFields](./ModelScope#method-margeFields).
 
 
 <br>
 
-### **<a name="method-getField"></a>method `ConnectionBase::getField`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`fieldName`: `string`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`modelName`?: `string`,<br>): [Field](./Field)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L1016)
+### **<a name="method-getField"></a>method `ConnectionBase::getField`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`fieldName`: `string`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`modelName`?: `string`,<br>): [Field](./Field)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L1014)
 Get a field by its fully qualified name,
  or by a fieldName + a modelName.
 
@@ -1885,7 +1883,7 @@ This method is an internal method that parses
 
 <br>
 
-### **<a name="method-getModel"></a>method `ConnectionBase::getModel`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`modelName`: `string`,<br>): class [Model](./Model)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L994)
+### **<a name="method-getModel"></a>method `ConnectionBase::getModel`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`modelName`: `string`,<br>): class [Model](./Model)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L992)
 Retrieve a single model by its name.
  The model must be registered with this
  connection to be found.
@@ -1911,7 +1909,7 @@ Retrieve a single model by its name.
 
 <br>
 
-### **<a name="method-getModels"></a>method `ConnectionBase::getModels`(): `object`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L971)
+### **<a name="method-getModels"></a>method `ConnectionBase::getModels`(): `object`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L969)
 Get all models known to this connection.
  Models are returned as a raw `Object`, and
  so can be destructured. The keys of the returned
@@ -1930,7 +1928,7 @@ Get all models known to this connection.
 
 <br>
 
-### **<a name="method-getOptions"></a>method `ConnectionBase::getOptions`(): `object`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L538)
+### **<a name="method-getOptions"></a>method `ConnectionBase::getOptions`(): `object`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L536)
 Get the options for this connection.
 
  These will be the options provided to
@@ -1945,7 +1943,7 @@ Get the options for this connection.
 
 <br>
 
-### **<a name="method-getQueryEngineClass"></a>method `ConnectionBase::getQueryEngineClass`(): class [QueryEngine](./QueryEngine)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L1040)
+### **<a name="method-getQueryEngineClass"></a>method `ConnectionBase::getQueryEngineClass`(): class [QueryEngine](./QueryEngine)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L1038)
 Return the [QueryEngine](./QueryEngine) class used
  for this connection, all its models, and all
  query operations. By default this is just the
@@ -1963,7 +1961,7 @@ Return the [QueryEngine](./QueryEngine) class used
 
 <br>
 
-### **<a name="method-getQueryGenerator"></a>method `ConnectionBase::getQueryGenerator`(): [QueryGenerator](./QueryGeneratorBase) | `null`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L1058)
+### **<a name="method-getQueryGenerator"></a>method `ConnectionBase::getQueryGenerator`(): [QueryGenerator](./QueryGeneratorBase) | `null`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L1056)
 Get the [QueryGenerator](./QueryGeneratorBase) instance
  for this connection, if it has one.
 
@@ -1982,7 +1980,7 @@ Get the [QueryGenerator](./QueryGeneratorBase) instance
 
 <br>
 
-### **<a name="method-insert"></a>method `ConnectionBase::insert`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`Model`: class [Model](./Model),<br>&nbsp;&nbsp;&nbsp;&nbsp;`models`: `Array<Model | object>` | `object` | [Model](./Model),<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `Promise<Array<Model>` | `Model>`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L3129)
+### **<a name="method-insert"></a>method `ConnectionBase::insert`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`Model`: class [Model](./Model),<br>&nbsp;&nbsp;&nbsp;&nbsp;`models`: `Array<Model | object>` | `object` | [Model](./Model),<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `Promise<Array<Model>` | `Model>`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L3127)
 Insert the specified models into the specified
  table/bucket (based on the provided `Model`).
 
@@ -2058,7 +2056,7 @@ Insert the specified models into the specified
 
 <br>
 
-### **<a name="method-isLimitSupportedInContext"></a>method `ConnectionBase::isLimitSupportedInContext`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`: `object`,<br>): `boolean`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L417)
+### **<a name="method-isLimitSupportedInContext"></a>method `ConnectionBase::isLimitSupportedInContext`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`: `object`,<br>): `boolean`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L415)
 This method is called (and often provided)
  by the underlying database driver to see
  if a `LIMIT` clause is allowed to appear in
@@ -2074,7 +2072,7 @@ This method is called (and often provided)
 
 <br>
 
-### **<a name="method-isOrderSupportedInContext"></a>method `ConnectionBase::isOrderSupportedInContext`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`: `object`,<br>): `boolean`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L431)
+### **<a name="method-isOrderSupportedInContext"></a>method `ConnectionBase::isOrderSupportedInContext`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`: `object`,<br>): `boolean`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L429)
 This method is called (and often provided)
  by the underlying database driver to see
  if an `ORDER BY` clause is allowed to appear in
@@ -2090,7 +2088,7 @@ This method is called (and often provided)
 
 <br>
 
-### **<a name="method-isStarted"></a>method `ConnectionBase::isStarted`(): `boolean`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L547)
+### **<a name="method-isStarted"></a>method `ConnectionBase::isStarted`(): `boolean`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L545)
 Check to see if `start` has already been called
  on this connection. This is used to know if a
  connection is "active" or not.
@@ -2100,7 +2098,7 @@ Check to see if `start` has already been called
 
 <br>
 
-### **<a name="method-literalToString"></a>method `ConnectionBase::literalToString`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`literal`: [LiteralBase](./LiteralBase),<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L1543)
+### **<a name="method-literalToString"></a>method `ConnectionBase::literalToString`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`literal`: [LiteralBase](./LiteralBase),<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L1541)
 Convert the provided Literal to a string
  for the underlying database driver. The conversion
  will be database specific. The database driver connection
@@ -2137,7 +2135,7 @@ Convert the provided Literal to a string
 
 <br>
 
-### **<a name="method-max"></a>method `ConnectionBase::max`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`query`: [QueryEngine](./QueryEngine),<br>&nbsp;&nbsp;&nbsp;&nbsp;`field`: [Field](./Field) | `string`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `Promise<number>`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L3530)
+### **<a name="method-max"></a>method `ConnectionBase::max`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`query`: [QueryEngine](./QueryEngine),<br>&nbsp;&nbsp;&nbsp;&nbsp;`field`: [Field](./Field) | `string`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `Promise<number>`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L3528)
 Get the maximum value for a column, spanning all matching rows.
 
  This will return the maximum of all values in a column,
@@ -2164,7 +2162,7 @@ Get the maximum value for a column, spanning all matching rows.
 
 <br>
 
-### **<a name="method-min"></a>method `ConnectionBase::min`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`query`: [QueryEngine](./QueryEngine),<br>&nbsp;&nbsp;&nbsp;&nbsp;`field`: [Field](./Field) | `string`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `Promise<number>`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L3507)
+### **<a name="method-min"></a>method `ConnectionBase::min`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`query`: [QueryEngine](./QueryEngine),<br>&nbsp;&nbsp;&nbsp;&nbsp;`field`: [Field](./Field) | `string`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `Promise<number>`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L3505)
 Get the minimum value for a column, spanning all matching rows.
 
  This will return the minimum of all values in a column,
@@ -2191,7 +2189,7 @@ Get the minimum value for a column, spanning all matching rows.
 
 <br>
 
-### **<a name="method-parseQualifiedName"></a>method `ConnectionBase::parseQualifiedName`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`fieldName`: `string`,<br>): `object`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L954)
+### **<a name="method-parseQualifiedName"></a>method `ConnectionBase::parseQualifiedName`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`fieldName`: `string`,<br>): `object`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L952)
 This is simply a convenience method that
  calls [ModelUtils.parseQualifiedName](./ModelUtils#function-parseQualifiedName).
 
@@ -2211,7 +2209,7 @@ This is simply a convenience method that
 
 <br>
 
-### **<a name="method-pluck"></a>method `ConnectionBase::pluck`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`query`: [QueryEngine](./QueryEngine),<br>&nbsp;&nbsp;&nbsp;&nbsp;`fields`: [Field](./Field) | `string` | `Array<Field>` | `Array<string>`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `Array<any>` | `Array<Array<any>>` | `Array<object>`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L3605)
+### **<a name="method-pluck"></a>method `ConnectionBase::pluck`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`query`: [QueryEngine](./QueryEngine),<br>&nbsp;&nbsp;&nbsp;&nbsp;`fields`: [Field](./Field) | `string` | `Array<Field>` | `Array<string>`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `Array<any>` | `Array<Array<any>>` | `Array<object>`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L3603)
 Pluck only specific columns/fields from the
  underlying database, using the provided `query`.
 
@@ -2267,7 +2265,7 @@ Pluck only specific columns/fields from the
 
 <br>
 
-### **<a name="method-prepareAllModelsAndSubModelsForOperation"></a>method `ConnectionBase::prepareAllModelsAndSubModelsForOperation`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`Model`: class [Model](./Model),<br>&nbsp;&nbsp;&nbsp;&nbsp;`models`: `object` | [Model](./Model) | `Array<Model | object>`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `Map<string, Set<Model>>`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L2252)
+### **<a name="method-prepareAllModelsAndSubModelsForOperation"></a>method `ConnectionBase::prepareAllModelsAndSubModelsForOperation`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`Model`: class [Model](./Model),<br>&nbsp;&nbsp;&nbsp;&nbsp;`models`: `object` | [Model](./Model) | `Array<Model | object>`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `Map<string, Set<Model>>`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L2250)
 Recursively prepare all models for a persisting operation
  while also splitting each model out into its own separate
  list, and finally sorting the models based on insertion order.
@@ -2326,7 +2324,7 @@ Recursively prepare all models for a persisting operation
 
 <br>
 
-### **<a name="method-prepareAllModelsForOperation"></a>method `ConnectionBase::prepareAllModelsForOperation`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`Model`: class [Model](./Model),<br>&nbsp;&nbsp;&nbsp;&nbsp;`models`: `object` | [Model](./Model) | `Array<Model | object>`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`: `object`,<br>): `PreparedModels`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L2039)
+### **<a name="method-prepareAllModelsForOperation"></a>method `ConnectionBase::prepareAllModelsForOperation`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`Model`: class [Model](./Model),<br>&nbsp;&nbsp;&nbsp;&nbsp;`models`: `object` | [Model](./Model) | `Array<Model | object>`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`: `object`,<br>): `PreparedModels`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L2037)
 This method will prepare all provided models for
  an `insert`, `upsert`, or `update` operation.
 
@@ -2367,7 +2365,7 @@ This method will prepare all provided models for
 
 <br>
 
-### **<a name="method-query"></a>method `ConnectionBase::query`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`sql`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`,<br>): `database specific`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L3669)
+### **<a name="method-query"></a>method `ConnectionBase::query`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`sql`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`,<br>): `database specific`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L3667)
 "raw" database/driver specific query interface.
 
  For SQL based databases, this would send a direct
@@ -2400,7 +2398,7 @@ This method will prepare all provided models for
 
 <br>
 
-### **<a name="method-registerModel"></a>method `ConnectionBase::registerModel`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`Model`: class [Model](./Model),<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): class [Model](./Model)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L733)
+### **<a name="method-registerModel"></a>method `ConnectionBase::registerModel`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`Model`: class [Model](./Model),<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): class [Model](./Model)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L731)
 Register the provided model class.
 
  This will register the provided model class with this
@@ -2439,7 +2437,7 @@ Register the provided model class.
 
 <br>
 
-### **<a name="method-registerModels"></a>method `ConnectionBase::registerModels`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`models`: Array<class [Model](./Model)> | { [key: string]: class [Model](./Model) },<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): { [key: string]: class [Model](./Model) }** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L773)
+### **<a name="method-registerModels"></a>method `ConnectionBase::registerModels`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`models`: Array<class [Model](./Model)> | { [key: string]: class [Model](./Model) },<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): { [key: string]: class [Model](./Model) }** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L771)
 Register multiple models at the same time.
 
  This will register the provided models with this
@@ -2479,7 +2477,7 @@ Register multiple models at the same time.
 
 <br>
 
-### **<a name="method-runSaveHooks"></a>method `ConnectionBase::runSaveHooks`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`Model`: class [Model](./Model),<br>&nbsp;&nbsp;&nbsp;&nbsp;`models`: Array<[Model](./Model)>,<br>&nbsp;&nbsp;&nbsp;&nbsp;`operationHookName`: ``'onBeforeCreate'`` | ``'onBeforeUpdate'`` | ``'onAfterCreate'`` | ``'onAfterUpdate'``,<br>&nbsp;&nbsp;&nbsp;&nbsp;`saveHookName`: ``'onBeforeSave'`` | ``'onAfterSave'``,<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`: `object`,<br>): `Promise<Array<any>>`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L2644)
+### **<a name="method-runSaveHooks"></a>method `ConnectionBase::runSaveHooks`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`Model`: class [Model](./Model),<br>&nbsp;&nbsp;&nbsp;&nbsp;`models`: Array<[Model](./Model)>,<br>&nbsp;&nbsp;&nbsp;&nbsp;`operationHookName`: ``'onBeforeCreate'`` | ``'onBeforeUpdate'`` | ``'onAfterCreate'`` | ``'onAfterUpdate'``,<br>&nbsp;&nbsp;&nbsp;&nbsp;`saveHookName`: ``'onBeforeSave'`` | ``'onAfterSave'``,<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`: `object`,<br>): `Promise<Array<any>>`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L2642)
 Run model hooks by name.
 
  This method will run the hooks for a model instance.
@@ -2538,7 +2536,7 @@ Run model hooks by name.
 
 <br>
 
-### **<a name="method-select"></a>method `ConnectionBase::select`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`query`: [QueryEngine](./QueryEngine),<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `AsyncGenerator<Model>`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L3397)
+### **<a name="method-select"></a>method `ConnectionBase::select`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`query`: [QueryEngine](./QueryEngine),<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `AsyncGenerator<Model>`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L3395)
 Select data from the underlying database.
 
  To select data from the database you will use this method,
@@ -2579,7 +2577,7 @@ Select data from the underlying database.
 
 <br>
 
-### **<a name="method-setContextValue"></a>method `ConnectionBase::setContextValue`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`key`: `any`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`value`: `any`,<br>): `any`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L835)
+### **<a name="method-setContextValue"></a>method `ConnectionBase::setContextValue`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`key`: `any`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`value`: `any`,<br>): `any`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L833)
 Set a value onto the `AsyncLocalStorage` context.
 
  [AsyncLocalStorage](https://nodejs.org/docs/latest-v16.x/api/async_context.html)
@@ -2606,7 +2604,7 @@ Set a value onto the `AsyncLocalStorage` context.
 
 <br>
 
-### **<a name="method-setPersisted"></a>method `ConnectionBase::setPersisted`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`models`: `Array<Model>` | [PreparedModels](./ConnectionBase#method-prepareAllModelsForOperation),<br>&nbsp;&nbsp;&nbsp;&nbsp;`value`,<br>): `undefined`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L2550)
+### **<a name="method-setPersisted"></a>method `ConnectionBase::setPersisted`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`models`: `Array<Model>` | [PreparedModels](./ConnectionBase#method-prepareAllModelsForOperation),<br>&nbsp;&nbsp;&nbsp;&nbsp;`value`,<br>): `undefined`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L2548)
 Mark all models provided as "persisted".
 
  Every Mythix ORM model instance has a non-enumerable property `_persisted`.
@@ -2634,7 +2632,7 @@ Mark all models provided as "persisted".
 
 <br>
 
-### **<a name="method-setQueryGenerator"></a>method `ConnectionBase::setQueryGenerator`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`queryGenerator`: [QueryGenerator](./QueryGeneratorBase) | `null`,<br>): `undefined`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L1085)
+### **<a name="method-setQueryGenerator"></a>method `ConnectionBase::setQueryGenerator`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`queryGenerator`: [QueryGenerator](./QueryGeneratorBase) | `null`,<br>): `undefined`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L1083)
 Set the [QueryGenerator](./QueryGeneratorBase) instance for this
  connection. This is rarely used as the [QueryGenerator](./QueryGeneratorBase)
  is often supplied as connection options when creating
@@ -2656,7 +2654,7 @@ Set the [QueryGenerator](./QueryGeneratorBase) instance for this
 
 <br>
 
-### **<a name="method-splitModelAndSubModels"></a>method `ConnectionBase::splitModelAndSubModels`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`Model`: class [Model](./Model),<br>&nbsp;&nbsp;&nbsp;&nbsp;`primaryModel`: [Model](./Model),<br>&nbsp;&nbsp;&nbsp;&nbsp;`_relationMap`?: `Map<string, Set<Model>>`,<br>): `Map<string, Set<Model>>`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L2144)
+### **<a name="method-splitModelAndSubModels"></a>method `ConnectionBase::splitModelAndSubModels`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`Model`: class [Model](./Model),<br>&nbsp;&nbsp;&nbsp;&nbsp;`primaryModel`: [Model](./Model),<br>&nbsp;&nbsp;&nbsp;&nbsp;`_relationMap`?: `Map<string, Set<Model>>`,<br>): `Map<string, Set<Model>>`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L2142)
 Recursively walk all provided models and split models into a map
  of model name and model instances.
 
@@ -2732,7 +2730,7 @@ An `Object.assign` type of operation... with a twist.
 
 <br>
 
-### **<a name="method-start"></a>method `ConnectionBase::start`(): `Promise<void>`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L2576)
+### **<a name="method-start"></a>method `ConnectionBase::start`(): `Promise<void>`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L2574)
 Start this connection.
 
  The default implementation will throw an exception.
@@ -2849,7 +2847,7 @@ Create the literal specified by name.
 
 <br>
 
-### **<a name="method-stop"></a>method `ConnectionBase::stop`(): `Promise<void>`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L2589)
+### **<a name="method-stop"></a>method `ConnectionBase::stop`(): `Promise<void>`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L2587)
 Stop (shutdown) this connection.
 
  The default implementation will throw an exception.
@@ -2863,7 +2861,7 @@ Stop (shutdown) this connection.
 
 <br>
 
-### **<a name="method-sum"></a>method `ConnectionBase::sum`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`query`: [QueryEngine](./QueryEngine),<br>&nbsp;&nbsp;&nbsp;&nbsp;`field`: [Field](./Field) | `string`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `Promise<number>`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L3553)
+### **<a name="method-sum"></a>method `ConnectionBase::sum`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`query`: [QueryEngine](./QueryEngine),<br>&nbsp;&nbsp;&nbsp;&nbsp;`field`: [Field](./Field) | `string`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `Promise<number>`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L3551)
 Get the sum of all values for a column, spanning all matching rows.
 
  This will return the sum of all values in a column,
@@ -2890,7 +2888,7 @@ Get the sum of all values for a column, spanning all matching rows.
 
 <br>
 
-### **<a name="method-toQueryEngine"></a>method `ConnectionBase::toQueryEngine`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`value`: `any`,<br>): [QueryEngine](./QueryEngine) | `undefined`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L575)
+### **<a name="method-toQueryEngine"></a>method `ConnectionBase::toQueryEngine`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`value`: `any`,<br>): [QueryEngine](./QueryEngine) | `undefined`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L573)
 This will take something that can
  be turned into a query and turn it
  into a query.
@@ -2920,7 +2918,7 @@ This will take something that can
 
 <br>
 
-### **<a name="method-transaction"></a>method `ConnectionBase::transaction`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`callback`: (connection: [Connection](./ConnectionBase)) => any,<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `Promise<any>`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L3718)
+### **<a name="method-transaction"></a>method `ConnectionBase::transaction`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`callback`: (connection: [Connection](./ConnectionBase)) => any,<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `Promise<any>`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L3716)
 Initiate a transaction (or snapshot/sub-transaction)
  if the database driver supports transactions.
 
@@ -2972,7 +2970,7 @@ Initiate a transaction (or snapshot/sub-transaction)
 
 <br>
 
-### **<a name="method-truncate"></a>method `ConnectionBase::truncate`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`Model`: class [Model](./Model),<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `Promise<void>`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L3641)
+### **<a name="method-truncate"></a>method `ConnectionBase::truncate`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`Model`: class [Model](./Model),<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `Promise<void>`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L3639)
 Truncate (erase/clear) the entire table/bucket defined
  by the provided `Model`. All rows/objects from the underlying
  table/bucket will be destroyed, leaving you with an empty
@@ -2993,7 +2991,7 @@ Truncate (erase/clear) the entire table/bucket defined
 
 <br>
 
-### **<a name="method-typeToString"></a>method `ConnectionBase::typeToString`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`type`: [Type](./Type),<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L1866)
+### **<a name="method-typeToString"></a>method `ConnectionBase::typeToString`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`type`: [Type](./Type),<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L1864)
 Convert any field type to the type needed for the underlying
  database driver. Only built-in Mythix ORM fields are supported.
  If a custom field type that is not supported is provided then
@@ -3018,7 +3016,7 @@ Convert any field type to the type needed for the underlying
 
 <br>
 
-### **<a name="method-update"></a>method `ConnectionBase::update`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`Model`: class [Model](./Model),<br>&nbsp;&nbsp;&nbsp;&nbsp;`models`: `Array<Model | object>` | `object` | [Model](./Model),<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `Promise<Array<Model>` | `Model>`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L3213)
+### **<a name="method-update"></a>method `ConnectionBase::update`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`Model`: class [Model](./Model),<br>&nbsp;&nbsp;&nbsp;&nbsp;`models`: `Array<Model | object>` | `object` | [Model](./Model),<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `Promise<Array<Model>` | `Model>`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L3211)
 Update the specified models in the database.
 
  Many databases don't have good (or even decent) support
@@ -3064,7 +3062,7 @@ Update the specified models in the database.
 
 <br>
 
-### **<a name="method-updateAll"></a>method `ConnectionBase::updateAll`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`query`: [QueryEngine](./QueryEngine),<br>&nbsp;&nbsp;&nbsp;&nbsp;`attributes`: `object` | `Model`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `Promise<any>`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L3261)
+### **<a name="method-updateAll"></a>method `ConnectionBase::updateAll`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`query`: [QueryEngine](./QueryEngine),<br>&nbsp;&nbsp;&nbsp;&nbsp;`attributes`: `object` | `Model`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `Promise<any>`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L3259)
 Update multiple models at the same time (bulk update).
 
  This will update multiple models at the same time
@@ -3114,7 +3112,7 @@ Update multiple models at the same time (bulk update).
 
 <br>
 
-### **<a name="method-upsert"></a>method `ConnectionBase::upsert`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`Model`: class [Model](./Model),<br>&nbsp;&nbsp;&nbsp;&nbsp;`models`: `Array<Model | object>` | `object` | [Model](./Model),<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `Promise<Array<Model>` | `Model>`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L3171)
+### **<a name="method-upsert"></a>method `ConnectionBase::upsert`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`Model`: class [Model](./Model),<br>&nbsp;&nbsp;&nbsp;&nbsp;`models`: `Array<Model | object>` | `object` | [Model](./Model),<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `Promise<Array<Model>` | `Model>`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/connection-base.js#L3169)
 Insert or update (upsert) models into the database.
 
  This method is only supported by some databases. Database
