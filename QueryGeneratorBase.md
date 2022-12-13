@@ -34,7 +34,7 @@ The base query generator class.
   * Some database drivers may not have a generator at all. Though
    database drivers commonly do have a database statement generator,
    a connection isn't required to have one.
-### **<a name="method-_averageLiteralToString"></a>method `QueryGeneratorBase::_averageLiteralToString`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`literal`: [AverageLiteral](./AverageLiteral),<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/query-generator-base.js#L130)
+### **<a id="method-_averageLiteralToString"></a>method `QueryGeneratorBase::_averageLiteralToString`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`literal`: [AverageLiteral](./AverageLiteral),<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/query-generator-base.js#L130)
 Convert an [AverageLiteral](./AverageLiteral) into a
  string representation for the underlying database.
 
@@ -63,7 +63,7 @@ Convert an [AverageLiteral](./AverageLiteral) into a
 
 <br>
 
-### **<a name="method-_countLiteralToString"></a>method `QueryGeneratorBase::_countLiteralToString`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`literal`: [CountLiteral](./CountLiteral),<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/query-generator-base.js#L156)
+### **<a id="method-_countLiteralToString"></a>method `QueryGeneratorBase::_countLiteralToString`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`literal`: [CountLiteral](./CountLiteral),<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/query-generator-base.js#L156)
 Convert an [CountLiteral](./CountLiteral) into a
  string representation for the underlying database.
 
@@ -92,7 +92,7 @@ Convert an [CountLiteral](./CountLiteral) into a
 
 <br>
 
-### **<a name="method-_distinctLiteralToString"></a>method `QueryGeneratorBase::_distinctLiteralToString`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`literal`: [DistinctLiteral](./DistinctLiteral),<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/query-generator-base.js#L182)
+### **<a id="method-_distinctLiteralToString"></a>method `QueryGeneratorBase::_distinctLiteralToString`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`literal`: [DistinctLiteral](./DistinctLiteral),<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/query-generator-base.js#L182)
 Convert an [DistinctLiteral](./DistinctLiteral) into a
  string representation for the underlying database.
 
@@ -121,7 +121,7 @@ Convert an [DistinctLiteral](./DistinctLiteral) into a
 
 <br>
 
-### **<a name="method-_fieldLiteralToString"></a>method `QueryGeneratorBase::_fieldLiteralToString`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`literal`: [FieldLiteral](./FieldLiteral),<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/query-generator-base.js#L208)
+### **<a id="method-_fieldLiteralToString"></a>method `QueryGeneratorBase::_fieldLiteralToString`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`literal`: [FieldLiteral](./FieldLiteral),<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/query-generator-base.js#L208)
 Convert an [FieldLiteral](./FieldLiteral) into a
  string representation for the underlying database.
 
@@ -150,7 +150,7 @@ Convert an [FieldLiteral](./FieldLiteral) into a
 
 <br>
 
-### **<a name="method-_maxLiteralToString"></a>method `QueryGeneratorBase::_maxLiteralToString`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`literal`: [MaxLiteral](./MaxLiteral),<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/query-generator-base.js#L234)
+### **<a id="method-_maxLiteralToString"></a>method `QueryGeneratorBase::_maxLiteralToString`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`literal`: [MaxLiteral](./MaxLiteral),<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/query-generator-base.js#L234)
 Convert an [MaxLiteral](./MaxLiteral) into a
  string representation for the underlying database.
 
@@ -179,7 +179,7 @@ Convert an [MaxLiteral](./MaxLiteral) into a
 
 <br>
 
-### **<a name="method-_minLiteralToString"></a>method `QueryGeneratorBase::_minLiteralToString`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`literal`: [MinLiteral](./MinLiteral),<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/query-generator-base.js#L260)
+### **<a id="method-_minLiteralToString"></a>method `QueryGeneratorBase::_minLiteralToString`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`literal`: [MinLiteral](./MinLiteral),<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/query-generator-base.js#L260)
 Convert an [MinLiteral](./MinLiteral) into a
  string representation for the underlying database.
 
@@ -208,7 +208,7 @@ Convert an [MinLiteral](./MinLiteral) into a
 
 <br>
 
-### **<a name="method-_sumLiteralToString"></a>method `QueryGeneratorBase::_sumLiteralToString`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`literal`: [SumLiteral](./SumLiteral),<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/query-generator-base.js#L286)
+### **<a id="method-_sumLiteralToString"></a>method `QueryGeneratorBase::_sumLiteralToString`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`literal`: [SumLiteral](./SumLiteral),<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/query-generator-base.js#L286)
 Convert an [SumLiteral](./SumLiteral) into a
  string representation for the underlying database.
 
@@ -237,7 +237,7 @@ Convert an [SumLiteral](./SumLiteral) into a
 
 <br>
 
-### **<a name="method-constructor"></a>method `QueryGeneratorBase::constructor`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`connection`?: [Connection](./ConnectionBase),<br>): `QueryGeneratorBase`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/query-generator-base.js#L48)
+### **<a id="method-constructor"></a>method `QueryGeneratorBase::constructor`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`connection`?: [Connection](./ConnectionBase),<br>): `QueryGeneratorBase`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/query-generator-base.js#L48)
 Construct a new query generator.
 
  **Arguments**:
@@ -246,7 +246,7 @@ Construct a new query generator.
        The connection that this interface is for. Sometimes the connection
             isn't yet available when creating the query generator, so this argument
             is optional. When provided to a [Connection](./ConnectionBase), the connection
-            will call [QueryGenerator.setConnection](./QueryGeneratorBase#method-setConnection) with itself to set
+            will call [QueryGenerator.setConnection](./QueryGeneratorBase#user-content-method-setConnection) with itself to set
             the connection for the query generator.
 
  **Return value**: `QueryGeneratorBase`
@@ -254,33 +254,33 @@ Construct a new query generator.
 
 <br>
 
-### **<a name="method-escape"></a>method `QueryGeneratorBase::escape`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`args`,<br>)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/query-generator-base.js#L96)
-This call proxies to [Connection.escape](./ConnectionBase#method-escape).
+### **<a id="method-escape"></a>method `QueryGeneratorBase::escape`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`args`,<br>)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/query-generator-base.js#L96)
+This call proxies to [Connection.escape](./ConnectionBase#user-content-method-escape).
  Refer to the documentation of that method for more information.
 
  **Arguments**:
   * `args`
 
- **See also**: [Connection.escape](./ConnectionBase#method-escape)
+ **See also**: [Connection.escape](./ConnectionBase#user-content-method-escape)
 
 
 
 <br>
 
-### **<a name="method-escapeID"></a>method `QueryGeneratorBase::escapeID`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`args`,<br>)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/query-generator-base.js#L104)
-This call proxies to [Connection.escapeID](./ConnectionBase#method-escapeID).
+### **<a id="method-escapeID"></a>method `QueryGeneratorBase::escapeID`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`args`,<br>)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/query-generator-base.js#L104)
+This call proxies to [Connection.escapeID](./ConnectionBase#user-content-method-escapeID).
  Refer to the documentation of that method for more information.
 
  **Arguments**:
   * `args`
 
- **See also**: [Connection.escapeID](./ConnectionBase#method-escapeID)
+ **See also**: [Connection.escapeID](./ConnectionBase#user-content-method-escapeID)
 
 
 
 <br>
 
-### **<a name="method-getConnection"></a>method `QueryGeneratorBase::getConnection`(): [Connection](./ConnectionBase)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/query-generator-base.js#L66)
+### **<a id="method-getConnection"></a>method `QueryGeneratorBase::getConnection`(): [Connection](./ConnectionBase)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/query-generator-base.js#L66)
 Get the [Connection](./ConnectionBase) bound to this
  query generator.
 
@@ -293,7 +293,7 @@ Get the [Connection](./ConnectionBase) bound to this
 
 <br>
 
-### **<a name="method-getFieldDefaultValue"></a>method `QueryGeneratorBase::getFieldDefaultValue`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`field`: [Field](./Field),<br>&nbsp;&nbsp;&nbsp;&nbsp;`fieldName`: `string`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `any`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/query-generator-base.js#L340)
+### **<a id="method-getFieldDefaultValue"></a>method `QueryGeneratorBase::getFieldDefaultValue`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`field`: [Field](./Field),<br>&nbsp;&nbsp;&nbsp;&nbsp;`fieldName`: `string`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `any`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/query-generator-base.js#L340)
 Get the "default value" for the given field
  for the underlying database. This is used
  primarily for "CREATE TABLE" statements.
@@ -328,7 +328,7 @@ Get the "default value" for the given field
 
 <br>
 
-### **<a name="method-setConnection"></a>method `QueryGeneratorBase::setConnection`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`connection`: [Connection](./ConnectionBase),<br>): [QueryGenerator](./QueryGeneratorBase)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/query-generator-base.js#L79)
+### **<a id="method-setConnection"></a>method `QueryGeneratorBase::setConnection`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`connection`: [Connection](./ConnectionBase),<br>): [QueryGenerator](./QueryGeneratorBase)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/query-generator-base.js#L79)
 Set the [Connection](./ConnectionBase) bound to this
  query generator.
 
@@ -344,21 +344,21 @@ Set the [Connection](./ConnectionBase) bound to this
 
 <br>
 
-### **<a name="method-stackAssign"></a>method `QueryGeneratorBase::stackAssign`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`obj`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`args`,<br>)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/query-generator-base.js#L88)
-This call proxies to [Connection.stackAssign](./ConnectionBase#method-stackAssign).
+### **<a id="method-stackAssign"></a>method `QueryGeneratorBase::stackAssign`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`obj`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`args`,<br>)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/query-generator-base.js#L88)
+This call proxies to [Connection.stackAssign](./ConnectionBase#user-content-method-stackAssign).
  Refer to the documentation of that method for more information.
 
  **Arguments**:
   * `obj`
   * `args`
 
- **See also**: [Connection.stackAssign](./ConnectionBase#method-stackAssign)
+ **See also**: [Connection.stackAssign](./ConnectionBase#user-content-method-stackAssign)
 
 
 
 <br>
 
-### **<a name="method-toConnectionString"></a>method `QueryGeneratorBase::toConnectionString`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`queryEngine`: [QueryEngine](./QueryEngine),<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/query-generator-base.js#L309)
+### **<a id="method-toConnectionString"></a>method `QueryGeneratorBase::toConnectionString`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`queryEngine`: [QueryEngine](./QueryEngine),<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/query-generator-base.js#L309)
 Take a [QueryEngine](./QueryEngine) instance and
  convert it into a query. For SQL type databases
  this would turn a [QueryEngine](./QueryEngine) into a

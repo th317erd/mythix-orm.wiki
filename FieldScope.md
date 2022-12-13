@@ -18,7 +18,7 @@
 
 **See also**: [QueryEngineBase](./QueryEngineBase), [QueryEngine](./QueryEngine), [ModelScope](./ModelScope)
 
-### **<a name="method-_fetchOperatorValue"></a>method `FieldScope::_fetchOperatorValue`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`value`: `any`,<br>): `any`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/field-scope.js#L134)
+### **<a id="method-_fetchOperatorValue"></a>method `FieldScope::_fetchOperatorValue`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`value`: `any`,<br>): `any`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/field-scope.js#L134)
 This method assists in conversion of provided values to conditions.
 
  For example, if you provide a conditional operator (i.e. `EQ`) with
@@ -52,7 +52,7 @@ This method assists in conversion of provided values to conditions.
 
 <br>
 
-### **<a name="method-EQ"></a>method `FieldScope::EQ`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`value`: `any`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): [ModelScope](./ModelScope)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/field-scope.js#L221)
+### **<a id="method-EQ"></a>method `FieldScope::EQ`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`value`: `any`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): [ModelScope](./ModelScope)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/field-scope.js#L221)
 "equals" condition.
 
  This will check equality with the value(s) provided.
@@ -118,7 +118,7 @@ This method assists in conversion of provided values to conditions.
 
 <br>
 
-### **<a name="method-GT"></a>method `FieldScope::GT`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`value`: `any`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): [ModelScope](./ModelScope)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/field-scope.js#L324)
+### **<a id="method-GT"></a>method `FieldScope::GT`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`value`: `any`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): [ModelScope](./ModelScope)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/field-scope.js#L324)
 "greater than" condition.
 
  This will check if values in the database are greater than the value provided.
@@ -159,7 +159,7 @@ This method assists in conversion of provided values to conditions.
 
 <br>
 
-### **<a name="method-GTE"></a>method `FieldScope::GTE`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`value`: `any`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): [ModelScope](./ModelScope)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/field-scope.js#L363)
+### **<a id="method-GTE"></a>method `FieldScope::GTE`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`value`: `any`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): [ModelScope](./ModelScope)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/field-scope.js#L363)
 "greater than or equals to" condition.
 
  This will check if values in the database are greater than or equal to the value provided.
@@ -200,7 +200,7 @@ This method assists in conversion of provided values to conditions.
 
 <br>
 
-### **<a name="method-LIKE"></a>method `FieldScope::LIKE`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`value`: `any`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): [ModelScope](./ModelScope)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/field-scope.js#L479)
+### **<a id="method-LIKE"></a>method `FieldScope::LIKE`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`value`: `any`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): [ModelScope](./ModelScope)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/field-scope.js#L479)
 A "like" wildcard condition.
 
  This will check if values in the database are "like" the value provided, using wildcards and pattern matching.
@@ -242,7 +242,7 @@ A "like" wildcard condition.
 
 <br>
 
-### **<a name="method-LT"></a>method `FieldScope::LT`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`value`: `any`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): [ModelScope](./ModelScope)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/field-scope.js#L402)
+### **<a id="method-LT"></a>method `FieldScope::LT`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`value`: `any`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): [ModelScope](./ModelScope)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/field-scope.js#L402)
 "less than" condition.
 
  This will check if values in the database are less than the value provided.
@@ -283,7 +283,7 @@ A "like" wildcard condition.
 
 <br>
 
-### **<a name="method-LTE"></a>method `FieldScope::LTE`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`value`: `any`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): [ModelScope](./ModelScope)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/field-scope.js#L441)
+### **<a id="method-LTE"></a>method `FieldScope::LTE`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`value`: `any`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): [ModelScope](./ModelScope)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/field-scope.js#L441)
 "less than or equals to" condition.
 
  This will check if values in the database are less than or equal to the value provided.
@@ -324,7 +324,7 @@ A "like" wildcard condition.
 
 <br>
 
-### **<a name="method-NEQ"></a>method `FieldScope::NEQ`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`value`: `any`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): [ModelScope](./ModelScope)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/field-scope.js#L285)
+### **<a id="method-NEQ"></a>method `FieldScope::NEQ`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`value`: `any`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): [ModelScope](./ModelScope)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/field-scope.js#L285)
 "not equals" condition.
 
  This will check inverse (not) equality with the value(s) provided.
@@ -390,7 +390,7 @@ A "like" wildcard condition.
 
 <br>
 
-### **<a name="method-NOT"></a>method `FieldScope::NOT`()** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/field-scope.js#L102)
+### **<a id="method-NOT"></a>method `FieldScope::NOT`()** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/field-scope.js#L102)
 Invert the logic of the following operator.
 
  This method does not need to be called.
@@ -414,7 +414,7 @@ Invert the logic of the following operator.
 
 <br>
 
-### **<a name="method-NOT_LIKE"></a>method `FieldScope::NOT_LIKE`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`value`: `any`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): [ModelScope](./ModelScope)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/field-scope.js#L518)
+### **<a id="method-NOT_LIKE"></a>method `FieldScope::NOT_LIKE`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`value`: `any`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): [ModelScope](./ModelScope)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/field-scope.js#L518)
 A "not like" wildcard condition.
 
  This will check if values in the database are "not like" the value provided, using wildcards and pattern matching.

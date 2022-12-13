@@ -37,7 +37,7 @@
 
 <br>
 
-### **<a name="method-castToType"></a>method `IntegerType::castToType`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`context`: [CastToTypeContext](./Type#method-castToType),<br>): `number` | `null` | `undefined`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/integer-type.js#L97)
+### **<a id="method-castToType"></a>method `IntegerType::castToType`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`context`: [CastToTypeContext](./Type#user-content-method-castToType),<br>): `number` | `null` | `undefined`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/integer-type.js#L97)
 Cast provided value to underlying type.
 
  This will cast the incoming value to the
@@ -45,11 +45,11 @@ Cast provided value to underlying type.
  primitive. A `null` or `undefined`
  value will simply be returned.
 
- See [Type.castToType](./Type#method-castToType) for a more
+ See [Type.castToType](./Type#user-content-method-castToType) for a more
  detailed description.
 
  **Arguments**:
-  * `context`: [CastToTypeContext](./Type#method-castToType)
+  * `context`: [CastToTypeContext](./Type#user-content-method-castToType)
 
  **Return value**: `number` | `null` | `undefined`
 
@@ -60,7 +60,7 @@ Cast provided value to underlying type.
 
 <br>
 
-### **<a name="method-constructor"></a>method `IntegerType::constructor`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`length`?: `number`,<br>): `IntegerType`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/integer-type.js#L74)
+### **<a id="method-constructor"></a>method `IntegerType::constructor`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`length`?: `number`,<br>): `IntegerType`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/integer-type.js#L74)
 Construct a new `BIGINT` type.
 
  The `length` argument--as on all
@@ -82,7 +82,7 @@ Construct a new `BIGINT` type.
 
 <br>
 
-### **<a name="method-isValidValue"></a>method `IntegerType::isValidValue`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`value`: `any`,<br>): `boolean`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/integer-type.js#L120)
+### **<a id="method-isValidValue"></a>method `IntegerType::isValidValue`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`value`: `any`,<br>): `boolean`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/integer-type.js#L120)
 Check if the provided value is valid.
 
  This will check if the provided value is
@@ -100,10 +100,10 @@ Check if the provided value is valid.
 
 <br>
 
-### **<a name="method-static-getDisplayName"></a>static method `IntegerType::getDisplayName`(): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/integer-type.js#L54)
+### **<a id="method-static-getDisplayName"></a>static method `IntegerType::getDisplayName`(): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/integer-type.js#L54)
 Get the "display" name for this type.
 
- This method is called from [Model.toString](./Model#method-toString)
+ This method is called from [Model.toString](./Model#user-content-method-toString)
  when stringifying the model for representation.
 
  **Notes**:
@@ -117,7 +117,7 @@ Get the "display" name for this type.
 
 <br>
 
-### **<a name="method-toString"></a>method `IntegerType::toString`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`connection`?: [Connection](./ConnectionBase),<br>): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/integer-type.js#L143)
+### **<a id="method-toString"></a>method `IntegerType::toString`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`connection`?: [Connection](./ConnectionBase),<br>): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/integer-type.js#L143)
 Stringify the type itself.
 
  If a `connection` argument is provided, then this
@@ -131,7 +131,7 @@ Stringify the type itself.
   * `connection`?: [Connection](./ConnectionBase)
 
        An optional connection. If provided, send this
-            type through [Type.toConnectionType](./Type#method-toConnectionType)
+            type through [Type.toConnectionType](./Type#user-content-method-toConnectionType)
             to have the connection itself generate the underlying
             type for the database. If `connection` is not provided,
             then this will simply return a "standard" generic matching

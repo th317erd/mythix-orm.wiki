@@ -36,12 +36,12 @@ A field type that serializes and deserializes raw objects.
 
 **See also**: [Type](./Type)
 
-### **<a name="method-castToType"></a>method `SerializedType::castToType`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`context`: [CastToTypeContext](./Type#method-castToType),<br>): `any` | `null` | `undefined`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/serialized-type.js#L188)
+### **<a id="method-castToType"></a>method `SerializedType::castToType`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`context`: [CastToTypeContext](./Type#user-content-method-castToType),<br>): `any` | `null` | `undefined`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/serialized-type.js#L188)
 Cast provided value to underlying type.
 
  This will cast the incoming value by calling
- [SerializedType.deserialize](./SerializedType#method-deserialize) on the type with the provided
- value. If [SerializedType.deserialize](./SerializedType#method-deserialize) detects that the type
+ [SerializedType.deserialize](./SerializedType#user-content-method-deserialize) on the type with the provided
+ value. If [SerializedType.deserialize](./SerializedType#user-content-method-deserialize) detects that the type
  is the same as the underlying storage type (i.e.
  `STRING`), then it will deserialize and return the
  value. However, if the provided value is not the
@@ -50,11 +50,11 @@ Cast provided value to underlying type.
  be assumed to already be deserialized and will be
  simply returned.
 
- See [Type.castToType](./Type#method-castToType) for a more
+ See [Type.castToType](./Type#user-content-method-castToType) for a more
  detailed description.
 
  **Arguments**:
-  * `context`: [CastToTypeContext](./Type#method-castToType)
+  * `context`: [CastToTypeContext](./Type#user-content-method-castToType)
 
  **Return value**: `any` | `null` | `undefined`
 
@@ -67,7 +67,7 @@ Cast provided value to underlying type.
 
 <br>
 
-### **<a name="method-constructor"></a>method `SerializedType::constructor`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `Type` | `SerializedTypeOptions`,<br>): `SerializedType`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/serialized-type.js#L107)
+### **<a id="method-constructor"></a>method `SerializedType::constructor`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `Type` | `SerializedTypeOptions`,<br>): `SerializedType`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/serialized-type.js#L107)
 Construct a new instance of the `SerializedType` type.
 
  **Interfaces**:
@@ -128,7 +128,7 @@ Construct a new instance of the `SerializedType` type.
 
 <br>
 
-### **<a name="method-deserialize"></a>method `SerializedType::deserialize`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`value`: `any`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`connection`?: [Connection](./ConnectionBase),<br>): `any`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/serialized-type.js#L367)
+### **<a id="method-deserialize"></a>method `SerializedType::deserialize`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`value`: `any`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`connection`?: [Connection](./ConnectionBase),<br>): `any`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/serialized-type.js#L367)
 Deserialize the field's value, and
  return the deserialized result.
 
@@ -171,7 +171,7 @@ Deserialize the field's value, and
 
 <br>
 
-### **<a name="method-getOptions"></a>method `SerializedType::getOptions`(): `object`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/serialized-type.js#L150)
+### **<a id="method-getOptions"></a>method `SerializedType::getOptions`(): `object`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/serialized-type.js#L150)
 Get the options passed to the field
  when it was defined.
 
@@ -182,7 +182,7 @@ Get the options passed to the field
 
 <br>
 
-### **<a name="method-initialize"></a>method `SerializedType::initialize`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`connection`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`self`,<br>)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/serialized-type.js#L158)
+### **<a id="method-initialize"></a>method `SerializedType::initialize`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`connection`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`self`,<br>)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/serialized-type.js#L158)
 Call initialize on the underling type
  field.
 
@@ -190,13 +190,13 @@ Call initialize on the underling type
   * `connection`
   * `self`
 
- **See also**: [Type.initialize](./Type#method-initialize)
+ **See also**: [Type.initialize](./Type#user-content-method-initialize)
 
 
 
 <br>
 
-### **<a name="method-isDirty"></a>method `SerializedType::isDirty`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`context`: `CheckDirtyContext`,<br>): `any`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/serialized-type.js#L273)
+### **<a id="method-isDirty"></a>method `SerializedType::isDirty`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`context`: `CheckDirtyContext`,<br>): `any`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/serialized-type.js#L273)
 Check if this field is dirty, including if
  the object value stored on the field has changed
  since the last persist.
@@ -240,7 +240,7 @@ Check if this field is dirty, including if
 
 <br>
 
-### **<a name="method-isValidValue"></a>method `SerializedType::isValidValue`(): `boolean`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/serialized-type.js#L293)
+### **<a id="method-isValidValue"></a>method `SerializedType::isValidValue`(): `boolean`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/serialized-type.js#L293)
 Validate the underlying field value.
  For the `SerializedType` this simply
  always returns `true`.
@@ -252,7 +252,7 @@ Validate the underlying field value.
 
 <br>
 
-### **<a name="method-onSetFieldValue"></a>method `SerializedType::onSetFieldValue`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`context`: `SetFieldValueContext`,<br>): `undefined`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/serialized-type.js#L229)
+### **<a id="method-onSetFieldValue"></a>method `SerializedType::onSetFieldValue`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`context`: `SetFieldValueContext`,<br>): `undefined`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/serialized-type.js#L229)
 This is called whenever the model's field
  owning this type is changed. This method
  will update the "dirty" serialized cache
@@ -296,7 +296,7 @@ This is called whenever the model's field
 
 <br>
 
-### **<a name="method-serialize"></a>method `SerializedType::serialize`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`value`: `any`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`connection`?: [Connection](./ConnectionBase),<br>): `any`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/serialized-type.js#L319)
+### **<a id="method-serialize"></a>method `SerializedType::serialize`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`value`: `any`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`connection`?: [Connection](./ConnectionBase),<br>): `any`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/serialized-type.js#L319)
 Serialize the field's value, and
  return the serialized result.
 
@@ -326,10 +326,10 @@ Serialize the field's value, and
 
 <br>
 
-### **<a name="method-static-getDisplayName"></a>static method `SerializedType::getDisplayName`(): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/serialized-type.js#L50)
+### **<a id="method-static-getDisplayName"></a>static method `SerializedType::getDisplayName`(): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/serialized-type.js#L50)
 Get the "display" name for this type.
 
- This method is called from [Model.toString](./Model#method-toString)
+ This method is called from [Model.toString](./Model#user-content-method-toString)
  when stringifying the model for representation.
 
  **Notes**:
@@ -343,7 +343,7 @@ Get the "display" name for this type.
 
 <br>
 
-### **<a name="method-toString"></a>method `SerializedType::toString`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`connection`?: [Connection](./ConnectionBase),<br>): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/serialized-type.js#L396)
+### **<a id="method-toString"></a>method `SerializedType::toString`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`connection`?: [Connection](./ConnectionBase),<br>): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/serialized-type.js#L396)
 Stringify the type itself. **This will be
  the type of the underlying storage field**.
 
@@ -357,7 +357,7 @@ Stringify the type itself. **This will be
   * `connection`?: [Connection](./ConnectionBase)
 
        An optional connection. If provided, send this
-            type through [Type.toConnectionType](./Type#method-toConnectionType)
+            type through [Type.toConnectionType](./Type#user-content-method-toConnectionType)
             to have the connection itself generate the underlying
             type for the database. If `connection` is not provided,
             then this will simply return a "standard" generic matching

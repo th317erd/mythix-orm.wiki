@@ -44,7 +44,7 @@
 
 <br>
 
-### **<a name="method-castToType"></a>method `XIDType::castToType`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`context`: [CastToTypeContext](./Type#method-castToType),<br>): `string` | `null` | `undefined`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/xid-type.js#L102)
+### **<a id="method-castToType"></a>method `XIDType::castToType`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`context`: [CastToTypeContext](./Type#user-content-method-castToType),<br>): `string` | `null` | `undefined`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/xid-type.js#L102)
 Cast provided value to underlying type.
 
  This will cast the incoming value to the
@@ -65,11 +65,11 @@ Cast provided value to underlying type.
    specified prefix (if any) will simply be added to
    the returned result.
 
- See [Type.castToType](./Type#method-castToType) for a more
+ See [Type.castToType](./Type#user-content-method-castToType) for a more
  detailed description.
 
  **Arguments**:
-  * `context`: [CastToTypeContext](./Type#method-castToType)
+  * `context`: [CastToTypeContext](./Type#user-content-method-castToType)
 
  **Return value**: `string` | `null` | `undefined`
 
@@ -80,7 +80,7 @@ Cast provided value to underlying type.
 
 <br>
 
-### **<a name="method-isValidValue"></a>method `XIDType::isValidValue`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`value`: `any`,<br>): `boolean`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/xid-type.js#L123)
+### **<a id="method-isValidValue"></a>method `XIDType::isValidValue`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`value`: `any`,<br>): `boolean`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/xid-type.js#L123)
 Check if the provided value is valid.
 
  This will check if the provided value is
@@ -96,10 +96,10 @@ Check if the provided value is valid.
 
 <br>
 
-### **<a name="method-static-getDisplayName"></a>static method `XIDType::getDisplayName`(): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/xid-type.js#L68)
+### **<a id="method-static-getDisplayName"></a>static method `XIDType::getDisplayName`(): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/xid-type.js#L68)
 Get the "display" name for this type.
 
- This method is called from [Model.toString](./Model#method-toString)
+ This method is called from [Model.toString](./Model#user-content-method-toString)
  when stringifying the model for representation.
 
  **Notes**:

@@ -6,7 +6,7 @@ Define a "count" literal for the underlying database.
  define "literal values" for the underlying database.
 
  This literal defines a "count" operation across all matching
- rows. It is used by [Connection.count](./ConnectionBase#method-count) to get
+ rows. It is used by [Connection.count](./ConnectionBase#user-content-method-count) to get
  the number of matching rows for a query. When serialized using
  the [QueryGenerator](./QueryGeneratorBase) for the connection, it will turn
  into a database method that is appropriate for the underlying database.
@@ -46,7 +46,7 @@ Define a "count" literal for the underlying database.
 
 **See also**: [LiteralFieldBase](./LiteralFieldBase), [LiteralBase](./LiteralBase)
 
-### **<a name="method-static-isAggregate"></a>static method `CountLiteral::isAggregate`(): `boolean`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/literals/count-literal.js#L68)
+### **<a id="method-static-isAggregate"></a>static method `CountLiteral::isAggregate`(): `boolean`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/literals/count-literal.js#L68)
 Return `true`, letting the caller know that
  this is an "aggregating literal".
 
@@ -57,7 +57,7 @@ Return `true`, letting the caller know that
 
 <br>
 
-### **<a name="method-static-isFieldRequired"></a>static method `CountLiteral::isFieldRequired`(): `boolean`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/literals/count-literal.js#L59)
+### **<a id="method-static-isFieldRequired"></a>static method `CountLiteral::isFieldRequired`(): `boolean`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/literals/count-literal.js#L59)
 Return `false`, informing the engine that
  a field is not required for this literal type.
 
@@ -69,17 +69,17 @@ Return `false`, informing the engine that
 
 <br>
 
-### **<a name="method-toString"></a>method `CountLiteral::toString`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`connection`?: [Connection](./ConnectionBase),<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/literals/count-literal.js#L94)
+### **<a id="method-toString"></a>method `CountLiteral::toString`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`connection`?: [Connection](./ConnectionBase),<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/literals/count-literal.js#L94)
 Convert this literal to a string to be used in a database query.
 
  This method proxies the conversion of this literal to the connection
- by calling [Connection.literalToString](./ConnectionBase#method-literalToString). If no connection
+ by calling [Connection.literalToString](./ConnectionBase#user-content-method-literalToString). If no connection
  is provided when this is called, then the literal will be converted
  to a string representing it for debugging, i.e. `'CountLiteral {}'`.
 
  **Notes**:
    * Ultimately, for most connections, this will end up calling
-   [QueryGenerator._countLiteralToString](./QueryGeneratorBase#method-_countLiteralToString).
+   [QueryGenerator._countLiteralToString](./QueryGeneratorBase#user-content-method-_countLiteralToString).
 
  **Arguments**:
   * `connection`?: [Connection](./ConnectionBase)

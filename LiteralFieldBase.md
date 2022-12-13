@@ -11,7 +11,7 @@ LiteralFieldBase is the ancestor that all
 
 **See also**: [LiteralBase](./LiteralBase), [Literal](./Literal)
 
-### **<a name="method-constructor"></a>method `LiteralFieldBase::constructor`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`field`: `string` | [Field](./Field) | [LiteralBase](./LiteralBase),<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `LiteralFieldBase`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/literals/literal-field-base.js#L42)
+### **<a id="method-constructor"></a>method `LiteralFieldBase::constructor`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`field`: `string` | [Field](./Field) | [LiteralBase](./LiteralBase),<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `LiteralFieldBase`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/literals/literal-field-base.js#L42)
 Construct a new field-based literal. The
  first argument should be a fully qualified field name,
  a [Field](./Field) instance, or another literal.
@@ -32,7 +32,7 @@ Construct a new field-based literal. The
 
 <br>
 
-### **<a name="method-getField"></a>method `LiteralFieldBase::getField`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`connection`,<br>): [Field](./Field)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/literals/literal-field-base.js#L92)
+### **<a id="method-getField"></a>method `LiteralFieldBase::getField`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`connection`,<br>): [Field](./Field)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/literals/literal-field-base.js#L92)
 Get the field represented by this literal.
 
  **Arguments**:
@@ -47,7 +47,7 @@ Get the field represented by this literal.
 
 <br>
 
-### **<a name="method-getFullyQualifiedFieldName"></a>method `LiteralFieldBase::getFullyQualifiedFieldName`(): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/literals/literal-field-base.js#L78)
+### **<a id="method-getFullyQualifiedFieldName"></a>method `LiteralFieldBase::getFullyQualifiedFieldName`(): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/literals/literal-field-base.js#L78)
 Get the fully qualified field name of the field
  that this literal is representing.
 
@@ -57,13 +57,13 @@ Get the fully qualified field name of the field
    is representing. This would be the same field provided to the
    `constructor` when the literal was first created.
 
- **See also**: [ModelUtils.parseQualifiedName](./ModelUtils#function-parseQualifiedName)
+ **See also**: [ModelUtils.parseQualifiedName](./ModelUtils#user-content-function-parseQualifiedName)
 
 
 
 <br>
 
-### **<a name="method-static-isFieldRequired"></a>static method `LiteralFieldBase::isFieldRequired`(): `boolean`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/literals/literal-field-base.js#L26)
+### **<a id="method-static-isFieldRequired"></a>static method `LiteralFieldBase::isFieldRequired`(): `boolean`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/literals/literal-field-base.js#L26)
 This is provided so each child class
  can overload it. By default it returns
  `true`. However, any literal that inherits
@@ -78,11 +78,11 @@ This is provided so each child class
 
 <br>
 
-### **<a name="method-valueOf"></a>method `LiteralFieldBase::valueOf`()** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/literals/literal-field-base.js#L103)
+### **<a id="method-valueOf"></a>method `LiteralFieldBase::valueOf`()** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/literals/literal-field-base.js#L103)
 Return the raw field definition for
  the provided field.
 
- **See also**: [ModelUtils.parseQualifiedName](./ModelUtils#function-parseQualifiedName)
+ **See also**: [ModelUtils.parseQualifiedName](./ModelUtils#user-content-function-parseQualifiedName)
 
 
 

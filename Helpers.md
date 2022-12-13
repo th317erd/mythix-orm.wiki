@@ -33,7 +33,7 @@ Import `const { Types: { Helpers } } = require('mythix-orm');`
  }
  ```
 
-### **<a name="function-checkDefaultValueFlags"></a>function `checkDefaultValueFlags`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`func`: `Function`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`checkFlags`: `Array<string>`,<br>): `boolean`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/helpers/default-helpers.js#L169)
+### **<a id="function-checkDefaultValueFlags"></a>function `checkDefaultValueFlags`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`func`: `Function`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`checkFlags`: `Array<string>`,<br>): `boolean`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/helpers/default-helpers.js#L169)
 Check if the provided `defaultValue` method has
  specific flags set. The flags are provided via
  their name.
@@ -54,13 +54,13 @@ Check if the provided `defaultValue` method has
    `false`. In short, all provided flags must be `true`, otherwise
    `false` is returned.
 
- **See also**: [Helpers.defaultValueFlags](./Helpers#function-defaultValueFlags)
+ **See also**: [Helpers.defaultValueFlags](./Helpers#user-content-function-defaultValueFlags)
 
 
 
 <br>
 
-### **<a name="function-defaultValueFlags"></a>function `defaultValueFlags`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`func`: `Function`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`flags`: `object`,<br>): `Function`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/helpers/default-helpers.js#L106)
+### **<a id="function-defaultValueFlags"></a>function `defaultValueFlags`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`func`: `Function`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`flags`: `object`,<br>): `Function`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/helpers/default-helpers.js#L106)
 Give a `defaultValue` method certain flags to
  assist Mythix ORM in working with a field's
  `defaultValue`.
@@ -108,7 +108,7 @@ Give a `defaultValue` method certain flags to
 
 <br>
 
-### **<a name="function-getDefaultValueFlags"></a>function `getDefaultValueFlags`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`func`,<br>): `number`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/helpers/default-helpers.js#L144)
+### **<a id="function-getDefaultValueFlags"></a>function `getDefaultValueFlags`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`func`,<br>): `number`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/helpers/default-helpers.js#L144)
 Fetch the `mythixFlags` attribute on the provided
  function. If none is found, or no method is provided,
  then the value `0` will be returned instead.
@@ -121,7 +121,7 @@ Fetch the `mythixFlags` attribute on the provided
    The `defaultValue` flags as a bitmask. If none is found, or no
    method is provided, then `0` will be returned instead.
 
- **See also**: [Helpers.defaultValueFlags](./Helpers#function-defaultValueFlags)
+ **See also**: [Helpers.defaultValueFlags](./Helpers#user-content-function-defaultValueFlags)
 
 
 

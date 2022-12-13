@@ -23,7 +23,7 @@
 
 **See also**: [Type](./Type)
 
-### **<a name="method-castToType"></a>method `BlobType::castToType`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`context`: [CastToTypeContext](./Type#method-castToType),<br>): `Buffer` | `null` | `undefined`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/blob-type.js#L78)
+### **<a id="method-castToType"></a>method `BlobType::castToType`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`context`: [CastToTypeContext](./Type#user-content-method-castToType),<br>): `Buffer` | `null` | `undefined`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/blob-type.js#L78)
 Cast provided value to underlying type.
 
  Unlike most type casters, this doesn't
@@ -33,11 +33,11 @@ Cast provided value to underlying type.
  other type of value is provided then
  an exception will be thrown.
 
- See [Type.castToType](./Type#method-castToType) for a more
+ See [Type.castToType](./Type#user-content-method-castToType) for a more
  detailed description.
 
  **Arguments**:
-  * `context`: [CastToTypeContext](./Type#method-castToType)
+  * `context`: [CastToTypeContext](./Type#user-content-method-castToType)
 
  **Return value**: `Buffer` | `null` | `undefined`
 
@@ -48,7 +48,7 @@ Cast provided value to underlying type.
 
 <br>
 
-### **<a name="method-constructor"></a>method `BlobType::constructor`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`length`?: `number`,<br>): `BlobType`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/blob-type.js#L53)
+### **<a id="method-constructor"></a>method `BlobType::constructor`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`length`?: `number`,<br>): `BlobType`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/blob-type.js#L53)
 Construct a new `BLOB` type.
 
  The `length` argument is the number
@@ -65,7 +65,7 @@ Construct a new `BLOB` type.
 
 <br>
 
-### **<a name="method-isValidValue"></a>method `BlobType::isValidValue`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`value`: `any`,<br>): `boolean`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/blob-type.js#L99)
+### **<a id="method-isValidValue"></a>method `BlobType::isValidValue`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`value`: `any`,<br>): `boolean`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/blob-type.js#L99)
 Check if the provided value is valid.
 
  This will check if the provided value is
@@ -82,10 +82,10 @@ Check if the provided value is valid.
 
 <br>
 
-### **<a name="method-static-getDisplayName"></a>static method `BlobType::getDisplayName`(): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/blob-type.js#L38)
+### **<a id="method-static-getDisplayName"></a>static method `BlobType::getDisplayName`(): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/blob-type.js#L38)
 Get the "display" name for this type.
 
- This method is called from [Model.toString](./Model#method-toString)
+ This method is called from [Model.toString](./Model#user-content-method-toString)
  when stringifying the model for representation.
 
  **Notes**:
@@ -99,7 +99,7 @@ Get the "display" name for this type.
 
 <br>
 
-### **<a name="method-toString"></a>method `BlobType::toString`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`connection`?: [Connection](./ConnectionBase),<br>): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/blob-type.js#L122)
+### **<a id="method-toString"></a>method `BlobType::toString`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`connection`?: [Connection](./ConnectionBase),<br>): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/blob-type.js#L122)
 Stringify the type itself.
 
  If a `connection` argument is provided, then this
@@ -113,7 +113,7 @@ Stringify the type itself.
   * `connection`?: [Connection](./ConnectionBase)
 
        An optional connection. If provided, send this
-            type through [Type.toConnectionType](./Type#method-toConnectionType)
+            type through [Type.toConnectionType](./Type#user-content-method-toConnectionType)
             to have the connection itself generate the underlying
             type for the database. If `connection` is not provided,
             then this will simply return a "standard" generic matching

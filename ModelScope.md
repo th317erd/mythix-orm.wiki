@@ -24,10 +24,10 @@
  on the `ModelScope` class, the [ProxyClass](./ProxyClass) will call the method
  `MISSING` on the `ModelScope`, and this `MISSING` method
  will check if the current model (`User`) has a field named `'id'`.
- The [ModelScope._getField](./ModelScope#method-_getField) method finds this field, and
+ The [ModelScope._getField](./ModelScope#user-content-method-_getField) method finds this field, and
  returns it. The `ModelScope` then takes this field instance,
  and uses it to create and return a [FieldScope](./FieldScope)
- using [QueryEngineBase._newFieldScope](./QueryEngineBase#method-_newFieldScope). Now
+ using [QueryEngineBase._newFieldScope](./QueryEngineBase#user-content-method-_newFieldScope). Now
  that we have a [FieldScope](./FieldScope), we can continue
  chaining, now using "field level" operators to act on
  the field we just looked up.
@@ -41,7 +41,7 @@
 
 **See also**: [QueryEngineBase](./QueryEngineBase), [QueryEngine](./QueryEngine), [FieldScope](./FieldScope)
 
-### **<a name="method-_getField"></a>method `ModelScope::_getField`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`fieldName`: `string`,<br>): [Field](./Field)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/model-scope.js#L188)
+### **<a id="method-_getField"></a>method `ModelScope::_getField`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`fieldName`: `string`,<br>): [Field](./Field)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/model-scope.js#L188)
 Get the specified field (by name) from the
  top-most model on the internal "operation stack".
 
@@ -64,7 +64,7 @@ Get the specified field (by name) from the
 
 <br>
 
-### **<a name="method-AND"></a>method `ModelScope::AND`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`query`?: [QueryEngine](./QueryEngine),<br>): [ModelScope](./ModelScope)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/model-scope.js#L395)
+### **<a id="method-AND"></a>method `ModelScope::AND`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`query`?: [QueryEngine](./QueryEngine),<br>): [ModelScope](./ModelScope)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/model-scope.js#L395)
 Logical `AND`, for ANDing operations together.
 
  This method does not need to be called, but it can
@@ -94,7 +94,7 @@ Logical `AND`, for ANDing operations together.
 
 <br>
 
-### **<a name="method-CROSS_JOIN"></a>method `ModelScope::CROSS_JOIN`(): [ModelScope](./ModelScope)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/model-scope.js#L918)
+### **<a id="method-CROSS_JOIN"></a>method `ModelScope::CROSS_JOIN`(): [ModelScope](./ModelScope)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/model-scope.js#L918)
 Specify a `CROSS JOIN` operation for joining tables.
 
  This method does not need to be called.
@@ -113,7 +113,7 @@ Specify a `CROSS JOIN` operation for joining tables.
 
 <br>
 
-### **<a name="method-DISTINCT"></a>method `ModelScope::DISTINCT`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`field`?: [Field](./Field) | [LiteralBase](./LiteralBase) | `string` | `false` = `Model.getPrimaryKeyField()`,<br>): [ModelScope](./ModelScope)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/model-scope.js#L768)
+### **<a id="method-DISTINCT"></a>method `ModelScope::DISTINCT`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`field`?: [Field](./Field) | [LiteralBase](./LiteralBase) | `string` | `false` = `Model.getPrimaryKeyField()`,<br>): [ModelScope](./ModelScope)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/model-scope.js#L768)
 Apply a DISTINCT clause to the query.
 
  This method does not need to be called, but it can
@@ -174,7 +174,7 @@ Apply a DISTINCT clause to the query.
 
 <br>
 
-### **<a name="method-EXISTS"></a>method `ModelScope::EXISTS`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`query`: [QueryEngine](./QueryEngine),<br>): [ModelScope](./ModelScope)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/model-scope.js#L615)
+### **<a id="method-EXISTS"></a>method `ModelScope::EXISTS`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`query`: [QueryEngine](./QueryEngine),<br>): [ModelScope](./ModelScope)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/model-scope.js#L615)
 Check if any rows match the query provided.
 
  This is on the [ModelScope](./ModelScope) itself because
@@ -203,7 +203,7 @@ Check if any rows match the query provided.
 
 <br>
 
-### **<a name="method-Field"></a>method `ModelScope::Field`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`fieldName`: `string`,<br>): [FieldScope](./FieldScope)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/model-scope.js#L228)
+### **<a id="method-Field"></a>method `ModelScope::Field`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`fieldName`: `string`,<br>): [FieldScope](./FieldScope)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/model-scope.js#L228)
 Specify a [FieldScope](./FieldScope) directly.
 
  This can be useful if you have a name collision, or if
@@ -245,7 +245,7 @@ Specify a [FieldScope](./FieldScope) directly.
 
 <br>
 
-### **<a name="method-FULL_JOIN"></a>method `ModelScope::FULL_JOIN`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`outerJoin`?: `boolean` = `false`,<br>): [ModelScope](./ModelScope)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/model-scope.js#L898)
+### **<a id="method-FULL_JOIN"></a>method `ModelScope::FULL_JOIN`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`outerJoin`?: `boolean` = `false`,<br>): [ModelScope](./ModelScope)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/model-scope.js#L898)
 Specify a `FULL JOIN` operation for joining tables.
 
  This method does not need to be called, but it can
@@ -270,10 +270,10 @@ Specify a `FULL JOIN` operation for joining tables.
 
 <br>
 
-### **<a name="method-GROUP_BY"></a>method `ModelScope::GROUP_BY`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`...args`: Array<[Field](./Field) | [LiteralBase](./LiteralBase) | `string` | `'+'` | `'-'` | `'*'>`,<br>): [ModelScope](./ModelScope)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/model-scope.js#L529)
+### **<a id="method-GROUP_BY"></a>method `ModelScope::GROUP_BY`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`...args`: Array<[Field](./Field) | [LiteralBase](./LiteralBase) | `string` | `'+'` | `'-'` | `'*'>`,<br>): [ModelScope](./ModelScope)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/model-scope.js#L529)
 Apply a `GROUP BY` clause to the query.
 
- See [ModelScope.mergeFields](./ModelScope#method-mergeFields) to better understand how this method works.
+ See [ModelScope.mergeFields](./ModelScope#user-content-method-mergeFields) to better understand how this method works.
 
  **Notes**:
    * This method will flatten all provided arguments into a one dimensional array,
@@ -292,11 +292,11 @@ Apply a `GROUP BY` clause to the query.
 
 <br>
 
-### **<a name="method-HAVING"></a>method `ModelScope::HAVING`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`query`: [QueryEngine](./QueryEngine),<br>): [ModelScope](./ModelScope)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/model-scope.js#L588)
+### **<a id="method-HAVING"></a>method `ModelScope::HAVING`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`query`: [QueryEngine](./QueryEngine),<br>): [ModelScope](./ModelScope)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/model-scope.js#L588)
 Apply a `HAVING` clause to the query.
 
  This will only be applied in the underlying database query
- if it is also paired with a [ModelScope.GROUP_BY](./ModelScope#method-GROUP_BY) operation,
+ if it is also paired with a [ModelScope.GROUP_BY](./ModelScope#user-content-method-GROUP_BY) operation,
  otherwise it will be ignored.
 
  **Example**:
@@ -320,7 +320,7 @@ Apply a `HAVING` clause to the query.
 
 <br>
 
-### **<a name="method-INNER_JOIN"></a>method `ModelScope::INNER_JOIN`(): [ModelScope](./ModelScope)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/model-scope.js#L823)
+### **<a id="method-INNER_JOIN"></a>method `ModelScope::INNER_JOIN`(): [ModelScope](./ModelScope)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/model-scope.js#L823)
 Specify an `INNER JOIN` operation for joining tables.
 
  This method does not need to be called, but it can
@@ -344,7 +344,7 @@ Specify an `INNER JOIN` operation for joining tables.
 
 <br>
 
-### **<a name="method-JOIN"></a>method `ModelScope::JOIN`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`type`: [Literal](./Literal) | `string`,<br>): [ModelScope](./ModelScope)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/model-scope.js#L946)
+### **<a id="method-JOIN"></a>method `ModelScope::JOIN`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`type`: [Literal](./Literal) | `string`,<br>): [ModelScope](./ModelScope)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/model-scope.js#L946)
 Specify a custom join operation for the underlying database.
  It is recommended that you use a literal, though that isn't required.
 
@@ -372,7 +372,7 @@ Specify a custom join operation for the underlying database.
 
 <br>
 
-### **<a name="method-LEFT_JOIN"></a>method `ModelScope::LEFT_JOIN`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`outerJoin`?: `boolean` = `false`,<br>): [ModelScope](./ModelScope)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/model-scope.js#L848)
+### **<a id="method-LEFT_JOIN"></a>method `ModelScope::LEFT_JOIN`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`outerJoin`?: `boolean` = `false`,<br>): [ModelScope](./ModelScope)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/model-scope.js#L848)
 Specify a `LEFT JOIN` operation for joining tables.
 
  This method does not need to be called, but it can
@@ -397,7 +397,7 @@ Specify a `LEFT JOIN` operation for joining tables.
 
 <br>
 
-### **<a name="method-LIMIT"></a>method `ModelScope::LIMIT`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`limit`: `number`,<br>): [ModelScope](./ModelScope)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/model-scope.js#L447)
+### **<a id="method-LIMIT"></a>method `ModelScope::LIMIT`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`limit`: `number`,<br>): [ModelScope](./ModelScope)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/model-scope.js#L447)
 Apply a `LIMIT` clause to the query.
 
  Any valid positive integer is acceptable, as well as `Infinity`.
@@ -421,12 +421,12 @@ Apply a `LIMIT` clause to the query.
 
 <br>
 
-### **<a name="method-mergeFields"></a>method `ModelScope::mergeFields`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`currentFields`: `Map<string, { value: Field | Literal | string; direction?: '+' | '-'; ... }>`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`incomingFields`: Array<[Model](./Model) | [Field](./Field) | `string` | `literal` | `'+'` | `'-'` | `'*'>`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`extraData`?: `object`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `Map<string, { value: Field | Literal | string; direction?: '+' | '-'; ... }>`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/model-scope.js#L337)
+### **<a id="method-mergeFields"></a>method `ModelScope::mergeFields`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`currentFields`: `Map<string, { value: Field | Literal | string; direction?: '+' | '-'; ... }>`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`incomingFields`: Array<[Model](./Model) | [Field](./Field) | `string` | `literal` | `'+'` | `'-'` | `'*'>`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`extraData`?: `object`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `Map<string, { value: Field | Literal | string; direction?: '+' | '-'; ... }>`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/model-scope.js#L337)
 Merge fields together, replacing, adding, or subtracting from
  the field set.
 
- This method is used by [ModelScope.ORDER](./ModelScope#method-ORDER), [ModelScope.GROUP_BY](./ModelScope#method-GROUP_BY),
- and [ModelScope.PROJECT](./ModelScope#method-PROJECT). It works be replacing, adding, or subtracting
+ This method is used by [ModelScope.ORDER](./ModelScope#user-content-method-ORDER), [ModelScope.GROUP_BY](./ModelScope#user-content-method-GROUP_BY),
+ and [ModelScope.PROJECT](./ModelScope#user-content-method-PROJECT). It works be replacing, adding, or subtracting
  from the current set of fields defined by any of these operations.
 
  If the first field encountered in the provided `incomingFields` isn't prefixed with
@@ -518,7 +518,7 @@ Merge fields together, replacing, adding, or subtracting from
 
 <br>
 
-### **<a name="method-NOT"></a>method `ModelScope::NOT`(): [ModelScope](./ModelScope)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/model-scope.js#L365)
+### **<a id="method-NOT"></a>method `ModelScope::NOT`(): [ModelScope](./ModelScope)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/model-scope.js#L365)
 Invert the logic of the following operator.
 
  This method does not need to be called.
@@ -546,7 +546,7 @@ Invert the logic of the following operator.
 
 <br>
 
-### **<a name="method-OFFSET"></a>method `ModelScope::OFFSET`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`offset`: `number`,<br>): [ModelScope](./ModelScope)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/model-scope.js#L472)
+### **<a id="method-OFFSET"></a>method `ModelScope::OFFSET`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`offset`: `number`,<br>): [ModelScope](./ModelScope)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/model-scope.js#L472)
 Apply an `OFFSET` clause to the query.
 
  Any valid positive integer is acceptable. `Infinity`, `NaN`,
@@ -567,7 +567,7 @@ Apply an `OFFSET` clause to the query.
 
 <br>
 
-### **<a name="method-OR"></a>method `ModelScope::OR`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`query`?: [QueryEngine](./QueryEngine),<br>): [ModelScope](./ModelScope)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/model-scope.js#L425)
+### **<a id="method-OR"></a>method `ModelScope::OR`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`query`?: [QueryEngine](./QueryEngine),<br>): [ModelScope](./ModelScope)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/model-scope.js#L425)
 Logical `OR`, for ORing operations together.
 
  This method does not need to be called, but it can
@@ -597,7 +597,7 @@ Logical `OR`, for ORing operations together.
 
 <br>
 
-### **<a name="method-ORDER"></a>method `ModelScope::ORDER`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`...args`: Array<[Field](./Field) | [LiteralBase](./LiteralBase) | `string` | `'+'` | `'-'` | `'*'>`,<br>): [ModelScope](./ModelScope)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/model-scope.js#L510)
+### **<a id="method-ORDER"></a>method `ModelScope::ORDER`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`...args`: Array<[Field](./Field) | [LiteralBase](./LiteralBase) | `string` | `'+'` | `'-'` | `'*'>`,<br>): [ModelScope](./ModelScope)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/model-scope.js#L510)
 Apply an `ORDER BY` clause to the query, to sort
  the results on the fields specified, in either
  `ASC` or `DESC` order.
@@ -605,12 +605,12 @@ Apply an `ORDER BY` clause to the query, to sort
  There are five variants to this method, `ORDER.ASC`,
  `ORDER.DESC`, `ORDER.ADD`, `ORDER.REPLACE`, and `ORDER` (which is an alias for `ORDER.ASC`), .
  1) `ORDER` - Alias for `ORDER.ASC`.
- 2) `ORDER.ASC` - Follow the rules of [ModelScope.mergeFields](./ModelScope#method-mergeFields). Each field/literal added is in `ASC` order.
- 3) `ORDER.DESC` - Follow the rules of [ModelScope.mergeFields](./ModelScope#method-mergeFields). Each field/literal added is in `DESC` order.
- 4) `ORDER.ADD` - **DO NOT** follow the rules of [ModelScope.mergeFields](./ModelScope#method-mergeFields), and instead **add** all fields specified, with their sort order being specified instead by the `+` or `-` prefixes on each field.
- 5) `ORDER.REPLACE` - **DO NOT** follow the rules of [ModelScope.mergeFields](./ModelScope#method-mergeFields), and instead **replace** the operation fields to the fields specified, with their sort order being specified instead by the `+` or `-` prefixes on each field.
+ 2) `ORDER.ASC` - Follow the rules of [ModelScope.mergeFields](./ModelScope#user-content-method-mergeFields). Each field/literal added is in `ASC` order.
+ 3) `ORDER.DESC` - Follow the rules of [ModelScope.mergeFields](./ModelScope#user-content-method-mergeFields). Each field/literal added is in `DESC` order.
+ 4) `ORDER.ADD` - **DO NOT** follow the rules of [ModelScope.mergeFields](./ModelScope#user-content-method-mergeFields), and instead **add** all fields specified, with their sort order being specified instead by the `+` or `-` prefixes on each field.
+ 5) `ORDER.REPLACE` - **DO NOT** follow the rules of [ModelScope.mergeFields](./ModelScope#user-content-method-mergeFields), and instead **replace** the operation fields to the fields specified, with their sort order being specified instead by the `+` or `-` prefixes on each field.
 
- See [ModelScope.mergeFields](./ModelScope#method-mergeFields) to better understand how this method works.
+ See [ModelScope.mergeFields](./ModelScope#user-content-method-mergeFields) to better understand how this method works.
 
  **Notes**:
    * This method will flatten all provided arguments into a one dimensional array,
@@ -629,10 +629,10 @@ Apply an `ORDER BY` clause to the query, to sort
 
 <br>
 
-### **<a name="method-PROJECT"></a>method `ModelScope::PROJECT`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`...args`: Array<[Field](./Field) | [LiteralBase](./LiteralBase) | `string` | `'+'` | `'-'` | `'*'>`,<br>): [ModelScope](./ModelScope)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/model-scope.js#L666)
+### **<a id="method-PROJECT"></a>method `ModelScope::PROJECT`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`...args`: Array<[Field](./Field) | [LiteralBase](./LiteralBase) | `string` | `'+'` | `'-'` | `'*'>`,<br>): [ModelScope](./ModelScope)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/model-scope.js#L666)
 Replace, add to, or subtract from the projection of the query.
 
- See [ModelScope.mergeFields](./ModelScope#method-mergeFields) to better understand how this method works.
+ See [ModelScope.mergeFields](./ModelScope#user-content-method-mergeFields) to better understand how this method works.
 
  **Notes**:
    * This method will flatten all provided arguments into a one dimensional array,
@@ -656,7 +656,7 @@ Replace, add to, or subtract from the projection of the query.
 
 <br>
 
-### **<a name="method-RIGHT_JOIN"></a>method `ModelScope::RIGHT_JOIN`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`outerJoin`?: `boolean` = `false`,<br>): [ModelScope](./ModelScope)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/model-scope.js#L873)
+### **<a id="method-RIGHT_JOIN"></a>method `ModelScope::RIGHT_JOIN`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`outerJoin`?: `boolean` = `false`,<br>): [ModelScope](./ModelScope)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/query-engine/model-scope.js#L873)
 Specify a `RIGHT JOIN` operation for joining tables.
 
  This method does not need to be called, but it can

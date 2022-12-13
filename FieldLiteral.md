@@ -34,17 +34,17 @@ Define a "field" literal for the underlying database.
 
 **See also**: [LiteralFieldBase](./LiteralFieldBase), [LiteralBase](./LiteralBase)
 
-### **<a name="method-toString"></a>method `FieldLiteral::toString`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`connection`?: [Connection](./ConnectionBase),<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/literals/field-literal.js#L60)
+### **<a id="method-toString"></a>method `FieldLiteral::toString`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`connection`?: [Connection](./ConnectionBase),<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/literals/field-literal.js#L60)
 Convert this literal to a string to be used in a database query.
 
  This method proxies the conversion of this literal to the connection
- by calling [Connection.literalToString](./ConnectionBase#method-literalToString). If no connection
+ by calling [Connection.literalToString](./ConnectionBase#user-content-method-literalToString). If no connection
  is provided when this is called, then the literal will be converted
  to a string representing it for debugging, i.e. `'FieldLiteral {}'`.
 
  **Notes**:
    * Ultimately, for most connections, this will end up calling
-   [QueryGenerator._fieldLiteralToString](./QueryGeneratorBase#method-_fieldLiteralToString).
+   [QueryGenerator._fieldLiteralToString](./QueryGeneratorBase#user-content-method-_fieldLiteralToString).
 
  **Arguments**:
   * `connection`?: [Connection](./ConnectionBase)

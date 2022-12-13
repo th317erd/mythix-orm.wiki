@@ -6,7 +6,7 @@ Define an "average" literal for the underlying database.
  define "literal values" for the underlying database.
 
  This literal defines an "average" operation across a single
- column. It is used by [Connection.average](./ConnectionBase#method-average) to get
+ column. It is used by [Connection.average](./ConnectionBase#user-content-method-average) to get
  the average across all rows for a single column in the underlying
  database. When serialized using the [QueryGenerator](./QueryGeneratorBase)
  for the connection, it will turn into a database method that
@@ -42,7 +42,7 @@ Define an "average" literal for the underlying database.
 
 **See also**: [LiteralFieldBase](./LiteralFieldBase), [LiteralBase](./LiteralBase)
 
-### **<a name="method-static-isAggregate"></a>static method `SumLiteral::isAggregate`(): `boolean`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/literals/sum-literal.js#L51)
+### **<a id="method-static-isAggregate"></a>static method `SumLiteral::isAggregate`(): `boolean`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/literals/sum-literal.js#L51)
 Return `true`, letting the caller know that
  this is an "aggregating literal".
 
@@ -53,17 +53,17 @@ Return `true`, letting the caller know that
 
 <br>
 
-### **<a name="method-toString"></a>method `SumLiteral::toString`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`connection`?: [Connection](./ConnectionBase),<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/literals/sum-literal.js#L77)
+### **<a id="method-toString"></a>method `SumLiteral::toString`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`connection`?: [Connection](./ConnectionBase),<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/literals/sum-literal.js#L77)
 Convert this literal to a string to be used in a database query.
 
  This method proxies the conversion of this literal to the connection
- by calling [Connection.literalToString](./ConnectionBase#method-literalToString). If no connection
+ by calling [Connection.literalToString](./ConnectionBase#user-content-method-literalToString). If no connection
  is provided when this is called, then the literal will be converted
  to a string representing it for debugging, i.e. `'SumLiteral {}'`.
 
  **Notes**:
    * Ultimately, for most connections, this will end up calling
-   [QueryGenerator._sumLiteralToString](./QueryGeneratorBase#method-_sumLiteralToString).
+   [QueryGenerator._sumLiteralToString](./QueryGeneratorBase#user-content-method-_sumLiteralToString).
 
  **Arguments**:
   * `connection`?: [Connection](./ConnectionBase)

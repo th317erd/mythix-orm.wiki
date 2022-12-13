@@ -16,7 +16,7 @@ The base Model class for Mythix ORM.
    methods of the same name that do the same thing.
    This is because it is common to access Model
    methods directly on the model class as well as an
-   instance. For example, [Model.static getModelName](./Model#method-static-getModelName) is both
+   instance. For example, [Model.static getModelName](./Model#user-content-method-static-getModelName) is both
    a static method, and an instance method. Nearly all
    the methods listed here have both a `static` and
    and instance version. We are only listing the `static`
@@ -33,7 +33,7 @@ This property assists with type checking.
 
 <br>
 
-### **<a name="method-_castFieldValue"></a>method `Model::_castFieldValue`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`field`: [Field](./Field),<br>&nbsp;&nbsp;&nbsp;&nbsp;`value`: `any`,<br>): `any`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L2172)
+### **<a id="method-_castFieldValue"></a>method `Model::_castFieldValue`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`field`: [Field](./Field),<br>&nbsp;&nbsp;&nbsp;&nbsp;`value`: `any`,<br>): `any`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L2172)
 This casts a field value to its type,
  by calling the field's `field.type.castValue`
  method for the type.
@@ -58,9 +58,9 @@ This casts a field value to its type,
 
 <br>
 
-### **<a name="method-_constructField"></a>method `Model::_constructField`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`fieldName`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`field`,<br>)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L2066)
+### **<a id="method-_constructField"></a>method `Model::_constructField`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`fieldName`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`field`,<br>)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L2066)
 This method simply creates the getters/setters
- for fields as described by [Model._constructFields](./Model#method-_constructFields).
+ for fields as described by [Model._constructFields](./Model#user-content-method-_constructFields).
 
  **Arguments**:
   * `fieldName`
@@ -69,7 +69,7 @@ This method simply creates the getters/setters
 
 <br>
 
-### **<a name="method-_constructFields"></a>method `Model::_constructFields`()** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L2056)
+### **<a id="method-_constructFields"></a>method `Model::_constructFields`()** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L2056)
 Construct the model's fields on the model instance.
  This method will iterate the `static Model.fields`
  fields for the model. For each field (except virtual
@@ -86,20 +86,20 @@ Construct the model's fields on the model instance.
  and through each `field.type.castValue` method on set.
  The setter will also mark a field as dirty if it is set
  to a value that is different from the current value of
- the field. The [Model.getDataValue](./Model#method-getDataValue) and
- [Model.setDataValue](./Model#method-setDataValue) instance methods will bypass
+ the field. The [Model.getDataValue](./Model#user-content-method-getDataValue) and
+ [Model.setDataValue](./Model#user-content-method-setDataValue) instance methods will bypass
  the getter/setter of each field, allowing direct access
  to the underlying attribute value.
 
 
 <br>
 
-### **<a name="method-_constructor"></a>method `Model::_constructor`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`data`?: `object`,<br>): ``undefined``** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L2031)
+### **<a id="method-_constructor"></a>method `Model::_constructor`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`data`?: `object`,<br>): ``undefined``** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L2031)
 This is the final call the `constructor` makes
  before it finalizes instantiating the model.
- It calls [Model._constructFields](./Model#method-_constructFields) to
+ It calls [Model._constructFields](./Model#user-content-method-_constructFields) to
  construct the model's fields, and then it calls
- [Model._initializeModelData](./Model#method-_initializeModelData) to initialize
+ [Model._initializeModelData](./Model#user-content-method-_initializeModelData) to initialize
  the field values for the model.
 
  **Arguments**:
@@ -113,11 +113,11 @@ This is the final call the `constructor` makes
 
 <br>
 
-### **<a name="method-_getConnection"></a>method `Model::_getConnection`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`connection`?: [Connection](./ConnectionBase),<br>): [Connection](./ConnectionBase)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L453)
-See [Model.static _getConnection](./Model#method-static-_getConnection)
+### **<a id="method-_getConnection"></a>method `Model::_getConnection`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`connection`?: [Connection](./ConnectionBase),<br>): [Connection](./ConnectionBase)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L453)
+See [Model.static _getConnection](./Model#user-content-method-static-_getConnection)
 
  **Notes**:
-   * Pay attention that unlike [Model.static _getConnection](./Model#method-static-_getConnection)
+   * Pay attention that unlike [Model.static _getConnection](./Model#user-content-method-static-_getConnection)
    this checks the model's instance for `._connection` property. If that is
    a valid connection, then it will be returned before the bound
    connection. This is helpful when you have chosen not to bind
@@ -133,7 +133,7 @@ See [Model.static _getConnection](./Model#method-static-_getConnection)
             Otherwise, if not provided, or a falsy value,
             then attempt to fallback to `modelInstance._connection`,
             if that also fails to find a connection, the finally
-            the method will call [Model.static _getConnection](./Model#method-static-_getConnection)
+            the method will call [Model.static _getConnection](./Model#user-content-method-static-_getConnection)
             to get the bound connection, if any is available.
 
  **Return value**: [Connection](./ConnectionBase)
@@ -141,7 +141,7 @@ See [Model.static _getConnection](./Model#method-static-_getConnection)
 
 <br>
 
-### **<a name="method-_getDirtyFields"></a>method `Model::_getDirtyFields`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `DirtyFieldOptions`,<br>): `DirtyFieldChangeList`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L2352)
+### **<a id="method-_getDirtyFields"></a>method `Model::_getDirtyFields`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `DirtyFieldOptions`,<br>): `DirtyFieldChangeList`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L2352)
 Get the dirty fields of the model instance.
  The model instance property `Model.changes`
  calls this method to get the list of dirty
@@ -157,7 +157,7 @@ Get the dirty fields of the model instance.
  [Connection](./ConnectionBase) then it will behave a little differently.
 
  The first difference is that if a model field is not marked
- as dirty, then it will be passed through [Connection.dirtyFieldHelper](./ConnectionBase#method-dirtyFieldHelper).
+ as dirty, then it will be passed through [Connection.dirtyFieldHelper](./ConnectionBase#user-content-method-dirtyFieldHelper).
  If this method returns any value other than `undefined`, then
  that value will be used as the "dirty" value for the field, and
  the field will be marked as dirty. This can be used when you
@@ -195,7 +195,7 @@ Get the dirty fields of the model instance.
  If no fields on the model are dirty, then an empty object
  will be returned. A field is considered "dirty" if its value
  is different from what it was when the model was first instantiated,
- or since the last time the [Model.clearDirty](./Model#method-clearDirty) method was
+ or since the last time the [Model.clearDirty](./Model#user-content-method-clearDirty) method was
  called.
 
  The `options` argument has the
@@ -214,7 +214,7 @@ Get the dirty fields of the model instance.
  **Notes**:
    * If this is an "update" or "insert" operation, as defined by
    the `update` or `insert` "options", then the default value
-   for the field will be fetched via the [QueryGenerator.getFieldDefaultValue](./QueryGeneratorBase#method-getFieldDefaultValue)
+   for the field will be fetched via the [QueryGenerator.getFieldDefaultValue](./QueryGeneratorBase#user-content-method-getFieldDefaultValue)
    method through the provided `connection`.
 
  **Arguments**:
@@ -227,7 +227,7 @@ Get the dirty fields of the model instance.
 
 <br>
 
-### **<a name="method-_getFieldValue"></a>method `Model::_getFieldValue`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`fieldName`: `string`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`field`: [Field](./Field),<br>): `any`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L2466)
+### **<a id="method-_getFieldValue"></a>method `Model::_getFieldValue`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`fieldName`: `string`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`field`: [Field](./Field),<br>): `any`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L2466)
 Get a field's value. Calling this is no different
  from accessing the field directly on the model instance
  itself. For example, `userInstance.firstName` is identical
@@ -243,7 +243,7 @@ Get a field's value. Calling this is no different
    * Never call this method (or the model attribute by name), while
    inside a field's `get` method. If you do, you will enter an
    infinite recursive loop. Instead, call the provided `get`
-   method (as provided by the context), or call [Model.getDataValue](./Model#method-getDataValue).
+   method (as provided by the context), or call [Model.getDataValue](./Model#user-content-method-getDataValue).
 
  **Arguments**:
   * `fieldName`: `string`
@@ -261,7 +261,7 @@ Get a field's value. Calling this is no different
 
 <br>
 
-### **<a name="method-_initializeFieldData"></a>method `Model::_initializeFieldData`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`fieldName`: `string`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`field`: [Field](./Field),<br>&nbsp;&nbsp;&nbsp;&nbsp;`fieldValue`: `any`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`data`: `object`,<br>)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L2208)
+### **<a id="method-_initializeFieldData"></a>method `Model::_initializeFieldData`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`fieldName`: `string`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`field`: [Field](./Field),<br>&nbsp;&nbsp;&nbsp;&nbsp;`fieldValue`: `any`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`data`: `object`,<br>)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L2208)
 Set each field's initial value. Each field's value
  will first be fetched from the `data` argument
  given to the `constructor`--if any was given. After
@@ -292,7 +292,7 @@ Set each field's initial value. Each field's value
 
 <br>
 
-### **<a name="method-_initializeModelData"></a>method `Model::_initializeModelData`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`data`?: `object`,<br>)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L2116)
+### **<a id="method-_initializeModelData"></a>method `Model::_initializeModelData`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`data`?: `object`,<br>)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L2116)
 Initialize the field value for each field/attribute.
  If no `data` argument is passed to the constructor,
  then each field will be initialized to its default
@@ -301,7 +301,7 @@ Initialize the field value for each field/attribute.
  though it will still be piped through each field's
  `field.type.castValue` method, it will discount the
  need to call `defaultValue` on the field.
- This method calls [Model._initializeFieldData](./Model#method-_initializeFieldData)
+ This method calls [Model._initializeFieldData](./Model#user-content-method-_initializeFieldData)
  to actually set the value of each field. Field values
  are set from the provided `data` object to the `constructor`
  first, for all fields, before any `defaultValue` calls
@@ -309,7 +309,7 @@ Initialize the field value for each field/attribute.
 
  **Notes**:
    * All fields have already been constructed before this
-   method is called via [Model._constructFields](./Model#method-_constructFields).
+   method is called via [Model._constructFields](./Model#user-content-method-_constructFields).
    * Virtual fields are not constructed against the model instance,
    however, field types *can* modify the instance, and some do.
    For example, the `Types.Model` and `Types.Models` virtual field
@@ -329,7 +329,7 @@ Initialize the field value for each field/attribute.
 
 <br>
 
-### **<a name="method-_setFieldValue"></a>method `Model::_setFieldValue`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`fieldName`: `string`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`field`: [Field](./Field),<br>): `undefined`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L2514)
+### **<a id="method-_setFieldValue"></a>method `Model::_setFieldValue`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`fieldName`: `string`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`field`: [Field](./Field),<br>): `undefined`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L2514)
 Set a field's value. Calling this is no different
  from setting the field directly on the model instance
  itself. For example, `userInstance.firstName = 'Bob'` is identical
@@ -347,7 +347,7 @@ Set a field's value. Calling this is no different
    * Never call this method (or set the model attribute by name), while
    inside a field's `set` method. If you do, you will enter an
    infinite recursive loop. Instead, call the provided `set`
-   method (as provided by the context), or call [Model.setDataValue](./Model#method-setDataValue).
+   method (as provided by the context), or call [Model.setDataValue](./Model#user-content-method-setDataValue).
 
  **Arguments**:
   * `fieldName`: `string`
@@ -365,7 +365,7 @@ Set a field's value. Calling this is no different
 
 <br>
 
-### **<a name="method-clearDirty"></a>method `Model::clearDirty`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`fieldName`?: `string`,<br>): `boolean`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L2612)
+### **<a id="method-clearDirty"></a>method `Model::clearDirty`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`fieldName`?: `string`,<br>): `boolean`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L2612)
 Clear the dirty state of the model, or of a single field.
  If a `fieldName` argument is provided, then only the specified
  field's "dirty" status will be cleared. If no `fieldName`
@@ -390,7 +390,7 @@ Clear the dirty state of the model, or of a single field.
 
 <br>
 
-### **<a name="method-constructor"></a>method `Model::constructor`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`data`?: `object`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): [Model](./Model)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L1918)
+### **<a id="method-constructor"></a>method `Model::constructor`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`data`?: `object`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): [Model](./Model)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L1918)
 Construct a new [Model](./Model) instance.
 
  **Arguments**:
@@ -425,20 +425,20 @@ Construct a new [Model](./Model) instance.
             this as the `_connection` property on the instance. Otherwise,
             these options are intended to be used by you, the developer,
             to do with as you please on your models. They can be fetched
-            from any model instance simply by calling [Model.getOptions](./Model#method-getOptions).
+            from any model instance simply by calling [Model.getOptions](./Model#user-content-method-getOptions).
 
  **Return value**: [Model](./Model)
 
 
 <br>
 
-### **<a name="method-destroy"></a>method `Model::destroy`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `number`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L3255)
+### **<a id="method-destroy"></a>method `Model::destroy`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `number`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L3255)
 Destroy this model instance.
 
  Calling this method will destroy this model from the database.
  If the model is not persisted, then nothing will happen, and
  `0` will be returned. If the model is persisted, the result
- of [Connection.destroy](./ConnectionBase#method-destroy) is returned, which is the number
+ of [Connection.destroy](./ConnectionBase#user-content-method-destroy) is returned, which is the number
  of rows modified in the database, which in this case should always
  be `1`.
 
@@ -453,7 +453,7 @@ Destroy this model instance.
  **Arguments**:
   * `options`?: `object`
 
-       Options to pass to the underlying [QueryEngine.destroy](./QueryEngine#method-destroy)
+       Options to pass to the underlying [QueryEngine.destroy](./QueryEngine#user-content-method-destroy)
             call. If a `connection` property is present on this options object,
             then it will be used as the connection for this operation.
 
@@ -464,7 +464,7 @@ Destroy this model instance.
 
 <br>
 
-### **<a name="method-getAttributes"></a>method `Model::getAttributes`(): `object`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L2763)
+### **<a id="method-getAttributes"></a>method `Model::getAttributes`(): `object`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L2763)
 Get all the models current raw attributes.
  This will return an object, where each key
  is the `fieldName` of each non-virtual (concrete)
@@ -473,11 +473,11 @@ Get all the models current raw attributes.
  value for each field could either be a dirty field
  value, or a clean (or raw) field value.
 
- This method is nearly identical to [Model.toJSON](./Model#method-toJSON)
- except that [Model.toJSON](./Model#method-toJSON) always adds the primary
+ This method is nearly identical to [Model.toJSON](./Model#user-content-method-toJSON)
+ except that [Model.toJSON](./Model#user-content-method-toJSON) always adds the primary
  key to the result first, which only matters for JavaScript
  engines that honor the insertion order of keys in native
- Objects, which is never guaranteed. [Model.toJSON](./Model#method-toJSON)
+ Objects, which is never guaranteed. [Model.toJSON](./Model#user-content-method-toJSON)
  also differs from this method by calling `field.type.serialize`
  for every attribute on the model.
 
@@ -492,7 +492,7 @@ Get all the models current raw attributes.
 
 <br>
 
-### **<a name="method-getConnection"></a>method `Model::getConnection`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`connection`?: [Connection](./ConnectionBase),<br>): [Connection](./ConnectionBase)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L503)
+### **<a id="method-getConnection"></a>method `Model::getConnection`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`connection`?: [Connection](./ConnectionBase),<br>): [Connection](./ConnectionBase)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L503)
 Get the underlying connection bound to
  the model's class. Connection binding is
  optional, so this method can also be provided
@@ -528,7 +528,7 @@ Get the underlying connection bound to
 
 <br>
 
-### **<a name="method-getDataValue"></a>method `Model::getDataValue`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`fieldName`: `string`,<br>): `any`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L2667)
+### **<a id="method-getDataValue"></a>method `Model::getDataValue`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`fieldName`: `string`,<br>): `any`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L2667)
 Get the current value of any field on the model.
  The "current" value will be the dirty value if
  the field is dirty, or it will be the clean
@@ -553,11 +553,11 @@ Get the current value of any field on the model.
 
 <br>
 
-### **<a name="method-getDirtyFields"></a>method `Model::getDirtyFields`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): Array<[Field](./Field)>** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L2641)
+### **<a id="method-getDirtyFields"></a>method `Model::getDirtyFields`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): Array<[Field](./Field)>** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L2641)
 Get the dirty field descriptors themselves
  for all fields that are dirty.
 
- Whereas [Model._getDirtyFields](./Model#method-_getDirtyFields) returns
+ Whereas [Model._getDirtyFields](./Model#user-content-method-_getDirtyFields) returns
  a "change list" of dirty fields, this method
  will return the field descriptors themselves.
  An array of [Field](./Field) will be returned
@@ -568,7 +568,7 @@ Get the dirty field descriptors themselves
   * `options`?: `object`
 
        If provided, this will be the "options" supplied to
-            [Model._getDirtyFields](./Model#method-_getDirtyFields).
+            [Model._getDirtyFields](./Model#user-content-method-_getDirtyFields).
 
  **Return value**: Array<[Field](./Field)>
 
@@ -577,7 +577,7 @@ Get the dirty field descriptors themselves
 
 <br>
 
-### **<a name="method-getOptions"></a>method `Model::getOptions`(): `object`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L2014)
+### **<a id="method-getOptions"></a>method `Model::getOptions`(): `object`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L2014)
 Get the options provided to the model, if any.
  This will always return an object, even if no
  options were provided, in which case the object
@@ -591,7 +591,7 @@ Get the options provided to the model, if any.
 
 <br>
 
-### **<a name="method-hasValidPrimaryKey"></a>method `Model::hasValidPrimaryKey`(): `boolean`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L2848)
+### **<a id="method-hasValidPrimaryKey"></a>method `Model::hasValidPrimaryKey`(): `boolean`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L2848)
 Checks if the primary key's value is valid.
  Validity checks are handled by the field's `type`.
  When this method is called, the primary key
@@ -600,7 +600,7 @@ Checks if the primary key's value is valid.
  and provided with the current value of the
  primary key field.
 
- [Type.isValidValue](./Type#method-isValidValue)
+ [Type.isValidValue](./Type#user-content-method-isValidValue)
  is commonly implemented to be a strict check
  against the type. `null` will generally
  return `false` for an `isValidValue` call, however
@@ -612,7 +612,7 @@ Checks if the primary key's value is valid.
 
 <br>
 
-### **<a name="method-isDirty"></a>method `Model::isDirty`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`fieldName`?: `string`,<br>): `boolean`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L2571)
+### **<a id="method-isDirty"></a>method `Model::isDirty`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`fieldName`?: `string`,<br>): `boolean`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L2571)
 Check if the model is dirty or not.
  If a `fieldName` is provided as an argument,
  it will only check if the specified field
@@ -631,7 +631,7 @@ Check if the model is dirty or not.
 
 <br>
 
-### **<a name="method-isPersisted"></a>method `Model::isPersisted`(): `boolean`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L2540)
+### **<a id="method-isPersisted"></a>method `Model::isPersisted`(): `boolean`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L2540)
 Check if the model is persisted or not.
  This has nothing to do with the model's "dirty" state.
  if the model is dirty, then this will still report
@@ -645,7 +645,7 @@ Check if the model is persisted or not.
 
 <br>
 
-### **<a name="method-onAfterCreate"></a>method `Model::onAfterCreate`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`context`: `object`,<br>)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L3041)
+### **<a id="method-onAfterCreate"></a>method `Model::onAfterCreate`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`context`: `object`,<br>)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L3041)
 After insert model hook.
 
  This method will be called on each model instance
@@ -683,7 +683,7 @@ After insert model hook.
 
 <br>
 
-### **<a name="method-onAfterSave"></a>method `Model::onAfterSave`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`context`: `object`,<br>)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L3104)
+### **<a id="method-onAfterSave"></a>method `Model::onAfterSave`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`context`: `object`,<br>)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L3104)
 After insert or update model hook.
 
  This method will be called on each model instance
@@ -722,7 +722,7 @@ After insert or update model hook.
 
 <br>
 
-### **<a name="method-onAfterUpdate"></a>method `Model::onAfterUpdate`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`context`: `object`,<br>)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L3067)
+### **<a id="method-onAfterUpdate"></a>method `Model::onAfterUpdate`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`context`: `object`,<br>)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L3067)
 After update model hook.
 
  This method will be called on each model instance
@@ -750,7 +750,7 @@ After update model hook.
 
 <br>
 
-### **<a name="method-onBeforeCreate"></a>method `Model::onBeforeCreate`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`context`: `object`,<br>)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L2956)
+### **<a id="method-onBeforeCreate"></a>method `Model::onBeforeCreate`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`context`: `object`,<br>)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L2956)
 Before insert model hook.
 
  This method will be called on each model instance
@@ -774,7 +774,7 @@ Before insert model hook.
 
 <br>
 
-### **<a name="method-onBeforeSave"></a>method `Model::onBeforeSave`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`context`: `object`,<br>)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L3004)
+### **<a id="method-onBeforeSave"></a>method `Model::onBeforeSave`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`context`: `object`,<br>)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L3004)
 Before save model hook.
 
  This method will be called on each model instance
@@ -802,7 +802,7 @@ Before save model hook.
 
 <br>
 
-### **<a name="method-onBeforeUpdate"></a>method `Model::onBeforeUpdate`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`context`: `object`,<br>)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L2978)
+### **<a id="method-onBeforeUpdate"></a>method `Model::onBeforeUpdate`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`context`: `object`,<br>)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L2978)
 Before update model hook.
 
  This method will be called on each model instance
@@ -826,7 +826,7 @@ Before update model hook.
 
 <br>
 
-### **<a name="method-onValidate"></a>method `Model::onValidate`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`context`: `object`,<br>): `Array<any>`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L2912)
+### **<a id="method-onValidate"></a>method `Model::onValidate`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`context`: `object`,<br>): `Array<any>`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L2912)
 Validate all concrete fields on the model.
  This method is called before any "insert"
  or "update" operation happens for the model.
@@ -842,7 +842,7 @@ Validate all concrete fields on the model.
  Model validation will fail if any `validate`
  method throws an exception.
 
- `onValidate` is called directly from [Model.onBeforeSave](./Model#method-onBeforeSave),
+ `onValidate` is called directly from [Model.onBeforeSave](./Model#user-content-method-onBeforeSave),
  so make certain you call `super.onBeforeSave(...args)` if you
  overload `onBeforeSave`. If you don't, your validation hooks
  won't be called. This design was deliberate, so the developer
@@ -880,7 +880,7 @@ Validate all concrete fields on the model.
 
 <br>
 
-### **<a name="method-reload"></a>method `Model::reload`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `undefined`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L3205)
+### **<a id="method-reload"></a>method `Model::reload`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `undefined`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L3205)
 Reload the model in-place.
 
  This method will create a query selecting this model
@@ -907,7 +907,7 @@ Reload the model in-place.
  **Arguments**:
   * `options`?: `object`
 
-       Options to pass to the underlying [QueryEngine.first](./QueryEngine#method-first)
+       Options to pass to the underlying [QueryEngine.first](./QueryEngine#user-content-method-first)
             call. If a `connection` property is present on this options object,
             then it will be used as the connection for this operation.
 
@@ -916,7 +916,7 @@ Reload the model in-place.
 
 <br>
 
-### **<a name="method-save"></a>method `Model::save`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `boolean`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L3146)
+### **<a id="method-save"></a>method `Model::save`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `boolean`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L3146)
 Persist the model to the database.
 
  This method will either initiate an insert
@@ -946,7 +946,7 @@ Persist the model to the database.
   * `options`?: `object`
 
        Options to pass to the underlying connection
-            [Connection.insert](./ConnectionBase#method-insert) or [Connection.update](./ConnectionBase#method-update)
+            [Connection.insert](./ConnectionBase#user-content-method-insert) or [Connection.update](./ConnectionBase#user-content-method-update)
             call. If a `connection` property is present on this
             options object, then it will be used as the connection
             for this operation.
@@ -962,7 +962,7 @@ Persist the model to the database.
 
 <br>
 
-### **<a name="method-setAttributes"></a>method `Model::setAttributes`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`attributes`: `object` | `Model`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`noPrimaryKey`: `boolean`,<br>): `undefined`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L2811)
+### **<a id="method-setAttributes"></a>method `Model::setAttributes`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`attributes`: `object` | `Model`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`noPrimaryKey`: `boolean`,<br>): `undefined`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L2811)
 Set attributes on the model via the provided object.
  The provided object should contain keys that are
  field names for each field you wish to set. The
@@ -998,7 +998,7 @@ Set attributes on the model via the provided object.
 
 <br>
 
-### **<a name="method-setDataValue"></a>method `Model::setDataValue`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`fieldName`: `string`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`value`: `any`,<br>): `undefined`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L2708)
+### **<a id="method-setDataValue"></a>method `Model::setDataValue`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`fieldName`: `string`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`value`: `any`,<br>): `undefined`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L2708)
 Set the current value of any field on the model.
  The "current" value will be the dirty value if
  the field is dirty, or it will be the clean
@@ -1015,7 +1015,7 @@ Set the current value of any field on the model.
  instead.
 
  **Notes**:
-   * This method will always call [Model.updateDirtyID](./Model#method-updateDirtyID),
+   * This method will always call [Model.updateDirtyID](./Model#user-content-method-updateDirtyID),
    invalidating all down-stream cache for this model instance.
 
  **Arguments**:
@@ -1033,7 +1033,7 @@ Set the current value of any field on the model.
 
 <br>
 
-### **<a name="method-static-_getConnection"></a>static method `Model::_getConnection`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`connection`?: [Connection](./ConnectionBase),<br>): [Connection](./ConnectionBase)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L416)
+### **<a id="method-static-_getConnection"></a>static method `Model::_getConnection`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`connection`?: [Connection](./ConnectionBase),<br>): [Connection](./ConnectionBase)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L416)
 Get the underlying connection bound to
  the model's class. Connection binding is
  optional, so this method can also be provided
@@ -1047,22 +1047,22 @@ Get the underlying connection bound to
  This method will return a connection in the following
  order: 1) The provided `connection` argument, if supplied,
  2) The `connection` property on the "model context" from
- [Model.static getModelContext](./Model#method-static-getModelContext) from `AsyncLocalStorage`,
+ [Model.static getModelContext](./Model#user-content-method-static-getModelContext) from `AsyncLocalStorage`,
  if one is available, and 3) Finally the bound connection, if
  available, which is found by searching the `static Model._mythixBoundConnection`
  property of the class.
 
  **Notes**:
    * This is a low-level "global fallback" method. Any connection for a model
-   will first be searched by calling [Model.getConnection](./Model#method-getConnection),
+   will first be searched by calling [Model.getConnection](./Model#user-content-method-getConnection),
    which will call this static method if no connection can be found.
-   The [Model.getConnection](./Model#method-getConnection) will also search the model instance
+   The [Model.getConnection](./Model#user-content-method-getConnection) will also search the model instance
    for a `connection` property, which can be supplied to any model when
    it is instantiated.
-   * or via the provided `connection` argument to the [Model.getConnection](./Model#method-getConnection)
+   * or via the provided `connection` argument to the [Model.getConnection](./Model#user-content-method-getConnection)
    method (and eventually this method) will take priority over any `connection`
    provided by the "model context" from `AsyncLocalStorage`. This can be an important
-   detail when using [Connection.transaction](./ConnectionBase#method-transaction) or [Connection.createContext](./ConnectionBase#method-createContext),
+   detail when using [Connection.transaction](./ConnectionBase#user-content-method-transaction) or [Connection.createContext](./ConnectionBase#user-content-method-createContext),
    because if a connection is directly specified by the user, the transaction connection
    **will not** take priority. So if you are using transactions or a connection context,
    be careful how you directly specify connections.
@@ -1081,7 +1081,7 @@ Get the underlying connection bound to
 
 <br>
 
-### **<a name="method-static-all"></a>static method `Model::all`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): Array<[Model](./Model)>** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L1771)
+### **<a id="method-static-all"></a>static method `Model::all`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): Array<[Model](./Model)>** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L1771)
 Fetch all models from the database for this model type.
 
  **Notes**:
@@ -1112,7 +1112,7 @@ Fetch all models from the database for this model type.
 
 <br>
 
-### **<a name="method-static-bindConnection"></a>static method `Model::bindConnection`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`connection`?: [Connection](./ConnectionBase),<br>): class extends [Model](./Model)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L530)
+### **<a id="method-static-bindConnection"></a>static method `Model::bindConnection`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`connection`?: [Connection](./ConnectionBase),<br>): class extends [Model](./Model)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L530)
 A [Connection](./ConnectionBase) instance will call
  this method on a [Model](./Model) class to
  bind the model to the connection. Overload
@@ -1134,7 +1134,7 @@ A [Connection](./ConnectionBase) instance will call
 
 <br>
 
-### **<a name="method-static-count"></a>static method `Model::count`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`field`?: `string` | `Field`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `number`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L1743)
+### **<a id="method-static-count"></a>static method `Model::count`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`field`?: `string` | `Field`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `number`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L1743)
 Count the rows in the database for this model.
 
  **Arguments**:
@@ -1158,7 +1158,7 @@ Count the rows in the database for this model.
 
 <br>
 
-### **<a name="method-static-create"></a>static method `Model::create`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`models`: Array<[Model](./Model)> | [Model](./Model) | `Array<object>` | `object`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): [Model](./Model)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L1715)
+### **<a id="method-static-create"></a>static method `Model::create`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`models`: Array<[Model](./Model)> | [Model](./Model) | `Array<object>` | `object`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): [Model](./Model)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L1715)
 Create (insert) new models into the database.
  The `models` argument can be a single model instance,
  a single object containing model attributes,
@@ -1186,7 +1186,7 @@ Create (insert) new models into the database.
 
 <br>
 
-### **<a name="method-static-defaultScope"></a>static method `Model::defaultScope`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`query`: [QueryEngine](./QueryEngine),<br>): [QueryEngine](./QueryEngine)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L672)
+### **<a id="method-static-defaultScope"></a>static method `Model::defaultScope`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`query`: [QueryEngine](./QueryEngine),<br>): [QueryEngine](./QueryEngine)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L672)
 One can apply a "default scope" to any model simply
  by providing this static method on the model. By
  default it will simply return the [QueryEngine](./QueryEngine)
@@ -1226,7 +1226,7 @@ One can apply a "default scope" to any model simply
 
 <br>
 
-### **<a name="method-static-finalizeQuery"></a>static method `Model::finalizeQuery`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`context`: `FinalizeQueryContext`,<br>): [QueryEngine](./QueryEngine)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L733)
+### **<a id="method-static-finalizeQuery"></a>static method `Model::finalizeQuery`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`context`: `FinalizeQueryContext`,<br>): [QueryEngine](./QueryEngine)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L733)
 Finalize a query before using it for database operations.
 
  `finalizeQuery` is called on **every** query immediately
@@ -1239,7 +1239,7 @@ Finalize a query before using it for database operations.
  query using other asynchronous operations; for example validating
  authentication tokens, or fetching user roles from the database.
 
- This is called by [Connection.finalizeQuery](./ConnectionBase#method-finalizeQuery) for each unique
+ This is called by [Connection.finalizeQuery](./ConnectionBase#user-content-method-finalizeQuery) for each unique
  model found in the query.
 
  **Interface**:
@@ -1279,13 +1279,13 @@ Finalize a query before using it for database operations.
 
    The query provided, possibly altered.
 
- **See also**: [Connection.finalizeQuery](./ConnectionBase#method-finalizeQuery)
+ **See also**: [Connection.finalizeQuery](./ConnectionBase#user-content-method-finalizeQuery)
 
 
 
 <br>
 
-### **<a name="method-static-first"></a>static method `Model::first`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`limit`?: `number` = `1`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): [Model](./Model) | Array<[Model](./Model)>** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L1804)
+### **<a id="method-static-first"></a>static method `Model::first`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`limit`?: `number` = `1`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): [Model](./Model) | Array<[Model](./Model)>** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L1804)
 Get the first (limit) rows from the database for this model type.
 
  **Notes**:
@@ -1318,7 +1318,7 @@ Get the first (limit) rows from the database for this model type.
 
 <br>
 
-### **<a name="method-static-getConcreteFieldCount"></a>static method `Model::getConcreteFieldCount`(): `number`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L1649)
+### **<a id="method-static-getConcreteFieldCount"></a>static method `Model::getConcreteFieldCount`(): `number`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L1649)
 Count the number of concrete fields on the model.
  "concrete" fields are non-virtual fields that are
  backed by the database. A `FOREIGN_KEY` field **is**
@@ -1331,7 +1331,7 @@ Count the number of concrete fields on the model.
 
 <br>
 
-### **<a name="method-static-getContextValue"></a>static method `Model::getContextValue`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`key`: `any`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`defaultValue`?: `any`,<br>): `any`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L253)
+### **<a id="method-static-getContextValue"></a>static method `Model::getContextValue`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`key`: `any`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`defaultValue`?: `any`,<br>): `any`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L253)
 Get a value from the `AsyncLocalStorage` context.
 
  [AsyncLocalStorage](https://nodejs.org/docs/latest-v16.x/api/async_context.html)
@@ -1360,7 +1360,7 @@ Get a value from the `AsyncLocalStorage` context.
 
 <br>
 
-### **<a name="method-static-getField"></a>static method `Model::getField`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`fieldName`: `string`,<br>): [Field](./Field)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L1589)
+### **<a id="method-static-getField"></a>static method `Model::getField`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`fieldName`: `string`,<br>): [Field](./Field)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L1589)
 Get a specific model field by field name. This method
  will return `undefined` if the specified field can not
  be found on the model. This will find both concrete and
@@ -1382,7 +1382,7 @@ Get a specific model field by field name. This method
 
 <br>
 
-### **<a name="method-static-getFields"></a>static method `Model::getFields`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`fieldNames`?: `Array<string>`,<br>): Array<[Field](./Field)> | Object<string, [Field](./Field)>** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L1136)
+### **<a id="method-static-getFields"></a>static method `Model::getFields`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`fieldNames`?: `Array<string>`,<br>): Array<[Field](./Field)> | Object<string, [Field](./Field)>** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L1136)
 Get the fields for this model. You can optionally
  specify the `fieldNames` argument, which will cause
  the method to return only the fields specified by name.
@@ -1419,7 +1419,7 @@ Get the fields for this model. You can optionally
 
 <br>
 
-### **<a name="method-static-getForeignKeyFieldsMap"></a>static method `Model::getForeignKeyFieldsMap`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`connection`?: [Connection](./ConnectionBase),<br>): `Map<string, array<object>>`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L777)
+### **<a id="method-static-getForeignKeyFieldsMap"></a>static method `Model::getForeignKeyFieldsMap`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`connection`?: [Connection](./ConnectionBase),<br>): `Map<string, array<object>>`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L777)
 Return the foreign key relationships for the model.
 
  **Arguments**:
@@ -1436,12 +1436,12 @@ Return the foreign key relationships for the model.
 
 <br>
 
-### **<a name="method-static-getForeignKeysTargetField"></a>static method `Model::getForeignKeysTargetField`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`connection`?: [Connection](./ConnectionBase),<br>&nbsp;&nbsp;&nbsp;&nbsp;`modelName`: `string`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`fieldName`: `string`,<br>): `object<{ targetFieldName, sourceFieldName }>`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L936)
+### **<a id="method-static-getForeignKeysTargetField"></a>static method `Model::getForeignKeysTargetField`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`connection`?: [Connection](./ConnectionBase),<br>&nbsp;&nbsp;&nbsp;&nbsp;`modelName`: `string`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`fieldName`: `string`,<br>): `object<{ targetFieldName, sourceFieldName }>`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L936)
 Get a specific foreign key field's relationship
  information. This will be what is stored in the
  relationship field map for the specified target
  field.
- See [Model.static getForeignKeyFieldsMap](./Model#method-static-getForeignKeyFieldsMap) for more information.
+ See [Model.static getForeignKeyFieldsMap](./Model#user-content-method-static-getForeignKeyFieldsMap) for more information.
 
  **Arguments**:
   * `connection`?: [Connection](./ConnectionBase)
@@ -1466,7 +1466,7 @@ Get a specific foreign key field's relationship
 
 <br>
 
-### **<a name="method-static-getForeignKeysTargetFieldNames"></a>static method `Model::getForeignKeysTargetFieldNames`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`connection`?: [Connection](./ConnectionBase),<br>&nbsp;&nbsp;&nbsp;&nbsp;`modelName`: `string`,<br>): `Array<string>`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L896)
+### **<a id="method-static-getForeignKeysTargetFieldNames"></a>static method `Model::getForeignKeysTargetFieldNames`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`connection`?: [Connection](./ConnectionBase),<br>&nbsp;&nbsp;&nbsp;&nbsp;`modelName`: `string`,<br>): `Array<string>`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L896)
 Return all the foreign key target fields.
  This will return the target fields of all
  foreign key fields specified on the model.
@@ -1489,7 +1489,7 @@ Return all the foreign key target fields.
 
 <br>
 
-### **<a name="method-static-getForeignKeysTargetModelNames"></a>static method `Model::getForeignKeysTargetModelNames`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`connection`?: [Connection](./ConnectionBase),<br>): `Array<string>`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L863)
+### **<a id="method-static-getForeignKeysTargetModelNames"></a>static method `Model::getForeignKeysTargetModelNames`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`connection`?: [Connection](./ConnectionBase),<br>): `Array<string>`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L863)
 Return all the foreign key target model names. This will be
  all models targeted by all foreign keys defined by
  foreign key fields on this model. This will only
@@ -1509,7 +1509,7 @@ Return all the foreign key target model names. This will be
 
 <br>
 
-### **<a name="method-static-getForeignKeysTargetModels"></a>static method `Model::getForeignKeysTargetModels`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`connection`?: [Connection](./ConnectionBase),<br>): `Map<string, Model>`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L823)
+### **<a id="method-static-getForeignKeysTargetModels"></a>static method `Model::getForeignKeysTargetModels`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`connection`?: [Connection](./ConnectionBase),<br>): `Map<string, Model>`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L823)
 Return all the foreign key target models. This will be
  all models targeted by all foreign keys defined by
  foreign key fields on this model.
@@ -1528,7 +1528,7 @@ Return all the foreign key target models. This will be
 
 <br>
 
-### **<a name="method-static-getModel"></a>static method `Model::getModel`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`modelName`,<br>): class [Model](./Model)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L1084)
+### **<a id="method-static-getModel"></a>static method `Model::getModel`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`modelName`,<br>): class [Model](./Model)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L1084)
 Get the Model class for this model.
 
  **Arguments**:
@@ -1539,7 +1539,7 @@ Get the Model class for this model.
 
 <br>
 
-### **<a name="method-static-getModelContext"></a>static method `Model::getModelContext`(): `object`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L316)
+### **<a id="method-static-getModelContext"></a>static method `Model::getModelContext`(): `object`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L316)
 Get this Model class's "model context" from the `AsyncLocalStorage` context.
 
  [AsyncLocalStorage](https://nodejs.org/docs/latest-v16.x/api/async_context.html)
@@ -1547,11 +1547,11 @@ Get this Model class's "model context" from the `AsyncLocalStorage` context.
  pass a transaction connection down through the call stack. However, it can
  also be used for any "context" level values the user wishes to store.
 
- When a [Connection.createContext](./ConnectionBase#method-createContext) or [Connection.transaction](./ConnectionBase#method-transaction)
+ When a [Connection.createContext](./ConnectionBase#user-content-method-createContext) or [Connection.transaction](./ConnectionBase#user-content-method-transaction)
  call is made, a "model context" (that is just an Object instance) is created for each
  model the connection is aware of, and the `connection` instance is added to this
  context, allowing models to lookup the "context connection" when a call to
- [Model._getConnection](./Model#method-_getConnection) is made. By default, these "model contexts"
+ [Model._getConnection](./Model#user-content-method-_getConnection) is made. By default, these "model contexts"
  that are stored inside the `AsyncLocalStorage` context only contain a "connection"
  property. However, these model contexts were designed as Object instances so that
  the user may also use them, or so they can be used for future features. Each model
@@ -1572,7 +1572,7 @@ Get this Model class's "model context" from the `AsyncLocalStorage` context.
 
 <br>
 
-### **<a name="method-static-getModelName"></a>static method `Model::getModelName`(): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L1025)
+### **<a id="method-static-getModelName"></a>static method `Model::getModelName`(): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L1025)
 Get the model name for this model. By default
  this will be the name of the class itself, i.e.
  `this.name`. Overload this method to provide your
@@ -1585,7 +1585,7 @@ Get the model name for this model. By default
 
 <br>
 
-### **<a name="method-static-getPluralModelName"></a>static method `Model::getPluralModelName`(): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L1073)
+### **<a id="method-static-getPluralModelName"></a>static method `Model::getPluralModelName`(): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L1073)
 Get the plural model name for this model. By default
  this will be the singular name of the model, converted
  to plural using the [Inflection](https://github.com/dreamerslab/node.inflection)
@@ -1599,13 +1599,13 @@ Get the plural model name for this model. By default
 
    The name the model in plural form.
 
- **See also**: **static** [Model.getSingularName](./Model#method-static-getSingularName)
+ **See also**: **static** [Model.getSingularName](./Model#user-content-method-static-getSingularName)
 
 
 
 <br>
 
-### **<a name="method-static-getPrimaryKeyField"></a>static method `Model::getPrimaryKeyField`(): [Field](./Field)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L1519)
+### **<a id="method-static-getPrimaryKeyField"></a>static method `Model::getPrimaryKeyField`(): [Field](./Field)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L1519)
 Get the primary key field of the model, if any is defined.
  If no primary key field is defined, then this will return
  `undefined`. A primary key is specified per-model by using
@@ -1616,7 +1616,7 @@ Get the primary key field of the model, if any is defined.
 
 <br>
 
-### **<a name="method-static-getPrimaryKeyFieldName"></a>static method `Model::getPrimaryKeyFieldName`(): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L1538)
+### **<a id="method-static-getPrimaryKeyFieldName"></a>static method `Model::getPrimaryKeyFieldName`(): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L1538)
 Get the *name* of the primary key field of the model,
  if any is defined.
  If no primary key field is defined, then this will return
@@ -1628,13 +1628,13 @@ Get the *name* of the primary key field of the model,
 
 <br>
 
-### **<a name="method-static-getQueryEngine"></a>static method `Model::getQueryEngine`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`connection`?: [Connection](./ConnectionBase),<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): [QueryEngine](./QueryEngine)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L756)
+### **<a id="method-static-getQueryEngine"></a>static method `Model::getQueryEngine`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`connection`?: [Connection](./ConnectionBase),<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): [QueryEngine](./QueryEngine)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L756)
 This method is called any time a `Model.where` or
  `Model.$` property is accessed. It returns a query,
  based off this model class (as the root model).
- It will first call [Model.static getUnscopedQueryEngine](./Model#method-static-getUnscopedQueryEngine)
+ It will first call [Model.static getUnscopedQueryEngine](./Model#user-content-method-static-getUnscopedQueryEngine)
  to get the root query for the model, and then it will
- call [Model.static defaultScope](./Model#method-static-defaultScope) to apply any
+ call [Model.static defaultScope](./Model#user-content-method-static-defaultScope) to apply any
  default scope to the root query. Finally, it will return
  the query to the user to start interacting with.
 
@@ -1654,7 +1654,7 @@ This method is called any time a `Model.where` or
 
 <br>
 
-### **<a name="method-static-getQueryEngineClass"></a>static method `Model::getQueryEngineClass`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`connection`?: [Connection](./ConnectionBase),<br>): class [QueryEngine](./QueryEngine)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L596)
+### **<a id="method-static-getQueryEngineClass"></a>static method `Model::getQueryEngineClass`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`connection`?: [Connection](./ConnectionBase),<br>): class [QueryEngine](./QueryEngine)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L596)
 This method is called every time a `Model.where`
  or `Model.$` property is accessed. It should return
  a class that inherits from (or is) `QueryEngine`. By default,
@@ -1677,30 +1677,30 @@ This method is called every time a `Model.where`
 
 <br>
 
-### **<a name="method-static-getSingularName"></a>static method `Model::getSingularName`(): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L1052)
+### **<a id="method-static-getSingularName"></a>static method `Model::getSingularName`(): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L1052)
 Get the singular model name for this model. By default
  this will be the name of the class itself, i.e.
- `this.name`. You should probably overload [Model.static getModelName](./Model#method-static-getModelName)
+ `this.name`. You should probably overload [Model.static getModelName](./Model#user-content-method-static-getModelName)
  to provide your own model name, instead of overloading this method.
 
  **Notes**:
    * This will return the "singular" name of the model
-   which is the same as [Model.static getModelName](./Model#method-static-getModelName).
-   * This method simply calls [Model.static getModelName](./Model#method-static-getModelName)
+   which is the same as [Model.static getModelName](./Model#user-content-method-static-getModelName).
+   * This method simply calls [Model.static getModelName](./Model#user-content-method-static-getModelName)
    to get the singular model name.
 
  **Return value**: `string`
 
    The name the model in singular form.
 
- **See also**: **static** [Model.getPluralModelName](./Model#method-static-getPluralModelName), **static** [Model.getModelName](./Model#method-static-getModelName)
+ **See also**: **static** [Model.getPluralModelName](./Model#user-content-method-static-getPluralModelName), **static** [Model.getModelName](./Model#user-content-method-static-getModelName)
 
 
 
 <br>
 
-### **<a name="method-static-getSortedFields"></a>static method `Model::getSortedFields`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`fieldNames`?: `Array<string>`,<br>): Array<[Field](./Field)>** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L1192)
-This method is identical to [Model.static getFields](./Model#method-static-getFields)
+### **<a id="method-static-getSortedFields"></a>static method `Model::getSortedFields`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`fieldNames`?: `Array<string>`,<br>): Array<[Field](./Field)>** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L1192)
+This method is identical to [Model.static getFields](./Model#user-content-method-static-getFields)
  except that it will always return an Array of fields, and the
  fields will always be sorted by their `fieldName`.
 
@@ -1722,7 +1722,7 @@ This method is identical to [Model.static getFields](./Model#method-static-getFi
 
 <br>
 
-### **<a name="method-static-getTableName"></a>static method `Model::getTableName`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`connection`?: [Connection](./ConnectionBase),<br>): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L996)
+### **<a id="method-static-getTableName"></a>static method `Model::getTableName`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`connection`?: [Connection](./ConnectionBase),<br>): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L996)
 Get the table name for this model. By default
  Mythix ORM will take the model's name, and convert
  it to snake_case.
@@ -1741,10 +1741,10 @@ Get the table name for this model. By default
 
 <br>
 
-### **<a name="method-static-getUnscopedQueryEngine"></a>static method `Model::getUnscopedQueryEngine`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`connection`?: [Connection](./ConnectionBase),<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): [QueryEngine](./QueryEngine)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L620)
+### **<a id="method-static-getUnscopedQueryEngine"></a>static method `Model::getUnscopedQueryEngine`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`connection`?: [Connection](./ConnectionBase),<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): [QueryEngine](./QueryEngine)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L620)
 This method is called any time a `query.unscoped()`
  call is made. It will return the query's "root class"
- `where` with no [Model.static defaultScope](./Model#method-static-defaultScope)
+ `where` with no [Model.static defaultScope](./Model#user-content-method-static-defaultScope)
  scope applied. Calling "unscoped()" will reset the query,
  so make sure you always call it first: `Model.where.unscoped()...`
 
@@ -1764,7 +1764,7 @@ This method is called any time a `query.unscoped()`
 
 <br>
 
-### **<a name="method-static-getWhereWithConnection"></a>static method `Model::getWhereWithConnection`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: ``object { connection: Connection }``,<br>): [QueryEngine](./QueryEngine)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L1684)
+### **<a id="method-static-getWhereWithConnection"></a>static method `Model::getWhereWithConnection`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: ``object { connection: Connection }``,<br>): [QueryEngine](./QueryEngine)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L1684)
 This method is called anytime a `Model.where` or `Model.$`
  attribute is accessed. It will provide the instantiated
  [QueryEngine](./QueryEngine) with the connection specified (if any).
@@ -1789,7 +1789,7 @@ This method is called anytime a `Model.where` or `Model.$`
 
 <br>
 
-### **<a name="method-static-hasField"></a>static method `Model::hasField`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`fieldName`: `string`,<br>): `boolean`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L1634)
+### **<a id="method-static-hasField"></a>static method `Model::hasField`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`fieldName`: `string`,<br>): `boolean`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L1634)
 Check if the model has the specified field by name.
  If the specified field is found on the model, then
  return `true`, otherwise `false` will be returned.
@@ -1810,7 +1810,7 @@ Check if the model has the specified field by name.
 
 <br>
 
-### **<a name="method-static-hasRemoteFieldValues"></a>static method `Model::hasRemoteFieldValues`(): `boolean`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L1496)
+### **<a id="method-static-hasRemoteFieldValues"></a>static method `Model::hasRemoteFieldValues`(): `boolean`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L1496)
 Check if any of the model's fields have a "remote value"
  as a `defaultValue`. A `defaultValue` method can itself
  report that it is "remote", meaning it is a value provided
@@ -1827,9 +1827,9 @@ Check if any of the model's fields have a "remote value"
 
 <br>
 
-### **<a name="method-static-initializeFields"></a>static method `Model::initializeFields`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`fields`: Array<[Field](./Field)> | Set<[Field](./Field)> | Object<string, [Field](./Field)> | Map<string, [Field](./Field)>,<br>): Array<[Field](./Field)> | object<string, [Field](./Field)>** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L1337)
+### **<a id="method-static-initializeFields"></a>static method `Model::initializeFields`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`fields`: Array<[Field](./Field)> | Set<[Field](./Field)> | Object<string, [Field](./Field)> | Map<string, [Field](./Field)>,<br>): Array<[Field](./Field)> | object<string, [Field](./Field)>** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L1337)
 Initialize all fields for the model. This will be called anytime
- a [Model.static getFields](./Model#method-static-getFields) call is made. However, it
+ a [Model.static getFields](./Model#user-content-method-static-getFields) call is made. However, it
  caches its results, so it will immediately return if the model's
  fields have already been initialized.
 
@@ -1850,7 +1850,7 @@ Initialize all fields for the model. This will be called anytime
   * `fields`: Array<[Field](./Field)> | Set<[Field](./Field)> | Object<string, [Field](./Field)> | Map<string, [Field](./Field)>
 
        A list of fields to work off of. When this method is
-            called by [Model.static getFields](./Model#method-static-getFields), then
+            called by [Model.static getFields](./Model#user-content-method-static-getFields), then
             this argument will be `static Model.fields`.
 
  **Return value**: Array<[Field](./Field)> | object<string, [Field](./Field)>
@@ -1858,7 +1858,7 @@ Initialize all fields for the model. This will be called anytime
 
 <br>
 
-### **<a name="method-static-isForeignKeyTargetModel"></a>static method `Model::isForeignKeyTargetModel`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`connection`?: [Connection](./ConnectionBase),<br>&nbsp;&nbsp;&nbsp;&nbsp;`modelName`: `string`,<br>): `boolean`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L974)
+### **<a id="method-static-isForeignKeyTargetModel"></a>static method `Model::isForeignKeyTargetModel`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`connection`?: [Connection](./ConnectionBase),<br>&nbsp;&nbsp;&nbsp;&nbsp;`modelName`: `string`,<br>): `boolean`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L974)
 Check if the specified model is a model
  pointed to by a foreign key field.
 
@@ -1881,10 +1881,10 @@ Check if the specified model is a model
 
 <br>
 
-### **<a name="method-static-isModel"></a>static method `Model::isModel`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`value`: `any`,<br>): `boolean`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L185)
+### **<a id="method-static-isModel"></a>static method `Model::isModel`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`value`: `any`,<br>): `boolean`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L185)
 Check to see if the provided value is
  an *instance* of a Mythix ORM [Model](./Model).
- Unlike [Model.static isModelClass](./Model#method-static-isModelClass), which
+ Unlike [Model.static isModelClass](./Model#user-content-method-static-isModelClass), which
  checks if a *class* is a [Model](./Model), this will check
  to see if an *instance* is an instance of a
  Mythix ORM [Model](./Model). It will return
@@ -1903,7 +1903,7 @@ Check to see if the provided value is
 
 <br>
 
-### **<a name="method-static-isModelClass"></a>static method `Model::isModelClass`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`value`: `Function`,<br>): `boolean`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L156)
+### **<a id="method-static-isModelClass"></a>static method `Model::isModelClass`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`value`: `Function`,<br>): `boolean`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L156)
 Use this method to check if a class
  is a Mythix ORM model. It will return
  `true` if the provided value is a class
@@ -1921,7 +1921,7 @@ Use this method to check if a class
 
 <br>
 
-### **<a name="method-static-iterateFields"></a>static method `Model::iterateFields`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`callback`: `Function(context: IterationContext)`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`fields`?: Array<[Field](./Field)> | Set<[Field](./Field)> | Object<string, [Field](./Field)> | Map<string, [Field](./Field)> = `null`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`sorted`?: `boolean` = `false`,<br>): `Array<any>`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L1452)
+### **<a id="method-static-iterateFields"></a>static method `Model::iterateFields`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`callback`: `Function(context: IterationContext)`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`fields`?: Array<[Field](./Field)> | Set<[Field](./Field)> | Object<string, [Field](./Field)> | Map<string, [Field](./Field)> = `null`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`sorted`?: `boolean` = `false`,<br>): `Array<any>`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L1452)
 Iterate all model fields. This is a convenience method to
  iterate `static Model.fields`, and is needed as the fields
  of a model can be an `Array`, an `object`, a `Map`, or a `Set`.
@@ -1972,7 +1972,7 @@ Iterate all model fields. This is a convenience method to
 
 <br>
 
-### **<a name="method-static-last"></a>static method `Model::last`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`limit`?: `number` = `1`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): [Model](./Model) | Array<[Model](./Model)>** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L1841)
+### **<a id="method-static-last"></a>static method `Model::last`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`limit`?: `number` = `1`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): [Model](./Model) | Array<[Model](./Model)>** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L1841)
 Get the last (limit) rows from the database for this model type.
 
  **Notes**:
@@ -2008,7 +2008,7 @@ Get the last (limit) rows from the database for this model type.
 
 <br>
 
-### **<a name="method-static-mergeFields"></a>static method `Model::mergeFields`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`mergeFields`?: Array<[Field](./Field)> | Set<[Field](./Field)> | Object<string, [Field](./Field)> | Map<string, [Field](./Field)>,<br>): Array<[Field](./Field)> | object<string, [Field](./Field)>** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L1260)
+### **<a id="method-static-mergeFields"></a>static method `Model::mergeFields`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`mergeFields`?: Array<[Field](./Field)> | Set<[Field](./Field)> | Object<string, [Field](./Field)> | Map<string, [Field](./Field)>,<br>): Array<[Field](./Field)> | object<string, [Field](./Field)>** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L1260)
 Merge specified fields into this model's fields.
  The `mergeFields` argument is optional. If not
  provided, then this method will simply clone
@@ -2046,7 +2046,7 @@ Merge specified fields into this model's fields.
 
 <br>
 
-### **<a name="method-static-pluck"></a>static method `Model::pluck`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`fields`?: `Array<string>`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `Array<any>` | `Array<Array<any>>`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L1879)
+### **<a id="method-static-pluck"></a>static method `Model::pluck`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`fields`?: `Array<string>`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `Array<any>` | `Array<Array<any>>`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L1879)
 Pluck specific fields (columns) from the database for this model type.
 
  **Notes**:
@@ -2083,7 +2083,7 @@ Pluck specific fields (columns) from the database for this model type.
 
 <br>
 
-### **<a name="method-static-primaryKeyHasRemoteValue"></a>static method `Model::primaryKeyHasRemoteValue`(): `boolean`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L1561)
+### **<a id="method-static-primaryKeyHasRemoteValue"></a>static method `Model::primaryKeyHasRemoteValue`(): `boolean`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L1561)
 Check to see if the primary key field (if any is defined)
  has a "remote" default value. For example, an autoincrementing
  primary key field would return `true` from this method, because
@@ -2100,7 +2100,7 @@ Check to see if the primary key field (if any is defined)
 
 <br>
 
-### **<a name="method-static-setContextValue"></a>static method `Model::setContextValue`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`key`: `any`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`value`: `any`,<br>): `any`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L281)
+### **<a id="method-static-setContextValue"></a>static method `Model::setContextValue`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`key`: `any`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`value`: `any`,<br>): `any`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L281)
 Set a value onto the `AsyncLocalStorage` context.
 
  [AsyncLocalStorage](https://nodejs.org/docs/latest-v16.x/api/async_context.html)
@@ -2127,7 +2127,7 @@ Set a value onto the `AsyncLocalStorage` context.
 
 <br>
 
-### **<a name="method-static-toString"></a>static method `Model::toString`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`showFields`?: `boolean`,<br>): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L211)
+### **<a id="method-static-toString"></a>static method `Model::toString`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`showFields`?: `boolean`,<br>): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L211)
 Like everywhere in Javascript, we can
  call `.toString()` to a get a string
  representation of our [Model](./Model)
@@ -2146,7 +2146,7 @@ Like everywhere in Javascript, we can
 
 <br>
 
-### **<a name="method-static-updateModelContext"></a>static method `Model::updateModelContext`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`value`: `object`,<br>): `undefined`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L359)
+### **<a id="method-static-updateModelContext"></a>static method `Model::updateModelContext`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`value`: `object`,<br>): `undefined`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L359)
 Update this Model class's "model context" from the `AsyncLocalStorage` context.
 
  [AsyncLocalStorage](https://nodejs.org/docs/latest-v16.x/api/async_context.html)
@@ -2154,11 +2154,11 @@ Update this Model class's "model context" from the `AsyncLocalStorage` context.
  pass a transaction connection down through the call stack. However, it can
  also be used for any "context" level values the user wishes to store.
 
- When a [Connection.createContext](./ConnectionBase#method-createContext) or [Connection.transaction](./ConnectionBase#method-transaction)
+ When a [Connection.createContext](./ConnectionBase#user-content-method-createContext) or [Connection.transaction](./ConnectionBase#user-content-method-transaction)
  call is made, a "model context" (that is just an Object instance) is created for each
  model the connection is aware of, and the `connection` instance is added to this
  context, allowing models to lookup the "context connection" when a call to
- [Model._getConnection](./Model#method-_getConnection) is made. By default, these "model contexts"
+ [Model._getConnection](./Model#user-content-method-_getConnection) is made. By default, these "model contexts"
  that are stored inside the `AsyncLocalStorage` context only contain a "connection"
  property. However, these model contexts were designed as Object instances so that
  the user may also use them, or so they can be used for future features. Each model
@@ -2171,7 +2171,7 @@ Update this Model class's "model context" from the `AsyncLocalStorage` context.
  Just be cautious if you set a `connection` property, as you might overwrite any
  connection currently set on the context. Any properties you set here will be available
  in any child function calls (inside this context scope), and can be accessed via a
- call to [Model.static getModelContext](./Model#method-static-getModelContext).
+ call to [Model.static getModelContext](./Model#user-content-method-static-getModelContext).
 
  **Notes**:
    * An `AsyncLocalStorage` context might not exist when this call is made,
@@ -2187,13 +2187,13 @@ Update this Model class's "model context" from the `AsyncLocalStorage` context.
 
 <br>
 
-### **<a name="method-toJSON"></a>method `Model::toJSON`(): `object`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L3287)
+### **<a id="method-toJSON"></a>method `Model::toJSON`(): `object`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L3287)
 Return a raw Object of the model's attributes,
  ready to be passed through `JSON.stringify`. This
- method is nearly identical to [Model.getAttributes](./Model#method-getAttributes)
+ method is nearly identical to [Model.getAttributes](./Model#user-content-method-getAttributes)
  except that it always inserts the primary key of the model
  (if the model has one) first. The other difference
- between this method and [Model.getAttributes](./Model#method-getAttributes)
+ between this method and [Model.getAttributes](./Model#user-content-method-getAttributes)
  is that this method will call `field.type.serialize` on
  each field value.
 
@@ -2201,13 +2201,13 @@ Return a raw Object of the model's attributes,
 
    All model attributes, ready to be serialized.
 
- **See also**: [Type.serialize](./Type#method-serialize)
+ **See also**: [Type.serialize](./Type#user-content-method-serialize)
 
 
 
 <br>
 
-### **<a name="method-toString"></a>method `Model::toString`(): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L3270)
+### **<a id="method-toString"></a>method `Model::toString`(): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L3270)
 Get a string representation of this model.
 
  **Return value**: `string`
@@ -2217,7 +2217,7 @@ Get a string representation of this model.
 
 <br>
 
-### **<a name="method-updateDirtyID"></a>method `Model::updateDirtyID`()** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L2554)
+### **<a id="method-updateDirtyID"></a>method `Model::updateDirtyID`()** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L2554)
 Update the `this._dirtyID` cache key of the model.
  This is called any time a field is marked as "dirty" on the model.
  The `_dirtyID` property of a model is an instance of

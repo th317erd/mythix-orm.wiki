@@ -154,7 +154,7 @@ This is essentially a [Proxy](https://developer.mozilla.org/en-US/docs/Web/JavaS
 
 <br>
 
-### **<a name="method-___autoCall"></a>method `ProxyClass::___autoCall`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`caller`: `Function`,<br>): `Function`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/proxy-class/proxy-class.js#L279)
+### **<a id="method-___autoCall"></a>method `ProxyClass::___autoCall`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`caller`: `Function`,<br>): `Function`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/proxy-class/proxy-class.js#L279)
 Any method of the instance wrapped in an
  `__autoCall` factory will be automatically
  called by the engine if not called by the user.
@@ -222,7 +222,7 @@ Any method of the instance wrapped in an
 
 <br>
 
-### **<a name="method-___call"></a>method `ProxyClass::___call`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`caller`: `Function`,<br>): `Function`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/proxy-class/proxy-class.js#L340)
+### **<a id="method-___call"></a>method `ProxyClass::___call`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`caller`: `Function`,<br>): `Function`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/proxy-class/proxy-class.js#L340)
 This is a factory much like ProxyClass.__autoCall
  for creating instance methods. It differs however in that
  the method returned by this factory isn't auto-called, but
@@ -285,7 +285,7 @@ This is a factory much like ProxyClass.__autoCall
 
 <br>
 
-### **<a name="method-constructor"></a>method `ProxyClass::constructor`(): `ProxyClass`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/proxy-class/proxy-class.js#L200)
+### **<a id="method-constructor"></a>method `ProxyClass::constructor`(): `ProxyClass`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/proxy-class/proxy-class.js#L200)
 Construct the class instance, with
  `this` returned wrapped in a `Proxy`.
 

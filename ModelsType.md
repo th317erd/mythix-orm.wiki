@@ -114,7 +114,7 @@ A "virtual" field `type` that defines a one to many,
    thing that will exist on your model will be the relational methods injected by this type.
    Said another way, and using the examples provided, there will be no "roles" attribute
    on your `User` model.
-### **<a name="method-fieldNameToOperationName"></a>method `ModelsType::fieldNameToOperationName`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`field`: [Field](./Field),<br>&nbsp;&nbsp;&nbsp;&nbsp;`operation`: `string`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`rootMethod`: `boolean`,<br>): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/virtual/models-type.js#L386)
+### **<a id="method-fieldNameToOperationName"></a>method `ModelsType::fieldNameToOperationName`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`field`: [Field](./Field),<br>&nbsp;&nbsp;&nbsp;&nbsp;`operation`: `string`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`rootMethod`: `boolean`,<br>): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/virtual/models-type.js#L386)
 Internal method used to generate injected method names.
 
  This method likely should never be called by the user.
@@ -140,10 +140,10 @@ Internal method used to generate injected method names.
 
 <br>
 
-### **<a name="method-initialize"></a>method `ModelsType::initialize`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`connection`: [Connection](./ConnectionBase),<br>&nbsp;&nbsp;&nbsp;&nbsp;`self`: [Model](./Model),<br>)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/virtual/models-type.js#L409)
+### **<a id="method-initialize"></a>method `ModelsType::initialize`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`connection`: [Connection](./ConnectionBase),<br>&nbsp;&nbsp;&nbsp;&nbsp;`self`: [Model](./Model),<br>)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/virtual/models-type.js#L409)
 Inject type methods into the model instance.
 
- The [Type.initialize](./Type#method-initialize) method is always called
+ The [Type.initialize](./Type#user-content-method-initialize) method is always called
  for each model that is instantiated. For this type, this
  is used to inject the relational methods into the model
  instance.

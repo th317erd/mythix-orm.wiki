@@ -2,7 +2,7 @@
 
 
 
-### **<a name="function-parseQualifiedName"></a>function `parseQualifiedName`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`fieldName`: `string`,<br>): `object`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/utils/model-utils.js#L58)
+### **<a id="function-parseQualifiedName"></a>function `parseQualifiedName`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`fieldName`: `string`,<br>): `object`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/utils/model-utils.js#L58)
 Parse a fully qualified field name.
 
  A fully qualified field name is a field name that

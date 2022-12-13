@@ -18,13 +18,13 @@ Because of the issues connecting binding can cause, Mythix ORM allows the user t
 
 ...but, now where does Mythix ORM look to find a connection?
 
-By default, Mythix ORM will generally always call the model method [Model.getConnection](./Model#method-getConnection). This method will search for a connection in the following order, and will return the first valid connection found:
+By default, Mythix ORM will generally always call the model method [Model.getConnection](./Model#user-content-method-getConnection). This method will search for a connection in the following order, and will return the first valid connection found:
 
   1. The provided `connection` via the arguments to the call (if provided).
   2. The connection provided to the model instance itself (if any was provided) via `model.connection`. A connection can be provided to a model as the "options" when you create a model, i.e. `new MyModel(attributes, { connection })`.
-  3. Finally, if both of those fail, [Model.getConnection](./Model#method-getConnection) will call [Model._getConnection](./Model#method-_getConnection) to attempt to find a connection that way.
+  3. Finally, if both of those fail, [Model.getConnection](./Model#user-content-method-getConnection) will call [Model._getConnection](./Model#user-content-method-_getConnection) to attempt to find a connection that way.
 
-[Model._getConnection](./Model#method-_getConnection) is a static per-model "global helper" method for finding the connection for a model. By default, it will search for a connection in the following order, and will return the first valid connection found:
+[Model._getConnection](./Model#user-content-method-_getConnection) is a static per-model "global helper" method for finding the connection for a model. By default, it will search for a connection in the following order, and will return the first valid connection found:
 
   1. The provided `connection` via the arguments to the call (if provided).
   2. The connection on the [AsyncLocalStorage](https://nodejs.org/docs/latest-v16.x/api/async_context.html) "model context", if any exists.
@@ -33,9 +33,9 @@ By default, Mythix ORM will generally always call the model method [Model.getCon
 
 ## Connection binding solution #1
 
-The best solution to connection binding issues, especially in unit tests, is to simply wrap your tests in a [Connection.createContext](./ConnectionBase#method-createContext) call. [Connection.createContext](./ConnectionBase#method-createContext) will create a connection context using [AsyncLocalStorage](https://nodejs.org/docs/latest-v16.x/api/async_context.html), that will be available for every method inside your callback to [Connection.createContext](./ConnectionBase#method-createContext).
+The best solution to connection binding issues, especially in unit tests, is to simply wrap your tests in a [Connection.createContext](./ConnectionBase#user-content-method-createContext) call. [Connection.createContext](./ConnectionBase#user-content-method-createContext) will create a connection context using [AsyncLocalStorage](https://nodejs.org/docs/latest-v16.x/api/async_context.html), that will be available for every method inside your callback to [Connection.createContext](./ConnectionBase#user-content-method-createContext).
 
-Using this method, your unit test connection can opt-out of connection binding to the models by passing a `{ bindModels: false }` to your test connection. Then, when you wrap all your tests with a [Connection.createContext](./ConnectionBase#method-createContext) call, the connection will be provided to all models and all operations in your application that uses your models via the [AsyncLocalStorage](https://nodejs.org/docs/latest-v16.x/api/async_context.html) context.
+Using this method, your unit test connection can opt-out of connection binding to the models by passing a `{ bindModels: false }` to your test connection. Then, when you wrap all your tests with a [Connection.createContext](./ConnectionBase#user-content-method-createContext) call, the connection will be provided to all models and all operations in your application that uses your models via the [AsyncLocalStorage](https://nodejs.org/docs/latest-v16.x/api/async_context.html) context.
 
 This can be fairly easily done in most test runners by simply hijacking the `it` or `test` methods. For example:
 
@@ -107,7 +107,7 @@ As you can see, this way of solving the connection binding problem can easily so
 
 Another method that will give okay results (as long as you are careful how you write your code) is to subclass all your models, and bind the connection on a subclass.
 
-This can solve the problem entirely if you write your code correctly, but caution needs to be taken on how you use models in your application. You must **always** call [Connection.getModel](./ConnectionBase#method-getModel) or [Connection.getModels](./ConnectionBase#method-getModels) everywhere throughout your code for **every** single model class you interact with. The benefit to this painstaking endeavour is that at least model auto-reloading will work flawlessly for you 😊.
+This can solve the problem entirely if you write your code correctly, but caution needs to be taken on how you use models in your application. You must **always** call [Connection.getModel](./ConnectionBase#user-content-method-getModel) or [Connection.getModels](./ConnectionBase#user-content-method-getModels) everywhere throughout your code for **every** single model class you interact with. The benefit to this painstaking endeavour is that at least model auto-reloading will work flawlessly for you 😊.
 
 Let's see an example of how this might work:
 
@@ -201,9 +201,9 @@ And you may be required to provided a connection in other circumstances as well.
 
 ## Final notes:
 
-  1. Generally, Mythix ORM will call [Model.getConnection](./Model#method-getConnection) first (if possible), before calling the lower-level [Model._getConnection](./Model#method-_getConnection). This will allow the connection to be provided by the model instance itself.
-  2. When [Model.getConnection](./Model#method-getConnection) is not available (for example, in a context where there is no instance of a model), then [Model._getConnection](./Model#method-_getConnection) will be called directly to fetch a connection.
+  1. Generally, Mythix ORM will call [Model.getConnection](./Model#user-content-method-getConnection) first (if possible), before calling the lower-level [Model._getConnection](./Model#user-content-method-_getConnection). This will allow the connection to be provided by the model instance itself.
+  2. When [Model.getConnection](./Model#user-content-method-getConnection) is not available (for example, in a context where there is no instance of a model), then [Model._getConnection](./Model#user-content-method-_getConnection) will be called directly to fetch a connection.
   3. The static property `_mythixBoundConnection` on a model class is where Mythix ORM will finally attempt to locate a connection.
-  4. An [AsyncLocalStorage](https://nodejs.org/docs/latest-v16.x/api/async_context.html) context can always be used, anywhere in your code, to provide all code beneath a connection. This can be accomplished by calling [Connection.createContext](./ConnectionBase#method-createContext) and providing it an async callback.
+  4. An [AsyncLocalStorage](https://nodejs.org/docs/latest-v16.x/api/async_context.html) context can always be used, anywhere in your code, to provide all code beneath a connection. This can be accomplished by calling [Connection.createContext](./ConnectionBase#user-content-method-createContext) and providing it an async callback.
   5. Lastly, you can manually supply connections to your models when you create your models, and manually supply your connection elsewhere that it is needed, such as to queries.
   6. Relational fields, such as [ForeignKeyType](./ForeignKeyType), [ModelType](./ModelType), and [ModelsType](./ModelsType) require a connection, or things will explode. Most other model operations will attempt to do their best without a connection, but these field types will throw exceptions if no connection is available.

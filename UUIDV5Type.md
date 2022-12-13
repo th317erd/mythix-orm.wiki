@@ -51,7 +51,7 @@
 
 <br>
 
-### **<a name="method-castToType"></a>method `UUIDV5Type::castToType`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`context`: [CastToTypeContext](./Type#method-castToType),<br>): `string` | `null` | `undefined`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/uuid-v5-type.js#L197)
+### **<a id="method-castToType"></a>method `UUIDV5Type::castToType`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`context`: [CastToTypeContext](./Type#user-content-method-castToType),<br>): `string` | `null` | `undefined`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/uuid-v5-type.js#L197)
 Cast provided value to underlying type.
 
  This will cast the incoming value to the
@@ -74,11 +74,11 @@ Cast provided value to underlying type.
    specified prefix (if any) will simply be added to
    the returned result.
 
- See [Type.castToType](./Type#method-castToType) for a more
+ See [Type.castToType](./Type#user-content-method-castToType) for a more
  detailed description.
 
  **Arguments**:
-  * `context`: [CastToTypeContext](./Type#method-castToType)
+  * `context`: [CastToTypeContext](./Type#user-content-method-castToType)
 
  **Return value**: `string` | `null` | `undefined`
 
@@ -89,7 +89,7 @@ Cast provided value to underlying type.
 
 <br>
 
-### **<a name="method-getArgsForUUID"></a>method `UUIDV5Type::getArgsForUUID`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`: `object`,<br>): `Array<any>`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/uuid-v5-type.js#L100)
+### **<a id="method-getArgsForUUID"></a>method `UUIDV5Type::getArgsForUUID`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`: `object`,<br>): `Array<any>`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/uuid-v5-type.js#L100)
 This is an internal method that is used by the
  type. It prepares the arguments needed for the
  [uuid](https://www.npmjs.com/package/uuid) module
@@ -110,7 +110,7 @@ This is an internal method that is used by the
 
 <br>
 
-### **<a name="method-isValidValue"></a>method `UUIDV5Type::isValidValue`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`value`: `any`,<br>): `boolean`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/uuid-v5-type.js#L218)
+### **<a id="method-isValidValue"></a>method `UUIDV5Type::isValidValue`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`value`: `any`,<br>): `boolean`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/uuid-v5-type.js#L218)
 Check if the provided value is valid.
 
  This will check if the provided value is
@@ -126,10 +126,10 @@ Check if the provided value is valid.
 
 <br>
 
-### **<a name="method-static-getDisplayName"></a>static method `UUIDV5Type::getDisplayName`(): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/uuid-v5-type.js#L82)
+### **<a id="method-static-getDisplayName"></a>static method `UUIDV5Type::getDisplayName`(): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/uuid-v5-type.js#L82)
 Get the "display" name for this type.
 
- This method is called from [Model.toString](./Model#method-toString)
+ This method is called from [Model.toString](./Model#user-content-method-toString)
  when stringifying the model for representation.
 
  **Notes**:
@@ -143,7 +143,7 @@ Get the "display" name for this type.
 
 <br>
 
-### **<a name="method-validateOptions"></a>method `UUIDV5Type::validateOptions`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`uuidArgs`: `Array<any>`,<br>): `undefined`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/uuid-v5-type.js#L152)
+### **<a id="method-validateOptions"></a>method `UUIDV5Type::validateOptions`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`uuidArgs`: `Array<any>`,<br>): `undefined`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/uuid-v5-type.js#L152)
 This is an internal method that is used by the
  type. It validates the arguments that will be passed
  to the [uuid.v5](https://www.npmjs.com/package/uuid#uuidv5name-namespace-buffer-offset) method.

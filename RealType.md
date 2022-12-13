@@ -34,7 +34,7 @@
 
 **See also**: [Type](./Type)
 
-### **<a name="method-castToType"></a>method `RealType::castToType`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`context`: [CastToTypeContext](./Type#method-castToType),<br>): `number` | `null` | `undefined`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/real-type.js#L98)
+### **<a id="method-castToType"></a>method `RealType::castToType`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`context`: [CastToTypeContext](./Type#user-content-method-castToType),<br>): `number` | `null` | `undefined`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/real-type.js#L98)
 Cast provided value to underlying type.
 
  This will cast the incoming value to the
@@ -42,11 +42,11 @@ Cast provided value to underlying type.
  primitive. A `null` or `undefined`
  value will simply be returned.
 
- See [Type.castToType](./Type#method-castToType) for a more
+ See [Type.castToType](./Type#user-content-method-castToType) for a more
  detailed description.
 
  **Arguments**:
-  * `context`: [CastToTypeContext](./Type#method-castToType)
+  * `context`: [CastToTypeContext](./Type#user-content-method-castToType)
 
  **Return value**: `number` | `null` | `undefined`
 
@@ -57,7 +57,7 @@ Cast provided value to underlying type.
 
 <br>
 
-### **<a name="method-constructor"></a>method `RealType::constructor`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`length`?: `number` = `4`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`scale`?: `number` = `6`,<br>): `RealType`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/real-type.js#L74)
+### **<a id="method-constructor"></a>method `RealType::constructor`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`length`?: `number` = `4`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`scale`?: `number` = `6`,<br>): `RealType`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/real-type.js#L74)
 Construct a new `REAL` type.
 
  The `length` argument specifies the total number of
@@ -86,7 +86,7 @@ Construct a new `REAL` type.
 
 <br>
 
-### **<a name="method-isValidValue"></a>method `RealType::isValidValue`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`value`: `any`,<br>): `boolean`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/real-type.js#L121)
+### **<a id="method-isValidValue"></a>method `RealType::isValidValue`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`value`: `any`,<br>): `boolean`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/real-type.js#L121)
 Check if the provided value is valid.
 
  This will check if the provided value is
@@ -104,10 +104,10 @@ Check if the provided value is valid.
 
 <br>
 
-### **<a name="method-static-getDisplayName"></a>static method `RealType::getDisplayName`(): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/real-type.js#L48)
+### **<a id="method-static-getDisplayName"></a>static method `RealType::getDisplayName`(): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/real-type.js#L48)
 Get the "display" name for this type.
 
- This method is called from [Model.toString](./Model#method-toString)
+ This method is called from [Model.toString](./Model#user-content-method-toString)
  when stringifying the model for representation.
 
  **Notes**:
@@ -121,7 +121,7 @@ Get the "display" name for this type.
 
 <br>
 
-### **<a name="method-toString"></a>method `RealType::toString`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`connection`?: [Connection](./ConnectionBase),<br>): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/real-type.js#L144)
+### **<a id="method-toString"></a>method `RealType::toString`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`connection`?: [Connection](./ConnectionBase),<br>): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/types/concrete/real-type.js#L144)
 Stringify the type itself.
 
  If a `connection` argument is provided, then this
@@ -135,7 +135,7 @@ Stringify the type itself.
   * `connection`?: [Connection](./ConnectionBase)
 
        An optional connection. If provided, send this
-            type through [Type.toConnectionType](./Type#method-toConnectionType)
+            type through [Type.toConnectionType](./Type#user-content-method-toConnectionType)
             to have the connection itself generate the underlying
             type for the database. If `connection` is not provided,
             then this will simply return a "standard" generic matching

@@ -24,7 +24,7 @@ import `var { Utils: { AsyncStore } } = require('mythix-orm');`
  that might occur due to newer versions of Mythix ORM, or name collisions with
  other 3rd party plugins or code that might set keys on the context as well.
 
-### **<a name="function-getContextStore"></a>function `getContextStore`(): `any`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/utils/async-store.js#L49)
+### **<a id="function-getContextStore"></a>function `getContextStore`(): `any`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/utils/async-store.js#L49)
 Fetch the AsyncLocalStorage store.
  This calls `.getStore()` on the global
  `AsyncLocalStorage` instance.
@@ -37,7 +37,7 @@ Fetch the AsyncLocalStorage store.
 
 <br>
 
-### **<a name="function-getContextValue"></a>function `getContextValue`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`key`: `any`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`defaultValue`: `any`,<br>)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/utils/async-store.js#L69)
+### **<a id="function-getContextValue"></a>function `getContextValue`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`key`: `any`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`defaultValue`: `any`,<br>)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/utils/async-store.js#L69)
 Get a specific value from the global `AsyncLocalStorage` context
  by name.
 
@@ -61,7 +61,7 @@ ${BASE_PREFIX} **Return value**: `undefined`
 
 <br>
 
-### **<a name="function-runInContext"></a>function `runInContext`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`context`: `Map` | `null`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`callback`: `Function`,<br>): `any`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/utils/async-store.js#L120)
+### **<a id="function-runInContext"></a>function `runInContext`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`context`: `Map` | `null`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`callback`: `Function`,<br>): `any`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/utils/async-store.js#L120)
 Run an asynchronous method in the global `AsyncLocalStorage` context.
 
  Running a method this way will provide the method, and all calls within
@@ -82,7 +82,7 @@ Run an asynchronous method in the global `AsyncLocalStorage` context.
 
 <br>
 
-### **<a name="function-setContextValue"></a>function `setContextValue`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`key`: `any`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`value`: `any`,<br>): `undefined`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/utils/async-store.js#L99)
+### **<a id="function-setContextValue"></a>function `setContextValue`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`key`: `any`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`value`: `any`,<br>): `undefined`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/utils/async-store.js#L99)
 Set a specific value on the global `AsyncLocalStorage` context
  by name. A `Map` instance is used internally, so the `key` can
  be of any type.
