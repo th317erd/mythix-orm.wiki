@@ -171,18 +171,31 @@ Check to see if the provided value is
 
 <br>
 
-### **<a id="method-toString"></a>method `LiteralBase::toString`(): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/literals/literal-base.js#L248)
+### **<a id="method-toString"></a>method `LiteralBase::toString`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`connection`?: [Connection](./ConnectionBase),<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/literals/literal-base.js#L260)
 Convert the literal value provided to the `constructor`
  to a string.
 
+ **Arguments**:
+  * `connection`?: [Connection](./ConnectionBase)
+
+       The connection to use to stringify the literal. If
+            not provided, then a "representation" of the literal
+            (for logging/debugging) will be returned instead.
+  * `options`?: `object`
+
+       Any options needed to stringify the literal. These are often
+            literal and/or database specific.
+
  **Return value**: `string`
 
-   The value provided to the `constructor` as a string.
+   The stringified literal, ready to be used in the underlying database
+   (if a `connection` was provided), or a logging/debugging representation
+   of the literal if no `connection` is provided.
 
 
 <br>
 
-### **<a id="method-valueOf"></a>method `LiteralBase::valueOf`(): `any`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/literals/literal-base.js#L259)
+### **<a id="method-valueOf"></a>method `LiteralBase::valueOf`(): `any`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/connection/literals/literal-base.js#L271)
 Return the raw value provided to the `constructor`.
 
  **Return value**: `any`

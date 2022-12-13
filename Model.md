@@ -33,7 +33,7 @@ This property assists with type checking.
 
 <br>
 
-### **<a id="method-_castFieldValue"></a>method `Model::_castFieldValue`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`field`: [Field](./Field),<br>&nbsp;&nbsp;&nbsp;&nbsp;`value`: `any`,<br>): `any`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L2172)
+### **<a id="method-_castFieldValue"></a>method `Model::_castFieldValue`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`field`: [Field](./Field),<br>&nbsp;&nbsp;&nbsp;&nbsp;`value`: `any`,<br>): `any`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L2186)
 This casts a field value to its type,
  by calling the field's `field.type.castValue`
  method for the type.
@@ -58,7 +58,7 @@ This casts a field value to its type,
 
 <br>
 
-### **<a id="method-_constructField"></a>method `Model::_constructField`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`fieldName`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`field`,<br>)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L2066)
+### **<a id="method-_constructField"></a>method `Model::_constructField`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`fieldName`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`field`,<br>)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L2080)
 This method simply creates the getters/setters
  for fields as described by [Model._constructFields](./Model#user-content-method-_constructFields).
 
@@ -69,7 +69,7 @@ This method simply creates the getters/setters
 
 <br>
 
-### **<a id="method-_constructFields"></a>method `Model::_constructFields`()** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L2056)
+### **<a id="method-_constructFields"></a>method `Model::_constructFields`()** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L2070)
 Construct the model's fields on the model instance.
  This method will iterate the `static Model.fields`
  fields for the model. For each field (except virtual
@@ -94,7 +94,7 @@ Construct the model's fields on the model instance.
 
 <br>
 
-### **<a id="method-_constructor"></a>method `Model::_constructor`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`data`?: `object`,<br>): ``undefined``** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L2031)
+### **<a id="method-_constructor"></a>method `Model::_constructor`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`data`?: `object`,<br>): ``undefined``** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L2045)
 This is the final call the `constructor` makes
  before it finalizes instantiating the model.
  It calls [Model._constructFields](./Model#user-content-method-_constructFields) to
@@ -141,7 +141,7 @@ See [Model.static _getConnection](./Model#user-content-method-static-_getConnect
 
 <br>
 
-### **<a id="method-_getDirtyFields"></a>method `Model::_getDirtyFields`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `DirtyFieldOptions`,<br>): `DirtyFieldChangeList`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L2352)
+### **<a id="method-_getDirtyFields"></a>method `Model::_getDirtyFields`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `DirtyFieldOptions`,<br>): `DirtyFieldChangeList`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L2366)
 Get the dirty fields of the model instance.
  The model instance property `Model.changes`
  calls this method to get the list of dirty
@@ -227,7 +227,7 @@ Get the dirty fields of the model instance.
 
 <br>
 
-### **<a id="method-_getFieldValue"></a>method `Model::_getFieldValue`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`fieldName`: `string`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`field`: [Field](./Field),<br>): `any`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L2466)
+### **<a id="method-_getFieldValue"></a>method `Model::_getFieldValue`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`fieldName`: `string`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`field`: [Field](./Field),<br>): `any`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L2480)
 Get a field's value. Calling this is no different
  from accessing the field directly on the model instance
  itself. For example, `userInstance.firstName` is identical
@@ -261,7 +261,7 @@ Get a field's value. Calling this is no different
 
 <br>
 
-### **<a id="method-_initializeFieldData"></a>method `Model::_initializeFieldData`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`fieldName`: `string`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`field`: [Field](./Field),<br>&nbsp;&nbsp;&nbsp;&nbsp;`fieldValue`: `any`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`data`: `object`,<br>)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L2208)
+### **<a id="method-_initializeFieldData"></a>method `Model::_initializeFieldData`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`fieldName`: `string`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`field`: [Field](./Field),<br>&nbsp;&nbsp;&nbsp;&nbsp;`fieldValue`: `any`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`data`: `object`,<br>)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L2222)
 Set each field's initial value. Each field's value
  will first be fetched from the `data` argument
  given to the `constructor`--if any was given. After
@@ -292,7 +292,7 @@ Set each field's initial value. Each field's value
 
 <br>
 
-### **<a id="method-_initializeModelData"></a>method `Model::_initializeModelData`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`data`?: `object`,<br>)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L2116)
+### **<a id="method-_initializeModelData"></a>method `Model::_initializeModelData`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`data`?: `object`,<br>)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L2130)
 Initialize the field value for each field/attribute.
  If no `data` argument is passed to the constructor,
  then each field will be initialized to its default
@@ -329,7 +329,7 @@ Initialize the field value for each field/attribute.
 
 <br>
 
-### **<a id="method-_setFieldValue"></a>method `Model::_setFieldValue`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`fieldName`: `string`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`field`: [Field](./Field),<br>): `undefined`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L2514)
+### **<a id="method-_setFieldValue"></a>method `Model::_setFieldValue`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`fieldName`: `string`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`field`: [Field](./Field),<br>): `undefined`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L2528)
 Set a field's value. Calling this is no different
  from setting the field directly on the model instance
  itself. For example, `userInstance.firstName = 'Bob'` is identical
@@ -365,7 +365,7 @@ Set a field's value. Calling this is no different
 
 <br>
 
-### **<a id="method-clearDirty"></a>method `Model::clearDirty`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`fieldName`?: `string`,<br>): `boolean`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L2612)
+### **<a id="method-clearDirty"></a>method `Model::clearDirty`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`fieldName`?: `string`,<br>): `boolean`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L2626)
 Clear the dirty state of the model, or of a single field.
  If a `fieldName` argument is provided, then only the specified
  field's "dirty" status will be cleared. If no `fieldName`
@@ -390,7 +390,7 @@ Clear the dirty state of the model, or of a single field.
 
 <br>
 
-### **<a id="method-constructor"></a>method `Model::constructor`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`data`?: `object`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): [Model](./Model)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L1918)
+### **<a id="method-constructor"></a>method `Model::constructor`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`data`?: `object`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): [Model](./Model)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L1932)
 Construct a new [Model](./Model) instance.
 
  **Arguments**:
@@ -432,7 +432,7 @@ Construct a new [Model](./Model) instance.
 
 <br>
 
-### **<a id="method-destroy"></a>method `Model::destroy`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `number`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L3255)
+### **<a id="method-destroy"></a>method `Model::destroy`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `number`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L3269)
 Destroy this model instance.
 
  Calling this method will destroy this model from the database.
@@ -464,7 +464,7 @@ Destroy this model instance.
 
 <br>
 
-### **<a id="method-getAttributes"></a>method `Model::getAttributes`(): `object`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L2763)
+### **<a id="method-getAttributes"></a>method `Model::getAttributes`(): `object`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L2777)
 Get all the models current raw attributes.
  This will return an object, where each key
  is the `fieldName` of each non-virtual (concrete)
@@ -528,7 +528,7 @@ Get the underlying connection bound to
 
 <br>
 
-### **<a id="method-getDataValue"></a>method `Model::getDataValue`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`fieldName`: `string`,<br>): `any`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L2667)
+### **<a id="method-getDataValue"></a>method `Model::getDataValue`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`fieldName`: `string`,<br>): `any`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L2681)
 Get the current value of any field on the model.
  The "current" value will be the dirty value if
  the field is dirty, or it will be the clean
@@ -553,7 +553,7 @@ Get the current value of any field on the model.
 
 <br>
 
-### **<a id="method-getDirtyFields"></a>method `Model::getDirtyFields`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): Array<[Field](./Field)>** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L2641)
+### **<a id="method-getDirtyFields"></a>method `Model::getDirtyFields`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): Array<[Field](./Field)>** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L2655)
 Get the dirty field descriptors themselves
  for all fields that are dirty.
 
@@ -577,7 +577,7 @@ Get the dirty field descriptors themselves
 
 <br>
 
-### **<a id="method-getOptions"></a>method `Model::getOptions`(): `object`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L2014)
+### **<a id="method-getOptions"></a>method `Model::getOptions`(): `object`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L2028)
 Get the options provided to the model, if any.
  This will always return an object, even if no
  options were provided, in which case the object
@@ -591,7 +591,7 @@ Get the options provided to the model, if any.
 
 <br>
 
-### **<a id="method-hasValidPrimaryKey"></a>method `Model::hasValidPrimaryKey`(): `boolean`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L2848)
+### **<a id="method-hasValidPrimaryKey"></a>method `Model::hasValidPrimaryKey`(): `boolean`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L2862)
 Checks if the primary key's value is valid.
  Validity checks are handled by the field's `type`.
  When this method is called, the primary key
@@ -612,7 +612,7 @@ Checks if the primary key's value is valid.
 
 <br>
 
-### **<a id="method-isDirty"></a>method `Model::isDirty`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`fieldName`?: `string`,<br>): `boolean`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L2571)
+### **<a id="method-isDirty"></a>method `Model::isDirty`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`fieldName`?: `string`,<br>): `boolean`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L2585)
 Check if the model is dirty or not.
  If a `fieldName` is provided as an argument,
  it will only check if the specified field
@@ -631,7 +631,7 @@ Check if the model is dirty or not.
 
 <br>
 
-### **<a id="method-isPersisted"></a>method `Model::isPersisted`(): `boolean`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L2540)
+### **<a id="method-isPersisted"></a>method `Model::isPersisted`(): `boolean`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L2554)
 Check if the model is persisted or not.
  This has nothing to do with the model's "dirty" state.
  if the model is dirty, then this will still report
@@ -645,7 +645,7 @@ Check if the model is persisted or not.
 
 <br>
 
-### **<a id="method-onAfterCreate"></a>method `Model::onAfterCreate`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`context`: `object`,<br>)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L3041)
+### **<a id="method-onAfterCreate"></a>method `Model::onAfterCreate`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`context`: `object`,<br>)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L3055)
 After insert model hook.
 
  This method will be called on each model instance
@@ -683,7 +683,7 @@ After insert model hook.
 
 <br>
 
-### **<a id="method-onAfterSave"></a>method `Model::onAfterSave`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`context`: `object`,<br>)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L3104)
+### **<a id="method-onAfterSave"></a>method `Model::onAfterSave`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`context`: `object`,<br>)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L3118)
 After insert or update model hook.
 
  This method will be called on each model instance
@@ -722,7 +722,7 @@ After insert or update model hook.
 
 <br>
 
-### **<a id="method-onAfterUpdate"></a>method `Model::onAfterUpdate`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`context`: `object`,<br>)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L3067)
+### **<a id="method-onAfterUpdate"></a>method `Model::onAfterUpdate`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`context`: `object`,<br>)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L3081)
 After update model hook.
 
  This method will be called on each model instance
@@ -750,7 +750,7 @@ After update model hook.
 
 <br>
 
-### **<a id="method-onBeforeCreate"></a>method `Model::onBeforeCreate`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`context`: `object`,<br>)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L2956)
+### **<a id="method-onBeforeCreate"></a>method `Model::onBeforeCreate`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`context`: `object`,<br>)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L2970)
 Before insert model hook.
 
  This method will be called on each model instance
@@ -774,7 +774,7 @@ Before insert model hook.
 
 <br>
 
-### **<a id="method-onBeforeSave"></a>method `Model::onBeforeSave`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`context`: `object`,<br>)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L3004)
+### **<a id="method-onBeforeSave"></a>method `Model::onBeforeSave`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`context`: `object`,<br>)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L3018)
 Before save model hook.
 
  This method will be called on each model instance
@@ -802,7 +802,7 @@ Before save model hook.
 
 <br>
 
-### **<a id="method-onBeforeUpdate"></a>method `Model::onBeforeUpdate`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`context`: `object`,<br>)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L2978)
+### **<a id="method-onBeforeUpdate"></a>method `Model::onBeforeUpdate`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`context`: `object`,<br>)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L2992)
 Before update model hook.
 
  This method will be called on each model instance
@@ -826,7 +826,7 @@ Before update model hook.
 
 <br>
 
-### **<a id="method-onValidate"></a>method `Model::onValidate`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`context`: `object`,<br>): `Array<any>`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L2912)
+### **<a id="method-onValidate"></a>method `Model::onValidate`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`context`: `object`,<br>): `Array<any>`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L2926)
 Validate all concrete fields on the model.
  This method is called before any "insert"
  or "update" operation happens for the model.
@@ -880,7 +880,7 @@ Validate all concrete fields on the model.
 
 <br>
 
-### **<a id="method-reload"></a>method `Model::reload`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `undefined`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L3205)
+### **<a id="method-reload"></a>method `Model::reload`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `undefined`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L3219)
 Reload the model in-place.
 
  This method will create a query selecting this model
@@ -916,7 +916,7 @@ Reload the model in-place.
 
 <br>
 
-### **<a id="method-save"></a>method `Model::save`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `boolean`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L3146)
+### **<a id="method-save"></a>method `Model::save`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `boolean`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L3160)
 Persist the model to the database.
 
  This method will either initiate an insert
@@ -962,7 +962,7 @@ Persist the model to the database.
 
 <br>
 
-### **<a id="method-setAttributes"></a>method `Model::setAttributes`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`attributes`: `object` | `Model`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`noPrimaryKey`: `boolean`,<br>): `undefined`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L2811)
+### **<a id="method-setAttributes"></a>method `Model::setAttributes`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`attributes`: `object` | `Model`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`noPrimaryKey`: `boolean`,<br>): `undefined`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L2825)
 Set attributes on the model via the provided object.
  The provided object should contain keys that are
  field names for each field you wish to set. The
@@ -998,7 +998,7 @@ Set attributes on the model via the provided object.
 
 <br>
 
-### **<a id="method-setDataValue"></a>method `Model::setDataValue`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`fieldName`: `string`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`value`: `any`,<br>): `undefined`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L2708)
+### **<a id="method-setDataValue"></a>method `Model::setDataValue`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`fieldName`: `string`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`value`: `any`,<br>): `undefined`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L2722)
 Set the current value of any field on the model.
  The "current" value will be the dirty value if
  the field is dirty, or it will be the clean
@@ -1186,6 +1186,27 @@ Create (insert) new models into the database.
 
 <br>
 
+### **<a id="method-static-cursor"></a>static method `Model::cursor`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `async * iterator`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L1789)
+This method is similar in nature to [Model.static all](./Model#user-content-method-static-all),
+ except that instead of collecting all results into an
+ array before returning, it will instead "stream" the results
+ from the database using an async generator.
+
+ **Arguments**:
+  * `options`?: `object`
+
+       Options for the operation. These are generally
+            database specific. Like the [Model.static all](./Model#user-content-method-static-all)
+            method you can supply a `batchSize`.
+
+ **Return value**: `async * iterator`
+
+   An async generator iterator that will "stream" the
+   results from the database.
+
+
+<br>
+
 ### **<a id="method-static-defaultScope"></a>static method `Model::defaultScope`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`query`: [QueryEngine](./QueryEngine),<br>): [QueryEngine](./QueryEngine)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L672)
 One can apply a "default scope" to any model simply
  by providing this static method on the model. By
@@ -1285,7 +1306,7 @@ Finalize a query before using it for database operations.
 
 <br>
 
-### **<a id="method-static-first"></a>static method `Model::first`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`limit`?: `number` = `1`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): [Model](./Model) | Array<[Model](./Model)>** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L1804)
+### **<a id="method-static-first"></a>static method `Model::first`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`limit`?: `number` = `1`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): [Model](./Model) | Array<[Model](./Model)>** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L1818)
 Get the first (limit) rows from the database for this model type.
 
  **Notes**:
@@ -1972,7 +1993,7 @@ Iterate all model fields. This is a convenience method to
 
 <br>
 
-### **<a id="method-static-last"></a>static method `Model::last`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`limit`?: `number` = `1`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): [Model](./Model) | Array<[Model](./Model)>** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L1841)
+### **<a id="method-static-last"></a>static method `Model::last`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`limit`?: `number` = `1`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): [Model](./Model) | Array<[Model](./Model)>** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L1855)
 Get the last (limit) rows from the database for this model type.
 
  **Notes**:
@@ -2046,7 +2067,7 @@ Merge specified fields into this model's fields.
 
 <br>
 
-### **<a id="method-static-pluck"></a>static method `Model::pluck`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`fields`?: `Array<string>`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `Array<any>` | `Array<Array<any>>`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L1879)
+### **<a id="method-static-pluck"></a>static method `Model::pluck`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`fields`?: `Array<string>`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>): `Array<any>` | `Array<Array<any>>`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L1893)
 Pluck specific fields (columns) from the database for this model type.
 
  **Notes**:
@@ -2187,7 +2208,7 @@ Update this Model class's "model context" from the `AsyncLocalStorage` context.
 
 <br>
 
-### **<a id="method-toJSON"></a>method `Model::toJSON`(): `object`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L3287)
+### **<a id="method-toJSON"></a>method `Model::toJSON`(): `object`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L3301)
 Return a raw Object of the model's attributes,
  ready to be passed through `JSON.stringify`. This
  method is nearly identical to [Model.getAttributes](./Model#user-content-method-getAttributes)
@@ -2207,7 +2228,7 @@ Return a raw Object of the model's attributes,
 
 <br>
 
-### **<a id="method-toString"></a>method `Model::toString`(): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L3270)
+### **<a id="method-toString"></a>method `Model::toString`(): `string`** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L3284)
 Get a string representation of this model.
 
  **Return value**: `string`
@@ -2217,7 +2238,7 @@ Get a string representation of this model.
 
 <br>
 
-### **<a id="method-updateDirtyID"></a>method `Model::updateDirtyID`()** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L2554)
+### **<a id="method-updateDirtyID"></a>method `Model::updateDirtyID`()** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/model.js#L2568)
 Update the `this._dirtyID` cache key of the model.
  This is called any time a field is marked as "dirty" on the model.
  The `_dirtyID` property of a model is an instance of
