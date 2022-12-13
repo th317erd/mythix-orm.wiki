@@ -6,7 +6,7 @@ import `var { Utils: { QueryUtils } } = require('mythix-orm');`
  for creating and interacting with queries
  ([QueryEngine](https://github.com/th317erd/mythix-orm/wiki/QueryEngine)).
 
-### **<a id="function-generateQueryFromFilter"></a>function `generateQueryFromFilter`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`connection`: [Connection](./ConnectionBase),<br>&nbsp;&nbsp;&nbsp;&nbsp;`Model`: class [Model](./Model),<br>&nbsp;&nbsp;&nbsp;&nbsp;`filter`: `object` | `Array`,<br>): [QueryEngine](./QueryEngine)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/utils/query-utils.js#L155)
+### **<a id="function-generateQueryFromFilter"></a>function `generateQueryFromFilter`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`connection`: [Connection](./ConnectionBase),<br>&nbsp;&nbsp;&nbsp;&nbsp;`Model`: class [Model](./Model),<br>&nbsp;&nbsp;&nbsp;&nbsp;`filter`: `object` | `Array`,<br>): [QueryEngine](./QueryEngine)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/utils/query-utils.js#L156)
 Take a "query object" and convert it into Mythix ORM query.
 
  "query objects" are objects with a simple
@@ -40,6 +40,7 @@ Take a "query object" and convert it into Mythix ORM query.
  Operators that can be postfixed to field names
  in the provided `filter` object are as follows:
  | Operator | Description |
+ | -------- | ----------- |
  | `=` | Equality operator. If an `Array` of values is provided, then this will turn into a `IN` operation in the underlying database. |
  | `!=` | Inverse (not) equality operator. If an `Array` of values is provided, then this will turn into a `NOT IN` operation in the underlying database. |
  | `>` | Greater than operator. |
@@ -83,7 +84,7 @@ Take a "query object" and convert it into Mythix ORM query.
 
 <br>
 
-### **<a id="function-mergeFields"></a>function `mergeFields`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`queryEngine`: [QueryEngine](./QueryEngine),<br>&nbsp;&nbsp;&nbsp;&nbsp;`currentFields`: `Map<string, object>`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`incomingFields`: `Array<string | Literal | Model | Field>`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`extraData`?: `object`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/utils/query-utils.js#L273)
+### **<a id="function-mergeFields"></a>function `mergeFields`(<br>&nbsp;&nbsp;&nbsp;&nbsp;`queryEngine`: [QueryEngine](./QueryEngine),<br>&nbsp;&nbsp;&nbsp;&nbsp;`currentFields`: `Map<string, object>`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`incomingFields`: `Array<string | Literal | Model | Field>`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`extraData`?: `object`,<br>&nbsp;&nbsp;&nbsp;&nbsp;`options`?: `object`,<br>)** [📜](https://github.com/th317erd/mythix-orm/blob/main/lib/utils/query-utils.js#L274)
 Merge fields for a `PROJECT`, `ORDER`,
  or `GROUP_BY` [QueryEngine](./QueryEngine) operation.
 
