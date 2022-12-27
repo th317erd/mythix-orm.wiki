@@ -473,6 +473,7 @@
   * method [escapeID](./QueryGeneratorBase#user-content-method-escapeID)
   * method [getConnection](./QueryGeneratorBase#user-content-method-getConnection)
   * method [getFieldDefaultValue](./QueryGeneratorBase#user-content-method-getFieldDefaultValue)
+  * method [getIndexFieldsFromFieldIndex](./QueryGeneratorBase#user-content-method-getIndexFieldsFromFieldIndex)
   * method [setConnection](./QueryGeneratorBase#user-content-method-setConnection)
   * method [stackAssign](./QueryGeneratorBase#user-content-method-stackAssign)
   * method [toConnectionString](./QueryGeneratorBase#user-content-method-toConnectionString)
