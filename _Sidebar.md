@@ -130,8 +130,6 @@
   * method [getQueryEngineClass](./ConnectionBase#user-content-method-getQueryEngineClass)
   * method [getQueryGenerator](./ConnectionBase#user-content-method-getQueryGenerator)
   * method [insert](./ConnectionBase#user-content-method-insert)
-  * method [isLimitSupportedInContext](./ConnectionBase#user-content-method-isLimitSupportedInContext)
-  * method [isOrderSupportedInContext](./ConnectionBase#user-content-method-isOrderSupportedInContext)
   * method [isStarted](./ConnectionBase#user-content-method-isStarted)
   * method [literalToString](./ConnectionBase#user-content-method-literalToString)
   * method [max](./ConnectionBase#user-content-method-max)
